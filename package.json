@@ -1,0 +1,10 @@
+{
+  "name": "laminas-do-labirinto",
+  "private": true,
+  "scripts": {
+    "test": "node tests/progressao.cjs && node tests/dungeons.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

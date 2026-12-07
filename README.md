@@ -1,29 +1,39 @@
-# Forja do Errante — v0.1
+# Lâminas do Labirinto
 
-RPG idle de fantasia, com combate automático e fusão de espadas. Implementação própria em HTML5, CSS, JavaScript e Canvas, sem dependências externas, anúncios ou serviços de terceiros.
+RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no navegador para jogar. Para testar no mesmo endereço a cada sessão, execute `python -m http.server 8000` na raiz e abra `http://localhost:8000`. O jogo funciona offline e as imagens de uso imediato estão embutidas no HTML.
 
-## Teste
-- No PC: baixe `index.html` e abra em um navegador moderno.
-- Android: abra a aba Actions, selecione **Android APK**, execute o workflow (ou abra a execução automática) e baixe o artefato após sucesso. Extraia o APK do ZIP e instale.
-- O pacote Android é `com.takeo.idlegame`. O APK de teste não é uma versão de publicação da Play Store.
-- Para manter a assinatura entre builds, configure o secret opcional `DEBUG_KEYSTORE_B64` com um keystore de debug Android persistente codificado em Base64; sem isso os builds podem exigir reinstalação.
+## Estado atual
 
-## Mecânicas
-- Combate contínuo, cinco inimigos por fase, fases de chefe a cada cinco fases.
-- Oito espaços ativos, dezesseis espaços de forja. Toque em dois espaços para mover, trocar ou fundir armas iguais.
-- Compra de espadas, fusão em massa no inventário e compra/fusão/equipamento automáticos opcionais.
-- Evolução de nível por XP, melhorias de dano, ouro e frequência de ataque.
-- Companheiro, expedições simplificadas, relíquia e renascimento a partir da fase 10.
-- Salvamento local e recompensa offline limitada a oito horas.
+- Labirintos procedurais com três runas por andar, baús, cura e portal. Movimento manual com WASD, setas ou toque. O botão Auto escolhe caminhos.
+- Oito slots orbitais e 24 espaços no inventário. Selecione origem e destino para equipar, trocar ou fundir duas espadas iguais no inventário.
+- Oito skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate. Fadas com 24 cartas, três tiers, invocações e tela de revelação.
+- Cinco dungeons em sala aberta. Ouro e XP têm 50 inimigos, Gemas tem 10 e Pet e Fadas têm 20. Todos aparecem na entrada. A saída retorna ao andar original.
+- Seis artefatos permanentes. A partir do andar 50, o renascimento concede barras antigas e retorna à metade do andar, preservando os equipamentos e a progressão do personagem.
+- A aba Shop é um espaço reservado. A entrega atual é HTML para navegador.
 
-## Análise da referência
-O APK fornecido contém `assets/www/data.json` com o título Idle Sword Master, `scripts/c3main.js`, Cordova e recursos de sprites WebP. Textos internos confirmam fusão, oito slots ativos, equipamento de capacete/armadura/calçado, pets, raids, mineração, artefatos, recompensas offline, automação e reset de estágio. Nenhum código, imagem ou áudio do APK foi incorporado.
+## Arquivos e sprites
 
-## Próximas etapas
-1. Refinar arte e animações de movimento, ataque e morte.
-2. Implementar armadura, capacete, calçados e seus drops.
-3. Expandir biomas, inimigos, chefes, missões, mineração e expedições jogáveis.
-4. Ajustar economia, progressão e equilíbrio após testes reais em Android.
-5. Preparar assinatura e publicação somente após validação.
+| Caminho | Conteúdo |
+| --- | --- |
+| `index.html` | Fonte executável atual. HTML e CSS da interface, lógica de jogo em JavaScript e renderização em Canvas. |
+| `assets/espadas-do-apk.zip` | Folha original de espadas e 806 quadros PNG de 32 × 32 na ordem do atlas. |
+| `assets/personagens-pets-fadas.zip` | 48 visuais jogáveis, caminhada e ataque de 36 pets, 24 cartas de fadas, miniaturas e cartas de pets. O manifesto animacoes.json contém ordem dos quadros, origens e tempos relativos. |
+| `tests/` | Simulações do jogo com Canvas e DOM simplificado para verificar regras, progressão e dungeons. |
 
-O protótipo não é uma reprodução integral do aplicativo de referência. A análise foi estática, sem executar o APK modificado.
+Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Master. Os visuais jogáveis estão disponíveis para a futura seleção de personagens. Espadas, pets, fadas e ícones dos artefatos usados hoje estão incorporados ao jogo.
+
+## Continuar o desenvolvimento
+
+1. **Salvar e retomar a expedição.** A versão atual grava pets, fadas, dungeons, artefatos e barras em chaves separadas de localStorage. O andar, as espadas, as skills e o ouro da expedição reiniciam ao recarregar. Começar por um formato versionado que suporte os dados existentes. Testar fechamento dentro da dungeon, retorno ao andar, renascimento e prevenção de recompensas duplicadas.
+2. **Melhorias nos oito slots.** Separar o nível do slot do nível da espada. A troca de espadas deve preservar o bônus comprado para cada posição.
+3. **Missões com coleta.** Registrar abates, fusões, desbloqueios, andares e dungeons. Exibir progresso e permitir receber a recompensa uma vez.
+4. Em seguida, avaliar ganhos offline, compra e fusão automáticas, melhoria automática de skills, seleção de skins, loja, consumíveis e bônus temporários.
+5. Para progressão avançada, o levantamento do APK identificou equipamentos e desmontagem, marcos e títulos, trevos e drops de sorte, cidade (biblioteca, mina, elfos, mercado e forja), gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
+
+### Pontos de entrada
+
+No HTML, procure `start` e `enterFloor` para inicialização, `update` para a simulação, `render` para o desenho e `switchTab` para navegação. Cada painel tem funções próprias, como `buildSkills`, `buildPets`, `buildFairies`, `buildRaids` e `buildRelics`. A exploração e as dungeons compartilham o combate, mas a dungeon usa uma sala aberta e guarda o estado de origem.
+
+### Verificação
+
+Com Node.js 22 ou superior, execute `npm install` e `npm test`. Para mudanças de interface, teste também no navegador em largura de celular. Confira movimentação por toque, oito espadas equipadas, compra e fusão, invocação de 4 e 12 fadas, saída da dungeon e confirmação ou cancelamento do renascimento.
