@@ -99,7 +99,7 @@ main:has(#petPanel:not([hidden])){display:block}main:has(#petPanel:not([hidden])
 main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidden])) .rail,main:has(#fairyPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#fairyPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
 #fairyPanel h3{font:600 17px Georgia,serif;margin:12px 0 6px}.fairTiers,.fairActions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}.fairTiers [aria-pressed=true]{background:#345b4e;color:#d0ffe9;border-color:#608c78}#rubyBalance{color:#ffb2bf;font-size:14px}#fairTotals,#fairOdds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#fairTotals span,#fairOdds span{font-size:12px;background:#1b2b2c;padding:5px 7px;border-radius:4px}#fairCards{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fairCard{overflow:hidden;text-align:center;border-radius:8px;border:1px solid var(--edge);background:linear-gradient(155deg,var(--shade),#162023);padding:5px 2px}.fairPic{display:block;margin:auto;width:min(100%,108px);aspect-ratio:108/126;background-size:400% 600%;image-rendering:pixelated}.fairUnknown .fairPic{filter:grayscale(1)}.fairCard strong,.fairCard small{display:block;font-size:12px}.fairCard small{color:#c5d8d0}.fairCard progress{display:block;width:88%;margin:3px auto;height:7px;accent-color:var(--edge)}.fairActions button{font-size:13px;padding:8px 3px}#fairResult{color:#e7d8ac;font-size:13px}@media(max-width:560px){#fairCards{gap:3px}.fairCard small,.fairCard strong{font-size:10px}.fairActions button{font-size:11px}#fairTotals span{font-size:11px}}
 #fairReveal{box-sizing:border-box;color:var(--white);background:#152222;border:1px solid #546c5f;border-radius:12px;width:min(590px,95vw);max-height:90dvh;padding:15px;text-align:center}#fairReveal::backdrop{background:#050a0bce}#revealBalance{font-size:13px;color:var(--gold);margin:5px}#revealCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#revealCards .fairPic{width:min(100%,82px)}#revealCards .fairCard{animation:showFairy .24s ease-out backwards}#revealCards .leveled{color:#ffdc8e}#revealOK{min-width:100px;background:#345b4e}@keyframes showFairy{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#revealCards .fairCard{animation:none}}
-#raidMenu,#slotMenu,#missionMenu,#offlineMenu,#gearMenu,#chronicleMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop,#gearMenu::backdrop,#chronicleMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
+#raidMenu,#slotMenu,#missionMenu,#offlineMenu,#gearMenu,#chronicleMenu,#townMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop,#gearMenu::backdrop,#chronicleMenu::backdrop,#townMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
 #slotWallet{color:var(--gold);font-weight:650;margin:6px 0}
 #slotClose{margin-top:10px}
 #gearMenu{width:min(560px,95vw)}
@@ -117,6 +117,23 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
 #gearDetails{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
 #gearContent h3,#gearDetails h3{font-size:15px;margin:7px 0}
 #gearConfirm{color:#ffd8d1;border-color:#a9635d}
+#townMenu{width:min(820px,calc(100vw - 24px));padding:clamp(10px,2vw,19px)}
+#townSkyline{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border:1px solid #527166;border-radius:9px}
+#townAreas{display:grid;grid-template-columns:repeat(auto-fit,minmax(87px,1fr));gap:6px;margin:8px 0}
+.townSpot{min-height:67px;display:grid;align-content:end;padding:7px 4px;color:#fff1d3;text-shadow:0 1px 3px #000;background-image:linear-gradient(transparent,#070d0eea),url(assets/cidade-subterranea.webp);background-size:100% 100%,auto 150%;background-repeat:no-repeat;font-size:clamp(11px,1.7vw,14px)}
+.townSpot[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+.townSpot:nth-child(1){background-position:center,left center}.townSpot:nth-child(2){background-position:center,25% center}.townSpot:nth-child(3){background-position:center,50% center}.townSpot:nth-child(4){background-position:center,86% center}.townSpot:nth-child(5){background-position:center,right 42%}
+#townBalances{display:flex;flex-wrap:wrap;gap:5px 12px;margin:8px 0;color:var(--gold);font-size:13px}
+#townPanel h3{font:600 20px Georgia,serif;margin:10px 0 5px}
+#townPanel p,#townLock,#townNotice{color:var(--muted);font-size:13px;margin:7px 0}
+#townNotice:not(:empty){color:var(--mint)}
+.townActions{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.townActions button{font-size:12px;white-space:normal}
+.townRows{display:grid;gap:5px}.townRows .raidEntry{grid-template-columns:minmax(0,1fr) auto;gap:4px 7px}.townRows button{font-size:12px}
+.townMine{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:10px 0}
+.townMine button{min-width:0;padding:4px 0;min-height:36px;background:#283a37;text-align:center}
+.townMine button[data-open="true"]{opacity:1;background:#111f1c;color:var(--gold)}
+.townMine button[data-open="false"]:disabled{opacity:.5}
 #chronicleMenu{width:min(565px,95vw)}
 #chronicleMenu h3{font-size:16px;margin:10px 0 6px}
 #chronicleMenu p{color:var(--muted);font-size:13px;margin:6px 0}
@@ -160,6 +177,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     </div>
     <div class="controls">
       <div class="keytip">Mover com WASD, setas ou toque no mapa</div>
+      <button type="button" id="townOpen" aria-haspopup="dialog">Cidade</button>
       <button type="button" id="chronicleOpen" aria-haspopup="dialog">Marcos e títulos</button>
       <button type="button" id="offlineOpen" aria-haspopup="dialog" hidden>Ganhos offline</button>
       <div class="legend"><span><i class="dot" style="background:#f19696"></i>Monstro</span><span><i class="dot" style="background:#f2cc82"></i>Ouro</span><span><i class="dot" style="background:#91f0c8"></i>Runa</span><span><i class="dot" style="background:#b9a5fe"></i>Portal</span></div>
@@ -234,6 +252,17 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
   </aside>
 </main>
+<dialog id="townMenu" aria-labelledby="townTitle">
+  <div class="missionHeader"><h2 id="townTitle">Cidade Subterrânea</h2><button type="button" id="townClose" autofocus>Voltar</button></div>
+  <img id="townSkyline" src="assets/cidade-subterranea.webp" alt="Cidade subterrânea iluminada, com uma árvore luminosa ao centro">
+  <p id="townLock"></p>
+  <div id="townContent" hidden>
+    <div id="townBalances" aria-label="Recursos da cidade"></div>
+    <nav id="townAreas" aria-label="Locais da cidade"></nav>
+    <section id="townPanel" aria-labelledby="townAreaTitle"></section>
+    <p id="townNotice" role="status"></p>
+  </div>
+</dialog>
 <dialog id="chronicleMenu" aria-labelledby="chronicleTitle">
   <div class="missionHeader"><h2 id="chronicleTitle">Marcos e títulos</h2><button type="button" id="chronicleClose" autofocus>Voltar</button></div>
   <p id="chronicleBonus"></p>
@@ -409,7 +438,7 @@ function generate(seed, floor) {
   for (const id of free.splice(0,2)) place(id,'heal',{value:25});
   const enemies = free.slice(0,Math.min(11+floor*2,25)).map((id,i) => {
     const brute = i % 4 === 3;
-    const max = (brute ? 34 : 20) + Math.min(floor-1,14)*3;
+    const max = townEnemyHP((brute ? 34 : 20) + Math.min(floor-1,14)*3);
     return {id,...center(id),hp:max,max,brute,hit:0,value:brute?11:7};
   });
   return {cells,exit,objects,enemies};
@@ -436,13 +465,13 @@ let ranks, points, xp, heroLevel, bars, batch, confirmingRefund, remainder;
 const skillRows = [], batchButtons = [];
 const skillLimit = 100;
 const xpNeeded = () => 24 + (heroLevel-1)*12;
-const forgeRank = () => 1+ranks[3]+petStats[7]+fairBoost[5]+relics[3];
+const forgeRank = () => 1+ranks[3]+petStats[7]+fairBoost[5]+relics[3]+townSwordBoost;
 const bonus = i => (1+ranks[i]*(i===0 || i===1 || i===2 || i===4 ? .05 : .01))*(1+(petStats[({0:0,6:3,7:4})[i]]||0)/100)*(i===0?fairBoost[0]*relicMultiplier(0):(i===6||i===7)&&level<=Math.floor(.8*fairies.highest)?1+fairBoost[4]/100:1);
 const reach = () => (ORBIT + ranks[5]*.4)*(1+petStats[5]/100)*relicMultiplier(5);
 
 // Carry hundredths so small drops receive the displayed percentage over time.
 function dropAmount(base,i) {
-  const hundredths = base*(100+5*ranks[i])*(1+(i===1 || i===2?petStats[i]:0)/100)*fairBoost[i===4?3:i]*relicMultiplier(i)*(equipmentBoosts[i]??1)*chronicleBoosts[i]+remainder[i];
+  const hundredths = base*(100+5*ranks[i])*(1+(i===1 || i===2?petStats[i]:0)/100)*fairBoost[i===4?3:i]*relicMultiplier(i)*(equipmentBoosts[i]??1)*chronicleBoosts[i]*townBoosts[i]+remainder[i];
   remainder[i] = hundredths%100;
   return Math.floor(hundredths/100);
 }
@@ -881,7 +910,7 @@ function enterRaid(i){
   const rng=randomGenerator(mapSeed);
   for(let n=sites.length-1;n>0;n--){const j=Math.floor(rng()*(n+1));[sites[n],sites[j]]=[sites[j],sites[n]];}
   world.enemies=sites.slice(0,raidTarget[i]).map((id,n)=>{
-    const brute=n%6===5,max=Math.round((brute?24:12)*(1+.35*(raidBook.levels[i]-1)));
+    const brute=n%6===5,max=townEnemyHP((brute?24:12)*(1+.35*(raidBook.levels[i]-1)));
     return {id,...center(id),brute,max,hp:max,hit:0,value:0};
   });
   record('Entrada na sala de '+raidTypes[i]+' · '+world.enemies.length+' monstros.');
@@ -900,7 +929,7 @@ function finishRaid(win){
 function raidReward(){
   const i=raid.i,rank=raidBook.levels[i];
   const base=i<2?(i===0?6:4)*rank:1+Math.floor(Math.random()*(1+Math.floor(rank/10)));
-  const amount=i===0?Math.floor(base*equipmentBoosts[1]*chronicleBoosts[1]):base;
+  const amount=i===0?Math.floor(base*equipmentBoosts[1]*chronicleBoosts[1]*townBoosts[1]):base;
   if(i===0)gold+=amount;
   if(i===1){gainXP(amount);}
   if(i===2)raidBook.gems+=amount;
@@ -918,7 +947,7 @@ let relics=Array(6).fill(0),offeredFloor=0;
 const relicRows=[];
 const relicMultiplier=i=>1+relics[i]*relicRates[i]/100;
 const relicCost=i=>Math.round((relics[i]+1)*(i===3?1000:i===5?200:50)*Math.pow(i===3?1.2:i===5?1.5:1.1,relics[i]));
-const rebirthDrop=()=>Math.round(level*(level+1)/2*(1+ranks[4]*.05)*relicMultiplier(4)*fairBoost[3]*chronicleBoosts[4]);
+const rebirthDrop=()=>Math.round(level*(level+1)/2*(1+ranks[4]*.05)*relicMultiplier(4)*fairBoost[3]*chronicleBoosts[4]*townBoosts[4]);
 function buildRelics(){
   try{const data=JSON.parse(localStorage.getItem(relicKey));
     if(data && Number.isSafeInteger(data.bars)&&data.bars>=0 && Array.isArray(data.levels)&&data.levels.length===6&&data.levels.every(n=>Number.isSafeInteger(n)&&n>=0)){
@@ -1073,20 +1102,22 @@ function buildMissions() {
 const offlineMinute = 60_000;
 const offlineLimit = 8*60;
 const offlineFloorLimit = 100;
-let offlineState = {lastSeenAt:0,pending:{minutes:0,gold:0,xp:0}};
+let offlineState = {lastSeenAt:0,pending:{minutes:0,gold:0,xp:0,pickMinutes:0}};
 let offlineHidden = false;
 
 function validOfflineState(state) {
   const pending=state?.pending;
   return pending && natural(state.lastSeenAt) && whole(pending.minutes,0,offlineLimit) &&
     whole(pending.gold,5*pending.minutes,(4+offlineFloorLimit)*pending.minutes) &&
-    whole(pending.xp,2*pending.minutes,(2+offlineFloorLimit/2)*pending.minutes);
+    whole(pending.xp,2*pending.minutes,(2+offlineFloorLimit/2)*pending.minutes) &&
+    whole(pending.pickMinutes??0,0,pending.minutes);
 }
 
 function offlineRewards(pending) {
   return {
     gold:pending.gold, xp:pending.xp, apples:Math.floor(pending.minutes/5),
-    gems:Math.floor(pending.minutes/30), rubies:Math.floor(pending.minutes/20)
+    gems:Math.floor(pending.minutes/30), rubies:Math.floor(pending.minutes/20),
+    ...(townUnlocked()?{picks:Math.floor(pending.pickMinutes/15)}:{})
   };
 }
 
@@ -1102,7 +1133,7 @@ function showOfflineRewards() {
   const time=hours?hours+' h'+(minutes?' '+minutes+' min':''):minutes+' min';
   $('offlineTime').textContent=time+' acumulados · limite de 8 h';
   const amounts=offlineRewards(pending);
-  const labels={gold:'Ouro',xp:'Experiência',apples:'Maçãs',gems:'Gemas',rubies:'Rubis'};
+  const labels={gold:'Ouro',xp:'Experiência',apples:'Maçãs',gems:'Gemas',rubies:'Rubis',picks:'Picaretas'};
   $('offlineRewards').replaceChildren(...Object.entries(amounts).map(([resource,amount])=>{
     const row=document.createElement('div');
     const label=document.createElement('dt');
@@ -1123,6 +1154,7 @@ function settleOffline(now=Date.now(),upgradeSave=false) {
   if (minutes) {
     const floor=Math.min(level,offlineFloorLimit);
     pending.minutes+=minutes;
+    if (townUnlocked()) pending.pickMinutes+=minutes;
     pending.gold+=minutes*(4+floor);
     pending.xp+=minutes*(2+Math.floor(floor/2));
   }
@@ -1152,12 +1184,13 @@ function collectOffline() {
   const reward=offlineRewards(pending);
   const progression={xp,heroLevel,points};
   const previousHeroRecord=chronicle.hero;
-  offlineState.pending={minutes:0,gold:0,xp:0};
+  offlineState.pending={minutes:0,gold:0,xp:0,pickMinutes:0};
   gold+=reward.gold;
   applyXP(reward.xp);
   pet.apples+=reward.apples;
   raidBook.gems+=reward.gems;
   fairies.rubies+=reward.rubies;
+  town.picks+=reward.picks??0;
   if (!saveGame()) {
     offlineState.pending=pending;
     ({xp,heroLevel,points}=progression);
@@ -1166,6 +1199,7 @@ function collectOffline() {
     pet.apples-=reward.apples;
     raidBook.gems-=reward.gems;
     fairies.rubies-=reward.rubies;
+    town.picks-=reward.picks??0;
     $('offlineNotice').textContent=saveReadOnly?
       'Há um salvamento mais recente. Recarregue a página para continuar.':
       'O navegador não salvou a recompensa. Tente coletar novamente.';
@@ -1227,7 +1261,7 @@ function refreshEquipmentBoosts() {
   const fullSet=completeGearSet(pieces);
   equipmentBoosts=gearSets.map((set,index)=>{
     const pieceBoost=pieces.reduce((total,item)=>total+(item?.set===index?gearPieceBoost(item):0),0);
-    return (1+pieceBoost/100)*(fullSet===set?1+set.bonus/100:1);
+    return (1+pieceBoost/100)*(fullSet===set?1+(set.bonus+townPerkBonus(index))/100:1);
   });
 }
 
@@ -1277,7 +1311,7 @@ function paintEquipment() {
   const fullSet=completeGearSet(pieces);
   $('gearSlots').replaceChildren(...pieces.map((item,index)=>gearButton(item,gearKinds[index],
     item?gearSets[item.set].name+' · Nv. '+item.level:'Vazio')));
-  $('gearSet').textContent=fullSet?'Conjunto '+fullSet.name+' ativo · +'+fullSet.bonus+'% '+fullSet.stat:
+  $('gearSet').textContent=fullSet?'Conjunto '+fullSet.name+' ativo · +'+(fullSet.bonus+townPerkBonus(gearSets.indexOf(fullSet)))+'% '+fullSet.stat:
     'Equipe três peças do mesmo conjunto para ativar o bônus.';
   $('gearBalances').textContent=raidBook.gems.toLocaleString('pt-BR')+' gemas · '+
     equipment.shards.toLocaleString('pt-BR')+' fragmentos';
@@ -1300,7 +1334,7 @@ function paintEquipment() {
   const set=gearSets[item.set];
   $('gearItemTitle').textContent=gearKinds[item.slot]+' · '+set.name;
   $('gearDescription').textContent=gearRarities[item.rarity].name+' · Nv. '+item.level+
-    ' · +'+gearPieceBoost(item)+'% '+set.stat+' · Conjunto completo +'+set.bonus+'% '+set.stat;
+    ' · +'+gearPieceBoost(item)+'% '+set.stat+' · Conjunto completo +'+(set.bonus+townPerkBonus(item.set))+'% '+set.stat;
   $('gearEquip').textContent=equipment.equipped[item.slot]===item.id?'Desequipar':'Equipar';
   const maxed=item.level===gearLevelLimit;
   $('gearUpgrade').textContent=maxed?'Nível máximo':'Melhorar · '+gearUpgradeCost(item)+' fragmentos';
@@ -1519,8 +1553,365 @@ function buildChronicle() {
   $('titleClaim').addEventListener('click',claimTitle);
 }
 
+const townFloor=15, forgeFloor=30;
+const townPlaces=['Biblioteca','Mina','Elfos','Mercado','Forja'];
+const townCurrencies={picks:'Picaretas',topaz:'Topázios',emerald:'Esmeraldas',tokens:'Gemas de mercado'};
+const townRelicStats=['dano','ouro','XP','barras antigas','nível de geração das espadas'];
+const townRelicGrades=['Comum','Rara','Épica','Lendária'];
+const shieldStats=['redução de vida inimiga','ouro','XP','barras antigas','nível de geração das espadas'];
+const townMarket=[
+  {name:'10 gemas comuns',get:'6 gemas de mercado e 3 picaretas',gems:10,tokens:6,picks:3},
+  {name:'3 gemas de mercado',get:'1 topázio',tokens:-3,topaz:1},
+  {name:'24 gemas de mercado',get:'10 topázios',tokens:-24,topaz:10},
+  {name:'3 gemas de mercado',get:'1 esmeralda',tokens:-3,emerald:1},
+  {name:'24 gemas de mercado',get:'10 esmeraldas',tokens:-24,emerald:10}
+];
+const forgePerkRequirements=[{pulls:8,shards:60},{pulls:15,shards:100},{pulls:25,shards:150}];
+const mineTiles=[
+  ...Array(5).fill('empty'),...Array(5).fill('topaz'),...Array(5).fill('emerald'),
+  ...Array(4).fill('tokens'),'gems','gems','picks','picks','door'
+];
+const mineFinds={
+  empty:{label:'Pedra vazia',mark:'·'},topaz:{label:'+1 topázio',mark:'◆'},
+  emerald:{label:'+1 esmeralda',mark:'♢'},tokens:{label:'+1 gema de mercado',mark:'✦'},
+  gems:{label:'+3 gemas comuns',mark:'✧'},picks:{label:'+2 picaretas',mark:'↟'},
+  door:{label:'Passagem encontrada',mark:'⇩'}
+};
+let town={
+  picks:10,topaz:0,emerald:0,tokens:0,mineLevel:1,
+  mineSeed:crypto.getRandomValues(new Uint32Array(1))[0],mined:[],
+  summons:0,relics:Array(5).fill(null),pendingRelic:null,blessings:[0,0,0,0],
+  perks:[false,false,false],shield:{level:1,wins:0,misses:0,embers:0,slots:[{stat:1,rank:1}]}
+};
+let townArea=0, townBoosts=Array(5).fill(1), townSwordBoost=0, townEnemyFactor=1;
+const townNav=[];
+const townUnlocked=()=>fairies.highest>=townFloor;
+const forgeUnlocked=()=>fairies.highest>=forgeFloor;
+const townPerkBonus=index=>town.perks[index]?10:0;
+const townEnemyHP=hp=>Math.max(1,Math.round(hp/townEnemyFactor));
+
+function validTownRelic(relic) {
+  return relic && whole(relic.stat,0,4) && whole(relic.grade,0,3) && whole(relic.level,1,100);
+}
+
+function validTown(state) {
+  if (!state || ![state.picks,state.topaz,state.emerald,state.tokens,state.summons].every(natural) ||
+      !whole(state.mineLevel,1) || !mapId(state.mineSeed) || !Array.isArray(state.mined) ||
+      state.mined.length>mineTiles.length || !state.mined.every(i=>whole(i,0,mineTiles.length-1)) ||
+      new Set(state.mined).size!==state.mined.length ||
+      !series(state.relics,5,(relic,i)=>relic===null||(validTownRelic(relic)&&relic.stat===i)) ||
+      !(state.pendingRelic===null||validTownRelic(state.pendingRelic)) ||
+      !series(state.blessings,4,v=>whole(v,0,100)) || !series(state.perks,3,flag)) return false;
+  const shield=state.shield;
+  return shield && whole(shield.level,1,10) && whole(shield.wins,0,4) && whole(shield.misses,0,2) &&
+    natural(shield.embers) && series(shield.slots,shield.level,s=>s && whole(s.stat,0,4)&&whole(s.rank,1,10));
+}
+
+function mineBoard(state=town) {
+  const rand=randomGenerator((state.mineSeed+Math.imul(state.mineLevel,0x9E3779B9))>>>0);
+  const board=[...mineTiles];
+  for(let i=board.length-1;i>0;i--){
+    const j=Math.floor(rand()*(i+1));
+    [board[i],board[j]]=[board[j],board[i]];
+  }
+  return board;
+}
+
+const libraryLevel=()=>Math.min(100,1+Math.floor(town.summons/10));
+const libraryBonus=level=>Math.min(.35,(level-1)*.018);
+const libraryThresholds=[.58,.85,.98];
+const relicValue=relic=>relic.stat===4?1+relic.grade+Math.floor(relic.level/5):
+  2+4*relic.grade+relic.level;
+const describeRelic=relic=>townRelicGrades[relic.grade]+' · Nv. '+relic.level+' · +'+
+  relicValue(relic)+(relic.stat===4?' ':'% ')+townRelicStats[relic.stat];
+const blessingRates=[.2,.2,.15,.1];
+const blessingCost=level=>1+Math.floor(level/10);
+const shieldSteps=level=>2+Math.floor(level/3);
+const shieldChance=level=>Math.max(25,90-7*(level-1));
+const shieldSlotLabel=slot=>'+'+(slot.stat===4?slot.rank:3*slot.rank)+
+  (slot.stat===4?' níveis de geração': '% '+shieldStats[slot.stat]);
+
+function refreshTownBoosts() {
+  townBoosts=Array(5).fill(1);
+  townEnemyFactor=1+Math.floor(town.blessings[0]/10)*blessingRates[0];
+  townSwordBoost=0;
+  for(const relic of town.relics.filter(Boolean)){
+    const value=relicValue(relic);
+    if(relic.stat===4)townSwordBoost+=value;
+    else townBoosts[relic.stat===3?4:relic.stat]*=1+value/100;
+  }
+  for(const [index,stat] of [[1,1],[2,2],[3,4]]){
+    townBoosts[stat]*=1+Math.floor(town.blessings[index]/10)*blessingRates[index];
+  }
+  if(!forgeUnlocked())return;
+  for(const slot of town.shield.slots){
+    const factor=1+.03*slot.rank;
+    if(slot.stat===0)townEnemyFactor*=factor;
+    else if(slot.stat===4)townSwordBoost+=slot.rank;
+    else townBoosts[slot.stat===3?4:slot.stat]*=factor;
+  }
+}
+
+function saveTown(next,message,{gems=0,shards=0}={}) {
+  if (!$('townMenu').open || !townUnlocked() || raidBook.gems+gems<0 || equipment.shards+shards<0) return;
+  const previous=town;
+  const previousGems=raidBook.gems;
+  const previousShards=equipment.shards;
+  town=next;
+  raidBook.gems+=gems;
+  equipment.shards+=shards;
+  if (!saveGame()) {
+    town=previous;
+    raidBook.gems=previousGems;
+    equipment.shards=previousShards;
+    $('townNotice').textContent=saveReadOnly?'Há um salvamento mais recente. Recarregue a página.':
+      'O navegador não conseguiu salvar. Tente novamente.';
+    return;
+  }
+  refreshTownBoosts();
+  refreshEquipmentBoosts();
+  updateHUD();
+  paintTown();
+  $('townNotice').textContent=message;
+}
+
+function mineStone(index) {
+  if (!whole(index,0,mineTiles.length-1) || town.mined.includes(index) || town.picks<1) return;
+  const ore=mineBoard()[index];
+  const next={...town,picks:town.picks-1,mined:[...town.mined,index]};
+  if(ore==='picks')next.picks+=2;
+  if(['topaz','emerald','tokens'].includes(ore))next[ore]++;
+  saveTown(next,mineFinds[ore].label+'.',{gems:ore==='gems'?3:0});
+}
+
+function descendMine() {
+  if (!town.mined.includes(mineBoard().indexOf('door'))) return;
+  saveTown({...town,mineLevel:town.mineLevel+1,mined:[]},'Nova camada da mina.');
+}
+
+function summonTownRelic() {
+  if (town.topaz<5 || town.pendingRelic) return;
+  const level=libraryLevel();
+  const roll=Math.random()+libraryBonus(level);
+  const grade=libraryThresholds.filter(threshold=>roll>=threshold).length;
+  const pendingRelic={stat:Math.floor(Math.random()*townRelicStats.length),grade,level};
+  saveTown({...town,topaz:town.topaz-5,summons:town.summons+1,pendingRelic},'Relíquia invocada.');
+}
+
+function resolveTownRelic(keep) {
+  const relic=town.pendingRelic;
+  if (!relic) return;
+  const relics=[...town.relics];
+  if(keep)relics[relic.stat]=relic;
+  saveTown({...town,relics,pendingRelic:null},keep?'Relíquia equipada.':'Relíquia descartada.');
+}
+
+function upgradeBlessing(index) {
+  const level=town.blessings[index], cost=blessingCost(level);
+  if (!whole(index,0,town.blessings.length-1) || level>=100 || town.emerald<cost) return;
+  const blessings=[...town.blessings];
+  blessings[index]++;
+  saveTown({...town,blessings,emerald:town.emerald-cost},'Bênção melhorada.');
+}
+
+function tradeTown(offer) {
+  const tokens=town.tokens+offer.tokens;
+  if(tokens<0)return;
+  saveTown({...town,tokens,picks:town.picks+(offer.picks??0),
+    topaz:town.topaz+(offer.topaz??0),emerald:town.emerald+(offer.emerald??0)},
+    'Troca concluída · '+offer.get+'.',{gems:-(offer.gems??0)});
+}
+
+function buyForgePerk(index) {
+  if(!forgeUnlocked() || town.perks[index])return;
+  const {pulls,shards}=forgePerkRequirements[index];
+  if(equipment.nextId-1<pulls || equipment.shards<shards)return;
+  const perks=[...town.perks];
+  perks[index]=true;
+  saveTown({...town,perks},'Bônus do conjunto '+gearSets[index].name+' melhorado.',{shards:-shards});
+}
+
+function tryForgeShield() {
+  const prev=town.shield;
+  if(!forgeUnlocked() || prev.level>=10 || equipment.shards<15)return;
+  const shield={...prev};
+  const success=Math.random()*100<shieldChance(prev.level);
+  if(success)shield.wins++;
+  else{
+    shield.embers+=3;
+    shield.misses++;
+    if(shield.misses===3){shield.wins++;shield.misses=0;}
+  }
+  let message=success?'O escudo ganhou um sucesso.':
+    shield.misses===0?'Três falhas foram convertidas em um sucesso.':'A tentativa deixou 3 brasas.';
+  if(shield.wins>=shieldSteps(prev.level)){
+    shield.level++;
+    shield.wins=shield.misses=0;
+    shield.slots=[...shield.slots,{stat:Math.floor(Math.random()*shieldStats.length),rank:1}];
+    message='Escudo evoluiu. Nova posição de bônus liberada.';
+  }
+  saveTown({...town,shield},message,{shards:-15});
+}
+
+function changeShieldSlot(index,reroll) {
+  const old=town.shield, slot=old.slots[index];
+  if(!forgeUnlocked() || !slot)return;
+  const cost=reroll?6:3*slot.rank;
+  if(old.embers<cost || (!reroll&&slot.rank>=10))return;
+  const slots=[...old.slots];
+  slots[index]={...slot,...(reroll?{stat:(slot.stat+1+Math.floor(Math.random()*(shieldStats.length-1)))%shieldStats.length}:
+    {rank:slot.rank+1})};
+  saveTown({...town,shield:{...old,embers:old.embers-cost,slots}},'Posição de escudo atualizada.');
+}
+
+function townNode(tag,text='',className='') {
+  const node=document.createElement(tag);
+  if(text)node.textContent=text;
+  if(className)node.className=className;
+  return node;
+}
+
+function townButton(text,action,disabled=false) {
+  const button=townNode('button',text);
+  button.type='button';
+  button.disabled=disabled;
+  button.addEventListener('click',action);
+  return button;
+}
+
+function townRow(title,detail,button) {
+  const row=townNode('div','','raidEntry');
+  row.append(townNode('strong',title),townNode('small',detail));
+  if(button)row.append(button);
+  return row;
+}
+
+function paintMine(panel) {
+  panel.append(townNode('p','Camada '+town.mineLevel+' · 1 picareta por pedra.'));
+  const board=mineBoard(), grid=townNode('div','','townMine');
+  board.forEach((ore,index)=>{
+    const opened=town.mined.includes(index), find=mineFinds[ore];
+    const button=townButton(opened?find.mark:'⛏',()=>mineStone(index),opened||!town.picks);
+    button.setAttribute('data-open',String(opened));
+    button.setAttribute('aria-label',opened?find.label:'Minerar pedra '+(index+1));
+    grid.append(button);
+  });
+  panel.append(grid,townButton('Descer pela passagem',descendMine,!town.mined.includes(board.indexOf('door'))));
+  if(!town.picks)panel.append(townNode('p','Obtenha picaretas no mercado ou nos ganhos offline.'));
+}
+
+function paintLibrary(panel) {
+  const level=libraryLevel(), relic=town.pendingRelic;
+  panel.append(townNode('p','Nível de invocação '+level+' · '+town.summons%10+'/10 invocações no nível.'));
+  panel.append(townButton('Invocar relíquia · 5 topázios',summonTownRelic,town.topaz<5||Boolean(relic)));
+  if(relic){
+    const equipped=town.relics[relic.stat], actions=townNode('div','','townActions');
+    panel.append(townNode('p','Obtida · '+describeRelic(relic)),
+      townNode('p',equipped?'Equipada nessa categoria · '+describeRelic(equipped):'Categoria sem relíquia equipada.'));
+    actions.append(townButton('Equipar relíquia',()=>resolveTownRelic(true)),
+      townButton('Descartar',()=>resolveTownRelic(false)));
+    panel.append(actions);
+  }
+  const rows=townNode('div','','townRows');
+  town.relics.forEach((item,i)=>rows.append(townRow(townRelicStats[i],item?describeRelic(item):'Vazio')));
+  panel.append(rows);
+  const thresholds=[0,...libraryThresholds.map(threshold=>threshold-libraryBonus(level)),1];
+  const odds=townRelicGrades.map((grade,i)=>grade+' '+Math.round(100*(thresholds[i+1]-thresholds[i]))+'%');
+  panel.append(townNode('p',odds.join(' · ')));
+}
+
+function paintElves(panel) {
+  const rows=townNode('div','','townRows');
+  const names=['Redução de vida inimiga','Ouro','XP','Barras antigas'];
+  panel.append(townNode('p','As bênçãos crescem a cada 10 níveis. A redução de vida vale para novos andares e dungeons.'));
+  town.blessings.forEach((level,i)=>{
+    const cost=blessingCost(level), percent=Math.round(100*blessingRates[i]*Math.floor(level/10));
+    rows.append(townRow(names[i]+' · Nv. '+level,
+      i===0?'Divisor de vida ×'+(1+percent/100).toLocaleString('pt-BR'):'Bônus +'+percent+'%',
+      townButton(level===100?'Nível máximo':cost+(cost===1?' esmeralda':' esmeraldas'),
+        ()=>upgradeBlessing(i),level===100||town.emerald<cost)));
+  });
+  panel.append(rows);
+}
+
+function paintMarket(panel) {
+  const rows=townNode('div','','townRows');
+  for(const offer of townMarket){
+    rows.append(townRow(offer.get,'Custo · '+offer.name,
+      townButton('Trocar',()=>tradeTown(offer),raidBook.gems<(offer.gems??0)||town.tokens+offer.tokens<0)));
+  }
+  panel.append(rows);
+}
+
+function paintForge(panel) {
+  if(!forgeUnlocked()){
+    panel.append(townNode('p','A Forja abre no andar '+forgeFloor+' · recorde '+fairies.highest+'.'));
+    return;
+  }
+  const shield=town.shield;
+  panel.append(townNode('p',equipment.shards+' fragmentos de equipamento · '+shield.embers+' brasas'));
+  panel.append(townNode('h3','Escudo · Nv. '+shield.level));
+  if(shield.level<10){
+    panel.append(townNode('p',shield.wins+' / '+shieldSteps(shield.level)+' sucessos · '+shieldChance(shield.level)+
+      '% de chance · '+shield.misses+'/3 falhas para garantir um sucesso.'));
+    panel.append(townButton('Temperar · 15 fragmentos',tryForgeShield,equipment.shards<15));
+  }
+  const positions=townNode('div','','townRows');
+  shield.slots.forEach((slot,i)=>{
+    const actions=townNode('div','','townActions');
+    actions.append(townButton('Melhorar · '+3*slot.rank+' brasas',()=>changeShieldSlot(i,false),slot.rank>=10||shield.embers<3*slot.rank),
+      townButton('Sortear · 6 brasas',()=>changeShieldSlot(i,true),shield.embers<6));
+    positions.append(townRow('Posição '+(i+1)+' · Nv. '+slot.rank,shieldSlotLabel(slot),actions));
+  });
+  panel.append(positions,townNode('h3','Bônus de conjunto'));
+  const sets=townNode('div','','townRows');
+  forgePerkRequirements.forEach(({pulls,shards},i)=>{
+    sets.append(townRow(gearSets[i].name+' · +10 pontos percentuais ao conjunto',
+      Math.min(equipment.nextId-1,pulls)+' / '+pulls+' invocações de equipamento',
+      townButton(town.perks[i]?'Forjado':shards+' fragmentos',()=>buyForgePerk(i),
+        town.perks[i]||equipment.nextId-1<pulls||equipment.shards<shards)));
+  });
+  panel.append(sets);
+}
+
+function paintTown() {
+  const unlocked=townUnlocked();
+  $('townLock').hidden=unlocked;
+  $('townLock').textContent='A cidade abre no andar '+townFloor+' · recorde '+fairies.highest+'.';
+  $('townContent').hidden=!unlocked;
+  if(!unlocked)return;
+  $('townBalances').replaceChildren(...[
+    townNode('span',raidBook.gems+' gemas comuns'),
+    ...Object.entries(townCurrencies).map(([key,label])=>townNode('span',town[key]+' '+label.toLowerCase()))
+  ]);
+  townNav.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===townArea)));
+  const panel=$('townPanel'), title=townNode('h3',townPlaces[townArea]);
+  title.id='townAreaTitle';
+  panel.replaceChildren(title);
+  [paintLibrary,paintMine,paintElves,paintMarket,paintForge][townArea](panel);
+}
+
+function buildTown() {
+  townPlaces.forEach((name,index)=>{
+    const button=townButton(name,()=>{
+      townArea=index;
+      $('townNotice').textContent='';
+      paintTown();
+    });
+    button.className='townSpot';
+    townNav.push(button);
+    $('townAreas').append(button);
+  });
+  $('townOpen').addEventListener('click',()=>{
+    $('townNotice').textContent='';
+    paintTown();
+    $('townMenu').showModal();
+  });
+  $('townClose').addEventListener('click',()=>$('townMenu').close());
+}
+
 const saveKey = 'laminas.save';
-const saveVersion = 6;
+const saveVersion = 7;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -1535,7 +1926,7 @@ function saveGame() {
     }
     const checkpoint=offlineHidden?offlineState.lastSeenAt:Math.max(offlineState.lastSeenAt,Date.now());
     const data=JSON.stringify({
-      version:saveVersion, equipment, chronicle, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
+      version:saveVersion, equipment, chronicle, town, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
       rootSeed, level, inventory, slotLevels, missionState, gold, kills, purchases, ranks, remainder, points,
       xp, heroLevel, batch, dead, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
@@ -1601,6 +1992,7 @@ function restoreGame() {
       (data.version>=4 && !validOfflineState(data.offlineState)) ||
       (data.version>=5 && !validEquipment(data.equipment)) ||
       (data.version>=6 && !validChronicle(data.chronicle)) ||
+      (data.version>=7 && !validTown(data.town)) ||
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
       ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
@@ -1619,11 +2011,14 @@ function restoreGame() {
   if (data.version>=2) slotLevels=data.slotLevels;
   missionState=data.version>=3?data.missionState:{kills:data.kills,merges:0,claimed:[]};
   if (data.version>=4) offlineState=data.offlineState;
+  offlineState.pending.pickMinutes??=0;
   if (data.version>=5) equipment=data.equipment;
   if (data.version>=6) chronicle=data.chronicle;
   chronicle.hero=Math.max(chronicle.hero,heroLevel);
   chronicle.sword=Math.max(chronicle.sword,...inventory);
+  if (data.version>=7) town=data.town;
   refreshChronicleBoosts();
+  refreshTownBoosts();
   refreshEquipmentBoosts();
   refreshArmedSlots();
   pressedReset=false;
@@ -1682,7 +2077,11 @@ function placeParty(entry,hp){
 }
 
 function enterFloor(hp) {
-  if(level>fairies.highest)fairies.highest=level;
+  if(level>fairies.highest){
+    const opensForge=fairies.highest<forgeFloor && level>=forgeFloor;
+    fairies.highest=level;
+    if(opensForge)refreshTownBoosts();
+  }
   mapSeed = (rootSeed + Math.imul(level-1,0x9E3779B9)) >>> 0;
   world = generate(mapSeed,level);
   placeParty(START,hp);
@@ -1974,7 +2373,7 @@ function burst(actor,color,count) {
 
 function bladeDamage(slot) {
   const rank=inventory[slot];
-  return Math.round(12*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
+  return Math.round(12*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*townBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
 }
 
 function bladeAt(index,offset=0) {
@@ -2321,6 +2720,7 @@ buildRelics();
 buildMissions();
 buildEquipment();
 buildChronicle();
+buildTown();
 $('offlineOpen').addEventListener('click',showOfflineRewards);
 $('offlineLater').addEventListener('click',()=>$('offlineMenu').close());
 $('offlineCollect').addEventListener('click',collectOffline);
@@ -2352,7 +2752,7 @@ function loop(now) {
     }
     if(activeTab===3 && now>=nextFairyClockCheck){nextFairyClockCheck=now+1000;paintFairies();}
     if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open &&
-        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open && !$('chronicleMenu').open) update(dt);
+        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open && !$('chronicleMenu').open && !$('townMenu').open) update(dt);
     render();
   }
   requestAnimationFrame(loop);

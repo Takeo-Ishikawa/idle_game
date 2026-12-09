@@ -1,6 +1,6 @@
 # Lâminas do Labirinto
 
-RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no navegador para jogar. Para testar no mesmo endereço a cada sessão, execute `python -m http.server 8000` na raiz e abra `http://localhost:8000`. O jogo funciona offline e as imagens de uso imediato estão embutidas no HTML.
+RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no navegador para jogar. Para testar no mesmo endereço a cada sessão, execute `python -m http.server 8000` na raiz e abra `http://localhost:8000`. O jogo funciona offline com o HTML e a pasta assets do repositório. O panorama da Cidade está em um arquivo WebP e os sprites do combate estão embutidos no HTML.
 
 ## Estado atual
 
@@ -14,6 +14,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - Ganhos offline são exibidos no retorno ao jogo e ficam disponíveis até a coleta manual.
 - Equipamentos desbloqueiam no andar 10. Capacete, armadura e calçado podem completar conjuntos de dano, ouro e XP.
 - Marcos e títulos usam recordes da conta e concedem gemas e bônus permanentes.
+- A Cidade abre no andar 15 e reúne biblioteca, mina, elfos e mercado. A forja abre no andar 30.
 - A aba Shop é um espaço reservado. A entrega atual é HTML para navegador.
 
 ## Arquivos e sprites
@@ -23,6 +24,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 | `index.html` | Fonte executável atual. HTML e CSS da interface, lógica de jogo em JavaScript e renderização em Canvas. |
 | `assets/espadas-do-apk.zip` | Folha original de espadas e 806 quadros PNG de 32 × 32 na ordem do atlas. |
 | `assets/personagens-pets-fadas.zip` | 48 visuais jogáveis, caminhada e ataque de 36 pets, 24 cartas de fadas, miniaturas e cartas de pets. O manifesto animacoes.json contém ordem dos quadros, origens e tempos relativos. |
+| `assets/cidade-subterranea.webp` | Panorama original usado na Cidade e nas entradas dos cinco locais. |
 | `tests/` | Simulações do jogo com Canvas e DOM simplificado para verificar regras, progressão e dungeons. |
 
 Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Master. Os visuais jogáveis estão disponíveis para a futura seleção de personagens. Espadas, pets, fadas e ícones dos artefatos usados hoje estão incorporados ao jogo.
@@ -36,7 +38,8 @@ Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Ma
 5. Em seguida, avaliar compra e fusão automáticas, melhoria automática de skills, seleção de skins, loja, consumíveis e bônus temporários.
 6. **Equipamentos e desmontagem (concluído).** Em Espadas, abra Equipamentos após alcançar o andar 10. As três primeiras invocações são grátis e dão uma peça para cada posição. As seguintes custam 10 gemas. Há quatro raridades e três conjuntos. As peças podem ser melhoradas até o nível 100 com fragmentos. Desmontar devolve os fragmentos investidos e concede fragmentos de acordo com a raridade. Peças, posições equipadas e fragmentos permanecem no renascimento e em novas expedições.
 7. **Marcos e títulos (concluído).** Abra Marcos e títulos abaixo do mapa. Os marcos acompanham maior andar, recorde de nível do herói, dungeons concluídas e melhor espada obtida por compra ou fusão. Cada trilha tem três metas com resgate manual de gemas e bônus permanentes. Os seis títulos exigem simultaneamente um recorde de andar e de espada. Os dois recordes e o título sobrevivem a novas expedições. Ao migrar um salvamento antigo, o registro de espada começa na melhor peça do inventário ou dos slots orbitais, e o recorde de nível começa no nível atual do herói.
-8. A progressão avançada ainda inclui trevos e drops de sorte, cidade (biblioteca, mina, elfos, mercado e forja), gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
+8. **Cidade (concluído).** Abra Cidade abaixo do mapa. Minere com as dez picaretas iniciais, adquiridas depois no mercado ou nos ganhos offline desde o desbloqueio. Os topázios invocam relíquias permanentes da biblioteca e as esmeraldas melhoram as bênçãos dos elfos. O mercado troca gemas comuns e gemas de mercado por recursos. Do andar 30 em diante, a forja consome fragmentos de equipamento para temperar o escudo e reforçar conjuntos. Falhas rendem brasas para melhorar ou sortear posições do escudo.
+9. A progressão avançada ainda inclui trevos, drops de sorte, gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
 
 ### Pontos de entrada
 

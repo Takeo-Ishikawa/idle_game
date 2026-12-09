@@ -136,7 +136,7 @@ const migrated=openGame(previousSave);
 vm.runInContext(`
   assert.equal(gold,150);assert.equal(inventory[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,6);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
@@ -160,7 +160,7 @@ const adventurer=openGame(missionSave);
 vm.runInContext(`
   assert.equal(missionState.kills,24);
   assert.equal(slotLevels[6],2);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,6);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
   const rowFor=id=>missionRows.find(row=>row.mission.id===id);
   const claim=id=>rowFor(id).button.listeners.click();
   $('missions').listeners.click();
@@ -365,7 +365,7 @@ clock.now+=14*60*60_000;
 vm.runInContext(`
   assert.equal(offlineState.pending.minutes,0);
   assert.equal(gold,1812);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,6);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
 `,openGame(olderStorage,clock));
 console.log('OK: ganhos offline, aba em segundo plano, adiamento, coleta única, limite, migração e falha de gravação.');
 
@@ -456,7 +456,7 @@ previousVersion.offlineState.pending={minutes:2,gold:24,xp:12};
 priorGearSave.set('laminas.save',JSON.stringify(previousVersion));
 vm.runInContext(`
   const persisted=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(persisted.version,6);
+  assert.equal(persisted.version,7);
   assert.equal(equipment.items.length,0);
   assert.equal(equipment.free,3);
   assert.equal(persisted.offlineState.pending.minutes,2);
@@ -562,7 +562,7 @@ v5.inventory[10]=11;
 v5.heroLevel=7;
 oldChronicleSave.set('laminas.save',JSON.stringify(v5));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,6);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
   assert.equal(chronicle.sword,11);assert.equal(chronicle.hero,7);
   assert.equal(fairies.highest,50);assert.equal(chronicle.title,0);
   $('chronicleOpen').listeners.click();
@@ -581,3 +581,112 @@ vm.runInContext(`
   assert.equal(chronicle.title,0);
 `,openGame(swordOnlySave,chronicleClock));
 console.log('OK: recordes, dois requisitos por título, marcos, coleta única, bônus, renascimento e migração.');
+
+const townStorage=new Map();
+const townClock={now:initialTime};
+const townSession=openGame(townStorage,townClock);
+vm.runInContext(`
+  const press=id=>$(id).listeners.click();
+  const nav=i=>townNav[i].listeners.click();
+  const panel=$('townPanel');
+  const activate=button=>button.listeners.click();
+  press('townOpen');
+  assert.equal($('townContent').hidden,true);
+  mineStone(0);assert.equal(town.picks,10);
+  press('townClose');
+
+  level=15;enterFloor(100);press('townOpen');
+  assert.equal($('townContent').hidden,false);
+  assert.equal(townNav.length,5);
+  nav(1);
+  assert.equal(panel.children[2].children.length,24);
+  const layout=mineBoard();
+  const topazIndex=layout.indexOf('topaz');
+  const stone=panel.children[2].children[topazIndex];
+  activate(stone);activate(stone);
+  assert.equal(town.topaz,1);assert.equal(town.picks,9);
+  assert.equal(town.mined.length,1);
+  activate(panel.children[2].children[layout.indexOf('door')]);
+  activate(panel.children[3]);
+  assert.equal(town.mineLevel,2);
+  assert.equal(town.mined.length,0);
+
+  nav(3);
+  raidBook.gems=30;
+  const market=i=>activate(panel.children[1].children[i].children[2]);
+  const write=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error('quota');};
+  market(0);
+  assert.equal(raidBook.gems,30);assert.equal(town.tokens,0);
+  localStorage.setItem=write;
+  market(0);market(0);
+  assert.equal(town.picks,14);assert.equal(town.tokens,12);assert.equal(raidBook.gems,10);
+  for(let i=0;i<4;i++)market(1);
+  assert.equal(town.topaz,5);assert.equal(town.tokens,0);
+
+  nav(0);
+  const rng=Math.random;Math.random=()=>.01;
+  activate(panel.children[2]);Math.random=rng;
+  assert.equal(town.topaz,0);assert.equal(town.summons,1);
+  assert.equal(town.pendingRelic.stat,0);
+  assert.equal(town.relics[0],null);
+  activate(panel.children[5].children[0]);
+  assert.equal(town.relics[0].level,1);
+  assert.equal(townBoosts[0],1.03);
+
+  nav(2);town.emerald=10;
+  for(let i=0;i<10;i++)activate(panel.children[2].children[0].children[2]);
+  assert.equal(town.blessings[0],10);
+  assert.equal(town.emerald,0);
+  assert.equal(townEnemyHP(120),100);
+
+  nav(4);assert.match(panel.children[1].textContent,/andar 30/);
+  press('townClose');
+  level=30;enterFloor(100);
+  press('townOpen');
+  assert.equal(townBoosts[1],1.03);
+  equipment.shards=300;equipment.nextId=26;
+  Math.random=()=>.999;
+  for(let i=0;i<3;i++)activate(panel.children[4]);
+  assert.equal(town.shield.wins,1);assert.equal(town.shield.embers,9);
+  Math.random=()=>0;
+  activate(panel.children[4]);Math.random=rng;
+  assert.equal(town.shield.level,2);assert.equal(town.shield.slots.length,2);
+  assert.equal(equipment.shards,240);
+  activate(panel.children[5].children[0].children[2].children[0]);
+  assert.equal(town.shield.slots[0].rank,2);assert.equal(town.shield.embers,6);
+  activate(panel.children[5].children[0].children[2].children[1]);
+  assert.notEqual(town.shield.slots[0].stat,1);assert.equal(town.shield.embers,0);
+  activate(panel.children[7].children[0].children[2]);
+  assert.equal(town.perks[0],true);assert.equal(townPerkBonus(0),10);
+  assert.equal(equipment.shards,180);
+  press('townClose');
+  window.listeners.pagehide();
+`,townSession);
+townClock.now+=30*60_000;
+vm.runInContext(`
+  assert.equal(town.mineLevel,2);assert.equal(town.picks,14);
+  assert.equal(town.shield.level,2);assert.equal(town.shield.slots[0].rank,2);
+  assert.equal(town.relics[0].stat,0);assert.equal(equipment.shards,180);
+  assert.equal(offlineRewards(offlineState.pending).picks,2);
+  $('offlineCollect').listeners.click();
+  $('offlineCollect').listeners.click();
+  assert.equal(town.picks,16);
+  start(55);
+  assert.equal(townUnlocked(),true);assert.equal(forgeUnlocked(),true);
+  assert.equal(town.picks,16);assert.equal(town.perks[0],true);
+`,openGame(townStorage,townClock));
+const townLegacyStorage=new Map(townStorage);
+const townLegacy=JSON.parse(townLegacyStorage.get('laminas.save'));
+townLegacy.version=6;
+delete townLegacy.town;
+delete townLegacy.offlineState.pending.pickMinutes;
+townLegacyStorage.set('laminas.save',JSON.stringify(townLegacy));
+vm.runInContext(`
+  assert.equal(town.picks,10);
+  assert.equal(townUnlocked(),true);
+  assert.equal(equipment.shards,180);
+  assert.equal(offlineState.pending.pickMinutes,0);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
+`,openGame(townLegacyStorage,townClock));
+console.log('OK: Cidade, cinco locais, mineração, troca, relíquias, bênçãos, escudo, picaretas offline e migração.');
