@@ -99,9 +99,15 @@ main:has(#petPanel:not([hidden])){display:block}main:has(#petPanel:not([hidden])
 main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidden])) .rail,main:has(#fairyPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#fairyPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
 #fairyPanel h3{font:600 17px Georgia,serif;margin:12px 0 6px}.fairTiers,.fairActions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}.fairTiers [aria-pressed=true]{background:#345b4e;color:#d0ffe9;border-color:#608c78}#rubyBalance{color:#ffb2bf;font-size:14px}#fairTotals,#fairOdds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#fairTotals span,#fairOdds span{font-size:12px;background:#1b2b2c;padding:5px 7px;border-radius:4px}#fairCards{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fairCard{overflow:hidden;text-align:center;border-radius:8px;border:1px solid var(--edge);background:linear-gradient(155deg,var(--shade),#162023);padding:5px 2px}.fairPic{display:block;margin:auto;width:min(100%,108px);aspect-ratio:108/126;background-size:400% 600%;image-rendering:pixelated}.fairUnknown .fairPic{filter:grayscale(1)}.fairCard strong,.fairCard small{display:block;font-size:12px}.fairCard small{color:#c5d8d0}.fairCard progress{display:block;width:88%;margin:3px auto;height:7px;accent-color:var(--edge)}.fairActions button{font-size:13px;padding:8px 3px}#fairResult{color:#e7d8ac;font-size:13px}@media(max-width:560px){#fairCards{gap:3px}.fairCard small,.fairCard strong{font-size:10px}.fairActions button{font-size:11px}#fairTotals span{font-size:11px}}
 #fairReveal{box-sizing:border-box;color:var(--white);background:#152222;border:1px solid #546c5f;border-radius:12px;width:min(590px,95vw);max-height:90dvh;padding:15px;text-align:center}#fairReveal::backdrop{background:#050a0bce}#revealBalance{font-size:13px;color:var(--gold);margin:5px}#revealCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#revealCards .fairPic{width:min(100%,82px)}#revealCards .fairCard{animation:showFairy .24s ease-out backwards}#revealCards .leveled{color:#ffdc8e}#revealOK{min-width:100px;background:#345b4e}@keyframes showFairy{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#revealCards .fairCard{animation:none}}
-#raidMenu,#slotMenu,#missionMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
+#raidMenu,#slotMenu,#missionMenu,#offlineMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
 #slotWallet{color:var(--gold);font-weight:650;margin:6px 0}
 #slotClose{margin-top:10px}
+#offlineTime,#offlineNotice{color:var(--muted);font-size:13px;margin:8px 0}
+#offlineNotice:empty{margin:0}
+#offlineRewards{margin:12px 0;display:grid;gap:6px}
+#offlineRewards div,.offlineActions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#offlineRewards div{padding:6px 0;border-bottom:1px solid var(--line)}
+#offlineRewards dd{margin:0;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
 .missionHeader{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 #missionSummary,#missionNotice{font-size:13px;color:var(--mint)}
 #missionNotice:not(:empty){margin:8px 0}
@@ -129,6 +135,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     </div>
     <div class="controls">
       <div class="keytip">Mover com WASD, setas ou toque no mapa</div>
+      <button type="button" id="offlineOpen" aria-haspopup="dialog" hidden>Ganhos offline</button>
       <div class="legend"><span><i class="dot" style="background:#f19696"></i>Monstro</span><span><i class="dot" style="background:#f2cc82"></i>Ouro</span><span><i class="dot" style="background:#91f0c8"></i>Runa</span><span><i class="dot" style="background:#b9a5fe"></i>Portal</span></div>
     </div>
   </section>
@@ -201,6 +208,16 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
   </aside>
 </main>
+<dialog id="offlineMenu" aria-labelledby="offlineTitle" aria-describedby="offlineTime">
+  <h2 id="offlineTitle">Ganhos offline</h2>
+  <p id="offlineTime"></p>
+  <dl id="offlineRewards"></dl>
+  <p id="offlineNotice" role="status"></p>
+  <div class="offlineActions">
+    <button type="button" id="offlineLater" autofocus>Depois</button>
+    <button type="button" id="offlineCollect" class="primary">Coletar</button>
+  </div>
+</dialog>
 <dialog id="missionMenu" aria-labelledby="missionTitle">
   <div class="missionHeader"><h2 id="missionTitle">Missões</h2><button type="button" id="missionClose" autofocus>Voltar</button></div>
   <p id="missionSummary"></p>
@@ -355,13 +372,20 @@ function dropAmount(base,i) {
   return Math.floor(hundredths/100);
 }
 
-function gainXP(base) {
-  xp += dropAmount(base,2);
+function applyXP(amount) {
+  xp += amount;
   while (xp >= xpNeeded()) {
     xp -= xpNeeded();
     heroLevel++;
     points++;
-    record('Nível '+heroLevel+' alcançado · +1 ponto de habilidade.');
+  }
+}
+
+function gainXP(base) {
+  const previousLevel=heroLevel;
+  applyXP(dropAmount(base,2));
+  for (let reached=previousLevel+1;reached<=heroLevel;reached++) {
+    record('Nível '+reached+' alcançado · +1 ponto de habilidade.');
   }
 }
 
@@ -969,8 +993,115 @@ function buildMissions() {
   $('missionClose').addEventListener('click',()=>$('missionMenu').close());
 }
 
+const offlineMinute = 60_000;
+const offlineLimit = 8*60;
+const offlineFloorLimit = 100;
+let offlineState = {lastSeenAt:0,pending:{minutes:0,gold:0,xp:0}};
+let offlineHidden = false;
+
+function validOfflineState(state) {
+  const pending=state?.pending;
+  return pending && natural(state.lastSeenAt) && whole(pending.minutes,0,offlineLimit) &&
+    whole(pending.gold,5*pending.minutes,(4+offlineFloorLimit)*pending.minutes) &&
+    whole(pending.xp,2*pending.minutes,(2+offlineFloorLimit/2)*pending.minutes);
+}
+
+function offlineRewards(pending) {
+  return {
+    gold:pending.gold, xp:pending.xp, apples:Math.floor(pending.minutes/5),
+    gems:Math.floor(pending.minutes/30), rubies:Math.floor(pending.minutes/20)
+  };
+}
+
+function paintOfflineButton() {
+  $('offlineOpen').hidden=offlineState.pending.minutes===0;
+}
+
+function showOfflineRewards() {
+  const pending=offlineState.pending;
+  if (!pending.minutes) return;
+  const hours=Math.floor(pending.minutes/60);
+  const minutes=pending.minutes%60;
+  const time=hours?hours+' h'+(minutes?' '+minutes+' min':''):minutes+' min';
+  $('offlineTime').textContent=time+' acumulados · limite de 8 h';
+  const amounts=offlineRewards(pending);
+  const labels={gold:'Ouro',xp:'Experiência',apples:'Maçãs',gems:'Gemas',rubies:'Rubis'};
+  $('offlineRewards').replaceChildren(...Object.entries(amounts).map(([resource,amount])=>{
+    const row=document.createElement('div');
+    const label=document.createElement('dt');
+    const value=document.createElement('dd');
+    label.textContent=labels[resource];
+    value.textContent=amount.toLocaleString('pt-BR');
+    row.append(label,value);
+    return row;
+  }));
+  $('offlineNotice').textContent='';
+  if (!$('offlineMenu').open) $('offlineMenu').showModal();
+}
+
+function settleOffline(now=Date.now()) {
+  const pending=offlineState.pending;
+  const elapsed=offlineState.lastSeenAt?Math.floor((now-offlineState.lastSeenAt)/offlineMinute):0;
+  const minutes=Math.max(0,Math.min(elapsed,offlineLimit-pending.minutes));
+  if (minutes) {
+    const floor=Math.min(level,offlineFloorLimit);
+    pending.minutes+=minutes;
+    pending.gold+=minutes*(4+floor);
+    pending.xp+=minutes*(2+Math.floor(floor/2));
+  }
+  if (!offlineState.lastSeenAt || elapsed>0) {
+    offlineState.lastSeenAt=now;
+    saveGame();
+  }
+  paintOfflineButton();
+  if (!document.hidden) showOfflineRewards();
+}
+
+function suspendOffline() {
+  if (offlineHidden) return;
+  saveGame();
+  offlineHidden=true;
+}
+
+function resumeOffline() {
+  if (!offlineHidden || document.hidden) return;
+  offlineHidden=false;
+  settleOffline();
+}
+
+function collectOffline() {
+  const pending=offlineState.pending;
+  if (!$('offlineMenu').open || !pending.minutes) return;
+  const reward=offlineRewards(pending);
+  const progression={xp,heroLevel,points};
+  offlineState.pending={minutes:0,gold:0,xp:0};
+  gold+=reward.gold;
+  applyXP(reward.xp);
+  pet.apples+=reward.apples;
+  raidBook.gems+=reward.gems;
+  fairies.rubies+=reward.rubies;
+  if (!saveGame()) {
+    offlineState.pending=pending;
+    ({xp,heroLevel,points}=progression);
+    gold-=reward.gold;
+    pet.apples-=reward.apples;
+    raidBook.gems-=reward.gems;
+    fairies.rubies-=reward.rubies;
+    $('offlineNotice').textContent=saveReadOnly?
+      'Há um salvamento mais recente. Recarregue a página para continuar.':
+      'O navegador não salvou a recompensa. Tente coletar novamente.';
+    return;
+  }
+  $('offlineMenu').close();
+  paintOfflineButton();
+  paintFairies();
+  updateHUD();
+  record('Ganhos offline coletados · +'+reward.gold.toLocaleString('pt-BR')+' ouro e +'+
+    reward.xp.toLocaleString('pt-BR')+' XP.');
+}
+
 const saveKey = 'laminas.save';
-const saveVersion = 3;
+const saveVersion = 4;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -983,8 +1114,9 @@ function saveGame() {
       saveReadOnly=true;
       return false;
     }
+    const checkpoint=offlineHidden?offlineState.lastSeenAt:Math.max(offlineState.lastSeenAt,Date.now());
     const data=JSON.stringify({
-      version:saveVersion, scene, raid, pet, fairies, raidBook, relics, bars,
+      version:saveVersion, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
       rootSeed, level, inventory, slotLevels, missionState, gold, kills, purchases, ranks, remainder, points,
       xp, heroLevel, batch, dead, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
@@ -992,6 +1124,7 @@ function saveGame() {
       localStorage.setItem(saveKey,data);
       lastSave=data;
     }
+    offlineState.lastSeenAt=checkpoint;
     savePending=false;
     return true;
   } catch { return false; }
@@ -1046,6 +1179,7 @@ function restoreGame() {
       !series(data.inventory,MAX_BLADES+BAG_SIZE,natural) ||
       (data.version>=2 && !series(data.slotLevels,MAX_BLADES,n=>whole(n,1,slotLimit))) ||
       (data.version>=3 && !validMissionState(data.missionState)) ||
+      (data.version>=4 && !validOfflineState(data.offlineState)) ||
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
       ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
@@ -1063,6 +1197,7 @@ function restoreGame() {
   raid=origin?{...data.raid,origin}:null;
   if (data.version>=2) slotLevels=data.slotLevels;
   missionState=data.version>=3?data.missionState:{kills:data.kills,merges:0,claimed:[]};
+  if (data.version>=4) offlineState=data.offlineState;
   refreshArmedSlots();
   pressedReset=false;
   previewForm=pet.form;
@@ -1076,7 +1211,6 @@ function restoreGame() {
   else $('overlay').hidden=true;
   record(raid?'Dungeon retomada · '+raidTypes[raid.i]+'.':'Expedição retomada no andar '+level+'.');
   updateHUD();
-  if (data.version<saveVersion) saveGame();
   return true;
 }
 
@@ -1755,6 +1889,9 @@ buildFairies();
 buildRaids();
 buildRelics();
 buildMissions();
+$('offlineOpen').addEventListener('click',showOfflineRewards);
+$('offlineLater').addEventListener('click',()=>$('offlineMenu').close());
+$('offlineCollect').addEventListener('click',collectOffline);
 $('reset').addEventListener('click',() => {
   if (dead || pressedReset) { start(); return; }
   pressedReset=true;
@@ -1772,19 +1909,31 @@ $('reset').addEventListener('click',() => {
 });
 let nextFairyClockCheck=0, nextCheckpoint=0;
 function loop(now) {
-  if(activeTab===3 && now>=nextFairyClockCheck){nextFairyClockCheck=now+1000;paintFairies();}
   const dt = Math.min((now-frame)/1000,.035);
   frame=now;
-  if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open && !$('slotMenu').open && !$('missionMenu').open) {
-    update(dt);
-    if(now>=nextCheckpoint){nextCheckpoint=now+2000;saveGame();}
+  if (!offlineHidden && !document.hidden) {
+    if(now>=nextCheckpoint){
+      nextCheckpoint=now+2000;
+      const time=Date.now();
+      if (time-offlineState.lastSeenAt>=offlineMinute) settleOffline(time);
+      else saveGame();
+    }
+    if(activeTab===3 && now>=nextFairyClockCheck){nextFairyClockCheck=now+1000;paintFairies();}
+    if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open &&
+        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open) update(dt);
+    render();
   }
-  render();
   requestAnimationFrame(loop);
 }
-if (!restoreGame()) start();
-window.addEventListener('pagehide',saveGame);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame();});
+if (restoreGame()) settleOffline();
+else start();
+if(document.hidden) suspendOffline();
+window.addEventListener('pagehide',suspendOffline);
+window.addEventListener('pageshow',resumeOffline);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden) suspendOffline();
+  else resumeOffline();
+});
 requestAnimationFrame(loop);
 </script>
 </body>

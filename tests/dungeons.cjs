@@ -8,14 +8,16 @@ function element() {
     append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},
     showModal(){this.open=true},close(){this.open=false},focus(){},setAttribute(){},addEventListener(name,handler){this.listeners[name]=handler}};
 }
-function openGame(savedStore = new Map()) {
+function openGame(savedStore = new Map(),clock) {
   const elements = new Map();
   const main = createCanvas(912,624);
   Object.assign(main,element());
   main.getBoundingClientRect = () => ({left:0,top:0,width:912,height:624});
   const window = element();
   const document = {
-    addEventListener(){},
+    hidden:false,
+    listeners:{},
+    addEventListener(name,handler){this.listeners[name]=handler;},
     querySelector: () => main,
     getElementById(id) {
       if (!elements.has(id)) elements.set(id,element());
@@ -26,6 +28,10 @@ function openGame(savedStore = new Map()) {
   document.getElementById('runes').children = [element(),element(),element()];
   const localStorage = {getItem:k=>savedStore.get(k)??null,setItem:(k,v)=>savedStore.set(k,v)};
   const context = vm.createContext({localStorage,console,document,window,crypto,assert,Image,requestAnimationFrame(){}});
+  if(clock) context.Date=class extends Date {
+    constructor(...args){super(...(args.length?args:[clock.now]));}
+    static now(){return clock.now;}
+  };
   const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
   vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
   return context;
@@ -130,7 +136,7 @@ const migrated=openGame(previousSave);
 vm.runInContext(`
   assert.equal(gold,150);assert.equal(inventory[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,3);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,4);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
@@ -154,7 +160,7 @@ const adventurer=openGame(missionSave);
 vm.runInContext(`
   assert.equal(missionState.kills,24);
   assert.equal(slotLevels[6],2);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,3);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,4);
   const rowFor=id=>missionRows.find(row=>row.mission.id===id);
   const claim=id=>rowFor(id).button.listeners.click();
   $('missions').listeners.click();
@@ -239,3 +245,126 @@ vm.runInContext(`
   assert.equal(missionProgress().raids,1);
 `,openGame(missionSave));
 console.log('OK: cinco tipos de missão, migração, progresso cumulativo, coleta única, recarga e reversão de falha de gravação.');
+
+const offlineStorage=new Map();
+const initialTime=Date.UTC(2026,11,9,12);
+const clock={now:initialTime};
+const away=openGame(offlineStorage,clock);
+vm.runInContext(`
+  assert.equal(offlineState.pending.minutes,0);
+  assert.equal($('offlineMenu').open,undefined);
+  level=8;enterFloor(100);ranks[2]=10;
+  $('pause').listeners.click();
+  document.hidden=true;document.listeners.visibilitychange();
+`,away);
+clock.now+=150*60_000;
+vm.runInContext(`
+  loop(100);
+  window.listeners.pagehide();
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).offlineState.lastSeenAt,Date.UTC(2026,11,9,12));
+`,away);
+const returnedOffline=openGame(offlineStorage,clock);
+vm.runInContext(`
+  assert.equal($('offlineMenu').open,true);
+  assert.match($('offlineTime').textContent,/2 h 30 min acumulados/);
+  assert.equal(offlineState.pending.gold,1800);
+  assert.equal(offlineState.pending.xp,900);
+  assert.equal($('offlineRewards').children.map(row=>row.children[1].textContent).join(','),'1.800,900,30,5,7');
+  assert.equal(gold,12);assert.equal(xp,0);
+  $('offlineLater').listeners.click();
+  assert.equal($('offlineMenu').open,false);
+  assert.equal($('offlineOpen').hidden,false);
+`,returnedOffline);
+clock.now+=15_000;
+const collection=openGame(offlineStorage,clock);
+vm.runInContext(`
+  assert.equal($('offlineMenu').open,true);
+  assert.equal(offlineState.pending.minutes,150);
+  const fakeSetItem=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error('quota');};
+  $('offlineCollect').listeners.click();
+  assert.equal(offlineState.pending.minutes,150);
+  assert.equal(gold,12);assert.equal(xp,0);assert.equal(heroLevel,1);assert.equal(points,1);
+  assert.equal(pet.apples,10);assert.equal(raidBook.gems,0);assert.equal(fairies.rubies,25);
+  assert.match($('offlineNotice').textContent,/Tente coletar novamente/);
+  localStorage.setItem=fakeSetItem;
+  $('offlineCollect').listeners.click();$('offlineCollect').listeners.click();
+  assert.equal(offlineState.pending.minutes,0);
+  assert.equal(gold,1812);assert.equal(xp,120);assert.equal(heroLevel,11);assert.equal(points,11);
+  assert.equal(pet.apples,40);assert.equal(raidBook.gems,5);assert.equal(fairies.rubies,32);
+  assert.equal(paused,true);assert.equal(level,8);
+`,collection);
+vm.runInContext(`
+  $('offlineOpen').listeners.click();$('offlineCollect').listeners.click();
+  assert.equal(offlineState.pending.minutes,150);assert.equal(gold,12);
+  assert.match($('offlineNotice').textContent,/salvamento mais recente/);
+`,returnedOffline);
+vm.runInContext(`
+  assert.equal(offlineState.pending.minutes,0);
+  assert.equal(gold,1812);assert.equal(raidBook.gems,5);
+  assert.equal($('offlineOpen').hidden,true);
+`,openGame(offlineStorage,clock));
+
+const cappedClock={now:initialTime};
+const capped=openGame(new Map(),cappedClock);
+const hide="document.hidden=true;document.listeners.visibilitychange()";
+const unhide="document.hidden=false;document.listeners.visibilitychange()";
+vm.runInContext(hide,capped);
+cappedClock.now+=59_999;
+vm.runInContext(unhide,capped);
+vm.runInContext("assert.equal(offlineState.pending.minutes,0)",capped);
+vm.runInContext(hide,capped);
+cappedClock.now+=7*60*60_000;
+vm.runInContext(unhide,capped);
+vm.runInContext("assert.equal(offlineState.pending.minutes,420);$('offlineLater').listeners.click();",capped);
+vm.runInContext(hide,capped);
+cappedClock.now+=10*60*60_000;
+vm.runInContext(unhide,capped);
+vm.runInContext(`
+  assert.equal(offlineState.pending.minutes,480);
+  assert.equal(offlineState.pending.gold,2400);
+  $('offlineCollect').listeners.click();
+  assert.equal(gold,2412);
+  const anchor=offlineState.lastSeenAt;
+  settleOffline(anchor-3600000);
+  assert.equal(offlineState.lastSeenAt,anchor);
+  assert.equal(offlineState.pending.minutes,0);
+`,capped);
+
+
+const lifecycleClock={now:initialTime};
+const lifecycle=openGame(new Map(),lifecycleClock);
+vm.runInContext("$('pause').listeners.click();",lifecycle);
+for(let i=1;i<=31;i++){
+  lifecycleClock.now+=2000;
+  vm.runInContext('loop('+i*2000+');',lifecycle);
+}
+vm.runInContext("assert.equal(offlineState.pending.minutes,0);window.listeners.pagehide();",lifecycle);
+lifecycleClock.now+=3*60_000;
+vm.runInContext(`
+  window.listeners.pageshow();
+  assert.equal($('offlineMenu').open,true);
+  assert.equal(offlineState.pending.minutes,3);
+  assert.equal(paused,true);
+  $('offlineLater').listeners.click();
+`,lifecycle);
+lifecycleClock.now+=120_000;
+vm.runInContext(`
+  loop(185_000);
+  assert.equal(offlineState.pending.minutes,5);
+  assert.equal($('offlineMenu').open,true);
+  assert.equal(offlineRewards(offlineState.pending).apples,1);
+`,lifecycle);
+
+const olderStorage=new Map(offlineStorage);
+const v3=JSON.parse(olderStorage.get('laminas.save'));
+v3.version=3;
+delete v3.offlineState;
+olderStorage.set('laminas.save',JSON.stringify(v3));
+clock.now+=14*60*60_000;
+vm.runInContext(`
+  assert.equal(offlineState.pending.minutes,0);
+  assert.equal(gold,1812);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,4);
+`,openGame(olderStorage,clock));
+console.log('OK: ganhos offline, aba em segundo plano, adiamento, coleta única, limite, migração e falha de gravação.');
