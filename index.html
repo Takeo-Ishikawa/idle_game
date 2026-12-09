@@ -78,6 +78,9 @@ main{grid-template-areas:"board rail" "arsenal rail";row-gap:12px}
 .item.has{background:radial-gradient(ellipse at center,#3b4b41,#1f2c2c)}
 .item[aria-pressed=true]{outline:2px solid #f5ce84;outline-offset:-2px;background:#493d2b}
 .item.can-fuse{border-color:#d3ad6c}.item .pos,.item .rank{position:absolute;font:10px/1 ui-monospace,monospace;pointer-events:none}
+.slotHeading h2{margin-right:auto}.slotHeading{flex-wrap:wrap}.slotHeading button{font-size:12px;padding:6px 8px}
+@media(max-width:480px){.equipped{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.item .slotLevel{position:absolute;left:2px;bottom:2px;padding:1px 2px;border-radius:2px;background:#17201ee6;color:var(--mint);font:9px/1 ui-monospace,monospace;pointer-events:none}
 .pos{left:4px;top:4px}.rank{right:3px;bottom:2px;color:#ffdfa2;background:#17201ee6;padding:1px 2px;border-radius:2px}
 .item:focus-visible{outline-offset:-3px}.item .sword-icon{pointer-events:none}.item .vacancy{opacity:.44;font-size:15px}
 #itemHelp,#future p{font-size:13px;color:#bad0c7;margin:10px 0;line-height:1.4}
@@ -96,7 +99,9 @@ main:has(#petPanel:not([hidden])){display:block}main:has(#petPanel:not([hidden])
 main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidden])) .rail,main:has(#fairyPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#fairyPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
 #fairyPanel h3{font:600 17px Georgia,serif;margin:12px 0 6px}.fairTiers,.fairActions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}.fairTiers [aria-pressed=true]{background:#345b4e;color:#d0ffe9;border-color:#608c78}#rubyBalance{color:#ffb2bf;font-size:14px}#fairTotals,#fairOdds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#fairTotals span,#fairOdds span{font-size:12px;background:#1b2b2c;padding:5px 7px;border-radius:4px}#fairCards{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fairCard{overflow:hidden;text-align:center;border-radius:8px;border:1px solid var(--edge);background:linear-gradient(155deg,var(--shade),#162023);padding:5px 2px}.fairPic{display:block;margin:auto;width:min(100%,108px);aspect-ratio:108/126;background-size:400% 600%;image-rendering:pixelated}.fairUnknown .fairPic{filter:grayscale(1)}.fairCard strong,.fairCard small{display:block;font-size:12px}.fairCard small{color:#c5d8d0}.fairCard progress{display:block;width:88%;margin:3px auto;height:7px;accent-color:var(--edge)}.fairActions button{font-size:13px;padding:8px 3px}#fairResult{color:#e7d8ac;font-size:13px}@media(max-width:560px){#fairCards{gap:3px}.fairCard small,.fairCard strong{font-size:10px}.fairActions button{font-size:11px}#fairTotals span{font-size:11px}}
 #fairReveal{box-sizing:border-box;color:var(--white);background:#152222;border:1px solid #546c5f;border-radius:12px;width:min(590px,95vw);max-height:90dvh;padding:15px;text-align:center}#fairReveal::backdrop{background:#050a0bce}#revealBalance{font-size:13px;color:var(--gold);margin:5px}#revealCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#revealCards .fairPic{width:min(100%,82px)}#revealCards .fairCard{animation:showFairy .24s ease-out backwards}#revealCards .leveled{color:#ffdc8e}#revealOK{min-width:100px;background:#345b4e}@keyframes showFairy{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#revealCards .fairCard{animation:none}}
-#raidMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop{background:#060b0dd9}#raidList{display:grid;gap:6px}.raidEntry{display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #354a40;padding:8px;border-radius:7px}.raidEntry small{grid-column:1;color:var(--muted)}.raidEntry button{grid-column:2;grid-row:1/span 2}#raidWallet{color:var(--gold);margin:8px 0}@media(max-width:440px){.toolbar{flex-wrap:wrap}.toolbar-right{gap:3px}}
+#raidMenu,#slotMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
+#slotWallet{color:var(--gold);font-weight:650;margin:6px 0}
+#slotClose{margin-top:10px}.raidEntry{display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #354a40;padding:8px;border-radius:7px}.raidEntry small{grid-column:1;color:var(--muted)}.raidEntry button{grid-column:2;grid-row:1/span 2}#raidWallet{color:var(--gold);margin:8px 0}@media(max-width:440px){.toolbar{flex-wrap:wrap}.toolbar-right{gap:3px}}
 #relicList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.relicCard{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:5px;background:#202c28;border:1px solid #465344;border-radius:8px;padding:9px}.relicCard i{width:32px;height:32px;background-size:600% 100%;image-rendering:pixelated}.relicCard small{display:block;color:#bdcebd}.relicCard button{grid-column:1/-1;font-size:13px}.rebirthBox,#rebirthDialog{background:#232c29;padding:12px;border-radius:9px;border:1px solid #536656;margin-top:12px}.rebirthBox h2,#rebirthDialog h2{font:600 21px Georgia,serif}.rebirthBox p,#rebirthDialog p{margin:8px 0;font-size:14px}#rebirthDialog{margin:auto;color:var(--white);max-width:min(460px,94vw)}#rebirthDialog::backdrop{background:#050a0bd9}#relicWallet{color:var(--gold)}
 </style>
 </head>
@@ -121,7 +126,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
   <section class="arsenal" aria-label="Equipamento e recursos">
     <div id="resourcePanel">
       <div id="swordPanel">
-        <div class="grouphead"><h2>Espadas em órbita</h2><span id="count"></span></div>
+        <div class="grouphead slotHeading"><h2>Espadas em órbita</h2><span id="count"></span><button type="button" id="upgradeSlots" aria-haspopup="dialog">Melhorar slots</button></div>
         <div class="cells equipped" id="slots" role="group" aria-label="Oito posições de equipamento"></div>
         <div class="grouphead"><h2>Inventário</h2><span id="stored"></span></div>
         <div class="cells reserve" id="bag" role="group" aria-label="Inventário de espadas"></div>
@@ -187,6 +192,13 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
   </aside>
 </main>
+<dialog id="slotMenu" aria-labelledby="slotTitle" aria-describedby="slotHint">
+  <h2 id="slotTitle">Slots orbitais</h2>
+  <p id="slotHint" class="skillHint">O bônus aumenta o dano da espada equipada nessa posição.</p>
+  <p id="slotWallet" aria-live="polite"></p>
+  <div id="slotList"></div>
+  <button type="button" id="slotClose" autofocus>Voltar</button>
+</dialog>
 <dialog id="raidMenu" aria-labelledby="raidTitle"><h2 id="raidTitle">Dungeons</h2><p id="raidWallet"></p><div id="raidList"></div><p class="skillHint">Cada entrada consome uma chave do tipo escolhido. Atravesse o portal do labirinto para ganhar outra chave, em rodízio.</p><button id="raidClose">Voltar</button></dialog>
 </div>
 <script>
@@ -296,7 +308,7 @@ function generate(seed, floor) {
   return {cells,exit,objects,enemies};
 }
 
-let world, player, visited, rootSeed, mapSeed, level, blades, gold, kills, purchases, runes, paused, dead, auto, path, pressedReset;
+let world, player, visited, rootSeed, mapSeed, level, armedSlots, gold, kills, purchases, runes, paused, dead, auto, path, pressedReset;
 let angle = 0, timer = 0, frame = 0, flowCell = -1, flow, log = [], sparks = [], hudCache = '';
 let floorArt = document.createElement('canvas');
 floorArt.width = canvas.width;
@@ -842,7 +854,7 @@ function paintRelics(){
 }
 
 const saveKey = 'laminas.save';
-const saveVersion = 1;
+const saveVersion = 2;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -857,7 +869,7 @@ function saveGame() {
     }
     const data=JSON.stringify({
       version:saveVersion, scene, raid, pet, fairies, raidBook, relics, bars,
-      rootSeed, level, inventory, gold, kills, purchases, ranks, remainder, points,
+      rootSeed, level, inventory, slotLevels, gold, kills, purchases, ranks, remainder, points,
       xp, heroLevel, batch, dead, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
     if (data!==lastSave) {
@@ -903,7 +915,7 @@ function restoreGame() {
     data=JSON.parse(lastSave);
   } catch { return false; }
   if (!data) return false;
-  if (data.version!==saveVersion) {
+  if (data.version!==1 && data.version!==saveVersion) {
     saveReadOnly=whole(data.version,saveVersion+1);
     return false;
   }
@@ -915,6 +927,7 @@ function restoreGame() {
       !mapId(data.rootSeed) || !whole(data.level,1) || !whole(data.heroLevel,1) ||
       ![data.gold,data.kills,data.purchases,data.points,data.xp,data.bars].every(natural) ||
       !series(data.inventory,MAX_BLADES+BAG_SIZE,natural) ||
+      (data.version===saveVersion && !series(data.slotLevels,MAX_BLADES,n=>whole(n,1,slotLimit))) ||
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
       ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
@@ -930,7 +943,8 @@ function restoreGame() {
     pet,fairies,raidBook,relics,bars}=data);
   ({world,player,buddy,trail,visited,mapSeed,runes,auto,path,paused}=scene);
   raid=origin?{...data.raid,origin}:null;
-  blades=inventory.slice(0,MAX_BLADES).filter(Boolean);
+  if (data.version===saveVersion) slotLevels=data.slotLevels;
+  refreshArmedSlots();
   pressedReset=false;
   previewForm=pet.form;
   petMessage='';
@@ -943,6 +957,7 @@ function restoreGame() {
   else $('overlay').hidden=true;
   record(raid?'Dungeon retomada · '+raidTypes[raid.i]+'.':'Expedição retomada no andar '+level+'.');
   updateHUD();
+  if (data.version===1) saveGame();
   return true;
 }
 
@@ -966,7 +981,7 @@ function start(seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
   level = 1;
   inventory = Array(MAX_BLADES+BAG_SIZE).fill(0);
   inventory[0] = inventory[MAX_BLADES] = inventory[MAX_BLADES+1] = 1;
-  blades = [1];
+  refreshArmedSlots();
   switchTab(0);
   gold = 12;
   kills = purchases = 0;
@@ -1001,6 +1016,15 @@ function enterFloor(hp) {
 
 function cost() { return Math.max(1,Math.ceil((18+purchases*4)*(1-petStats[6]/100))); }
 const BAG_SIZE = 24;
+const slotLimit = 100;
+const slotBonus = level => (level-1)*10;
+const slotCost = level => level*40;
+let slotLevels = Array(MAX_BLADES).fill(1);
+const slotRows = [];
+
+function refreshArmedSlots() {
+  armedSlots=inventory.slice(0,MAX_BLADES).flatMap((rank,slot)=>rank?[slot]:[]);
+}
 const tabTitles = ['Espadas','Skills','Pet','Fadas','Artefatos','Shop'];
 let inventory, selected = -1, activeTab = 0;
 const itemButtons = [];
@@ -1008,6 +1032,7 @@ const instructions = 'Toque em uma espada e depois no destino. No inventário, j
 
 function switchTab(index) {
   if(index!==3 && $('fairReveal').open)$('fairReveal').close();
+  if(index!==0 && $('slotMenu').open)$('slotMenu').close();
   activeTab = index;
   selected = -1;
   $('swordPanel').hidden = index !== 0;
@@ -1032,13 +1057,16 @@ function paintItems() {
     const number = equipped ? i+1 : i-MAX_BLADES+1;
     button.className = 'item' + (rank?' has':'') + (i!==selected && !equipped && selected>=MAX_BLADES && rank && rank===rankSelected?' can-fuse':'');
     button.setAttribute('aria-pressed',String(i===selected));
-    button.setAttribute('aria-label',(equipped?'Órbita ':'Inventário ')+number+(rank?', espada de nível '+rank:', vazio'));
+    button.setAttribute('aria-label',(equipped?'Órbita ':'Inventário ')+number+(equipped?', slot de nível '+slotLevels[i]:'')+(rank?', espada de nível '+rank:', vazio'));
     button.replaceChildren();
     if (equipped) {
       const numberLabel = document.createElement('span');
       numberLabel.className = 'pos';
       numberLabel.textContent = number;
-      button.append(numberLabel);
+      const levelLabel = document.createElement('span');
+      levelLabel.className = 'slotLevel';
+      levelLabel.textContent = 'Nv.'+slotLevels[i];
+      button.append(numberLabel,levelLabel);
     }
     if (rank) {
       const icon = document.createElement('span');
@@ -1058,7 +1086,7 @@ function paintItems() {
     }
   });
   $('itemHelp').textContent = rankSelected ? 'Espada de nível '+rankSelected+' selecionada. Escolha o destino ou toque nela para cancelar.' : instructions;
-  $('count').textContent = blades.length+' / '+MAX_BLADES;
+  $('count').textContent = armedSlots.length+' / '+MAX_BLADES;
   $('stored').textContent = inventory.slice(MAX_BLADES).filter(Boolean).length+' / '+BAG_SIZE;
 }
 
@@ -1076,14 +1104,59 @@ function chooseItem(index) {
       [inventory[index],inventory[selected]] = [rank,inventory[index]];
     }
     selected = -1;
-    blades = inventory.slice(0,MAX_BLADES).filter(Boolean);
+    refreshArmedSlots();
     saveGame();
   }
   paintItems();
   updateHUD();
 }
 
+function paintSlotUpgrades() {
+  $('slotWallet').textContent='Ouro disponível · '+gold.toLocaleString('pt-BR');
+  slotRows.forEach(({title,detail,button},slot)=>{
+    const level=slotLevels[slot];
+    const cost=slotCost(level);
+    const maxed=level===slotLimit;
+    title.textContent='Slot '+(slot+1)+' · Nv. '+level;
+    detail.textContent='Dano +'+slotBonus(level)+'%'+(maxed?'':' → +'+slotBonus(level+1)+'%');
+    button.textContent=maxed?'Nível máximo':'Melhorar · '+cost.toLocaleString('pt-BR')+' ouro';
+    button.disabled=maxed || gold<cost;
+  });
+}
+
+function buildSlotUpgrades() {
+  for (let slot=0;slot<MAX_BLADES;slot++) {
+    const row=document.createElement('div');
+    const title=document.createElement('strong');
+    const detail=document.createElement('small');
+    const button=document.createElement('button');
+    row.className='raidEntry';
+    button.type='button';
+    button.addEventListener('click',()=>{
+      const level=slotLevels[slot];
+      const cost=slotCost(level);
+      if (!$('slotMenu').open || activeTab!==0 || dead || pressedReset || level>=slotLimit || gold<cost) return;
+      gold-=cost;
+      slotLevels[slot]++;
+      saveGame();
+      paintItems();
+      paintSlotUpgrades();
+      updateHUD();
+    });
+    row.append(title,detail,button);
+    $('slotList').append(row);
+    slotRows.push({title,detail,button});
+  }
+  $('upgradeSlots').addEventListener('click',()=>{
+    if (activeTab!==0 || dead || pressedReset) return;
+    paintSlotUpgrades();
+    $('slotMenu').showModal();
+  });
+  $('slotClose').addEventListener('click',()=>$('slotMenu').close());
+}
+
 function buildArsenal() {
+  buildSlotUpgrades();
   for (let i=0; i<MAX_BLADES+BAG_SIZE; i++) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -1095,7 +1168,7 @@ function buildArsenal() {
 }
 
 function updateHUD() {
-  const key = JSON.stringify([pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,player.hp,runes,blades.length,paused,dead,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
+  const key = JSON.stringify([pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,player.hp,runes,armedSlots.length,paused,dead,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
   if (key === hudCache) return;
   hudCache = key;paintRelics();
   paintFairies();
@@ -1122,6 +1195,7 @@ function updateHUD() {
   const bagFull = inventory.indexOf(0,MAX_BLADES) === -1;
   $('buy').textContent = bagFull ? 'Inventário cheio' : 'Comprar espada nv. '+forgeRank()+' · '+cost()+' ouro';
   $('buy').disabled = dead || pressedReset || bagFull || gold < cost();
+  $('upgradeSlots').disabled = dead || pressedReset;
   $('wallet').textContent = 'Ouro · '+gold;
 }
 
@@ -1213,8 +1287,13 @@ function burst(actor,color,count) {
   }
 }
 
+function bladeDamage(slot) {
+  const rank=inventory[slot];
+  return Math.round(12*bonus(0)*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
+}
+
 function bladeAt(index,offset=0) {
-  const a = angle + index/blades.length*Math.PI*2 + offset;
+  const a = angle + index/armedSlots.length*Math.PI*2 + offset;
   return {x:player.x+Math.cos(a)*reach(),y:player.y+Math.sin(a)*reach(),a};
 }
 
@@ -1286,7 +1365,7 @@ function update(dt) {
   }
 
   stepBuddy(dt);
-  const points = blades.map((_,i) => bladeAt(i));
+  const points = armedSlots.map((_,i) => bladeAt(i));
   for (const mob of world.enemies) {
     if (mob.hp <= 0) continue;
     mob.hit = Math.max(0,mob.hit-dt);
@@ -1312,7 +1391,7 @@ function update(dt) {
         return Math.hypot(mob.x-player.x-ux*radius,mob.y-player.y-uy*radius) < (mob.brute?23:20);
       });
       if (blade >= 0) {
-        mob.hp -= Math.round(12*bonus(0)*Math.pow(2.15,blades[blade]-1));
+        mob.hp -= bladeDamage(armedSlots[blade]);
         mob.hit = .23/bonus(6);
         burst(mob,'#b0f9df',5);
         if (mob.hp <= 0) {
@@ -1483,7 +1562,8 @@ function heroArt() {
   shape([[-7,1],[-2,-1],[1,7],[-5,12],[-12,9]],'#5c9b92');
   ellipse(6,11,3,1.5,'#142d30');ellipse(-3,12,3,1.5,'#142d30');
   ctx.restore();
-  blades.forEach((rank,i) => {
+  armedSlots.forEach((slot,i) => {
+    const rank=inventory[slot];
     const {x,y,a}=bladeAt(i);
     ctx.lineWidth=2.3;
     ctx.strokeStyle=rank===1?'#a3f0d36d':'#ffce776d';
@@ -1572,7 +1652,7 @@ function loop(now) {
   if(activeTab===3 && now>=nextFairyClockCheck){nextFairyClockCheck=now+1000;paintFairies();}
   const dt = Math.min((now-frame)/1000,.035);
   frame=now;
-  if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open) {
+  if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open && !$('slotMenu').open) {
     update(dt);
     if(now>=nextCheckpoint){nextCheckpoint=now+2000;saveGame();}
   }

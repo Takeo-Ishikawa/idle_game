@@ -32,7 +32,7 @@ function openGame(savedStore = new Map()) {
 }
 const context = openGame();
 vm.runInContext(`
-start(12);blades=Array(8).fill(3);
+start(12);inventory.fill(3,0,MAX_BLADES);refreshArmedSlots();
 for(let i=0;i<5;i++){
  const old=world,loc=player,orig=raidBook.keys[i];$('dungeons').listeners.click();$('raidList').children[i].children[2].listeners.click();
  assert.equal(raid.i,i);assert.equal(raidBook.keys[i],orig-1);assert.equal(world.enemies.length,raidTarget[i]);
@@ -73,7 +73,7 @@ vm.runInContext(`
   assert.equal(level,8);assert.equal(raid.i,0);assert.equal(raid.killed,1);
   assert.equal(raidBook.keys[0],1);assert.equal(world.enemies.filter(m=>m.hp<=0).length,1);
   assert.equal(gold,299);assert.equal(xp,10);assert.equal(points,4);assert.equal(purchases,3);
-  assert.equal(blades[0],5);assert.equal(ranks[0],5);
+  assert.equal(inventory[armedSlots[0]],5);assert.equal(ranks[0],5);
   for(let n=0;n<25000 && raid;n++)update(1/60);
   assert.equal(raid,null);assert.equal(raidBook.levels[0],3);assert.equal(gold,887);
   assert.equal(runes,1);assert.equal(player.hp,85);assert.ok(world.objects.find(o=>o.kind==='rune').gone);
@@ -117,4 +117,24 @@ vm.runInContext(`
   $('overlayButton').onclick();
   assert.equal(level,1);assert.equal(dead,false);assert.equal(bars,2085);
 `,openGame(storage));
+
+const previousSave=new Map(storage);
+const old=JSON.parse(previousSave.get('laminas.save'));
+old.version=1;
+delete old.slotLevels;
+old.gold=150;
+old.inventory[6]=3;
+previousSave.set('laminas.save',JSON.stringify(old));
+const migrated=openGame(previousSave);
+vm.runInContext(`
+  assert.equal(gold,150);assert.equal(inventory[6],3);
+  assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,2);
+  $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
+  assert.equal(gold,110);assert.equal(slotLevels[6],2);
+`,migrated);
+vm.runInContext(`
+  assert.equal(gold,110);assert.equal(inventory[6],3);
+  assert.equal(slotLevels.join(','),'1,1,1,1,1,1,2,1');
+`,openGame(previousSave));
 console.log('OK: migração, retomada da dungeon, portal, renascimento, derrota e proteção contra gravação de uma aba antiga.');
