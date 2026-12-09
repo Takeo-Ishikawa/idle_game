@@ -13,6 +13,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - Salvamento automático no navegador. A expedição retoma o mapa, a posição, o equipamento e o progresso, inclusive dentro de uma dungeon. A primeira abertura migra pets, fadas, dungeons, artefatos e barras da versão anterior.
 - Ganhos offline são exibidos no retorno ao jogo e ficam disponíveis até a coleta manual.
 - Equipamentos desbloqueiam no andar 10. Capacete, armadura e calçado podem completar conjuntos de dano, ouro e XP.
+- Marcos e títulos usam recordes da conta e concedem gemas e bônus permanentes.
 - A aba Shop é um espaço reservado. A entrega atual é HTML para navegador.
 
 ## Arquivos e sprites
@@ -34,7 +35,8 @@ Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Ma
 4. **Ganhos offline (concluído).** Ao voltar, o painel mostra os minutos acumulados e as recompensas em ouro, XP, maçãs, gemas e rubis. A contagem começa na primeira abertura desta versão e acumula até oito horas por coleta. Por minuto são ganhos 4 + andar em ouro e 2 + metade do andar arredondada para baixo em XP, com o valor do andar limitado a 100 para esse cálculo. Cada 5, 20 e 30 minutos gera uma maçã, um rubi e uma gema, respectivamente. O botão Depois guarda o saldo no salvamento.
 5. Em seguida, avaliar compra e fusão automáticas, melhoria automática de skills, seleção de skins, loja, consumíveis e bônus temporários.
 6. **Equipamentos e desmontagem (concluído).** Em Espadas, abra Equipamentos após alcançar o andar 10. As três primeiras invocações são grátis e dão uma peça para cada posição. As seguintes custam 10 gemas. Há quatro raridades e três conjuntos. As peças podem ser melhoradas até o nível 100 com fragmentos. Desmontar devolve os fragmentos investidos e concede fragmentos de acordo com a raridade. Peças, posições equipadas e fragmentos permanecem no renascimento e em novas expedições.
-7. A progressão avançada ainda inclui marcos e títulos, trevos e drops de sorte, cidade (biblioteca, mina, elfos, mercado e forja), gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
+7. **Marcos e títulos (concluído).** Abra Marcos e títulos abaixo do mapa. Os marcos acompanham maior andar, recorde de nível do herói, dungeons concluídas e melhor espada obtida por compra ou fusão. Cada trilha tem três metas com resgate manual de gemas e bônus permanentes. Os seis títulos exigem simultaneamente um recorde de andar e de espada. Os dois recordes e o título sobrevivem a novas expedições. Ao migrar um salvamento antigo, o registro de espada começa na melhor peça do inventário ou dos slots orbitais, e o recorde de nível começa no nível atual do herói.
+8. A progressão avançada ainda inclui trevos e drops de sorte, cidade (biblioteca, mina, elfos, mercado e forja), gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
 
 ### Pontos de entrada
 

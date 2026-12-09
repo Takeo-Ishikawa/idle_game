@@ -99,7 +99,7 @@ main:has(#petPanel:not([hidden])){display:block}main:has(#petPanel:not([hidden])
 main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidden])) .rail,main:has(#fairyPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#fairyPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
 #fairyPanel h3{font:600 17px Georgia,serif;margin:12px 0 6px}.fairTiers,.fairActions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}.fairTiers [aria-pressed=true]{background:#345b4e;color:#d0ffe9;border-color:#608c78}#rubyBalance{color:#ffb2bf;font-size:14px}#fairTotals,#fairOdds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#fairTotals span,#fairOdds span{font-size:12px;background:#1b2b2c;padding:5px 7px;border-radius:4px}#fairCards{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fairCard{overflow:hidden;text-align:center;border-radius:8px;border:1px solid var(--edge);background:linear-gradient(155deg,var(--shade),#162023);padding:5px 2px}.fairPic{display:block;margin:auto;width:min(100%,108px);aspect-ratio:108/126;background-size:400% 600%;image-rendering:pixelated}.fairUnknown .fairPic{filter:grayscale(1)}.fairCard strong,.fairCard small{display:block;font-size:12px}.fairCard small{color:#c5d8d0}.fairCard progress{display:block;width:88%;margin:3px auto;height:7px;accent-color:var(--edge)}.fairActions button{font-size:13px;padding:8px 3px}#fairResult{color:#e7d8ac;font-size:13px}@media(max-width:560px){#fairCards{gap:3px}.fairCard small,.fairCard strong{font-size:10px}.fairActions button{font-size:11px}#fairTotals span{font-size:11px}}
 #fairReveal{box-sizing:border-box;color:var(--white);background:#152222;border:1px solid #546c5f;border-radius:12px;width:min(590px,95vw);max-height:90dvh;padding:15px;text-align:center}#fairReveal::backdrop{background:#050a0bce}#revealBalance{font-size:13px;color:var(--gold);margin:5px}#revealCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#revealCards .fairPic{width:min(100%,82px)}#revealCards .fairCard{animation:showFairy .24s ease-out backwards}#revealCards .leveled{color:#ffdc8e}#revealOK{min-width:100px;background:#345b4e}@keyframes showFairy{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#revealCards .fairCard{animation:none}}
-#raidMenu,#slotMenu,#missionMenu,#offlineMenu,#gearMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop,#gearMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
+#raidMenu,#slotMenu,#missionMenu,#offlineMenu,#gearMenu,#chronicleMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop,#gearMenu::backdrop,#chronicleMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
 #slotWallet{color:var(--gold);font-weight:650;margin:6px 0}
 #slotClose{margin-top:10px}
 #gearMenu{width:min(560px,95vw)}
@@ -117,6 +117,16 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
 #gearDetails{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
 #gearContent h3,#gearDetails h3{font-size:15px;margin:7px 0}
 #gearConfirm{color:#ffd8d1;border-color:#a9635d}
+#chronicleMenu{width:min(565px,95vw)}
+#chronicleMenu h3{font-size:16px;margin:10px 0 6px}
+#chronicleMenu p{color:var(--muted);font-size:13px;margin:6px 0}
+#chronicleMenu progress{width:100%;height:8px;accent-color:var(--mint)}
+#chronicleMenu #currentTitle,#chronicleMenu #chronicleNotice{color:var(--mint)}
+#chronicleNotice:empty{display:none}
+#milestoneList{display:grid;gap:6px;list-style:none}
+#titleRequirements{display:grid;gap:5px;margin:8px 0}
+#titleRequirements[hidden]{display:none}
+#titleRequirements label{color:var(--muted);font-size:12px}
 #offlineTime,#offlineNotice{color:var(--muted);font-size:13px;margin:8px 0}
 #offlineNotice:empty{margin:0}
 #offlineRewards{margin:12px 0;display:grid;gap:6px}
@@ -150,6 +160,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     </div>
     <div class="controls">
       <div class="keytip">Mover com WASD, setas ou toque no mapa</div>
+      <button type="button" id="chronicleOpen" aria-haspopup="dialog">Marcos e títulos</button>
       <button type="button" id="offlineOpen" aria-haspopup="dialog" hidden>Ganhos offline</button>
       <div class="legend"><span><i class="dot" style="background:#f19696"></i>Monstro</span><span><i class="dot" style="background:#f2cc82"></i>Ouro</span><span><i class="dot" style="background:#91f0c8"></i>Runa</span><span><i class="dot" style="background:#b9a5fe"></i>Portal</span></div>
     </div>
@@ -223,6 +234,25 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
   </aside>
 </main>
+<dialog id="chronicleMenu" aria-labelledby="chronicleTitle">
+  <div class="missionHeader"><h2 id="chronicleTitle">Marcos e títulos</h2><button type="button" id="chronicleClose" autofocus>Voltar</button></div>
+  <p id="chronicleBonus"></p>
+  <p id="chronicleNotice" role="status"></p>
+  <section aria-labelledby="titlesHeading">
+    <h3 id="titlesHeading">Títulos</h3>
+    <p id="currentTitle"></p>
+    <p id="nextTitle"></p>
+    <div id="titleRequirements">
+      <label><span id="titleFloorLabel"></span><progress id="titleFloorBar"></progress></label>
+      <label><span id="titleSwordLabel"></span><progress id="titleSwordBar"></progress></label>
+    </div>
+    <button type="button" id="titleClaim">Desbloquear título</button>
+  </section>
+  <section aria-labelledby="milestonesHeading">
+    <h3 id="milestonesHeading">Marcos</h3>
+    <ul id="milestoneList"></ul>
+  </section>
+</dialog>
 <dialog id="gearMenu" aria-labelledby="gearTitle">
   <div class="missionHeader"><h2 id="gearTitle">Equipamentos</h2><button type="button" id="gearClose" autofocus>Voltar</button></div>
   <p id="gearLock"></p>
@@ -412,7 +442,7 @@ const reach = () => (ORBIT + ranks[5]*.4)*(1+petStats[5]/100)*relicMultiplier(5)
 
 // Carry hundredths so small drops receive the displayed percentage over time.
 function dropAmount(base,i) {
-  const hundredths = base*(100+5*ranks[i])*(1+(i===1 || i===2?petStats[i]:0)/100)*fairBoost[i===4?3:i]*relicMultiplier(i)*(equipmentBoosts[i]??1)+remainder[i];
+  const hundredths = base*(100+5*ranks[i])*(1+(i===1 || i===2?petStats[i]:0)/100)*fairBoost[i===4?3:i]*relicMultiplier(i)*(equipmentBoosts[i]??1)*chronicleBoosts[i]+remainder[i];
   remainder[i] = hundredths%100;
   return Math.floor(hundredths/100);
 }
@@ -424,6 +454,7 @@ function applyXP(amount) {
     heroLevel++;
     points++;
   }
+  chronicle.hero=Math.max(chronicle.hero,heroLevel);
 }
 
 function gainXP(base) {
@@ -869,7 +900,7 @@ function finishRaid(win){
 function raidReward(){
   const i=raid.i,rank=raidBook.levels[i];
   const base=i<2?(i===0?6:4)*rank:1+Math.floor(Math.random()*(1+Math.floor(rank/10)));
-  const amount=i===0?Math.floor(base*equipmentBoosts[1]):base;
+  const amount=i===0?Math.floor(base*equipmentBoosts[1]*chronicleBoosts[1]):base;
   if(i===0)gold+=amount;
   if(i===1){gainXP(amount);}
   if(i===2)raidBook.gems+=amount;
@@ -887,7 +918,7 @@ let relics=Array(6).fill(0),offeredFloor=0;
 const relicRows=[];
 const relicMultiplier=i=>1+relics[i]*relicRates[i]/100;
 const relicCost=i=>Math.round((relics[i]+1)*(i===3?1000:i===5?200:50)*Math.pow(i===3?1.2:i===5?1.5:1.1,relics[i]));
-const rebirthDrop=()=>Math.round(level*(level+1)/2*(1+ranks[4]*.05)*relicMultiplier(4)*fairBoost[3]);
+const rebirthDrop=()=>Math.round(level*(level+1)/2*(1+ranks[4]*.05)*relicMultiplier(4)*fairBoost[3]*chronicleBoosts[4]);
 function buildRelics(){
   try{const data=JSON.parse(localStorage.getItem(relicKey));
     if(data && Number.isSafeInteger(data.bars)&&data.bars>=0 && Array.isArray(data.levels)&&data.levels.length===6&&data.levels.every(n=>Number.isSafeInteger(n)&&n>=0)){
@@ -965,7 +996,7 @@ function missionProgress() {
     merges:missionState.merges,
     floor:fairies.highest,
     forms:availableForms()-1,
-    raids:raidBook.levels.reduce((wins,lv)=>wins+lv-1,0)
+    raids:completedRaids()
   };
 }
 
@@ -1120,6 +1151,7 @@ function collectOffline() {
   if (!$('offlineMenu').open || !pending.minutes) return;
   const reward=offlineRewards(pending);
   const progression={xp,heroLevel,points};
+  const previousHeroRecord=chronicle.hero;
   offlineState.pending={minutes:0,gold:0,xp:0};
   gold+=reward.gold;
   applyXP(reward.xp);
@@ -1129,6 +1161,7 @@ function collectOffline() {
   if (!saveGame()) {
     offlineState.pending=pending;
     ({xp,heroLevel,points}=progression);
+    chronicle.hero=previousHeroRecord;
     gold-=reward.gold;
     pet.apples-=reward.apples;
     raidBook.gems-=reward.gems;
@@ -1348,8 +1381,146 @@ function buildEquipment() {
   $('gearConfirm').addEventListener('click',dismantleGear);
 }
 
+const milestoneTracks = [
+  {name:'Maior andar',stat:0,boost:8,goals:[5,15,35],gems:[10,20,35]},
+  {name:'Recorde de nível do herói',stat:4,boost:12,goals:[5,15,35],gems:[10,20,35]},
+  {name:'Dungeons concluídas',stat:2,boost:8,goals:[1,5,15],gems:[10,20,35]},
+  {name:'Melhor espada desbloqueada',stat:1,boost:8,goals:[3,8,16],gems:[10,20,35]}
+];
+const chronicleTitles = [
+  {name:'Batedor das Ruínas',floor:5,sword:3,stat:0,boost:10,gems:15},
+  {name:'Guardião do Portal',floor:12,sword:6,stat:1,boost:10,gems:25},
+  {name:'Sentinela Rúnica',floor:25,sword:10,stat:2,boost:10,gems:35},
+  {name:'Campeão do Labirinto',floor:50,sword:16,stat:0,boost:15,gems:50},
+  {name:'Mestre da Órbita',floor:80,sword:24,stat:1,boost:15,gems:65},
+  {name:'Lenda das Lâminas',floor:125,sword:32,stat:2,boost:15,gems:80}
+];
+const chronicleStats = ['dano','ouro','XP','','barras antigas'];
+let chronicle = {sword:1,hero:1,milestones:Array(milestoneTracks.length).fill(0),title:0};
+let chronicleBoosts = Array(chronicleStats.length).fill(1);
+const milestoneRows = [];
+
+const completedRaids = () => raidBook.levels.reduce((wins,lv)=>wins+lv-1,0);
+const noteSword = rank => {chronicle.sword=Math.max(chronicle.sword,rank);};
+const milestoneRecords = () => [fairies.highest,chronicle.hero,completedRaids(),chronicle.sword];
+const titleReady = title => Boolean(title && fairies.highest>=title.floor && chronicle.sword>=title.sword);
+
+function validChronicle(state) {
+  return state && whole(state.sword,1) && whole(state.hero,1) &&
+    whole(state.title,0,chronicleTitles.length) &&
+    series(state.milestones,milestoneTracks.length,(tier,i)=>whole(tier,0,milestoneTracks[i].goals.length));
+}
+
+function refreshChronicleBoosts() {
+  const bonuses=Array(chronicleStats.length).fill(0);
+  milestoneTracks.forEach((track,i)=>{bonuses[track.stat]+=track.boost*chronicle.milestones[i];});
+  for (const title of chronicleTitles.slice(0,chronicle.title)) bonuses[title.stat]+=title.boost;
+  chronicleBoosts=bonuses.map(percent=>1+percent/100);
+  return bonuses;
+}
+
+function paintChronicleButton() {
+  const records=milestoneRecords();
+  const ready=milestoneTracks.filter((track,i)=>records[i]>=track.goals[chronicle.milestones[i]]).length+
+    Number(titleReady(chronicleTitles[chronicle.title]));
+  const button=$('chronicleOpen');
+  const label=ready?'Marcos e títulos ('+ready+')':'Marcos e títulos';
+  if (button.textContent!==label) button.textContent=label;
+}
+
+function paintChronicle() {
+  const current=chronicleTitles[chronicle.title-1];
+  const next=chronicleTitles[chronicle.title];
+  $('currentTitle').textContent=current?'Título atual · '+current.name:'Nenhum título desbloqueado';
+  $('nextTitle').textContent=next?'Próximo · '+next.name+' · +'+next.boost+'% '+chronicleStats[next.stat]+
+    ' · '+next.gems+' gemas':'Todos os títulos foram desbloqueados.';
+  $('titleRequirements').hidden=!next;
+  $('titleClaim').hidden=!next;
+  $('titleClaim').disabled=!titleReady(next);
+  if (next) {
+    $('titleFloorLabel').textContent='Maior andar · '+fairies.highest+' / '+next.floor;
+    $('titleFloorBar').max=next.floor;
+    $('titleFloorBar').value=Math.min(fairies.highest,next.floor);
+    $('titleSwordLabel').textContent='Melhor espada · Nv. '+chronicle.sword+' / '+next.sword;
+    $('titleSwordBar').max=next.sword;
+    $('titleSwordBar').value=Math.min(chronicle.sword,next.sword);
+  }
+  const bonuses=refreshChronicleBoosts().flatMap((percent,i)=>percent?['+'+percent+'% '+chronicleStats[i]]:[]);
+  $('chronicleBonus').textContent=bonuses.length?'Bônus permanentes · '+bonuses.join(' · '):
+    'Desbloqueie marcos e títulos para ativar bônus permanentes.';
+  const records=milestoneRecords();
+  milestoneRows.forEach(({name,bar,detail,button},i)=>{
+    const track=milestoneTracks[i], tier=chronicle.milestones[i], goal=track.goals[tier];
+    name.textContent=track.name+' · '+tier+' / '+track.goals.length;
+    bar.hidden=goal===undefined;
+    bar.max=goal??1;
+    bar.value=Math.min(records[i],bar.max);
+    detail.textContent=goal===undefined?'Recorde '+records[i]+' · Bônus total +'+track.boost*tier+'% '+chronicleStats[track.stat]:
+      records[i]+' / '+goal+' · +'+track.boost+'% '+chronicleStats[track.stat]+' · '+track.gems[tier]+' gemas';
+    const ready=goal!==undefined && records[i]>=goal;
+    button.disabled=!ready;
+    button.textContent=goal===undefined?'Concluído':ready?'Resgatar':'Em progresso';
+  });
+}
+
+function saveChronicle(next,gems,message) {
+  const previous=chronicle;
+  const previousGems=raidBook.gems;
+  chronicle=next;
+  raidBook.gems+=gems;
+  if (!saveGame()) {
+    chronicle=previous;
+    raidBook.gems=previousGems;
+    $('chronicleNotice').textContent=saveReadOnly?
+      'Há um salvamento mais recente. Recarregue a página para continuar.':
+      'O navegador não conseguiu salvar. Tente novamente.';
+    return;
+  }
+  $('chronicleNotice').textContent=message+' · +'+gems+' gemas.';
+  paintChronicle();
+  paintChronicleButton();
+}
+
+function claimMilestone(index) {
+  const track=milestoneTracks[index], tier=chronicle.milestones[index], goal=track.goals[tier];
+  if (!$('chronicleMenu').open || goal===undefined || milestoneRecords()[index]<goal) return;
+  const milestones=[...chronicle.milestones];
+  milestones[index]++;
+  saveChronicle({...chronicle,milestones},track.gems[tier],track.name+' · marco '+(tier+1)+' resgatado');
+}
+
+function claimTitle() {
+  const title=chronicleTitles[chronicle.title];
+  if (!$('chronicleMenu').open || !titleReady(title)) return;
+  saveChronicle({...chronicle,title:chronicle.title+1},title.gems,'Título desbloqueado · '+title.name);
+}
+
+function buildChronicle() {
+  milestoneTracks.forEach((track,index)=>{
+    const row=document.createElement('li');
+    const name=document.createElement('strong');
+    const bar=document.createElement('progress');
+    const detail=document.createElement('small');
+    const button=document.createElement('button');
+    row.className='missionRow';
+    bar.setAttribute('aria-label',track.name);
+    button.type='button';
+    button.addEventListener('click',()=>claimMilestone(index));
+    row.append(name,bar,detail,button);
+    $('milestoneList').append(row);
+    milestoneRows.push({name,bar,detail,button});
+  });
+  $('chronicleOpen').addEventListener('click',()=>{
+    $('chronicleNotice').textContent='';
+    paintChronicle();
+    $('chronicleMenu').showModal();
+  });
+  $('chronicleClose').addEventListener('click',()=>$('chronicleMenu').close());
+  $('titleClaim').addEventListener('click',claimTitle);
+}
+
 const saveKey = 'laminas.save';
-const saveVersion = 5;
+const saveVersion = 6;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -1364,7 +1535,7 @@ function saveGame() {
     }
     const checkpoint=offlineHidden?offlineState.lastSeenAt:Math.max(offlineState.lastSeenAt,Date.now());
     const data=JSON.stringify({
-      version:saveVersion, equipment, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
+      version:saveVersion, equipment, chronicle, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
       rootSeed, level, inventory, slotLevels, missionState, gold, kills, purchases, ranks, remainder, points,
       xp, heroLevel, batch, dead, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
@@ -1429,6 +1600,7 @@ function restoreGame() {
       (data.version>=3 && !validMissionState(data.missionState)) ||
       (data.version>=4 && !validOfflineState(data.offlineState)) ||
       (data.version>=5 && !validEquipment(data.equipment)) ||
+      (data.version>=6 && !validChronicle(data.chronicle)) ||
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
       ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
@@ -1448,6 +1620,10 @@ function restoreGame() {
   missionState=data.version>=3?data.missionState:{kills:data.kills,merges:0,claimed:[]};
   if (data.version>=4) offlineState=data.offlineState;
   if (data.version>=5) equipment=data.equipment;
+  if (data.version>=6) chronicle=data.chronicle;
+  chronicle.hero=Math.max(chronicle.hero,heroLevel);
+  chronicle.sword=Math.max(chronicle.sword,...inventory);
+  refreshChronicleBoosts();
   refreshEquipmentBoosts();
   refreshArmedSlots();
   pressedReset=false;
@@ -1604,6 +1780,7 @@ function chooseItem(index) {
       inventory[index] = rank+1;
       inventory[selected] = 0;
       missionState.merges++;
+      noteSword(inventory[index]);
       record('Fusão concluída. Espada de nível '+(rank+1)+'.');
     } else {
       [inventory[index],inventory[selected]] = [rank,inventory[index]];
@@ -1677,6 +1854,7 @@ function updateHUD() {
   if (key === hudCache) return;
   hudCache = key;paintRelics();
   paintMissionBadge();
+  paintChronicleButton();
   paintFairies();
   paintPet();
   paintSkills();
@@ -1711,6 +1889,7 @@ function buy() {
   gold -= cost();
   purchases++;
   inventory[space] = forgeRank();
+  noteSword(inventory[space]);
   saveGame();
   record('Espada de nível '+forgeRank()+' guardada no inventário.');
   paintItems();
@@ -1795,7 +1974,7 @@ function burst(actor,color,count) {
 
 function bladeDamage(slot) {
   const rank=inventory[slot];
-  return Math.round(12*bonus(0)*equipmentBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
+  return Math.round(12*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
 }
 
 function bladeAt(index,offset=0) {
@@ -2141,6 +2320,7 @@ buildRaids();
 buildRelics();
 buildMissions();
 buildEquipment();
+buildChronicle();
 $('offlineOpen').addEventListener('click',showOfflineRewards);
 $('offlineLater').addEventListener('click',()=>$('offlineMenu').close());
 $('offlineCollect').addEventListener('click',collectOffline);
@@ -2172,7 +2352,7 @@ function loop(now) {
     }
     if(activeTab===3 && now>=nextFairyClockCheck){nextFairyClockCheck=now+1000;paintFairies();}
     if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open &&
-        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open) update(dt);
+        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open && !$('chronicleMenu').open) update(dt);
     render();
   }
   requestAnimationFrame(loop);

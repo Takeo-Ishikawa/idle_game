@@ -136,7 +136,7 @@ const migrated=openGame(previousSave);
 vm.runInContext(`
   assert.equal(gold,150);assert.equal(inventory[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,5);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,6);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
@@ -160,7 +160,7 @@ const adventurer=openGame(missionSave);
 vm.runInContext(`
   assert.equal(missionState.kills,24);
   assert.equal(slotLevels[6],2);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,5);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,6);
   const rowFor=id=>missionRows.find(row=>row.mission.id===id);
   const claim=id=>rowFor(id).button.listeners.click();
   $('missions').listeners.click();
@@ -365,7 +365,7 @@ clock.now+=14*60*60_000;
 vm.runInContext(`
   assert.equal(offlineState.pending.minutes,0);
   assert.equal(gold,1812);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,5);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,6);
 `,openGame(olderStorage,clock));
 console.log('OK: ganhos offline, aba em segundo plano, adiamento, coleta única, limite, migração e falha de gravação.');
 
@@ -456,10 +456,128 @@ previousVersion.offlineState.pending={minutes:2,gold:24,xp:12};
 priorGearSave.set('laminas.save',JSON.stringify(previousVersion));
 vm.runInContext(`
   const persisted=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(persisted.version,5);
+  assert.equal(persisted.version,6);
   assert.equal(equipment.items.length,0);
   assert.equal(equipment.free,3);
   assert.equal(persisted.offlineState.pending.minutes,2);
   assert.equal(raidBook.gems,20);
 `,openGame(priorGearSave,gearClock));
 console.log('OK: três tipos de equipamento, raridades, bônus no combate, compra, desmontagem, melhoria, renascimento e migração.');
+
+const chronicleStorage=new Map();
+const chronicleClock={now:initialTime};
+const chronicleGame=openGame(chronicleStorage,chronicleClock);
+vm.runInContext(`
+  const press=id=>$(id).listeners.click();
+  const claimTrack=i=>milestoneRows[i].button.listeners.click();
+  const open=()=>press('chronicleOpen');
+  const close=()=>press('chronicleClose');
+  const damageBefore=bladeDamage(0);
+  open();
+  assert.equal($('titleClaim').disabled,true);
+  assert.equal($('titleFloorBar').value,1);
+  assert.equal($('titleSwordBar').value,1);
+  close();
+
+  level=5;enterFloor(100);open();
+  assert.equal($('titleFloorBar').value,5);
+  press('titleClaim');assert.equal(chronicle.title,0);assert.equal(raidBook.gems,0);
+  close();
+  ranks[3]=1;gold=200;
+  press('buy');press('buy');
+  assert.equal(chronicle.sword,2);
+  const purchasesAtRankTwo=inventory.flatMap((rank,i)=>i>=MAX_BLADES && rank===2?[i]:[]);
+  itemButtons[purchasesAtRankTwo[0]].listeners.click();
+  itemButtons[purchasesAtRankTwo[1]].listeners.click();
+  assert.equal(chronicle.sword,3);
+
+  open();
+  assert.equal($('titleClaim').disabled,false);
+  assert.equal($('titleSwordBar').value,3);
+  const write=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error('quota');};
+  press('titleClaim');
+  assert.equal(chronicle.title,0);assert.equal(raidBook.gems,0);
+  assert.equal(chronicleBoosts[0],1);
+  localStorage.setItem=write;
+  press('titleClaim');press('titleClaim');
+  assert.equal(chronicle.title,1);assert.equal(raidBook.gems,15);
+  assert.match($('currentTitle').textContent,/Batedor das Ruínas/);
+  assert.equal($('titleClaim').disabled,true);
+  claimTrack(0);claimTrack(0);claimTrack(3);
+  assert.equal(raidBook.gems,35);
+  assert.equal(chronicle.milestones.join(','),'1,0,0,1');
+  assert.equal(chronicleBoosts[0],1.18);
+  assert.ok(bladeDamage(0)>damageBefore);
+  assert.equal(dropAmount(100,1),108);
+  close();
+
+  gainXP(168);
+  assert.equal(heroLevel,5);assert.equal(chronicle.hero,5);
+  inventory.fill(5,0,MAX_BLADES);refreshArmedSlots();
+  enterRaid(2);press('dungeons');
+  assert.equal(completedRaids(),0);
+  raidBook.keys[2]=1;
+  enterRaid(2);
+  for(let n=0;n<25000 && raid;n++)update(1/60);
+  assert.equal(completedRaids(),1);
+  open();
+  const gemBalance=raidBook.gems;
+  claimTrack(1);claimTrack(2);
+  assert.equal(raidBook.gems,gemBalance+20);
+  assert.equal(chronicle.milestones.join(','),'1,1,1,1');
+  assert.equal(chronicleBoosts[2],1.08);
+  assert.equal(dropAmount(100,2),108);
+  assert.equal(chronicleBoosts[4],1.12);
+  close();
+  level=50;enterFloor(100);
+  assert.equal(rebirthDrop(),1428);
+  switchTab(4);press('rebirthBtn');press('rebirthConfirm');
+  assert.equal(level,25);assert.equal(fairies.highest,50);
+
+  start(55);assert.equal(heroLevel,1);
+  open();
+  assert.equal($('titleFloorBar').value,12);
+  assert.equal($('titleSwordBar').value,3);
+  assert.equal($('titleClaim').disabled,true);
+  assert.equal(chronicle.hero,5);
+  assert.equal(chronicle.sword,3);
+  assert.equal(chronicle.milestones.join(','),'1,1,1,1');
+`,chronicleGame);
+vm.runInContext(`
+  assert.equal(level,1);assert.equal(fairies.highest,50);
+  assert.equal(chronicle.sword,3);assert.equal(chronicle.hero,5);
+  assert.equal(chronicle.title,1);
+  assert.equal(chronicle.milestones.join(','),'1,1,1,1');
+  assert.equal(chronicleBoosts[0],1.18);
+  assert.equal(chronicleBoosts[4],1.12);
+`,openGame(chronicleStorage,chronicleClock));
+
+const oldChronicleSave=new Map(chronicleStorage);
+const v5=JSON.parse(oldChronicleSave.get('laminas.save'));
+v5.version=5;
+delete v5.chronicle;
+v5.inventory[7]=9;
+v5.inventory[10]=11;
+v5.heroLevel=7;
+oldChronicleSave.set('laminas.save',JSON.stringify(v5));
+vm.runInContext(`
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,6);
+  assert.equal(chronicle.sword,11);assert.equal(chronicle.hero,7);
+  assert.equal(fairies.highest,50);assert.equal(chronicle.title,0);
+  $('chronicleOpen').listeners.click();
+  assert.equal($('titleClaim').disabled,false);
+`,openGame(oldChronicleSave,chronicleClock));
+const swordOnlySave=new Map(oldChronicleSave);
+const swordOnly=JSON.parse(swordOnlySave.get('laminas.save'));
+swordOnly.fairies.highest=4;
+swordOnlySave.set('laminas.save',JSON.stringify(swordOnly));
+vm.runInContext(`
+  $('chronicleOpen').listeners.click();
+  assert.equal($('titleSwordBar').value,3);
+  assert.equal($('titleFloorBar').value,4);
+  assert.equal($('titleClaim').disabled,true);
+  $('titleClaim').listeners.click();
+  assert.equal(chronicle.title,0);
+`,openGame(swordOnlySave,chronicleClock));
+console.log('OK: recordes, dois requisitos por título, marcos, coleta única, bônus, renascimento e migração.');
