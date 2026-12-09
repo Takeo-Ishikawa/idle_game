@@ -9,6 +9,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - Oito skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate. Fadas com 24 cartas, três tiers, invocações e tela de revelação.
 - Cinco dungeons em sala aberta. Ouro e XP têm 50 inimigos, Gemas tem 10 e Pet e Fadas têm 20. Todos aparecem na entrada. A saída retorna ao andar original.
 - Seis artefatos permanentes. A partir do andar 50, o renascimento concede barras antigas e retorna à metade do andar, preservando os equipamentos e a progressão do personagem.
+- Salvamento automático no navegador. A expedição retoma o mapa, a posição, o equipamento e o progresso, inclusive dentro de uma dungeon. A primeira abertura migra pets, fadas, dungeons, artefatos e barras da versão anterior.
 - A aba Shop é um espaço reservado. A entrega atual é HTML para navegador.
 
 ## Arquivos e sprites
@@ -24,7 +25,7 @@ Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Ma
 
 ## Continuar o desenvolvimento
 
-1. **Salvar e retomar a expedição.** A versão atual grava pets, fadas, dungeons, artefatos e barras em chaves separadas de localStorage. O andar, as espadas, as skills e o ouro da expedição reiniciam ao recarregar. Começar por um formato versionado que suporte os dados existentes. Testar fechamento dentro da dungeon, retorno ao andar, renascimento e prevenção de recompensas duplicadas.
+1. **Salvar e retomar a expedição (concluído).** A chave `laminas.save` reúne o estado da partida em um salvamento versionado. Passagem pelo portal, abates e recompensas, entrada e saída de dungeons e renascimento são gravados junto com o estado que originou a mudança. Os testes simulam fechar e reabrir o jogo, migrar os dados antigos e retomar a dungeon.
 2. **Melhorias nos oito slots.** Separar o nível do slot do nível da espada. A troca de espadas deve preservar o bônus comprado para cada posição.
 3. **Missões com coleta.** Registrar abates, fusões, desbloqueios, andares e dungeons. Exibir progresso e permitir receber a recompensa uma vez.
 4. Em seguida, avaliar ganhos offline, compra e fusão automáticas, melhoria automática de skills, seleção de skins, loja, consumíveis e bônus temporários.

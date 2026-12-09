@@ -14,6 +14,7 @@ Object.assign(main,element());
 main.getBoundingClientRect = () => ({left:0,top:0,width:912,height:624});
 const window = element();
 const document = {
+  addEventListener(){},
   querySelector: () => main,
   getElementById(id) {
     if (!elements.has(id)) elements.set(id,element());
@@ -119,7 +120,7 @@ const applesBefore=pet.apples,costBefore=petPrice();Math.random=()=>.999;
 feed();assert.equal(pet.level,25);assert.equal(pet.failures,1);assert.equal(pet.apples,applesBefore-costBefore);
 Math.random=()=>0;feed();assert.equal(pet.failures,0);assert.equal(pet.level,26);
 Math.random=originalRandom;
-assert.deepEqual(loadPet(),pet);
+assert.deepEqual(JSON.parse(localStorage.getItem(saveKey)).pet,pet);
 start(2);assert.equal(pet.level,26);
 world.enemies=[{id:START,...center(START),hp:1,max:1,hit:0,brute:false,value:7}];
 blades=[];buddy.cooldown=0;
@@ -139,7 +140,7 @@ clickFair('fairFree');assert.equal($('fairReveal').open,true);assert.equal($('re
 clickFair('fairFree');clickFair('fairFree');assert.equal(fairies.free,0);assert.equal(fairies.copies[0],8);
 fairies.rubies=140;Math.random=()=>.9999;clickFair('fairFour');clickFair('againTwelve');assert.equal($('revealCards').children.length,12);assert.equal(fairies.rubies,0);assert.equal(fairies.copies[23],16);assert.equal(fairBoost[5],8);assert.equal(forgeRank(),1+petStats[7]+8);
 clickFair('fairFour');assert.equal(fairies.copies[23],16);
-assert.equal(JSON.parse(localStorage.getItem(fairyKey)).copies[23],16);
+assert.equal(JSON.parse(localStorage.getItem(saveKey)).fairies.copies[23],16);
 fairies.day='2025-01-01';paintFairies();assert.equal(fairies.free,2);
 for(const [roll,r] of [[0,0],[.48,1],[.78,2],[.93,3],[.97,4],[.99,5]]){Math.random=()=>roll;assert.equal(Math.floor(drawFairy()/4),r);}
 Math.random=originalRandom;clickFair('closeFairies');assert.equal(activeTab,0);
@@ -151,7 +152,7 @@ level=51;enterFloor(100);const award=rebirthDrop(),beforeBars=bars,assets=JSON.s
 $('rebirthBtn').listeners.click();$('rebirthCancel').listeners.click();assert.equal(level,51);
 $('rebirthBtn').listeners.click();$('rebirthConfirm').listeners.click();$('rebirthConfirm').listeners.click();
 assert.equal(level,25);assert.equal(bars,beforeBars+award);assert.equal(JSON.stringify([inventory,ranks,gold,pet,fairies,raidBook,xp,heroLevel]),assets);
-start(2);assert.equal(bars,beforeBars+award);assert.equal(JSON.parse(localStorage.getItem(relicKey)).bars,bars);
+start(2);assert.equal(bars,beforeBars+award);assert.equal(JSON.parse(localStorage.getItem(saveKey)).bars,bars);
 console.log('OK: seis artefatos, custos, renascimento, cancelamento, preservação e persistência.');
 console.log('OK: tiers, 24 cartas, seis raridades, níveis, bônus, custos, limite diário e gravação.');
 console.log('OK: navegação, 36 formas, treino, falha, evolução, seleção, persistência, ataque sem espadas, recompensas e colisão.');

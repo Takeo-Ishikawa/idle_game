@@ -8,25 +8,29 @@ function element() {
     append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},
     showModal(){this.open=true},close(){this.open=false},focus(){},setAttribute(){},addEventListener(name,handler){this.listeners[name]=handler}};
 }
-const elements = new Map();
-const main = createCanvas(912,624);
-Object.assign(main,element());
-main.getBoundingClientRect = () => ({left:0,top:0,width:912,height:624});
-const window = element();
-const document = {
-  querySelector: () => main,
-  getElementById(id) {
-    if (!elements.has(id)) elements.set(id,element());
-    return elements.get(id);
-  },
-  createElement: tag => tag === 'canvas' ? createCanvas(912,624) : element()
-};
-document.getElementById('runes').children = [element(),element(),element()];
-const savedStore = new Map();
-const localStorage = {getItem:k=>savedStore.get(k)??null,setItem:(k,v)=>savedStore.set(k,v)};
-const context = vm.createContext({localStorage,console,document,window,crypto,assert,Image,requestAnimationFrame(){}});
-const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
-vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
+function openGame(savedStore = new Map()) {
+  const elements = new Map();
+  const main = createCanvas(912,624);
+  Object.assign(main,element());
+  main.getBoundingClientRect = () => ({left:0,top:0,width:912,height:624});
+  const window = element();
+  const document = {
+    addEventListener(){},
+    querySelector: () => main,
+    getElementById(id) {
+      if (!elements.has(id)) elements.set(id,element());
+      return elements.get(id);
+    },
+    createElement: tag => tag === 'canvas' ? createCanvas(912,624) : element()
+  };
+  document.getElementById('runes').children = [element(),element(),element()];
+  const localStorage = {getItem:k=>savedStore.get(k)??null,setItem:(k,v)=>savedStore.set(k,v)};
+  const context = vm.createContext({localStorage,console,document,window,crypto,assert,Image,requestAnimationFrame(){}});
+  const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
+  vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
+  return context;
+}
+const context = openGame();
 vm.runInContext(`
 start(12);blades=Array(8).fill(3);
 for(let i=0;i<5;i++){
@@ -39,3 +43,78 @@ assert.ok(raidBook.gems>0);
 raidBook.keys[2]=2;enterRaid(2);$('dungeons').listeners.click();assert.equal(raid,null);enterRaid(2);player.hp=0;update(.01);assert.equal(raid,null);assert.ok(player.hp>0);
 console.log('OK');
 `,context);
+
+const storage = new Map([
+  ['laminas.pet.v1',JSON.stringify({level:25,apples:140,form:2,failures:1,schema:2})],
+  ['laminas.fadas.v1',JSON.stringify({copies:[4,...Array(23).fill(0)],rubies:75,highest:6,day:'2025-01-01',free:1})],
+  ['laminas.dungeons.v1',JSON.stringify({keys:[2,2,2,2,2],levels:[2,1,1,1,1],gems:30,next:0})],
+  ['laminas.artefatos.v1',JSON.stringify({levels:[1,0,0,0,0,0],bars:800})]
+]);
+const session = openGame(storage);
+vm.runInContext(`
+  assert.equal(pet.level,25);assert.equal(fairies.rubies,75);
+  assert.equal(bars,800);assert.equal(raidBook.gems,30);assert.equal(relics[0],1);
+  start(12);level=8;enterFloor(100);
+  gold=287;xp=10;points=4;purchases=3;inventory[0]=5;ranks[0]=5;
+  const rune=world.objects.find(o=>o.kind==='rune');
+  player.x=rune.x;player.y=rune.y;update(0);
+  assert.equal(runes,1);assert.equal(rune.gone,true);
+  player.hp=85;
+  enterRaid(0);
+  // Use a nearby enemy so one kill is committed before closing the page.
+  const target=world.enemies[0];
+  Object.assign(target,{x:buddy.x,y:buddy.y,hp:1});buddy.cooldown=0;
+  update(0);
+  assert.equal(raid.killed,1);assert.equal(raidBook.keys[0],1);
+  window.listeners.pagehide();
+`,session);
+const resumed = openGame(storage);
+vm.runInContext(`
+  assert.equal(level,8);assert.equal(raid.i,0);assert.equal(raid.killed,1);
+  assert.equal(raidBook.keys[0],1);assert.equal(world.enemies.filter(m=>m.hp<=0).length,1);
+  assert.equal(gold,299);assert.equal(xp,10);assert.equal(points,4);assert.equal(purchases,3);
+  assert.equal(blades[0],5);assert.equal(ranks[0],5);
+  for(let n=0;n<25000 && raid;n++)update(1/60);
+  assert.equal(raid,null);assert.equal(raidBook.levels[0],3);assert.equal(gold,887);
+  assert.equal(runes,1);assert.equal(player.hp,85);assert.ok(world.objects.find(o=>o.kind==='rune').gone);
+  assert.equal(world.cells.length,COLS*ROWS);assert.equal(visited.length,COLS*ROWS);
+`,resumed);
+vm.runInContext('gold=1;window.listeners.pagehide()',session);
+const returned = openGame(storage);
+vm.runInContext(`
+  assert.equal(raid,null);assert.equal(raidBook.levels[0],3);assert.equal(gold,887);
+  const before={bars,apples:pet.apples,rubies:fairies.rubies,keys:raidBook.keys[0]};
+  const portal=center(world.exit);
+  player.x=portal.x;player.y=portal.y;runes=3;update(0);
+  assert.equal(level,9);
+  assert.equal(bars,before.bars+10);assert.equal(pet.apples,before.apples+10);
+  assert.equal(fairies.rubies,before.rubies+10);assert.equal(raidBook.keys[0],before.keys+1);
+`,returned);
+const nextFloor = openGame(storage);
+vm.runInContext(`
+  assert.equal(level,9);assert.equal(runes,0);assert.equal(bars,810);
+  assert.equal(raidBook.keys[0],2);assert.equal(raidBook.levels[0],3);
+  level=50;enterFloor(100);switchTab(4);
+  $('rebirthBtn').listeners.click();window.listeners.pagehide();
+`,nextFloor);
+const canceled = openGame(storage);
+vm.runInContext(`
+  assert.equal(level,50);assert.equal(bars,810);assert.equal(!!$('rebirthDialog').open,false);
+  switchTab(4);$('rebirthBtn').listeners.click();
+  $('rebirthConfirm').listeners.click();$('rebirthConfirm').listeners.click();
+  assert.equal(level,25);assert.equal(bars,2085);
+`,canceled);
+vm.runInContext(`
+  assert.equal(level,25);assert.equal(bars,2085);assert.equal(inventory[0],5);
+  $('reset').listeners.click();window.listeners.pagehide();
+`,openGame(storage));
+vm.runInContext(`
+  assert.equal(level,25);assert.equal(paused,false);
+  player.hp=0;update(0);
+`,openGame(storage));
+vm.runInContext(`
+  assert.equal(dead,true);assert.equal($('overlay').hidden,false);
+  $('overlayButton').onclick();
+  assert.equal(level,1);assert.equal(dead,false);assert.equal(bars,2085);
+`,openGame(storage));
+console.log('OK: migração, retomada da dungeon, portal, renascimento, derrota e proteção contra gravação de uma aba antiga.');

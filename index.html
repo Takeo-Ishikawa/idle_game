@@ -388,6 +388,7 @@ function buildSkills() {
       if (activeTab!==1 || dead || pressedReset || ranks[i]+batch>skillLimit || points<price) return;
       points-=price;
       ranks[i]+=batch;
+      saveGame();
       confirmingRefund=false;
       paintSkills();
       updateHUD();
@@ -402,7 +403,7 @@ function buildSkills() {
     if (confirmingRefund) {
       points += ranks.reduce((sum,lv,i)=>sum+skillCost(i,0,lv),0);
       ranks.fill(0);
-      bars--;saveRelics();
+      bars--;saveGame();
     }
     confirmingRefund=!confirmingRefund;
     paintSkills();
@@ -460,9 +461,6 @@ function loadPet() {
   } catch {}
   return {...starter,schema:2};
 }
-function savePet() {
-  try { localStorage.setItem(PET_KEY,JSON.stringify(pet)); } catch {}
-}
 
 function trainPet() {
   if (activeTab!==2 || dead || pressedReset || pet.level>=lastPetLevel || pet.apples<petPrice()) return;
@@ -482,7 +480,7 @@ function trainPet() {
     petMessage='A tentativa falhou. Chance do próximo treino aumentada em 1 ponto percentual.';
   }
   refreshStats();
-  savePet();
+  saveGame();
   paintPet();
   updateHUD();
 }
@@ -528,7 +526,6 @@ function paintPet() {
 function buildPets() {
   pet=loadPet();
   refreshStats();
-  savePet();
   $('closePet').addEventListener('click',()=>switchTab(0));
   for(let n=1;n<=36;n++) {
     const btn=document.createElement('button'),image=document.createElement('span'),label=document.createElement('small');
@@ -545,7 +542,7 @@ function buildPets() {
     if (dead || pressedReset || activeTab!==2 || previewForm>availableForms()) return;
     pet.form=previewForm;
     petMessage='Forma '+pet.form+' equipada.';
-    savePet();
+    saveGame();
     paintPet();
   });
 }
@@ -601,7 +598,6 @@ const shades=['#43382a','#243e33','#273d46','#3b3046','#4a3629','#4b303a'];
 const dayStamp=()=>new Date().toLocaleDateString('sv-SE');
 const copiesNeeded=id=>id<12?4:id<16?3:2;
 let fairies, fairTier=0, fairBoost, fairReport='', fairView='';
-function saveFairies(){try{localStorage.setItem(fairyKey,JSON.stringify(fairies));}catch{}}
 function buildFairies(){
   fairies={copies:Array(24).fill(0),rubies:25,highest:1,day:dayStamp(),free:2};
   try{
@@ -633,7 +629,8 @@ function sumFairies(){
 }
 function resetDaily(){
   const today=dayStamp();
-  if(fairies.day<today){fairies.free=2;fairies.day=today;saveFairies();}
+  if(fairies.day>=today)return;
+  fairies.free=2;fairies.day=today;saveGame();
 }
 function drawFairy(){
   let roll=Math.random()*100;
@@ -655,7 +652,7 @@ function summonFairies(amount,cost){
   }
   fairReport='Recebidas: '+[...drawn].map(([i,n])=>'Fada '+(i+1)+' ×'+n).join(', ')+'.';
   if(leveled.length)fairReport+=' Subiram de nível: '+[...new Set(leveled)].join(', ')+'.';
-  sumFairies();saveFairies();paintFairies();updateHUD();
+  sumFairies();saveGame();paintFairies();updateHUD();
   revealFairies(results);
 }
 function revealFairies(results){
@@ -713,7 +710,6 @@ const raidTypes=['Ouro','XP','Gemas','Pet','Fadas'];
 const raidTarget=[50,50,10,20,20],raidLoot=['ouro','XP','gemas','maçãs','rubis'];
 const raidKey='laminas.dungeons.v1';
 let raid=null,raidBook;
-function saveRaids(){try{localStorage.setItem(raidKey,JSON.stringify(raidBook))}catch{}}
 function buildRaids(){
   raidBook={keys:[1,1,1,1,1],levels:[1,1,1,1,1],gems:0,next:0};
   try{const v=JSON.parse(localStorage.getItem(raidKey));
@@ -739,7 +735,7 @@ function paintRaids(){
 function enterRaid(i){
   if(raid||dead||pressedReset||!raidBook.keys[i])return;
   const origin={world,player,buddy,trail,visited,mapSeed,runes,auto,paused};
-  raidBook.keys[i]--;saveRaids();
+  raidBook.keys[i]--;
   raid={i,origin,killed:0,earned:0};
   $('raidMenu').close();switchTab(0);
   mapSeed=crypto.getRandomValues(new Uint32Array(1))[0];
@@ -763,43 +759,42 @@ function enterRaid(i){
   });
   record('Entrada na sala de '+raidTypes[i]+' · '+world.enemies.length+' monstros.');
   flowCell=-1;paused=false;auto=true;paintMap();hudCache='';updateHUD();
+  saveGame();
 }
 function finishRaid(win){
   const {i,origin,killed,earned}=raid;
-  if(win){raidBook.levels[i]++;saveRaids();}
+  if(win)raidBook.levels[i]++;
   ({world,player,buddy,trail,visited,mapSeed,runes,auto,paused}=origin);
   raid=null;path=[];sparks=[];flowCell=-1;paintMap();
   record((win?'Dungeon concluída':'Retorno da dungeon')+' · '+killed+' abates · '+earned+' '+raidLoot[i]+'.');
   hudCache='';updateHUD();
+  saveGame();
 }
 function raidReward(){
   const i=raid.i,rank=raidBook.levels[i];
   const amount=i<2?(i===0?6:4)*rank:1+Math.floor(Math.random()*(1+Math.floor(rank/10)));
   if(i===0)gold+=amount;
   if(i===1){gainXP(amount);}
-  if(i===2){raidBook.gems+=amount;saveRaids();}
-  if(i===3){pet.apples+=amount;savePet();}
-  if(i===4){fairies.rubies+=amount;saveFairies();}
+  if(i===2)raidBook.gems+=amount;
+  if(i===3)pet.apples+=amount;
+  if(i===4)fairies.rubies+=amount;
   raid.killed++;raid.earned+=amount;kills++;
+  savePending=true;
 }
 
 const relicNames=['Dano','Ouro','Experiência','Forja de espadas','Barras antigas','Alcance'];
 const relicRates=[5,5,2,1,5,5];
 const relicIcons='data:image/png;base64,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';
 const relicKey='laminas.artefatos.v1';
-let relics=Array(6).fill(0),ancestralBars=0,offeredFloor=0;
+let relics=Array(6).fill(0),offeredFloor=0;
 const relicRows=[];
 const relicMultiplier=i=>1+relics[i]*relicRates[i]/100;
 const relicCost=i=>Math.round((relics[i]+1)*(i===3?1000:i===5?200:50)*Math.pow(i===3?1.2:i===5?1.5:1.1,relics[i]));
 const rebirthDrop=()=>Math.round(level*(level+1)/2*(1+ranks[4]*.05)*relicMultiplier(4)*fairBoost[3]);
-function saveRelics(){
-  ancestralBars=bars;
-  try{localStorage.setItem(relicKey,JSON.stringify({levels:relics,bars}))}catch{}
-}
 function buildRelics(){
   try{const data=JSON.parse(localStorage.getItem(relicKey));
     if(data && Number.isSafeInteger(data.bars)&&data.bars>=0 && Array.isArray(data.levels)&&data.levels.length===6&&data.levels.every(n=>Number.isSafeInteger(n)&&n>=0)){
-      relics=data.levels;ancestralBars=data.bars;
+      relics=data.levels;bars=data.bars;
     }
   }catch{}
   relicNames.forEach((name,i)=>{
@@ -808,7 +803,7 @@ function buildRelics(){
     button.addEventListener('click',()=>{
       const price=relicCost(i);
       if(activeTab!==4||dead||pressedReset||bars<price)return;
-      bars-=price;relics[i]++;saveRelics();paintRelics();updateHUD();
+      bars-=price;relics[i]++;saveGame();paintRelics();updateHUD();
     });
     body.append(title,detail);card.append(icon,body,button);$('relicList').append(card);
     relicRows.push({title,detail,button});
@@ -825,7 +820,7 @@ function buildRelics(){
     $('rebirthDialog').close();
     if(!canRebirth()||level!==offeredFloor)return;
     const reward=rebirthDrop();
-    bars+=reward;saveRelics();level=Math.floor(level/2);
+    bars+=reward;level=Math.floor(level/2);
     switchTab(0);enterFloor(100);
     record('Renascimento · +'+reward+' barras antigas. Retorno ao andar '+level+'.');
   });
@@ -846,11 +841,121 @@ function paintRelics(){
   $('rebirthBtn').disabled=!canRebirth();
 }
 
+const saveKey = 'laminas.save';
+const saveVersion = 1;
+let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
+
+function saveGame() {
+  if (saveReadOnly) return;
+  const scene = {world,player,buddy,trail,visited,mapSeed,runes,auto,path,
+    paused:pressedReset?pauseBeforeReset:paused};
+  try {
+    // A tab with an older copy must not overwrite a newer save.
+    if (localStorage.getItem(saveKey) !== lastSave) {
+      saveReadOnly=true;
+      return;
+    }
+    const data=JSON.stringify({
+      version:saveVersion, scene, raid, pet, fairies, raidBook, relics, bars,
+      rootSeed, level, inventory, gold, kills, purchases, ranks, remainder, points,
+      xp, heroLevel, batch, dead, angle
+    }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
+    if (data!==lastSave) {
+      localStorage.setItem(saveKey,data);
+      lastSave=data;
+    }
+    savePending=false;
+  } catch {}
+}
+
+const whole = (n,min=0,max=Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(n)&&n>=min&&n<=max;
+const series = (a,size,check) => Array.isArray(a)&&a.length===size&&a.every(check);
+const natural = n => whole(n);
+const bit = n => n===0||n===1;
+const flag = value => typeof value==='boolean';
+const tileId = id => whole(id,0,COLS*ROWS-1);
+const mapId = seed => whole(seed,0,0xFFFFFFFF);
+const position = p => p && Number.isFinite(p.x) && Number.isFinite(p.y) &&
+  p.x>=0 && p.x<COLS*TILE && p.y>=0 && p.y<ROWS*TILE;
+
+function readScene(scene) {
+  const map=scene?.world;
+  if (!map || !series(map.cells,COLS*ROWS,bit) || !tileId(map.exit) || !map.cells[map.exit] ||
+      !series(scene.visited,COLS*ROWS,bit) || !mapId(scene.mapSeed) || !whole(scene.runes,0,RUNE_COUNT) ||
+      !flag(scene.auto) || !flag(scene.paused)) return null;
+  const {player:hero,buddy:petActor,trail,path}=scene;
+  if (!position(hero) || !whole(hero.hp,0,100) || !Number.isFinite(hero.invulnerable) ||
+      ![-1,1].includes(hero.dx) || !map.cells[cellAt(hero.x,hero.y)] ||
+      !position(petActor) || ![petActor.face,petActor.cooldown,petActor.attack].every(Number.isFinite) ||
+      !Array.isArray(trail) || !trail.length || !trail.every(p=>position(p)&&Number.isFinite(p.d)) ||
+      (path!==undefined && (!Array.isArray(path) || !path.every(position)))) return null;
+  if (!Array.isArray(map.objects) || !map.objects.every(o=>position(o)&&tileId(o.id)&&
+      (o.kind==='rune'||(['chest','heal'].includes(o.kind)&&natural(o.value)))) ||
+      !Array.isArray(map.enemies) || !map.enemies.every(m=>position(m)&&tileId(m.id)&&
+      [m.hp,m.max,m.hit,m.value].every(Number.isFinite))) return null;
+  return {...scene,path:path??[],world:{...map,cells:Uint8Array.from(map.cells)},visited:Uint8Array.from(scene.visited)};
+}
+
+function restoreGame() {
+  let data;
+  try {
+    lastSave=localStorage.getItem(saveKey);
+    data=JSON.parse(lastSave);
+  } catch { return false; }
+  if (!data) return false;
+  if (data.version!==saveVersion) {
+    saveReadOnly=whole(data.version,saveVersion+1);
+    return false;
+  }
+  const scene=readScene(data.scene);
+  const origin=data.raid===null?null:readScene(data.raid?.origin);
+  const savedPet=data.pet, savedFairies=data.fairies, savedRaids=data.raidBook;
+  if (!scene || (data.raid!==null && (!origin || !whole(data.raid.i,0,raidTypes.length-1) ||
+      !whole(data.raid.killed,0,raidTarget[data.raid.i]-1) || !natural(data.raid.earned))) ||
+      !mapId(data.rootSeed) || !whole(data.level,1) || !whole(data.heroLevel,1) ||
+      ![data.gold,data.kills,data.purchases,data.points,data.xp,data.bars].every(natural) ||
+      !series(data.inventory,MAX_BLADES+BAG_SIZE,natural) ||
+      !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
+      !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
+      ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
+      !savedPet || savedPet.schema!==2 || !whole(savedPet.level,1,lastPetLevel) ||
+      !whole(savedPet.form,1,formAt(savedPet.level)) || ![savedPet.apples,savedPet.failures].every(natural) ||
+      !savedFairies || !series(savedFairies.copies,24,natural) || !whole(savedFairies.free,0,2) ||
+      !natural(savedFairies.highest) || !natural(savedFairies.rubies) || typeof savedFairies.day!=='string' ||
+      !savedRaids || !series(savedRaids.keys,raidTypes.length,natural) ||
+      !series(savedRaids.levels,raidTypes.length,n=>whole(n,1)) || !natural(savedRaids.gems) ||
+      !whole(savedRaids.next,0,raidTypes.length-1) || !series(data.relics,relicNames.length,natural)) return false;
+
+  ({rootSeed,level,inventory,gold,kills,purchases,ranks,remainder,points,xp,heroLevel,batch,dead,angle,
+    pet,fairies,raidBook,relics,bars}=data);
+  ({world,player,buddy,trail,visited,mapSeed,runes,auto,path,paused}=scene);
+  raid=origin?{...data.raid,origin}:null;
+  blades=inventory.slice(0,MAX_BLADES).filter(Boolean);
+  pressedReset=false;
+  previewForm=pet.form;
+  petMessage='';
+  refreshStats();
+  sumFairies();
+  $('reset').textContent='Nova expedição';
+  switchTab(0);
+  paintMap();
+  if (dead) showDefeat();
+  else $('overlay').hidden=true;
+  record(raid?'Dungeon retomada · '+raidTypes[raid.i]+'.':'Expedição retomada no andar '+level+'.');
+  updateHUD();
+  return true;
+}
+
+function showDefeat() {
+  openOverlay('Fim da expedição','Você chegou ao andar '+level+' e derrotou '+kills+' monstros.',
+    'Tentar de novo',()=>start());
+}
+
 function start(seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
   ranks=Array(8).fill(0);
   remainder=Array(8).fill(0);
   points=1;
-  xp=0;bars=ancestralBars;
+  xp=0;bars??=0;
   batch=heroLevel=1;
   confirmingRefund=false;
   previewForm=pet.form;
@@ -882,7 +987,7 @@ function placeParty(entry,hp){
 }
 
 function enterFloor(hp) {
-  if(level>fairies.highest){fairies.highest=level;saveFairies();}
+  if(level>fairies.highest)fairies.highest=level;
   mapSeed = (rootSeed + Math.imul(level-1,0x9E3779B9)) >>> 0;
   world = generate(mapSeed,level);
   placeParty(START,hp);
@@ -891,6 +996,7 @@ function enterFloor(hp) {
   $('overlay').hidden = true;
   record('Entrada do andar '+level+' encontrada.');
   updateHUD();
+  saveGame();
 }
 
 function cost() { return Math.max(1,Math.ceil((18+purchases*4)*(1-petStats[6]/100))); }
@@ -971,6 +1077,7 @@ function chooseItem(index) {
     }
     selected = -1;
     blades = inventory.slice(0,MAX_BLADES).filter(Boolean);
+    saveGame();
   }
   paintItems();
   updateHUD();
@@ -1024,6 +1131,7 @@ function buy() {
   gold -= cost();
   purchases++;
   inventory[space] = forgeRank();
+  saveGame();
   record('Espada de nível '+forgeRank()+' guardada no inventário.');
   paintItems();
   updateHUD();
@@ -1115,7 +1223,7 @@ function rewardKill(mob) {
   const reward=dropAmount(mob.value,1), apples=mob.brute?4:2;
   gold+=reward;
   pet.apples+=apples;
-  savePet();
+  savePending=true;
   kills++;
   gainXP(mob.brute?12:8);
   burst(mob,'#ffd081',9);
@@ -1131,7 +1239,7 @@ function update(dt) {
   const dx = Number(right)-Number(left), dy = Number(down)-Number(up);
   const from = cellAt(player.x,player.y);
   if (dx || dy) {
-    if (auto) turnAuto(false);
+    if (auto) {turnAuto(false);savePending=true;}
     path = [];
     if (dx) player.dx = Math.sign(dx);
     const step = 135*bonus(7)*dt/Math.hypot(dx,dy);
@@ -1159,10 +1267,12 @@ function update(dt) {
     item.gone = true;
     if (item.kind === 'rune') {
       runes++;
+      savePending=true;
       burst(item,'#8af3c5',12);
       record(runes === RUNE_COUNT ? 'As três runas abriram o portal.' : 'Runa encontrada.');
     } else if (item.kind === 'heal') {
       player.hp = Math.min(100,player.hp+item.value);
+      savePending=true;
       burst(item,'#9fe5a4',8);
       record('Santuário recuperou vida.');
     } else {
@@ -1170,7 +1280,7 @@ function update(dt) {
       gold += reward;
       burst(item,'#ffd081',9);
       pet.apples+=4;
-      savePet();
+      savePending=true;
       record('Baú aberto · +'+reward+' ouro e 4 maçãs.');
     }
   }
@@ -1227,19 +1337,20 @@ function update(dt) {
   if(raid && (raid.killed===raidTarget[raid.i] || player.hp<=0)){finishRaid(raid.killed===raidTarget[raid.i]);return;}
   if (player.hp <= 0) {
     dead = true;
-    openOverlay('Fim da expedição','Você chegou ao andar '+level+' e derrotou '+kills+' monstros.', 'Tentar de novo',() => start());
+    showDefeat();
+    savePending=true;
   } else if (runes === RUNE_COUNT && distance(player,center(world.exit)) < 17) {
     const ingots = dropAmount(2+level,4);
-    const keyType=raidBook.next;raidBook.keys[keyType]++;raidBook.next=(keyType+1)%5;saveRaids();
-    bars += ingots;saveRelics();
-    fairies.rubies+=10;saveFairies();
+    const keyType=raidBook.next;raidBook.keys[keyType]++;raidBook.next=(keyType+1)%5;
+    bars += ingots;
+    fairies.rubies+=10;
     pet.apples+=10;
-    savePet();
     record('Portal atravessado · +'+ingots+' barras antigas, 10 maçãs, 10 rubis e chave de '+raidTypes[keyType]+'.');
     level++;
     enterFloor(Math.min(100,player.hp+35));
   }
   updateHUD();
+  if(savePending)saveGame();
 }
 
 function paintMap() {
@@ -1430,9 +1541,10 @@ canvas.addEventListener('pointerdown',event => {
   turnAuto(false);
   const from=cellAt(player.x,player.y);
   path=movePath(destination,flood(world.cells,from),from);
+  saveGame();
 });
-$('auto').addEventListener('click',() => turnAuto(!auto));
-$('pause').addEventListener('click',() => {paused=!paused;updateHUD();});
+$('auto').addEventListener('click',() => {turnAuto(!auto);saveGame();});
+$('pause').addEventListener('click',() => {paused=!paused;updateHUD();saveGame();});
 $('buy').addEventListener('click',buy);
 buildArsenal();
 buildSkills();
@@ -1443,11 +1555,11 @@ buildRelics();
 $('reset').addEventListener('click',() => {
   if (dead || pressedReset) { start(); return; }
   pressedReset=true;
-  const wasPaused=paused;
+  pauseBeforeReset=paused;
   paused=true;
   openOverlay('Nova expedição?','Você começará no primeiro andar com seu equipamento inicial e um novo labirinto.','Continuar expedição',() => {
     pressedReset=false;
-    paused=wasPaused;
+    paused=pauseBeforeReset;
     $('reset').textContent='Nova expedição';
     $('overlay').hidden=true;
     updateHUD();
@@ -1455,16 +1567,21 @@ $('reset').addEventListener('click',() => {
   $('reset').textContent='Confirmar reinício';
   updateHUD();
 });
-let nextFairyClockCheck=0;
+let nextFairyClockCheck=0, nextCheckpoint=0;
 function loop(now) {
   if(activeTab===3 && now>=nextFairyClockCheck){nextFairyClockCheck=now+1000;paintFairies();}
   const dt = Math.min((now-frame)/1000,.035);
   frame=now;
-  if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open) update(dt);
+  if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open) {
+    update(dt);
+    if(now>=nextCheckpoint){nextCheckpoint=now+2000;saveGame();}
+  }
   render();
   requestAnimationFrame(loop);
 }
-start();
+if (!restoreGame()) start();
+window.addEventListener('pagehide',saveGame);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame();});
 requestAnimationFrame(loop);
 </script>
 </body>
