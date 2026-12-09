@@ -15,6 +15,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - Equipamentos desbloqueiam no andar 10. Capacete, armadura e calçado podem completar conjuntos de dano, ouro e XP.
 - Marcos e títulos usam recordes da conta e concedem gemas e bônus permanentes.
 - A Cidade abre no andar 15 e reúne biblioteca, mina, elfos e mercado. A forja abre no andar 30.
+- Trevos desbloqueiam efeitos de sorte para incursões, compras de espadas e conclusão de andares.
 - A aba Shop é um espaço reservado. A entrega atual é HTML para navegador.
 
 ## Arquivos e sprites
@@ -39,7 +40,8 @@ Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Ma
 6. **Equipamentos e desmontagem (concluído).** Em Espadas, abra Equipamentos após alcançar o andar 10. As três primeiras invocações são grátis e dão uma peça para cada posição. As seguintes custam 10 gemas. Há quatro raridades e três conjuntos. As peças podem ser melhoradas até o nível 100 com fragmentos. Desmontar devolve os fragmentos investidos e concede fragmentos de acordo com a raridade. Peças, posições equipadas e fragmentos permanecem no renascimento e em novas expedições.
 7. **Marcos e títulos (concluído).** Abra Marcos e títulos abaixo do mapa. Os marcos acompanham maior andar, recorde de nível do herói, dungeons concluídas e melhor espada obtida por compra ou fusão. Cada trilha tem três metas com resgate manual de gemas e bônus permanentes. Os seis títulos exigem simultaneamente um recorde de andar e de espada. Os dois recordes e o título sobrevivem a novas expedições. Ao migrar um salvamento antigo, o registro de espada começa na melhor peça do inventário ou dos slots orbitais, e o recorde de nível começa no nível atual do herói.
 8. **Cidade (concluído).** Abra Cidade abaixo do mapa. Minere com as dez picaretas iniciais, adquiridas depois no mercado ou nos ganhos offline desde o desbloqueio. Os topázios invocam relíquias permanentes da biblioteca e as esmeraldas melhoram as bênçãos dos elfos. O mercado troca gemas comuns e gemas de mercado por recursos. Do andar 30 em diante, a forja consome fragmentos de equipamento para temperar o escudo e reforçar conjuntos. Falhas rendem brasas para melhorar ou sortear posições do escudo.
-9. A progressão avançada ainda inclui trevos, drops de sorte, gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
+9. **Trevos e drops de sorte (concluído).** Abra Trevos abaixo do mapa. O primeiro trevo vem ao alcançar o andar 15 e os seguintes a cada cinco novos andares de recorde, inclusive para salvamentos anteriores. Distribua os trevos entre incursões (até 4 ativações por dia), espadas compradas com cinco níveis extras (até 50 por dia) e achados no portal (1 por dia). Cada trevo acrescenta 3, 5 ou 4 pontos percentuais de chance, respectivamente, até 60%. É possível redistribuir os trevos uma vez por dia. Os limites viram com a data local e continuam contando após a redistribuição.
+10. A progressão avançada ainda inclui gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
 
 ### Pontos de entrada
 

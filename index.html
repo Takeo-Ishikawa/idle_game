@@ -99,7 +99,7 @@ main:has(#petPanel:not([hidden])){display:block}main:has(#petPanel:not([hidden])
 main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidden])) .rail,main:has(#fairyPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#fairyPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
 #fairyPanel h3{font:600 17px Georgia,serif;margin:12px 0 6px}.fairTiers,.fairActions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}.fairTiers [aria-pressed=true]{background:#345b4e;color:#d0ffe9;border-color:#608c78}#rubyBalance{color:#ffb2bf;font-size:14px}#fairTotals,#fairOdds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#fairTotals span,#fairOdds span{font-size:12px;background:#1b2b2c;padding:5px 7px;border-radius:4px}#fairCards{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fairCard{overflow:hidden;text-align:center;border-radius:8px;border:1px solid var(--edge);background:linear-gradient(155deg,var(--shade),#162023);padding:5px 2px}.fairPic{display:block;margin:auto;width:min(100%,108px);aspect-ratio:108/126;background-size:400% 600%;image-rendering:pixelated}.fairUnknown .fairPic{filter:grayscale(1)}.fairCard strong,.fairCard small{display:block;font-size:12px}.fairCard small{color:#c5d8d0}.fairCard progress{display:block;width:88%;margin:3px auto;height:7px;accent-color:var(--edge)}.fairActions button{font-size:13px;padding:8px 3px}#fairResult{color:#e7d8ac;font-size:13px}@media(max-width:560px){#fairCards{gap:3px}.fairCard small,.fairCard strong{font-size:10px}.fairActions button{font-size:11px}#fairTotals span{font-size:11px}}
 #fairReveal{box-sizing:border-box;color:var(--white);background:#152222;border:1px solid #546c5f;border-radius:12px;width:min(590px,95vw);max-height:90dvh;padding:15px;text-align:center}#fairReveal::backdrop{background:#050a0bce}#revealBalance{font-size:13px;color:var(--gold);margin:5px}#revealCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#revealCards .fairPic{width:min(100%,82px)}#revealCards .fairCard{animation:showFairy .24s ease-out backwards}#revealCards .leveled{color:#ffdc8e}#revealOK{min-width:100px;background:#345b4e}@keyframes showFairy{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#revealCards .fairCard{animation:none}}
-#raidMenu,#slotMenu,#missionMenu,#offlineMenu,#gearMenu,#chronicleMenu,#townMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop,#gearMenu::backdrop,#chronicleMenu::backdrop,#townMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
+#raidMenu,#slotMenu,#missionMenu,#offlineMenu,#gearMenu,#chronicleMenu,#townMenu,#luckMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop,#gearMenu::backdrop,#chronicleMenu::backdrop,#townMenu::backdrop,#luckMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
 #slotWallet{color:var(--gold);font-weight:650;margin:6px 0}
 #slotClose{margin-top:10px}
 #gearMenu{width:min(560px,95vw)}
@@ -117,6 +117,14 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
 #gearDetails{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
 #gearContent h3,#gearDetails h3{font-size:15px;margin:7px 0}
 #gearConfirm{color:#ffd8d1;border-color:#a9635d}
+#luckMenu{width:min(515px,95vw)}
+#luckMenu p{color:var(--muted);font-size:13px;margin:7px 0}
+#luckMenu #luckBalance,#luckMenu #luckNotice{color:var(--mint)}
+#luckNotice:empty{display:none}
+#luckEffects{list-style:none;display:grid;gap:6px;margin:10px 0}
+.luckEffect{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 9px;align-items:center;border:1px solid #486452;border-radius:7px;padding:8px}
+.luckEffect small{grid-column:1;color:var(--muted);font-size:12px}
+.luckEffect button{grid-column:2;grid-row:1/4;font-size:12px;padding:7px 9px}
 #townMenu{width:min(820px,calc(100vw - 24px));padding:clamp(10px,2vw,19px)}
 #townSkyline{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border:1px solid #527166;border-radius:9px}
 #townAreas{display:grid;grid-template-columns:repeat(auto-fit,minmax(87px,1fr));gap:6px;margin:8px 0}
@@ -177,6 +185,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     </div>
     <div class="controls">
       <div class="keytip">Mover com WASD, setas ou toque no mapa</div>
+      <button type="button" id="luckOpen" aria-haspopup="dialog">Trevos</button>
       <button type="button" id="townOpen" aria-haspopup="dialog">Cidade</button>
       <button type="button" id="chronicleOpen" aria-haspopup="dialog">Marcos e títulos</button>
       <button type="button" id="offlineOpen" aria-haspopup="dialog" hidden>Ganhos offline</button>
@@ -252,6 +261,15 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
   </aside>
 </main>
+<dialog id="luckMenu" aria-labelledby="luckTitle">
+  <div class="missionHeader"><h2 id="luckTitle">Trevos da sorte</h2><button type="button" id="luckClose" autofocus>Voltar</button></div>
+  <p id="luckBalance"></p>
+  <p id="luckProgress"></p>
+  <p id="luckNotice" role="status"></p>
+  <ul id="luckEffects"></ul>
+  <button type="button" id="luckReset">Redistribuir trevos</button>
+  <p id="luckResetInfo"></p>
+</dialog>
 <dialog id="townMenu" aria-labelledby="townTitle">
   <div class="missionHeader"><h2 id="townTitle">Cidade Subterrânea</h2><button type="button" id="townClose" autofocus>Voltar</button></div>
   <img id="townSkyline" src="assets/cidade-subterranea.webp" alt="Cidade subterrânea iluminada, com uma árvore luminosa ao centro">
@@ -1910,8 +1928,152 @@ function buildTown() {
   $('townClose').addEventListener('click',()=>$('townMenu').close());
 }
 
+const luckFirstFloor=15, luckFloorStep=5;
+const luckEffects=[
+  {name:'Incursão da sorte',detail:'Ao entrar pelo portal, até 5 monstros do novo andar viram invasores e dão recompensas extras.',rate:3,limit:4},
+  {name:'Espada da sorte',detail:'Uma compra no arsenal pode render uma espada 5 níveis acima do normal.',rate:5,limit:50},
+  {name:'Achado da sorte',detail:'Ao concluir um andar, pode render maçãs, rubis, topázios, esmeraldas, pontos de habilidade ou gemas.',rate:4,limit:1}
+];
+const luckyInvaders=[
+  {name:'ouro',resource:'gold',amount:10},{name:'XP',resource:'xp',amount:8},
+  {name:'gemas',resource:'gems',amount:1,label:'gema'},{name:'maçãs',resource:'apples',amount:4},
+  {name:'rubis',resource:'rubies',amount:3}
+];
+const luckyDrops=[
+  {name:'maçãs',resource:'apples',amount:10},{name:'rubis',resource:'rubies',amount:10},
+  {name:'topázios',resource:'topaz',amount:3},{name:'esmeraldas',resource:'emerald',amount:3},
+  {name:'pontos de habilidade',resource:'points',amount:2},{name:'gemas',resource:'gems',amount:10}
+];
+let luck={day:dayStamp(),ranks:[0,0,0],used:[0,0,0],resetUsed:false};
+const luckRows=[];
+
+const cloversEarned=floor=>Math.max(0,1+Math.floor((floor-luckFirstFloor)/luckFloorStep));
+const cloversInvested=(state=luck)=>state.ranks.reduce((total,rank)=>total+rank,0);
+const luckChance=i=>Math.min(60,luckEffects[i].rate*luck.ranks[i]);
+
+function validLuck(state,floor) {
+  return state && typeof state.day==='string' && /^\d{4}-\d{2}-\d{2}$/.test(state.day) &&
+    series(state.ranks,luckEffects.length,natural) && cloversInvested(state)<=cloversEarned(floor) &&
+    series(state.used,luckEffects.length,(used,i)=>whole(used,0,luckEffects[i].limit)) && flag(state.resetUsed);
+}
+
+function advanceLuckDay() {
+  const today=dayStamp();
+  if(today<=luck.day)return false;
+  luck={...luck,day:today,used:[0,0,0],resetUsed:false};
+  return true;
+}
+
+function rollLuck(index) {
+  advanceLuckDay();
+  const chance=luckChance(index);
+  if(!chance || luck.used[index]>=luckEffects[index].limit || Math.random()*100>=chance)return false;
+  luck.used[index]++;
+  return true;
+}
+
+function addLuckyInvaders() {
+  world.luckyType=Math.floor(Math.random()*luckyInvaders.length);
+  for(const mob of world.enemies.slice(0,5)){
+    mob.lucky=true;
+    mob.max=Math.ceil(mob.max*1.3);
+    mob.hp=mob.max;
+  }
+}
+
+function grantLuckyReward({resource,name,label,amount},event) {
+  switch(resource){
+    case 'gold':gold+=amount;break;
+    case 'xp':applyXP(amount);break;
+    case 'gems':raidBook.gems+=amount;break;
+    case 'apples':pet.apples+=amount;break;
+    case 'rubies':fairies.rubies+=amount;break;
+    case 'topaz':town.topaz+=amount;break;
+    case 'emerald':town.emerald+=amount;break;
+    case 'points':points+=amount;break;
+  }
+  record(event+' · +'+amount+' '+(label??name)+'.');
+}
+
+function paintLuckButton() {
+  const available=cloversEarned(fairies.highest)-cloversInvested();
+  const label=available?'Trevos ('+available+')':'Trevos';
+  if($('luckOpen').textContent!==label)$('luckOpen').textContent=label;
+}
+
+function paintLuck() {
+  const total=cloversEarned(fairies.highest), invested=cloversInvested(), available=total-invested;
+  $('luckBalance').textContent=available+' para distribuir · '+total+' obtidos';
+  $('luckProgress').textContent='Maior andar '+fairies.highest+' · próximo trevo no andar '+(luckFirstFloor+total*luckFloorStep)+'.';
+  luckRows.forEach(({name,description,counter,button},i)=>{
+    const effect=luckEffects[i], left=effect.limit-luck.used[i];
+    name.textContent=effect.name+' · Nv. '+luck.ranks[i];
+    description.textContent=effect.detail;
+    counter.textContent='Chance '+luckChance(i)+'% · '+left+' / '+effect.limit+' ativações restantes hoje';
+    button.disabled=available<1 || luckChance(i)>=60;
+    button.textContent=luckChance(i)>=60?'Chance máxima':'Investir 1';
+  });
+  $('luckReset').disabled=luck.resetUsed||!invested;
+  $('luckResetInfo').textContent=luck.resetUsed?'Redistribuição usada hoje.':
+    'Redistribua os trevos uma vez por dia. As ativações usadas continuam contando até a virada do dia.';
+}
+
+function saveLuck(next,message) {
+  const previous=luck;
+  luck=next;
+  if(!saveGame()){
+    luck=previous;
+    $('luckNotice').textContent=saveReadOnly?'Há um salvamento mais recente. Recarregue a página.':
+      'O navegador não conseguiu salvar. Tente novamente.';
+    return;
+  }
+  $('luckNotice').textContent=message;
+  paintLuck();
+  paintLuckButton();
+}
+
+function investClover(index) {
+  if(!$('luckMenu').open)return;
+  advanceLuckDay();
+  if(cloversInvested()>=cloversEarned(fairies.highest) || luckChance(index)>=60)return;
+  const ranks=[...luck.ranks];
+  ranks[index]++;
+  saveLuck({...luck,ranks},'Trevo investido em '+luckEffects[index].name+'.');
+}
+
+function resetCloverAllocation() {
+  if(!$('luckMenu').open)return;
+  advanceLuckDay();
+  if(luck.resetUsed||!cloversInvested())return;
+  saveLuck({...luck,ranks:[0,0,0],resetUsed:true},'Trevos devolvidos para redistribuição.');
+}
+
+function buildLuck() {
+  luckEffects.forEach((_,i)=>{
+    const row=document.createElement('li');
+    const name=document.createElement('strong');
+    const description=document.createElement('small');
+    const counter=document.createElement('small');
+    const button=document.createElement('button');
+    row.className='luckEffect';
+    button.type='button';
+    button.addEventListener('click',()=>investClover(i));
+    row.append(name,description,counter,button);
+    $('luckEffects').append(row);
+    luckRows.push({name,description,counter,button});
+  });
+  $('luckOpen').addEventListener('click',()=>{
+    if(advanceLuckDay())saveGame();
+    $('luckNotice').textContent='';
+    paintLuck();
+    $('luckMenu').showModal();
+  });
+  $('luckClose').addEventListener('click',()=>$('luckMenu').close());
+  $('luckReset').addEventListener('click',resetCloverAllocation);
+}
+
 const saveKey = 'laminas.save';
-const saveVersion = 7;
+const saveVersion = 8;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -1926,7 +2088,7 @@ function saveGame() {
     }
     const checkpoint=offlineHidden?offlineState.lastSeenAt:Math.max(offlineState.lastSeenAt,Date.now());
     const data=JSON.stringify({
-      version:saveVersion, equipment, chronicle, town, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
+      version:saveVersion, equipment, chronicle, town, luck, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
       rootSeed, level, inventory, slotLevels, missionState, gold, kills, purchases, ranks, remainder, points,
       xp, heroLevel, batch, dead, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
@@ -1954,7 +2116,8 @@ function readScene(scene) {
   const map=scene?.world;
   if (!map || !series(map.cells,COLS*ROWS,bit) || !tileId(map.exit) || !map.cells[map.exit] ||
       !series(scene.visited,COLS*ROWS,bit) || !mapId(scene.mapSeed) || !whole(scene.runes,0,RUNE_COUNT) ||
-      !flag(scene.auto) || !flag(scene.paused)) return null;
+      !flag(scene.auto) || !flag(scene.paused) ||
+      (map.luckyType!==undefined && !whole(map.luckyType,0,luckyInvaders.length-1))) return null;
   const {player:hero,buddy:petActor,trail,path}=scene;
   if (!position(hero) || !whole(hero.hp,0,100) || !Number.isFinite(hero.invulnerable) ||
       ![-1,1].includes(hero.dx) || !map.cells[cellAt(hero.x,hero.y)] ||
@@ -1993,6 +2156,7 @@ function restoreGame() {
       (data.version>=5 && !validEquipment(data.equipment)) ||
       (data.version>=6 && !validChronicle(data.chronicle)) ||
       (data.version>=7 && !validTown(data.town)) ||
+      (data.version>=8 && !validLuck(data.luck,savedFairies?.highest)) ||
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
       ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
@@ -2017,6 +2181,7 @@ function restoreGame() {
   chronicle.hero=Math.max(chronicle.hero,heroLevel);
   chronicle.sword=Math.max(chronicle.sword,...inventory);
   if (data.version>=7) town=data.town;
+  if (data.version>=8) luck=data.luck;
   refreshChronicleBoosts();
   refreshTownBoosts();
   refreshEquipmentBoosts();
@@ -2076,7 +2241,7 @@ function placeParty(entry,hp){
   flowCell = -1;
 }
 
-function enterFloor(hp) {
+function enterFloor(hp,throughPortal=false) {
   if(level>fairies.highest){
     const opensForge=fairies.highest<forgeFloor && level>=forgeFloor;
     fairies.highest=level;
@@ -2084,11 +2249,13 @@ function enterFloor(hp) {
   }
   mapSeed = (rootSeed + Math.imul(level-1,0x9E3779B9)) >>> 0;
   world = generate(mapSeed,level);
+  if(throughPortal && world.enemies.length && rollLuck(0))addLuckyInvaders();
   placeParty(START,hp);
   reveal();
   paintMap();
   $('overlay').hidden = true;
   record('Entrada do andar '+level+' encontrada.');
+  if(world.luckyType!==undefined)record('Incursão da sorte · '+luckyInvaders[world.luckyType].name+'.');
   updateHUD();
   saveGame();
 }
@@ -2254,6 +2421,7 @@ function updateHUD() {
   hudCache = key;paintRelics();
   paintMissionBadge();
   paintChronicleButton();
+  paintLuckButton();
   paintFairies();
   paintPet();
   paintSkills();
@@ -2269,6 +2437,10 @@ function updateHUD() {
   $('goal').textContent = runes === RUNE_COUNT ? 'Portal aberto. Atravesse para descer.' : 'Encontre as 3 runas para abrir o portal. '+runes+' / '+RUNE_COUNT;
   $('runes').hidden=Boolean(raid);
   if(raid)$('goal').textContent='Abates '+raid.killed+' / '+raidTarget[raid.i]+' · '+raid.earned+' '+raidLoot[raid.i];
+  else if(world.luckyType!==undefined){
+    const remaining=world.enemies.filter(mob=>mob.lucky&&mob.hp>0).length;
+    if(remaining)$('goal').textContent+=' Incursão da sorte · '+remaining+' invasores de '+luckyInvaders[world.luckyType].name+'.';
+  }
   [...$('runes').children].forEach((rune,i) => rune.classList.toggle('on',i<runes));
   $('auto').textContent = auto ? 'Auto: ligado' : 'Auto: desligado';
   $('auto').setAttribute('aria-pressed',String(auto));
@@ -2287,10 +2459,12 @@ function buy() {
   if (dead || pressedReset || space === -1 || gold < cost()) return;
   gold -= cost();
   purchases++;
-  inventory[space] = forgeRank();
-  noteSword(inventory[space]);
+  const lucky=rollLuck(1);
+  const rank=forgeRank()+(lucky?5:0);
+  inventory[space]=rank;
+  noteSword(rank);
   saveGame();
-  record('Espada de nível '+forgeRank()+' guardada no inventário.');
+  record((lucky?'Espada da sorte':'Espada')+' de nível '+rank+' guardada no inventário.');
   paintItems();
   updateHUD();
 }
@@ -2392,6 +2566,7 @@ function rewardKill(mob) {
   gainXP(mob.brute?12:8);
   burst(mob,'#ffd081',9);
   record('Monstro derrotado · +'+reward+' ouro e '+apples+' maçãs.');
+  if(mob.lucky && world.luckyType!==undefined)grantLuckyReward(luckyInvaders[world.luckyType],'Invasor da sorte');
 }
 
 function update(dt) {
@@ -2510,8 +2685,9 @@ function update(dt) {
     fairies.rubies+=10;
     pet.apples+=10;
     record('Portal atravessado · +'+ingots+' barras antigas, 10 maçãs, 10 rubis e chave de '+raidTypes[keyType]+'.');
+    if(rollLuck(2))grantLuckyReward(luckyDrops[Math.floor(Math.random()*luckyDrops.length)],'Achado da sorte');
     level++;
-    enterFloor(Math.min(100,player.hp+35));
+    enterFloor(Math.min(100,player.hp+35),true);
   }
   updateHUD();
   if(savePending)saveGame();
@@ -2624,7 +2800,7 @@ function enemyArt(mob) {
   ctx.save();ctx.translate(mob.x,mob.y);ctx.scale(size,size);
   ellipse(0,10,13,4,'#090c0ead');
   ctx.translate(0,t*1.6);
-  shape([[-12,7],[-13,-3],[-10,-11],[-5,-8],[5,-8],[10,-11],[13,-3],[12,7],[4,13],[-4,13]],mob.hit>0?'#e89e9c':'#a05560','#3f2532');
+  shape([[-12,7],[-13,-3],[-10,-11],[-5,-8],[5,-8],[10,-11],[13,-3],[12,7],[4,13],[-4,13]],mob.hit>0?'#e89e9c':mob.lucky?'#649953':'#a05560',mob.lucky?'#cdd87b':'#3f2532');
   shape([[-10,0],[-6,-6],[7,-6],[10,0],[5,8],[-5,8]],mob.brute?'#713742':'#824951');
   ellipse(-4,0,2,1.5,'#ffdfb8');ellipse(4,0,2,1.5,'#ffdfb8');
   if (mob.hp < mob.max) {
@@ -2721,6 +2897,7 @@ buildMissions();
 buildEquipment();
 buildChronicle();
 buildTown();
+buildLuck();
 $('offlineOpen').addEventListener('click',showOfflineRewards);
 $('offlineLater').addEventListener('click',()=>$('offlineMenu').close());
 $('offlineCollect').addEventListener('click',collectOffline);
@@ -2750,9 +2927,16 @@ function loop(now) {
       if (time-offlineState.lastSeenAt>=offlineMinute) settleOffline(time);
       else saveGame();
     }
-    if(activeTab===3 && now>=nextFairyClockCheck){nextFairyClockCheck=now+1000;paintFairies();}
+    if(now>=nextFairyClockCheck){
+      nextFairyClockCheck=now+1000;
+      if(activeTab===3)paintFairies();
+      if(advanceLuckDay()){
+        saveGame();
+        if($('luckMenu').open)paintLuck();
+      }
+    }
     if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open &&
-        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open && !$('chronicleMenu').open && !$('townMenu').open) update(dt);
+        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open && !$('chronicleMenu').open && !$('townMenu').open && !$('luckMenu').open) update(dt);
     render();
   }
   requestAnimationFrame(loop);

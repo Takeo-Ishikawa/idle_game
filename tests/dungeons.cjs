@@ -136,7 +136,7 @@ const migrated=openGame(previousSave);
 vm.runInContext(`
   assert.equal(gold,150);assert.equal(inventory[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
@@ -160,7 +160,7 @@ const adventurer=openGame(missionSave);
 vm.runInContext(`
   assert.equal(missionState.kills,24);
   assert.equal(slotLevels[6],2);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
   const rowFor=id=>missionRows.find(row=>row.mission.id===id);
   const claim=id=>rowFor(id).button.listeners.click();
   $('missions').listeners.click();
@@ -365,7 +365,7 @@ clock.now+=14*60*60_000;
 vm.runInContext(`
   assert.equal(offlineState.pending.minutes,0);
   assert.equal(gold,1812);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
 `,openGame(olderStorage,clock));
 console.log('OK: ganhos offline, aba em segundo plano, adiamento, coleta única, limite, migração e falha de gravação.');
 
@@ -456,7 +456,7 @@ previousVersion.offlineState.pending={minutes:2,gold:24,xp:12};
 priorGearSave.set('laminas.save',JSON.stringify(previousVersion));
 vm.runInContext(`
   const persisted=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(persisted.version,7);
+  assert.equal(persisted.version,8);
   assert.equal(equipment.items.length,0);
   assert.equal(equipment.free,3);
   assert.equal(persisted.offlineState.pending.minutes,2);
@@ -562,7 +562,7 @@ v5.inventory[10]=11;
 v5.heroLevel=7;
 oldChronicleSave.set('laminas.save',JSON.stringify(v5));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
   assert.equal(chronicle.sword,11);assert.equal(chronicle.hero,7);
   assert.equal(fairies.highest,50);assert.equal(chronicle.title,0);
   $('chronicleOpen').listeners.click();
@@ -687,6 +687,121 @@ vm.runInContext(`
   assert.equal(townUnlocked(),true);
   assert.equal(equipment.shards,180);
   assert.equal(offlineState.pending.pickMinutes,0);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,7);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
 `,openGame(townLegacyStorage,townClock));
 console.log('OK: Cidade, cinco locais, mineração, troca, relíquias, bênçãos, escudo, picaretas offline e migração.');
+
+const luckStorage=new Map();
+const luckClock={now:initialTime};
+const luckGame=openGame(luckStorage,luckClock);
+vm.runInContext(`
+  const press=id=>$(id).listeners.click();
+  const invest=i=>luckRows[i].button.listeners.click();
+  const leaveFloor=()=>{
+    Object.assign(player,center(world.exit));
+    runes=3;
+    update(0);
+  };
+  press('luckOpen');
+  assert.equal($('luckBalance').textContent,'0 para distribuir · 0 obtidos');
+  invest(0);assert.equal(luck.ranks[0],0);
+  press('luckClose');
+
+  level=25;enterFloor(100);
+  assert.equal(cloversEarned(fairies.highest),3);
+  assert.equal($('luckOpen').textContent,'Trevos (3)');
+  press('luckOpen');
+  invest(0);invest(1);invest(2);invest(2);
+  assert.equal(luck.ranks.join(','),'1,1,1');
+  assert.equal(luckEffects.map((_,i)=>luckChance(i)).join(','),'3,5,4');
+  assert.ok(luckRows[1].counter.textContent.includes('50 / 50'));
+  press('luckClose');
+
+  const originalRandom=Math.random;
+  gold=50_000;
+  Math.random=()=>.99;
+  press('buy');
+  assert.equal(inventory[MAX_BLADES+2],forgeRank());assert.equal(luck.used[1],0);
+  Math.random=()=>0;
+  for(let i=0;i<51;i++){
+    inventory.fill(0,MAX_BLADES);
+    press('buy');
+    assert.equal(inventory[MAX_BLADES],forgeRank()+(i<50?5:0));
+  }
+  assert.equal(luck.used[1],50);
+  assert.equal(chronicle.sword,forgeRank()+5);
+  const startingApples=pet.apples;
+  leaveFloor();
+  assert.equal(level,26);
+  assert.equal(luck.used.join(','),'1,50,1');
+  assert.equal(pet.apples,startingApples+20);
+  assert.equal(world.luckyType,0);
+  assert.equal(world.enemies.filter(m=>m.lucky).length,5);
+
+  const marked=world.enemies.find(m=>m.lucky);
+  Object.assign(marked,{x:buddy.x,y:buddy.y,hp:1});
+  buddy.cooldown=0;
+  const previousGold=gold;
+  update(0);
+  assert.ok(marked.hp<=0);
+  assert.equal(gold,previousGold+marked.value+10);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).luck.used.join(','),'1,50,1');
+  Math.random=originalRandom;
+`,luckGame);
+const resumedLuck=openGame(luckStorage,luckClock);
+vm.runInContext(`
+  const press=id=>$(id).listeners.click();
+  const originalRandom=Math.random;
+  assert.equal(luck.used.join(','),'1,50,1');
+  assert.equal(world.luckyType,0);
+  assert.equal(world.enemies.filter(m=>m.lucky && m.hp<=0).length,1);
+  enterRaid(0);
+  assert.equal(world.luckyType,undefined);
+  press('dungeons');
+  assert.equal(world.luckyType,0);
+  assert.equal(world.enemies.filter(m=>m.lucky && m.hp<=0).length,1);
+
+  Math.random=()=>0;
+  for(let i=0;i<4;i++){
+    const apples=pet.apples;
+    Object.assign(player,center(world.exit));
+    runes=3;update(0);
+    assert.equal(pet.apples,apples+10);
+    assert.equal(world.luckyType,i<3?0:undefined);
+  }
+  assert.equal(luck.used.join(','),'4,50,1');
+  press('luckOpen');
+  assert.ok(luckRows[0].counter.textContent.includes('0 / 4'));
+  press('luckReset');
+  assert.equal(luck.ranks.join(','),'0,0,0');
+  assert.equal(luck.used.join(','),'4,50,1');
+  luckRows[0].button.listeners.click();
+  press('luckReset');assert.equal(luck.ranks[0],1);
+  assert.equal(luck.resetUsed,true);
+  Math.random=originalRandom;
+`,resumedLuck);
+luckClock.now+=24*60*60_000;
+vm.runInContext(`
+  paintLuck();
+  loop(3000);
+  assert.equal(luck.used.join(','),'0,0,0');
+  assert.equal(luck.resetUsed,false);
+  assert.equal(luck.ranks[0],1);
+  assert.ok(luckRows[0].counter.textContent.includes('4 / 4'));
+  $('luckReset').listeners.click();
+  assert.equal(luck.ranks.join(','),'0,0,0');
+  assert.equal(cloversEarned(fairies.highest),4);
+`,resumedLuck);
+
+const legacyLuckStorage=new Map(luckStorage);
+const legacyLuck=JSON.parse(legacyLuckStorage.get('laminas.save'));
+legacyLuck.version=7;
+delete legacyLuck.luck;
+legacyLuckStorage.set('laminas.save',JSON.stringify(legacyLuck));
+vm.runInContext(`
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
+  assert.equal(cloversEarned(fairies.highest),4);
+  assert.equal(luck.used.join(','),'0,0,0');
+  assert.equal(luck.ranks.join(','),'0,0,0');
+`,openGame(legacyLuckStorage,luckClock));
+console.log('OK: três efeitos de sorte, cotas diárias, redistribuição, recarga, incursão preservada e migração.');
