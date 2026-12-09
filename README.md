@@ -8,6 +8,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - Oito slots orbitais e 24 espaços no inventário. Selecione origem e destino para equipar, trocar ou fundir duas espadas iguais no inventário. Cada posição orbital tem seu próprio nível de melhoria.
 - Oito skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate. Fadas com 24 cartas, três tiers, invocações e tela de revelação.
 - Cinco dungeons em sala aberta. Ouro e XP têm 50 inimigos, Gemas tem 10 e Pet e Fadas têm 20. Todos aparecem na entrada. A saída retorna ao andar original.
+- Dez missões de progresso cumulativo com recompensa manual em gemas ou rubis.
 - Seis artefatos permanentes. A partir do andar 50, o renascimento concede barras antigas e retorna à metade do andar, preservando os equipamentos e a progressão do personagem.
 - Salvamento automático no navegador. A expedição retoma o mapa, a posição, o equipamento e o progresso, inclusive dentro de uma dungeon. A primeira abertura migra pets, fadas, dungeons, artefatos e barras da versão anterior.
 - A aba Shop é um espaço reservado. A entrega atual é HTML para navegador.
@@ -27,7 +28,7 @@ Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Ma
 
 1. **Salvar e retomar a expedição (concluído).** A chave `laminas.save` reúne o estado da partida em um salvamento versionado. Passagem pelo portal, abates e recompensas, entrada e saída de dungeons e renascimento são gravados junto com o estado que originou a mudança. Os testes simulam fechar e reabrir o jogo, migrar os dados antigos e retomar a dungeon.
 2. **Melhorias nos oito slots (concluído).** Em Espadas, abra Melhorar slots. O nível é próprio de cada posição, mesmo quando ela está vazia. Cada melhoria custa 40 vezes o nível atual em ouro e soma 10 pontos percentuais ao bônus de dano da espada equipada. Os níveis vão de 1 a 100 e permanecem no salvamento, no renascimento e em novas expedições.
-3. **Missões com coleta.** Registrar abates, fusões, desbloqueios, andares e dungeons. Exibir progresso e permitir receber a recompensa uma vez.
+3. **Missões com coleta (concluído).** O botão Missões mostra as recompensas disponíveis. Cada meta acompanha abates, fusões, formas do pet, o maior andar ou vitórias em dungeons. A recompensa e o registro de coleta são gravados juntos. Os salvamentos anteriores preservam os abates da expedição atual e aproveitam os registros existentes de pet, andares e dungeons. A contagem de fusões começa com esta atualização.
 4. Em seguida, avaliar ganhos offline, compra e fusão automáticas, melhoria automática de skills, seleção de skins, loja, consumíveis e bônus temporários.
 5. Para progressão avançada, o levantamento do APK identificou equipamentos e desmontagem, marcos e títulos, trevos e drops de sorte, cidade (biblioteca, mina, elfos, mercado e forja), gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
 

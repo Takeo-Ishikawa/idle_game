@@ -23,11 +23,11 @@ button:disabled{opacity:.43;cursor:default}
 main{display:grid;grid-template-columns:minmax(0,1fr) 286px;align-items:start;gap:16px}
 .board,.card{border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden}
 .toolbar,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px}
-.toolbar{min-height:56px}
+.toolbar{min-height:56px;flex-wrap:wrap}
 .controls{border-top:1px solid var(--line);flex-wrap:wrap}
 .map-title{font-weight:700;display:flex;align-items:center;gap:9px}
 .map-title:before{content:'';width:7px;height:7px;background:#81c5aa;border-radius:50%;box-shadow:0 0 10px #81c5aa75}
-.toolbar-right{display:flex;gap:8px}
+.toolbar-right{display:flex;flex-wrap:wrap;gap:8px}
 .toolbar button{font-size:12px;padding:7px 10px}
 #auto[aria-pressed=true]{background:#345b4e;color:#d0ffe9;border-color:#608c78}
 .viewport{background:#090e10;position:relative;border-top:1px solid var(--line);min-width:0;display:flex;justify-content:center}
@@ -99,9 +99,18 @@ main:has(#petPanel:not([hidden])){display:block}main:has(#petPanel:not([hidden])
 main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidden])) .rail,main:has(#fairyPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#fairyPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
 #fairyPanel h3{font:600 17px Georgia,serif;margin:12px 0 6px}.fairTiers,.fairActions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}.fairTiers [aria-pressed=true]{background:#345b4e;color:#d0ffe9;border-color:#608c78}#rubyBalance{color:#ffb2bf;font-size:14px}#fairTotals,#fairOdds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#fairTotals span,#fairOdds span{font-size:12px;background:#1b2b2c;padding:5px 7px;border-radius:4px}#fairCards{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fairCard{overflow:hidden;text-align:center;border-radius:8px;border:1px solid var(--edge);background:linear-gradient(155deg,var(--shade),#162023);padding:5px 2px}.fairPic{display:block;margin:auto;width:min(100%,108px);aspect-ratio:108/126;background-size:400% 600%;image-rendering:pixelated}.fairUnknown .fairPic{filter:grayscale(1)}.fairCard strong,.fairCard small{display:block;font-size:12px}.fairCard small{color:#c5d8d0}.fairCard progress{display:block;width:88%;margin:3px auto;height:7px;accent-color:var(--edge)}.fairActions button{font-size:13px;padding:8px 3px}#fairResult{color:#e7d8ac;font-size:13px}@media(max-width:560px){#fairCards{gap:3px}.fairCard small,.fairCard strong{font-size:10px}.fairActions button{font-size:11px}#fairTotals span{font-size:11px}}
 #fairReveal{box-sizing:border-box;color:var(--white);background:#152222;border:1px solid #546c5f;border-radius:12px;width:min(590px,95vw);max-height:90dvh;padding:15px;text-align:center}#fairReveal::backdrop{background:#050a0bce}#revealBalance{font-size:13px;color:var(--gold);margin:5px}#revealCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#revealCards .fairPic{width:min(100%,82px)}#revealCards .fairCard{animation:showFairy .24s ease-out backwards}#revealCards .leveled{color:#ffdc8e}#revealOK{min-width:100px;background:#345b4e}@keyframes showFairy{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#revealCards .fairCard{animation:none}}
-#raidMenu,#slotMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
+#raidMenu,#slotMenu,#missionMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
 #slotWallet{color:var(--gold);font-weight:650;margin:6px 0}
-#slotClose{margin-top:10px}.raidEntry{display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #354a40;padding:8px;border-radius:7px}.raidEntry small{grid-column:1;color:var(--muted)}.raidEntry button{grid-column:2;grid-row:1/span 2}#raidWallet{color:var(--gold);margin:8px 0}@media(max-width:440px){.toolbar{flex-wrap:wrap}.toolbar-right{gap:3px}}
+#slotClose{margin-top:10px}
+.missionHeader{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#missionSummary,#missionNotice{font-size:13px;color:var(--mint)}
+#missionNotice:not(:empty){margin:8px 0}
+#missionList{list-style:none;display:grid;gap:6px}
+.missionRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;border:1px solid #354a40;padding:8px;border-radius:7px}
+.missionRow small{color:var(--muted);font-size:12px}.missionRow progress{width:100%;height:8px;accent-color:var(--mint)}
+.missionRow button{grid-column:2;grid-row:1/4;font-size:12px;padding:7px 9px}
+.missionRow[data-ready="true"]{border-color:#6eae91}
+.missionRow[data-ready="true"] button{background:var(--mint);color:#142d26}.raidEntry{display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #354a40;padding:8px;border-radius:7px}.raidEntry small{grid-column:1;color:var(--muted)}.raidEntry button{grid-column:2;grid-row:1/span 2}#raidWallet{color:var(--gold);margin:8px 0}@media(max-width:440px){.toolbar{flex-wrap:wrap}.toolbar-right{gap:3px}}
 #relicList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.relicCard{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:5px;background:#202c28;border:1px solid #465344;border-radius:8px;padding:9px}.relicCard i{width:32px;height:32px;background-size:600% 100%;image-rendering:pixelated}.relicCard small{display:block;color:#bdcebd}.relicCard button{grid-column:1/-1;font-size:13px}.rebirthBox,#rebirthDialog{background:#232c29;padding:12px;border-radius:9px;border:1px solid #536656;margin-top:12px}.rebirthBox h2,#rebirthDialog h2{font:600 21px Georgia,serif}.rebirthBox p,#rebirthDialog p{margin:8px 0;font-size:14px}#rebirthDialog{margin:auto;color:var(--white);max-width:min(460px,94vw)}#rebirthDialog::backdrop{background:#050a0bd9}#relicWallet{color:var(--gold)}
 </style>
 </head>
@@ -113,7 +122,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
 </header>
 <main>
   <section class="board" aria-label="Campo de jogo">
-    <div class="toolbar"><div class="map-title" id="floor">Andar 01</div><div class="toolbar-right"><button id="dungeons">Dungeons</button><button id="auto" aria-pressed="false">Auto: desligado</button><button id="pause" aria-pressed="false">Pausar</button></div></div>
+    <div class="toolbar"><div class="map-title" id="floor">Andar 01</div><div class="toolbar-right"><button type="button" id="missions" aria-haspopup="dialog">Missões</button><button id="dungeons">Dungeons</button><button id="auto" aria-pressed="false">Auto: desligado</button><button id="pause" aria-pressed="false">Pausar</button></div></div>
     <div class="viewport">
       <canvas width="912" height="624" tabindex="0" aria-label="Labirinto. Use as setas, WASD ou toque em um piso para andar."></canvas>
       <div class="overlay" id="overlay" hidden><section><h2 id="overlayTitle"></h2><p id="overlayText"></p><button id="overlayButton" class="primary"></button></section></div>
@@ -192,6 +201,12 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
   </aside>
 </main>
+<dialog id="missionMenu" aria-labelledby="missionTitle">
+  <div class="missionHeader"><h2 id="missionTitle">Missões</h2><button type="button" id="missionClose" autofocus>Voltar</button></div>
+  <p id="missionSummary"></p>
+  <p id="missionNotice" role="status"></p>
+  <ul id="missionList"></ul>
+</dialog>
 <dialog id="slotMenu" aria-labelledby="slotTitle" aria-describedby="slotHint">
   <h2 id="slotTitle">Slots orbitais</h2>
   <p id="slotHint" class="skillHint">O bônus aumenta o dano da espada equipada nessa posição.</p>
@@ -853,23 +868,124 @@ function paintRelics(){
   $('rebirthBtn').disabled=!canRebirth();
 }
 
+const missions = [
+  {id:'abates-25',metric:'kills',goal:25,title:'Derrote 25 monstros',currency:'gems',amount:10},
+  {id:'fusoes-3',metric:'merges',goal:3,title:'Funda 3 pares de espadas',currency:'rubies',amount:10},
+  {id:'andar-5',metric:'floor',goal:5,title:'Alcance o andar 5',currency:'gems',amount:20},
+  {id:'dungeons-1',metric:'raids',goal:1,title:'Conclua 1 dungeon',currency:'gems',amount:15},
+  {id:'formas-1',metric:'forms',goal:1,title:'Desbloqueie 1 nova forma do pet',currency:'rubies',amount:15},
+  {id:'abates-150',metric:'kills',goal:150,title:'Derrote 150 monstros',currency:'gems',amount:30},
+  {id:'fusoes-15',metric:'merges',goal:15,title:'Funda 15 pares de espadas',currency:'rubies',amount:25},
+  {id:'andar-15',metric:'floor',goal:15,title:'Alcance o andar 15',currency:'gems',amount:40},
+  {id:'dungeons-10',metric:'raids',goal:10,title:'Conclua 10 dungeons',currency:'gems',amount:50},
+  {id:'formas-4',metric:'forms',goal:4,title:'Desbloqueie 4 novas formas do pet',currency:'rubies',amount:40}
+];
+const missionRows = [];
+let missionState = {kills:0,merges:0,claimed:[]};
+
+function validMissionState(state) {
+  return state && natural(state.kills) && natural(state.merges) && Array.isArray(state.claimed) &&
+    new Set(state.claimed).size===state.claimed.length &&
+    state.claimed.every(id=>missions.some(mission=>mission.id===id));
+}
+
+function missionProgress() {
+  return {
+    kills:missionState.kills,
+    merges:missionState.merges,
+    floor:fairies.highest,
+    forms:availableForms()-1,
+    raids:raidBook.levels.reduce((wins,lv)=>wins+lv-1,0)
+  };
+}
+
+function paintMissionBadge() {
+  const counts=missionProgress();
+  const ready=missions.filter(m=>!missionState.claimed.includes(m.id)&&counts[m.metric]>=m.goal).length;
+  $('missions').textContent=ready?'Missões ('+ready+')':'Missões';
+}
+
+function paintMissions() {
+  const counts=missionProgress();
+  $('missionSummary').textContent=missionState.claimed.length+' / '+missions.length+' recompensas coletadas';
+  missionRows.forEach(({mission,row,detail,bar,button})=>{
+    const claimed=missionState.claimed.includes(mission.id);
+    const value=Math.min(counts[mission.metric],mission.goal);
+    const ready=!claimed && value===mission.goal;
+    row.setAttribute('data-ready',String(ready));
+    detail.textContent=value+' / '+mission.goal+' · '+mission.amount+' '+(mission.currency==='gems'?'gemas':'rubis');
+    bar.value=value;
+    button.disabled=!ready;
+    button.textContent=claimed?'Coletada':ready?'Coletar':'Em progresso';
+  });
+}
+
+function collectMission(mission) {
+  if (!$('missionMenu').open || missionState.claimed.includes(mission.id) ||
+      missionProgress()[mission.metric]<mission.goal) return;
+  const {id,currency,amount}=mission;
+  const wallet=currency==='gems'?raidBook:fairies;
+  missionState.claimed.push(id);
+  wallet[currency]+=amount;
+  // The receipt and its reward share the same save.
+  if (!saveGame()) {
+    missionState.claimed.pop();
+    wallet[currency]-=amount;
+    $('missionNotice').textContent=saveReadOnly?
+      'Há um salvamento mais recente. Recarregue a página para continuar.':
+      'O navegador não salvou a recompensa. Tente coletar novamente.';
+    return;
+  }
+  const message='Recompensa coletada · +'+amount+' '+(currency==='gems'?'gemas':'rubis')+'.';
+  $('missionNotice').textContent=message;
+  record(message);
+  paintFairies();
+  paintMissions();
+  paintMissionBadge();
+}
+
+function buildMissions() {
+  for (const mission of missions) {
+    const row=document.createElement('li');
+    const title=document.createElement('strong');
+    const bar=document.createElement('progress');
+    const detail=document.createElement('small');
+    const button=document.createElement('button');
+    row.className='missionRow';
+    title.textContent=mission.title;
+    bar.max=mission.goal;
+    bar.setAttribute('aria-label',mission.title);
+    button.type='button';
+    button.addEventListener('click',()=>collectMission(mission));
+    row.append(title,bar,detail,button);
+    $('missionList').append(row);
+    missionRows.push({mission,row,detail,bar,button});
+  }
+  $('missions').addEventListener('click',()=>{
+    $('missionNotice').textContent='';
+    paintMissions();
+    $('missionMenu').showModal();
+  });
+  $('missionClose').addEventListener('click',()=>$('missionMenu').close());
+}
+
 const saveKey = 'laminas.save';
-const saveVersion = 2;
+const saveVersion = 3;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
-  if (saveReadOnly) return;
+  if (saveReadOnly) return false;
   const scene = {world,player,buddy,trail,visited,mapSeed,runes,auto,path,
     paused:pressedReset?pauseBeforeReset:paused};
   try {
     // A tab with an older copy must not overwrite a newer save.
     if (localStorage.getItem(saveKey) !== lastSave) {
       saveReadOnly=true;
-      return;
+      return false;
     }
     const data=JSON.stringify({
       version:saveVersion, scene, raid, pet, fairies, raidBook, relics, bars,
-      rootSeed, level, inventory, slotLevels, gold, kills, purchases, ranks, remainder, points,
+      rootSeed, level, inventory, slotLevels, missionState, gold, kills, purchases, ranks, remainder, points,
       xp, heroLevel, batch, dead, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
     if (data!==lastSave) {
@@ -877,7 +993,8 @@ function saveGame() {
       lastSave=data;
     }
     savePending=false;
-  } catch {}
+    return true;
+  } catch { return false; }
 }
 
 const whole = (n,min=0,max=Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -915,7 +1032,7 @@ function restoreGame() {
     data=JSON.parse(lastSave);
   } catch { return false; }
   if (!data) return false;
-  if (data.version!==1 && data.version!==saveVersion) {
+  if (!whole(data.version,1,saveVersion)) {
     saveReadOnly=whole(data.version,saveVersion+1);
     return false;
   }
@@ -927,7 +1044,8 @@ function restoreGame() {
       !mapId(data.rootSeed) || !whole(data.level,1) || !whole(data.heroLevel,1) ||
       ![data.gold,data.kills,data.purchases,data.points,data.xp,data.bars].every(natural) ||
       !series(data.inventory,MAX_BLADES+BAG_SIZE,natural) ||
-      (data.version===saveVersion && !series(data.slotLevels,MAX_BLADES,n=>whole(n,1,slotLimit))) ||
+      (data.version>=2 && !series(data.slotLevels,MAX_BLADES,n=>whole(n,1,slotLimit))) ||
+      (data.version>=3 && !validMissionState(data.missionState)) ||
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
       ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
@@ -943,7 +1061,8 @@ function restoreGame() {
     pet,fairies,raidBook,relics,bars}=data);
   ({world,player,buddy,trail,visited,mapSeed,runes,auto,path,paused}=scene);
   raid=origin?{...data.raid,origin}:null;
-  if (data.version===saveVersion) slotLevels=data.slotLevels;
+  if (data.version>=2) slotLevels=data.slotLevels;
+  missionState=data.version>=3?data.missionState:{kills:data.kills,merges:0,claimed:[]};
   refreshArmedSlots();
   pressedReset=false;
   previewForm=pet.form;
@@ -957,7 +1076,7 @@ function restoreGame() {
   else $('overlay').hidden=true;
   record(raid?'Dungeon retomada · '+raidTypes[raid.i]+'.':'Expedição retomada no andar '+level+'.');
   updateHUD();
-  if (data.version===1) saveGame();
+  if (data.version<saveVersion) saveGame();
   return true;
 }
 
@@ -1099,6 +1218,7 @@ function chooseItem(index) {
     if (selected>=MAX_BLADES && index>=MAX_BLADES && rank===inventory[index]) {
       inventory[index] = rank+1;
       inventory[selected] = 0;
+      missionState.merges++;
       record('Fusão concluída. Espada de nível '+(rank+1)+'.');
     } else {
       [inventory[index],inventory[selected]] = [rank,inventory[index]];
@@ -1168,9 +1288,10 @@ function buildArsenal() {
 }
 
 function updateHUD() {
-  const key = JSON.stringify([pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,player.hp,runes,armedSlots.length,paused,dead,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
+  const key = JSON.stringify([pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,missionState.merges,player.hp,runes,armedSlots.length,paused,dead,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
   if (key === hudCache) return;
   hudCache = key;paintRelics();
+  paintMissionBadge();
   paintFairies();
   paintPet();
   paintSkills();
@@ -1298,6 +1419,7 @@ function bladeAt(index,offset=0) {
 }
 
 function rewardKill(mob) {
+  missionState.kills++;
   if(raid){raidReward();burst(mob,'#ffd081',9);return;}
   const reward=dropAmount(mob.value,1), apples=mob.brute?4:2;
   gold+=reward;
@@ -1632,6 +1754,7 @@ buildPets();
 buildFairies();
 buildRaids();
 buildRelics();
+buildMissions();
 $('reset').addEventListener('click',() => {
   if (dead || pressedReset) { start(); return; }
   pressedReset=true;
@@ -1652,7 +1775,7 @@ function loop(now) {
   if(activeTab===3 && now>=nextFairyClockCheck){nextFairyClockCheck=now+1000;paintFairies();}
   const dt = Math.min((now-frame)/1000,.035);
   frame=now;
-  if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open && !$('slotMenu').open) {
+  if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open && !$('slotMenu').open && !$('missionMenu').open) {
     update(dt);
     if(now>=nextCheckpoint){nextCheckpoint=now+2000;saveGame();}
   }

@@ -55,7 +55,8 @@ vm.runInContext(`
   assert.equal(pet.level,25);assert.equal(fairies.rubies,75);
   assert.equal(bars,800);assert.equal(raidBook.gems,30);assert.equal(relics[0],1);
   start(12);level=8;enterFloor(100);
-  gold=287;xp=10;points=4;purchases=3;inventory[0]=5;ranks[0]=5;
+  gold=287;xp=10;points=4;purchases=3;ranks[0]=5;
+  inventory.fill(5,0,MAX_BLADES);refreshArmedSlots();
   const rune=world.objects.find(o=>o.kind==='rune');
   player.x=rune.x;player.y=rune.y;update(0);
   assert.equal(runes,1);assert.equal(rune.gone,true);
@@ -129,7 +130,7 @@ const migrated=openGame(previousSave);
 vm.runInContext(`
   assert.equal(gold,150);assert.equal(inventory[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,2);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,3);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
@@ -138,3 +139,103 @@ vm.runInContext(`
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,2,1');
 `,openGame(previousSave));
 console.log('OK: migração, retomada da dungeon, portal, renascimento, derrota e proteção contra gravação de uma aba antiga.');
+
+const missionSave=new Map(previousSave);
+const v2=JSON.parse(missionSave.get('laminas.save'));
+v2.version=2;
+delete v2.missionState;
+v2.kills=24;
+Object.assign(v2.pet,{level:24,apples:500,form:1});
+v2.fairies.highest=4;
+v2.raidBook.levels.fill(1);
+v2.raidBook.keys.fill(2);
+missionSave.set('laminas.save',JSON.stringify(v2));
+const adventurer=openGame(missionSave);
+vm.runInContext(`
+  assert.equal(missionState.kills,24);
+  assert.equal(slotLevels[6],2);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,3);
+  const rowFor=id=>missionRows.find(row=>row.mission.id===id);
+  const claim=id=>rowFor(id).button.listeners.click();
+  $('missions').listeners.click();
+  assert.equal($('missionMenu').open,true);
+  assert.equal(rowFor('abates-25').bar.value,24);
+  assert.equal(rowFor('abates-25').button.disabled,true);
+  claim('abates-25');
+  assert.equal(missionState.claimed.length,0);
+  $('missionClose').listeners.click();
+
+  level=4;enterFloor(100);
+  world.enemies=[{id:START,x:buddy.x,y:buddy.y,hp:1,max:1,hit:0,brute:false,value:7}];
+  buddy.cooldown=0;update(0);
+  assert.equal(missionState.kills,25);
+  for(let i=0;i<3;i++){
+    const a=MAX_BLADES+i*2,b=a+1;
+    inventory[a]=inventory[b]=1;
+    itemButtons[a].listeners.click();itemButtons[b].listeners.click();
+  }
+  assert.equal(missionState.merges,3);
+  switchTab(2);
+  const originalRandom=Math.random;Math.random=()=>0;
+  $('petFeed').listeners.click();Math.random=originalRandom;
+  assert.equal(missionProgress().forms,1);
+
+  runes=3;Object.assign(player,center(world.exit));update(0);
+  assert.equal(missionProgress().floor,5);
+  inventory.fill(5,0,MAX_BLADES);refreshArmedSlots();
+  enterRaid(2);$('dungeons').listeners.click();
+  assert.equal(missionProgress().raids,0);
+  enterRaid(2);
+  for(let n=0;n<25000 && raid;n++)update(1/60);
+  assert.equal(missionProgress().raids,1);
+  assert.equal(missionProgress().kills,35);
+  assert.equal($('missions').textContent,'Missões (5)');
+  $('missions').listeners.click();
+  assert.equal(rowFor('formas-1').button.textContent,'Coletar');
+  assert.equal(rowFor('dungeons-10').bar.value,1);
+`,adventurer);
+
+const staleAdventurer=openGame(missionSave);
+vm.runInContext(`
+  const beforeGems=raidBook.gems,beforeRubies=fairies.rubies;
+  const persist=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error('quota');};
+  claim('abates-25');
+  assert.equal(raidBook.gems,beforeGems);
+  assert.equal(missionState.claimed.length,0);
+  assert.match($('missionNotice').textContent,/Tente coletar novamente/);
+  localStorage.setItem=persist;
+  claim('abates-25');claim('abates-25');
+  claim('fusoes-3');
+  assert.equal(raidBook.gems,beforeGems+10);assert.equal(fairies.rubies,beforeRubies+10);
+  assert.equal(rowFor('abates-25').button.textContent,'Coletada');
+  assert.equal($('missions').textContent,'Missões (3)');
+`,adventurer);
+vm.runInContext(`
+  const gemsInStaleTab=raidBook.gems;
+  $('missions').listeners.click();
+  collectMission(missions.find(m=>m.id==='abates-25'));
+  assert.equal(missionState.claimed.length,0);
+  assert.equal(raidBook.gems,gemsInStaleTab);
+  assert.match($('missionNotice').textContent,/salvamento mais recente/);
+`,staleAdventurer);
+vm.runInContext(`
+  const receivedGems=raidBook.gems;
+  const receivedRubies=fairies.rubies;
+  $('missions').listeners.click();
+  const abates=missionRows.find(row=>row.mission.id==='abates-25');
+  assert.equal(abates.button.textContent,'Coletada');
+  abates.button.listeners.click();
+  assert.equal(raidBook.gems,receivedGems);
+  assert.equal(fairies.rubies,receivedRubies);
+  assert.equal(missionState.claimed.join(','),'abates-25,fusoes-3');
+  $('missionClose').listeners.click();
+  start(12);
+  assert.equal(missionState.kills,35);
+  assert.equal(missionState.merges,3);
+  assert.equal(missionState.claimed.length,2);
+  assert.equal(missionProgress().floor,5);
+  assert.equal(missionProgress().forms,1);
+  assert.equal(missionProgress().raids,1);
+`,openGame(missionSave));
+console.log('OK: cinco tipos de missão, migração, progresso cumulativo, coleta única, recarga e reversão de falha de gravação.');
