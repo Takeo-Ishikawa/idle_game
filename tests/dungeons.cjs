@@ -136,7 +136,7 @@ const migrated=openGame(previousSave);
 vm.runInContext(`
   assert.equal(gold,150);assert.equal(inventory[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,4);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,5);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
@@ -160,7 +160,7 @@ const adventurer=openGame(missionSave);
 vm.runInContext(`
   assert.equal(missionState.kills,24);
   assert.equal(slotLevels[6],2);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,4);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,5);
   const rowFor=id=>missionRows.find(row=>row.mission.id===id);
   const claim=id=>rowFor(id).button.listeners.click();
   $('missions').listeners.click();
@@ -365,6 +365,101 @@ clock.now+=14*60*60_000;
 vm.runInContext(`
   assert.equal(offlineState.pending.minutes,0);
   assert.equal(gold,1812);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,4);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,5);
 `,openGame(olderStorage,clock));
 console.log('OK: ganhos offline, aba em segundo plano, adiamento, coleta única, limite, migração e falha de gravação.');
+
+const gearStorage=new Map();
+const gearClock={now:initialTime};
+const gearSession=openGame(gearStorage,gearClock);
+vm.runInContext(`
+  const clickGear=id=>$(id).listeners.click();
+  clickGear('gearOpen');
+  assert.equal($('gearLock').hidden,false);
+  assert.equal($('gearContent').hidden,true);
+  clickGear('gearSummon');assert.equal(equipment.items.length,0);
+  clickGear('gearClose');
+  level=10;enterFloor(100);
+  clickGear('gearOpen');
+  const normalDamage=bladeDamage(0);
+  assert.equal($('gearLock').hidden,true);
+  assert.equal($('gearSummon').textContent,'Invocar grátis · 3');
+  const originalRandom=Math.random;
+  Math.random=()=>0;
+  for(let i=0;i<3;i++){
+    clickGear('gearSummon');clickGear('gearEquip');
+  }
+  assert.equal(equipment.items.map(item=>item.slot).join(','),'0,1,2');
+  assert.equal(equipment.free,0);
+  assert.equal(raidBook.gems,0);
+  clickGear('gearSummon');assert.equal(equipment.items.length,3);
+  assert.match($('gearSet').textContent,/Vigia ativo/);
+  assert.ok(Math.abs(equipmentBoosts[0]-1.344)<1e-9);
+  assert.ok(bladeDamage(0)>normalDamage);
+
+  raidBook.gems=30;
+  const nextRandom=[.1,.5,.999];
+  Math.random=()=>nextRandom.shift();
+  clickGear('gearSummon');
+  Math.random=originalRandom;
+  const spare=equipment.items.at(-1);
+  assert.equal(spare.slot,0);assert.equal(spare.set,1);assert.equal(spare.rarity,3);
+  assert.equal(raidBook.gems,20);
+  assert.equal($('gearUpgrade').disabled,true);
+  clickGear('gearUpgrade');assert.equal(spare.level,1);
+  clickGear('gearEquip');
+  assert.equal(equipment.equipped[0],spare.id);
+  assert.equal(equipmentBoosts[1],1.22);
+  assert.equal(dropAmount(100,1),122);
+  assert.doesNotMatch($('gearSet').textContent,/Vigia ativo/);
+
+  clickGear('gearAskDismantle');clickGear('gearCancel');clickGear('gearConfirm');
+  assert.equal(equipment.shards,0);assert.equal(equipment.items.length,4);
+  clickGear('gearAskDismantle');
+  const write=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error('quota');};
+  clickGear('gearConfirm');
+  assert.equal(equipment.equipped[0],spare.id);
+  assert.equal(equipment.shards,0);assert.equal(equipment.items.length,4);
+  localStorage.setItem=write;
+  clickGear('gearConfirm');clickGear('gearConfirm');
+  assert.equal(equipment.equipped[0],null);
+  assert.equal(equipment.shards,64);assert.equal(equipment.items.length,3);
+
+  $('gearInventory').children[0].listeners.click();
+  clickGear('gearEquip');clickGear('gearUpgrade');
+  assert.equal(equipment.items[0].level,2);
+  assert.equal(equipment.shards,54);assert.equal(gearSalvageValue(equipment.items[0]),18);
+  assert.ok(Math.abs(equipmentBoosts[0]-1.368)<1e-9);
+  clickGear('gearClose');
+  level=50;enterFloor(100);switchTab(4);
+  $('rebirthBtn').listeners.click();$('rebirthConfirm').listeners.click();
+  assert.equal(level,25);assert.equal(equipment.items[0].level,2);
+  assert.equal(equipment.shards,54);
+`,gearSession);
+vm.runInContext(`
+  assert.equal(level,25);assert.equal(raidBook.gems,20);
+  assert.equal(equipment.items[0].level,2);
+  assert.equal(equipment.equipped.join(','),'1,2,3');
+  assert.equal(equipment.shards,54);
+  assert.ok(Math.abs(equipmentBoosts[0]-1.368)<1e-9);
+  start(123);
+  assert.equal(equipment.equipped.join(','),'1,2,3');
+  assert.equal(gearUnlocked(),true);
+`,openGame(gearStorage,gearClock));
+
+const priorGearSave=new Map(gearStorage);
+const previousVersion=JSON.parse(priorGearSave.get('laminas.save'));
+previousVersion.version=4;
+delete previousVersion.equipment;
+previousVersion.offlineState.pending={minutes:2,gold:24,xp:12};
+priorGearSave.set('laminas.save',JSON.stringify(previousVersion));
+vm.runInContext(`
+  const persisted=JSON.parse(localStorage.getItem(saveKey));
+  assert.equal(persisted.version,5);
+  assert.equal(equipment.items.length,0);
+  assert.equal(equipment.free,3);
+  assert.equal(persisted.offlineState.pending.minutes,2);
+  assert.equal(raidBook.gems,20);
+`,openGame(priorGearSave,gearClock));
+console.log('OK: três tipos de equipamento, raridades, bônus no combate, compra, desmontagem, melhoria, renascimento e migração.');

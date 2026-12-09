@@ -99,9 +99,24 @@ main:has(#petPanel:not([hidden])){display:block}main:has(#petPanel:not([hidden])
 main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidden])) .rail,main:has(#fairyPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#fairyPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
 #fairyPanel h3{font:600 17px Georgia,serif;margin:12px 0 6px}.fairTiers,.fairActions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}.fairTiers [aria-pressed=true]{background:#345b4e;color:#d0ffe9;border-color:#608c78}#rubyBalance{color:#ffb2bf;font-size:14px}#fairTotals,#fairOdds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#fairTotals span,#fairOdds span{font-size:12px;background:#1b2b2c;padding:5px 7px;border-radius:4px}#fairCards{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fairCard{overflow:hidden;text-align:center;border-radius:8px;border:1px solid var(--edge);background:linear-gradient(155deg,var(--shade),#162023);padding:5px 2px}.fairPic{display:block;margin:auto;width:min(100%,108px);aspect-ratio:108/126;background-size:400% 600%;image-rendering:pixelated}.fairUnknown .fairPic{filter:grayscale(1)}.fairCard strong,.fairCard small{display:block;font-size:12px}.fairCard small{color:#c5d8d0}.fairCard progress{display:block;width:88%;margin:3px auto;height:7px;accent-color:var(--edge)}.fairActions button{font-size:13px;padding:8px 3px}#fairResult{color:#e7d8ac;font-size:13px}@media(max-width:560px){#fairCards{gap:3px}.fairCard small,.fairCard strong{font-size:10px}.fairActions button{font-size:11px}#fairTotals span{font-size:11px}}
 #fairReveal{box-sizing:border-box;color:var(--white);background:#152222;border:1px solid #546c5f;border-radius:12px;width:min(590px,95vw);max-height:90dvh;padding:15px;text-align:center}#fairReveal::backdrop{background:#050a0bce}#revealBalance{font-size:13px;color:var(--gold);margin:5px}#revealCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#revealCards .fairPic{width:min(100%,82px)}#revealCards .fairCard{animation:showFairy .24s ease-out backwards}#revealCards .leveled{color:#ffdc8e}#revealOK{min-width:100px;background:#345b4e}@keyframes showFairy{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#revealCards .fairCard{animation:none}}
-#raidMenu,#slotMenu,#missionMenu,#offlineMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
+#raidMenu,#slotMenu,#missionMenu,#offlineMenu,#gearMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop,#gearMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
 #slotWallet{color:var(--gold);font-weight:650;margin:6px 0}
 #slotClose{margin-top:10px}
+#gearMenu{width:min(560px,95vw)}
+.bagActions,.gearActions{flex-wrap:wrap}.gearActions{display:flex;gap:6px;align-items:center}
+.gearActions button,#gearInventory button,#gearSlots button{font-size:12px}
+#gearBalances,#gearSet,#gearNotice,#gearLock,#gearDescription,#gearConfirmation{color:var(--muted);font-size:13px;margin:7px 0}
+#gearNotice:not(:empty),#gearSet{color:var(--mint)}
+#gearSlots,#gearInventory{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px;margin:7px 0}
+#gearSlots button,#gearInventory button{text-align:left;min-width:0;overflow-wrap:anywhere}
+#gearSlots small,#gearInventory small{display:block;margin-top:3px}
+#gearInventory button[aria-pressed="true"]{border-color:var(--gold);background:#332b22}
+#gearInventory button[data-rarity="1"] small{color:#a6d9fa}
+#gearInventory button[data-rarity="2"] small{color:#d4b3ff}
+#gearInventory button[data-rarity="3"] small{color:#ffdc90}
+#gearDetails{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+#gearContent h3,#gearDetails h3{font-size:15px;margin:7px 0}
+#gearConfirm{color:#ffd8d1;border-color:#a9635d}
 #offlineTime,#offlineNotice{color:var(--muted);font-size:13px;margin:8px 0}
 #offlineNotice:empty{margin:0}
 #offlineRewards{margin:12px 0;display:grid;gap:6px}
@@ -147,7 +162,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
         <div class="grouphead"><h2>Inventário</h2><span id="stored"></span></div>
         <div class="cells reserve" id="bag" role="group" aria-label="Inventário de espadas"></div>
         <p id="itemHelp" aria-live="polite"></p>
-        <div class="bagActions"><span id="wallet"></span><button id="buy"></button></div>
+        <div class="bagActions"><span id="wallet"></span><button id="buy"></button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
       </div>
       <section id="skillPanel" hidden aria-label="Skills">
         <div class="grouphead"><h2>Habilidades passivas</h2><strong id="points"></strong></div>
@@ -208,6 +223,36 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
   </aside>
 </main>
+<dialog id="gearMenu" aria-labelledby="gearTitle">
+  <div class="missionHeader"><h2 id="gearTitle">Equipamentos</h2><button type="button" id="gearClose" autofocus>Voltar</button></div>
+  <p id="gearLock"></p>
+  <div id="gearContent" hidden>
+    <p id="gearBalances"></p>
+    <div id="gearSlots" role="group" aria-label="Peças equipadas"></div>
+    <p id="gearSet"></p>
+    <div class="gearActions"><button type="button" id="gearSummon">Invocar peça</button><span id="gearSpace"></span></div>
+    <p id="gearNotice" role="status"></p>
+    <h3>Inventário de equipamentos</h3>
+    <p id="gearEmpty" class="skillHint">Invoque uma peça para começar.</p>
+    <div id="gearInventory" role="group" aria-label="Inventário de equipamentos"></div>
+    <section id="gearDetails" hidden aria-labelledby="gearItemTitle">
+      <h3 id="gearItemTitle"></h3>
+      <p id="gearDescription"></p>
+      <div class="gearActions">
+        <button type="button" id="gearEquip"></button>
+        <button type="button" id="gearUpgrade"></button>
+        <button type="button" id="gearAskDismantle">Desmontar</button>
+      </div>
+      <div id="gearConfirmation" hidden>
+        <p id="gearSalvage"></p>
+        <div class="gearActions">
+          <button type="button" id="gearCancel">Cancelar</button>
+          <button type="button" id="gearConfirm">Desmontar definitivamente</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</dialog>
 <dialog id="offlineMenu" aria-labelledby="offlineTitle" aria-describedby="offlineTime">
   <h2 id="offlineTitle">Ganhos offline</h2>
   <p id="offlineTime"></p>
@@ -367,7 +412,7 @@ const reach = () => (ORBIT + ranks[5]*.4)*(1+petStats[5]/100)*relicMultiplier(5)
 
 // Carry hundredths so small drops receive the displayed percentage over time.
 function dropAmount(base,i) {
-  const hundredths = base*(100+5*ranks[i])*(1+(i===1 || i===2?petStats[i]:0)/100)*fairBoost[i===4?3:i]*relicMultiplier(i)+remainder[i];
+  const hundredths = base*(100+5*ranks[i])*(1+(i===1 || i===2?petStats[i]:0)/100)*fairBoost[i===4?3:i]*relicMultiplier(i)*(equipmentBoosts[i]??1)+remainder[i];
   remainder[i] = hundredths%100;
   return Math.floor(hundredths/100);
 }
@@ -823,7 +868,8 @@ function finishRaid(win){
 }
 function raidReward(){
   const i=raid.i,rank=raidBook.levels[i];
-  const amount=i<2?(i===0?6:4)*rank:1+Math.floor(Math.random()*(1+Math.floor(rank/10)));
+  const base=i<2?(i===0?6:4)*rank:1+Math.floor(Math.random()*(1+Math.floor(rank/10)));
+  const amount=i===0?Math.floor(base*equipmentBoosts[1]):base;
   if(i===0)gold+=amount;
   if(i===1){gainXP(amount);}
   if(i===2)raidBook.gems+=amount;
@@ -1039,7 +1085,7 @@ function showOfflineRewards() {
   if (!$('offlineMenu').open) $('offlineMenu').showModal();
 }
 
-function settleOffline(now=Date.now()) {
+function settleOffline(now=Date.now(),upgradeSave=false) {
   const pending=offlineState.pending;
   const elapsed=offlineState.lastSeenAt?Math.floor((now-offlineState.lastSeenAt)/offlineMinute):0;
   const minutes=Math.max(0,Math.min(elapsed,offlineLimit-pending.minutes));
@@ -1049,8 +1095,8 @@ function settleOffline(now=Date.now()) {
     pending.gold+=minutes*(4+floor);
     pending.xp+=minutes*(2+Math.floor(floor/2));
   }
-  if (!offlineState.lastSeenAt || elapsed>0) {
-    offlineState.lastSeenAt=now;
+  if (!offlineState.lastSeenAt || elapsed>0 || upgradeSave) {
+    offlineState.lastSeenAt=Math.max(now,offlineState.lastSeenAt);
     saveGame();
   }
   paintOfflineButton();
@@ -1100,8 +1146,210 @@ function collectOffline() {
     reward.xp.toLocaleString('pt-BR')+' XP.');
 }
 
+const gearKinds = ['Capacete','Armadura','Calçado'];
+const gearSets = [
+  {name:'Vigia',stat:'dano',bonus:20},
+  {name:'Prospector',stat:'ouro',bonus:25},
+  {name:'Erudito',stat:'XP',bonus:25}
+];
+const gearRarities = [
+  {name:'Comum',boost:4,shards:8,threshold:60},
+  {name:'Rara',boost:8,shards:16,threshold:88},
+  {name:'Épica',boost:14,shards:32,threshold:98},
+  {name:'Lendária',boost:22,shards:64,threshold:100}
+];
+const gearUnlockFloor = 10;
+const gearGemCost = 10;
+const gearLevelLimit = 100;
+const gearCapacity = 48;
+let equipment = {items:[],equipped:[null,null,null],nextId:1,shards:0,free:gearKinds.length};
+let equipmentBoosts = [1,1,1];
+let gearSelection = null, gearConfirming = false;
+
+function validEquipment(state) {
+  if (!state || !whole(state.nextId,1) || !natural(state.shards) ||
+      !whole(state.free,0,gearKinds.length) || !Array.isArray(state.items) ||
+      state.items.length>gearCapacity) return false;
+  const ids=new Map();
+  for (const item of state.items) {
+    if (!item || !whole(item.id,1,state.nextId-1) || ids.has(item.id) ||
+        !whole(item.slot,0,gearKinds.length-1) || !whole(item.set,0,gearSets.length-1) ||
+        !whole(item.rarity,0,gearRarities.length-1) || !whole(item.level,1,gearLevelLimit)) return false;
+    ids.set(item.id,item.slot);
+  }
+  return series(state.equipped,gearKinds.length,(id,slot)=>id===null||ids.get(id)===slot);
+}
+
+const gearById = id => equipment.items.find(item=>item.id===id);
+const gearUnlocked = () => fairies.highest>=gearUnlockFloor;
+const gearCanChange = () => $('gearMenu').open && gearUnlocked();
+const gearPieceBoost = item => gearRarities[item.rarity].boost+2*(item.level-1);
+const gearUpgradeCost = item => item.level*10;
+const gearSalvageValue = item => gearRarities[item.rarity].shards+5*(item.level-1)*item.level;
+const completeGearSet = pieces =>
+  pieces.every(item=>item && item.set===pieces[0]?.set)?gearSets[pieces[0].set]:null;
+
+function refreshEquipmentBoosts() {
+  const pieces=equipment.equipped.map(gearById);
+  const fullSet=completeGearSet(pieces);
+  equipmentBoosts=gearSets.map((set,index)=>{
+    const pieceBoost=pieces.reduce((total,item)=>total+(item?.set===index?gearPieceBoost(item):0),0);
+    return (1+pieceBoost/100)*(fullSet===set?1+set.bonus/100:1);
+  });
+}
+
+function saveEquipment(next,gemCost,message) {
+  const previous=equipment;
+  const previousGems=raidBook.gems;
+  equipment=next;
+  raidBook.gems-=gemCost;
+  if (!saveGame()) {
+    equipment=previous;
+    raidBook.gems=previousGems;
+    $('gearNotice').textContent=saveReadOnly?
+      'Há um salvamento mais recente. Recarregue a página para continuar.':
+      'O navegador não conseguiu salvar. Tente novamente.';
+    return false;
+  }
+  refreshEquipmentBoosts();
+  $('gearNotice').textContent=message;
+  return true;
+}
+
+function gearButton(item,title,subtitle) {
+  const button=document.createElement('button');
+  const name=document.createElement('strong');
+  const detail=document.createElement('small');
+  button.type='button';
+  name.textContent=title;
+  detail.textContent=subtitle;
+  button.append(name,detail);
+  if (item) button.addEventListener('click',()=>{
+    gearSelection=item.id;
+    gearConfirming=false;
+    paintEquipment();
+    $('gearEquip').focus();
+  });
+  else button.disabled=true;
+  return button;
+}
+
+function paintEquipment() {
+  const unlocked=gearUnlocked();
+  $('gearLock').hidden=unlocked;
+  $('gearLock').textContent='Disponível no andar '+gearUnlockFloor+' · recorde '+fairies.highest;
+  $('gearContent').hidden=!unlocked;
+  if (!unlocked) return;
+  const pieces=equipment.equipped.map(gearById);
+  const fullSet=completeGearSet(pieces);
+  $('gearSlots').replaceChildren(...pieces.map((item,index)=>gearButton(item,gearKinds[index],
+    item?gearSets[item.set].name+' · Nv. '+item.level:'Vazio')));
+  $('gearSet').textContent=fullSet?'Conjunto '+fullSet.name+' ativo · +'+fullSet.bonus+'% '+fullSet.stat:
+    'Equipe três peças do mesmo conjunto para ativar o bônus.';
+  $('gearBalances').textContent=raidBook.gems.toLocaleString('pt-BR')+' gemas · '+
+    equipment.shards.toLocaleString('pt-BR')+' fragmentos';
+  $('gearSpace').textContent=equipment.items.length+' / '+gearCapacity;
+  $('gearSummon').textContent=equipment.free?'Invocar grátis · '+equipment.free:'Invocar · '+gearGemCost+' gemas';
+  $('gearSummon').disabled=equipment.items.length>=gearCapacity || (!equipment.free && raidBook.gems<gearGemCost);
+  $('gearEmpty').hidden=equipment.items.length!==0;
+  $('gearInventory').replaceChildren(...equipment.items.map(item=>{
+    const equipped=equipment.equipped[item.slot]===item.id;
+    const button=gearButton(item,gearKinds[item.slot]+' · '+gearSets[item.set].name,
+      gearRarities[item.rarity].name+' · Nv. '+item.level+(equipped?' · Em uso':''));
+    button.setAttribute('data-rarity',String(item.rarity));
+    button.setAttribute('aria-pressed',String(item.id===gearSelection));
+    return button;
+  }));
+  const item=gearById(gearSelection);
+  $('gearDetails').hidden=!item;
+  $('gearConfirmation').hidden=!gearConfirming;
+  if (!item) return;
+  const set=gearSets[item.set];
+  $('gearItemTitle').textContent=gearKinds[item.slot]+' · '+set.name;
+  $('gearDescription').textContent=gearRarities[item.rarity].name+' · Nv. '+item.level+
+    ' · +'+gearPieceBoost(item)+'% '+set.stat+' · Conjunto completo +'+set.bonus+'% '+set.stat;
+  $('gearEquip').textContent=equipment.equipped[item.slot]===item.id?'Desequipar':'Equipar';
+  const maxed=item.level===gearLevelLimit;
+  $('gearUpgrade').textContent=maxed?'Nível máximo':'Melhorar · '+gearUpgradeCost(item)+' fragmentos';
+  $('gearUpgrade').disabled=maxed||equipment.shards<gearUpgradeCost(item);
+  $('gearSalvage').textContent='Destruir esta peça e receber '+gearSalvageValue(item)+' fragmentos?';
+}
+
+function summonEquipment() {
+  const cost=equipment.free?0:gearGemCost;
+  if (!gearCanChange() || equipment.items.length>=gearCapacity || raidBook.gems<cost) return;
+  const slot=equipment.free?gearKinds.length-equipment.free:Math.floor(Math.random()*gearKinds.length);
+  const set=Math.floor(Math.random()*gearSets.length);
+  const roll=Math.random()*100;
+  const rarity=gearRarities.findIndex(tier=>roll<tier.threshold);
+  const item={id:equipment.nextId,slot,set,rarity,level:1};
+  const next={...equipment,items:[...equipment.items,item],nextId:item.id+1,free:Math.max(0,equipment.free-1)};
+  if (!saveEquipment(next,cost,'Peça obtida · '+gearRarities[rarity].name+'.')) return;
+  gearSelection=item.id;
+  gearConfirming=false;
+  paintEquipment();
+}
+
+function equipGear() {
+  const item=gearById(gearSelection);
+  if (!gearCanChange() || !item) return;
+  const equipped=[...equipment.equipped];
+  equipped[item.slot]=equipped[item.slot]===item.id?null:item.id;
+  if (!saveEquipment({...equipment,equipped},0,equipped[item.slot]?'Peça equipada.':'Peça removida.')) return;
+  gearConfirming=false;
+  paintEquipment();
+}
+
+function upgradeGear() {
+  const item=gearById(gearSelection);
+  if (!gearCanChange() || !item || item.level>=gearLevelLimit || equipment.shards<gearUpgradeCost(item)) return;
+  const items=equipment.items.map(piece=>piece===item?{...piece,level:piece.level+1}:piece);
+  const next={...equipment,items,shards:equipment.shards-gearUpgradeCost(item)};
+  if (!saveEquipment(next,0,'Peça melhorada para o nível '+(item.level+1)+'.')) return;
+  gearConfirming=false;
+  paintEquipment();
+}
+
+function dismantleGear() {
+  const item=gearById(gearSelection);
+  if (!gearCanChange() || !gearConfirming || !item) return;
+  const value=gearSalvageValue(item);
+  const next={...equipment,items:equipment.items.filter(piece=>piece!==item),
+    equipped:equipment.equipped.map(id=>id===item.id?null:id),shards:equipment.shards+value};
+  if (!saveEquipment(next,0,'Peça desmontada · +'+value+' fragmentos.')) return;
+  gearSelection=null;
+  gearConfirming=false;
+  paintEquipment();
+  $('gearSummon').focus();
+}
+
+function buildEquipment() {
+  $('gearOpen').addEventListener('click',()=>{
+    gearConfirming=false;
+    $('gearNotice').textContent='';
+    paintEquipment();
+    $('gearMenu').showModal();
+  });
+  $('gearClose').addEventListener('click',()=>$('gearMenu').close());
+  $('gearSummon').addEventListener('click',summonEquipment);
+  $('gearEquip').addEventListener('click',equipGear);
+  $('gearUpgrade').addEventListener('click',upgradeGear);
+  $('gearAskDismantle').addEventListener('click',()=>{
+    if (!gearCanChange() || !gearById(gearSelection)) return;
+    gearConfirming=true;
+    paintEquipment();
+    $('gearCancel').focus();
+  });
+  $('gearCancel').addEventListener('click',()=>{
+    gearConfirming=false;
+    paintEquipment();
+    $('gearAskDismantle').focus();
+  });
+  $('gearConfirm').addEventListener('click',dismantleGear);
+}
+
 const saveKey = 'laminas.save';
-const saveVersion = 4;
+const saveVersion = 5;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -1116,7 +1364,7 @@ function saveGame() {
     }
     const checkpoint=offlineHidden?offlineState.lastSeenAt:Math.max(offlineState.lastSeenAt,Date.now());
     const data=JSON.stringify({
-      version:saveVersion, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
+      version:saveVersion, equipment, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
       rootSeed, level, inventory, slotLevels, missionState, gold, kills, purchases, ranks, remainder, points,
       xp, heroLevel, batch, dead, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
@@ -1180,6 +1428,7 @@ function restoreGame() {
       (data.version>=2 && !series(data.slotLevels,MAX_BLADES,n=>whole(n,1,slotLimit))) ||
       (data.version>=3 && !validMissionState(data.missionState)) ||
       (data.version>=4 && !validOfflineState(data.offlineState)) ||
+      (data.version>=5 && !validEquipment(data.equipment)) ||
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
       ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
@@ -1198,6 +1447,8 @@ function restoreGame() {
   if (data.version>=2) slotLevels=data.slotLevels;
   missionState=data.version>=3?data.missionState:{kills:data.kills,merges:0,claimed:[]};
   if (data.version>=4) offlineState=data.offlineState;
+  if (data.version>=5) equipment=data.equipment;
+  refreshEquipmentBoosts();
   refreshArmedSlots();
   pressedReset=false;
   previewForm=pet.form;
@@ -1211,7 +1462,7 @@ function restoreGame() {
   else $('overlay').hidden=true;
   record(raid?'Dungeon retomada · '+raidTypes[raid.i]+'.':'Expedição retomada no andar '+level+'.');
   updateHUD();
-  return true;
+  return data.version;
 }
 
 function showDefeat() {
@@ -1544,7 +1795,7 @@ function burst(actor,color,count) {
 
 function bladeDamage(slot) {
   const rank=inventory[slot];
-  return Math.round(12*bonus(0)*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
+  return Math.round(12*bonus(0)*equipmentBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
 }
 
 function bladeAt(index,offset=0) {
@@ -1889,6 +2140,7 @@ buildFairies();
 buildRaids();
 buildRelics();
 buildMissions();
+buildEquipment();
 $('offlineOpen').addEventListener('click',showOfflineRewards);
 $('offlineLater').addEventListener('click',()=>$('offlineMenu').close());
 $('offlineCollect').addEventListener('click',collectOffline);
@@ -1920,12 +2172,13 @@ function loop(now) {
     }
     if(activeTab===3 && now>=nextFairyClockCheck){nextFairyClockCheck=now+1000;paintFairies();}
     if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open &&
-        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open) update(dt);
+        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open) update(dt);
     render();
   }
   requestAnimationFrame(loop);
 }
-if (restoreGame()) settleOffline();
+const restoredVersion=restoreGame();
+if (restoredVersion) settleOffline(Date.now(),restoredVersion<saveVersion);
 else start();
 if(document.hidden) suspendOffline();
 window.addEventListener('pagehide',suspendOffline);

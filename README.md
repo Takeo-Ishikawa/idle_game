@@ -12,6 +12,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - Seis artefatos permanentes. A partir do andar 50, o renascimento concede barras antigas e retorna à metade do andar, preservando os equipamentos e a progressão do personagem.
 - Salvamento automático no navegador. A expedição retoma o mapa, a posição, o equipamento e o progresso, inclusive dentro de uma dungeon. A primeira abertura migra pets, fadas, dungeons, artefatos e barras da versão anterior.
 - Ganhos offline são exibidos no retorno ao jogo e ficam disponíveis até a coleta manual.
+- Equipamentos desbloqueiam no andar 10. Capacete, armadura e calçado podem completar conjuntos de dano, ouro e XP.
 - A aba Shop é um espaço reservado. A entrega atual é HTML para navegador.
 
 ## Arquivos e sprites
@@ -32,7 +33,8 @@ Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Ma
 3. **Missões com coleta (concluído).** O botão Missões mostra as recompensas disponíveis. Cada meta acompanha abates, fusões, formas do pet, o maior andar ou vitórias em dungeons. A recompensa e o registro de coleta são gravados juntos. Os salvamentos anteriores preservam os abates da expedição atual e aproveitam os registros existentes de pet, andares e dungeons. A contagem de fusões começa com esta atualização.
 4. **Ganhos offline (concluído).** Ao voltar, o painel mostra os minutos acumulados e as recompensas em ouro, XP, maçãs, gemas e rubis. A contagem começa na primeira abertura desta versão e acumula até oito horas por coleta. Por minuto são ganhos 4 + andar em ouro e 2 + metade do andar arredondada para baixo em XP, com o valor do andar limitado a 100 para esse cálculo. Cada 5, 20 e 30 minutos gera uma maçã, um rubi e uma gema, respectivamente. O botão Depois guarda o saldo no salvamento.
 5. Em seguida, avaliar compra e fusão automáticas, melhoria automática de skills, seleção de skins, loja, consumíveis e bônus temporários.
-6. Para progressão avançada, o levantamento do APK identificou equipamentos e desmontagem, marcos e títulos, trevos e drops de sorte, cidade (biblioteca, mina, elfos, mercado e forja), gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
+6. **Equipamentos e desmontagem (concluído).** Em Espadas, abra Equipamentos após alcançar o andar 10. As três primeiras invocações são grátis e dão uma peça para cada posição. As seguintes custam 10 gemas. Há quatro raridades e três conjuntos. As peças podem ser melhoradas até o nível 100 com fragmentos. Desmontar devolve os fragmentos investidos e concede fragmentos de acordo com a raridade. Peças, posições equipadas e fragmentos permanecem no renascimento e em novas expedições.
+7. A progressão avançada ainda inclui marcos e títulos, trevos e drops de sorte, cidade (biblioteca, mina, elfos, mercado e forja), gerentes e companheiros. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
 
 ### Pontos de entrada
 
