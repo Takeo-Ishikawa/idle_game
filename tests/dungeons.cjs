@@ -136,7 +136,7 @@ const migrated=openGame(previousSave);
 vm.runInContext(`
   assert.equal(gold,150);assert.equal(inventory[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,9);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
@@ -160,7 +160,7 @@ const adventurer=openGame(missionSave);
 vm.runInContext(`
   assert.equal(missionState.kills,24);
   assert.equal(slotLevels[6],2);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,9);
   const rowFor=id=>missionRows.find(row=>row.mission.id===id);
   const claim=id=>rowFor(id).button.listeners.click();
   $('missions').listeners.click();
@@ -365,7 +365,7 @@ clock.now+=14*60*60_000;
 vm.runInContext(`
   assert.equal(offlineState.pending.minutes,0);
   assert.equal(gold,1812);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,9);
 `,openGame(olderStorage,clock));
 console.log('OK: ganhos offline, aba em segundo plano, adiamento, coleta única, limite, migração e falha de gravação.');
 
@@ -456,7 +456,7 @@ previousVersion.offlineState.pending={minutes:2,gold:24,xp:12};
 priorGearSave.set('laminas.save',JSON.stringify(previousVersion));
 vm.runInContext(`
   const persisted=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(persisted.version,8);
+  assert.equal(persisted.version,9);
   assert.equal(equipment.items.length,0);
   assert.equal(equipment.free,3);
   assert.equal(persisted.offlineState.pending.minutes,2);
@@ -562,7 +562,7 @@ v5.inventory[10]=11;
 v5.heroLevel=7;
 oldChronicleSave.set('laminas.save',JSON.stringify(v5));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,9);
   assert.equal(chronicle.sword,11);assert.equal(chronicle.hero,7);
   assert.equal(fairies.highest,50);assert.equal(chronicle.title,0);
   $('chronicleOpen').listeners.click();
@@ -638,7 +638,7 @@ vm.runInContext(`
   for(let i=0;i<10;i++)activate(panel.children[2].children[0].children[2]);
   assert.equal(town.blessings[0],10);
   assert.equal(town.emerald,0);
-  assert.equal(townEnemyHP(120),100);
+  assert.equal(enemyHealth(120),100);
 
   nav(4);assert.match(panel.children[1].textContent,/andar 30/);
   press('townClose');
@@ -687,7 +687,7 @@ vm.runInContext(`
   assert.equal(townUnlocked(),true);
   assert.equal(equipment.shards,180);
   assert.equal(offlineState.pending.pickMinutes,0);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,9);
 `,openGame(townLegacyStorage,townClock));
 console.log('OK: Cidade, cinco locais, mineração, troca, relíquias, bênçãos, escudo, picaretas offline e migração.');
 
@@ -799,9 +799,126 @@ legacyLuck.version=7;
 delete legacyLuck.luck;
 legacyLuckStorage.set('laminas.save',JSON.stringify(legacyLuck));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,8);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,9);
   assert.equal(cloversEarned(fairies.highest),4);
   assert.equal(luck.used.join(','),'0,0,0');
   assert.equal(luck.ranks.join(','),'0,0,0');
 `,openGame(legacyLuckStorage,luckClock));
 console.log('OK: três efeitos de sorte, cotas diárias, redistribuição, recarga, incursão preservada e migração.');
+
+const retinueStorage=new Map();
+const retinueClock={now:initialTime};
+const managerGame=openGame(retinueStorage,retinueClock);
+vm.runInContext(`
+  const press=id=>$(id).listeners.click();
+  const menu=()=>press('retinueOpen');
+  const close=()=>press('retinueClose');
+  const companion=i=>companionRows[i].button.listeners.click();
+  const killOne=()=>{
+    world.enemies=[{id:START,x:buddy.x,y:buddy.y,hp:1,max:1,hit:0,brute:false,value:7}];
+    buddy.cooldown=0;update(0);
+  };
+  menu();
+  assert.equal($('retinueLock').hidden,false);
+  press('managerToggle');assert.equal(retinue.manager.enabled,false);
+  close();
+
+  level=80;enterFloor(100);
+  level=63;enterFloor(100);
+  assert.equal(managerTrigger(),64);
+  menu();
+  assert.equal($('retinueContent').hidden,false);assert.equal(companionRows.length,8);
+  press('managerToggle');close();update(0);
+  assert.equal(level,63);assert.equal(retinue.manager.uses,0);
+
+  level=64;enterFloor(100);
+  enterRaid(0);update(0);
+  assert.ok(raid);assert.equal(retinue.manager.uses,0);
+  press('dungeons');
+  const beforeWorld=world;
+  const write=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error('quota');};
+  update(0);
+  assert.equal(world,beforeWorld);assert.equal(level,64);
+  assert.equal(bars,0);assert.equal(equipment.shards,0);assert.equal(town.picks,10);
+  assert.equal(retinue.scrolls,0);assert.equal(retinue.manager.enabled,false);
+  localStorage.setItem=write;
+  menu();press('managerToggle');close();update(0);
+  assert.equal(level,32);assert.equal(bars,2080);
+  assert.equal(equipment.shards,10);assert.equal(town.picks,12);assert.equal(retinue.scrolls,10);
+  assert.equal(retinue.manager.uses,1);assert.equal(retinue.manager.streak,1);
+  assert.equal(retinue.manager.xp,1);
+  update(0);assert.equal(retinue.manager.uses,1);
+
+  const baseDamage=bladeDamage(0);
+  menu();
+  companion(1);assert.equal(retinue.unlocked.length,0);
+  companion(0);
+  assert.equal(retinue.scrolls,0);assert.equal(retinue.unlocked.length,1);
+  assert.equal(companionBoosts[0],1.04);assert.ok(bladeDamage(0)>=baseDamage);
+  close();killOne();assert.equal(retinue.unlocked[0].xp,0);
+  menu();companion(0);close();
+  for(let i=0;i<20;i++)killOne();
+  assert.equal(retinue.unlocked[0].level,2);assert.equal(retinue.unlocked[0].xp,0);
+  assert.equal(companionBoosts[0],1.046);
+
+  level=64;enterFloor(100);update(0);
+  assert.equal(retinue.manager.uses,2);assert.equal(retinue.manager.streak,2);
+  assert.equal(retinue.manager.enabled,false);
+  assert.equal(level,32);
+  level=64;enterFloor(100);update(0);
+  assert.equal(level,64);assert.equal(retinue.scrolls,10);
+  retinue.scrolls=retinue.scrolls+10;
+  raidBook.gems=50;
+  menu();
+  companion(1);companion(1);assert.equal(retinue.equipped.join(','),'0');
+  press('companionSlot');
+  assert.equal(retinue.slots,2);assert.equal(raidBook.gems,25);
+  companion(1);close();
+  assert.equal(retinue.equipped.join(','),'0,1');
+  assert.equal(companionBoosts[1],1.04);
+  enterRaid(2);killOne();
+  assert.equal(retinue.unlocked[0].xp,1);assert.equal(retinue.unlocked[1].xp,1);
+  press('dungeons');
+  retinue.manager.uses=9;
+  menu();press('managerToggle');close();update(0);
+  assert.equal(level,32);assert.equal(retinue.manager.uses,10);
+  assert.equal(retinue.manager.enabled,false);
+  menu();assert.equal($('managerToggle').disabled,true);close();
+`,managerGame);
+
+const resumedManager=openGame(retinueStorage,retinueClock);
+vm.runInContext(`
+  assert.equal(retinue.manager.uses,10);assert.equal(retinue.manager.xp,3);
+  assert.equal(retinue.equipped.join(','),'0,1');
+  assert.equal(retinue.unlocked[0].level,2);assert.equal(companionBoosts[0],1.046);
+`,resumedManager);
+retinueClock.now+=24*60*60_000;
+vm.runInContext(`
+  const press=id=>$(id).listeners.click();
+  press('retinueOpen');
+  assert.equal(retinue.manager.uses,0);
+  assert.equal($('managerToggle').disabled,false);
+  retinue.scrolls=50;
+  press('companionCap');assert.equal(retinue.levelCap,110);assert.equal(retinue.scrolls,0);
+  press('managerToggle');press('retinueClose');
+  retinue.manager.xp=9;
+  level=64;enterFloor(100);update(0);
+  assert.equal(retinue.manager.level,2);assert.equal(retinue.manager.xp,0);
+  assert.equal(managerDailyLimit(2),12);assert.equal(managerStreakLimit(2),3);
+  start(99);
+  assert.equal(retinue.unlocked[0].level,2);assert.equal(retinue.equipped.length,2);
+`,resumedManager);
+
+const legacyRetinueStorage=new Map(retinueStorage);
+const v8=JSON.parse(legacyRetinueStorage.get('laminas.save'));
+v8.version=8;
+delete v8.retinue;
+legacyRetinueStorage.set('laminas.save',JSON.stringify(v8));
+vm.runInContext(`
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,9);
+  assert.equal(managerAvailable(),true);assert.equal(retinue.manager.enabled,false);
+  assert.equal(retinue.unlocked.length,0);assert.equal(retinue.scrolls,0);
+  assert.equal(equipment.shards,40);assert.equal(town.picks,18);
+`,openGame(legacyRetinueStorage,retinueClock));
+console.log('OK: gerente, gatilho, renascimento e cotas, companheiros, XP de dungeon, bônus, migração e rollback.');

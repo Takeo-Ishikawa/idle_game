@@ -99,7 +99,7 @@ main:has(#petPanel:not([hidden])){display:block}main:has(#petPanel:not([hidden])
 main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidden])) .rail,main:has(#fairyPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#fairyPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
 #fairyPanel h3{font:600 17px Georgia,serif;margin:12px 0 6px}.fairTiers,.fairActions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}.fairTiers [aria-pressed=true]{background:#345b4e;color:#d0ffe9;border-color:#608c78}#rubyBalance{color:#ffb2bf;font-size:14px}#fairTotals,#fairOdds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}#fairTotals span,#fairOdds span{font-size:12px;background:#1b2b2c;padding:5px 7px;border-radius:4px}#fairCards{margin-top:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fairCard{overflow:hidden;text-align:center;border-radius:8px;border:1px solid var(--edge);background:linear-gradient(155deg,var(--shade),#162023);padding:5px 2px}.fairPic{display:block;margin:auto;width:min(100%,108px);aspect-ratio:108/126;background-size:400% 600%;image-rendering:pixelated}.fairUnknown .fairPic{filter:grayscale(1)}.fairCard strong,.fairCard small{display:block;font-size:12px}.fairCard small{color:#c5d8d0}.fairCard progress{display:block;width:88%;margin:3px auto;height:7px;accent-color:var(--edge)}.fairActions button{font-size:13px;padding:8px 3px}#fairResult{color:#e7d8ac;font-size:13px}@media(max-width:560px){#fairCards{gap:3px}.fairCard small,.fairCard strong{font-size:10px}.fairActions button{font-size:11px}#fairTotals span{font-size:11px}}
 #fairReveal{box-sizing:border-box;color:var(--white);background:#152222;border:1px solid #546c5f;border-radius:12px;width:min(590px,95vw);max-height:90dvh;padding:15px;text-align:center}#fairReveal::backdrop{background:#050a0bce}#revealBalance{font-size:13px;color:var(--gold);margin:5px}#revealCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#revealCards .fairPic{width:min(100%,82px)}#revealCards .fairCard{animation:showFairy .24s ease-out backwards}#revealCards .leveled{color:#ffdc8e}#revealOK{min-width:100px;background:#345b4e}@keyframes showFairy{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#revealCards .fairCard{animation:none}}
-#raidMenu,#slotMenu,#missionMenu,#offlineMenu,#gearMenu,#chronicleMenu,#townMenu,#luckMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop,#gearMenu::backdrop,#chronicleMenu::backdrop,#townMenu::backdrop,#luckMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
+#raidMenu,#slotMenu,#missionMenu,#offlineMenu,#gearMenu,#chronicleMenu,#townMenu,#luckMenu,#retinueMenu{background:#162321;color:var(--white);border:1px solid #476356;border-radius:14px;width:min(470px,95vw);max-height:88dvh}#raidMenu::backdrop,#slotMenu::backdrop,#missionMenu::backdrop,#offlineMenu::backdrop,#gearMenu::backdrop,#chronicleMenu::backdrop,#townMenu::backdrop,#luckMenu::backdrop,#retinueMenu::backdrop{background:#060b0dd9}#raidList,#slotList{display:grid;gap:6px}
 #slotWallet{color:var(--gold);font-weight:650;margin:6px 0}
 #slotClose{margin-top:10px}
 #gearMenu{width:min(560px,95vw)}
@@ -117,6 +117,16 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
 #gearDetails{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
 #gearContent h3,#gearDetails h3{font-size:15px;margin:7px 0}
 #gearConfirm{color:#ffd8d1;border-color:#a9635d}
+#retinueMenu{width:min(600px,95vw)}
+#retinueMenu h3{font:600 19px Georgia,serif;margin:12px 0 5px}
+#retinueMenu p,#retinueMenu small{color:var(--muted);font-size:13px;margin:5px 0}
+#retinueMenu #retinueNotice,#retinueMenu #managerStatus{color:var(--mint)}
+#retinueNotice:empty{display:none}
+#companionList{list-style:none;display:grid;gap:6px;margin:8px 0}
+.companionRow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;border:1px solid #486452;border-radius:7px;padding:8px}
+.companionRow small,.companionRow progress{grid-column:1}
+.companionRow progress{width:100%;height:7px;accent-color:var(--mint)}
+.companionRow button{grid-column:2;grid-row:1/5;font-size:12px}
 #luckMenu{width:min(515px,95vw)}
 #luckMenu p{color:var(--muted);font-size:13px;margin:7px 0}
 #luckMenu #luckBalance,#luckMenu #luckNotice{color:var(--mint)}
@@ -185,6 +195,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     </div>
     <div class="controls">
       <div class="keytip">Mover com WASD, setas ou toque no mapa</div>
+      <button type="button" id="retinueOpen" aria-haspopup="dialog">Gerente e companheiros</button>
       <button type="button" id="luckOpen" aria-haspopup="dialog">Trevos</button>
       <button type="button" id="townOpen" aria-haspopup="dialog">Cidade</button>
       <button type="button" id="chronicleOpen" aria-haspopup="dialog">Marcos e títulos</button>
@@ -261,6 +272,30 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
   </aside>
 </main>
+<dialog id="retinueMenu" aria-labelledby="retinueTitle">
+  <div class="missionHeader"><h2 id="retinueTitle">Gerente e companheiros</h2><button type="button" id="retinueClose" autofocus>Voltar</button></div>
+  <p id="retinueLock"></p>
+  <div id="retinueContent" hidden>
+    <p id="retinueNotice" role="status"></p>
+    <section aria-labelledby="managerHeading">
+      <h3 id="managerHeading">Gerente de renascimento</h3>
+      <p id="managerStatus"></p>
+      <p id="managerLimits"></p>
+      <p id="managerReward"></p>
+      <button type="button" id="managerToggle"></button>
+    </section>
+    <section aria-labelledby="companionsHeading">
+      <h3 id="companionsHeading">Companheiros</h3>
+      <p id="companionBalance"></p>
+      <p>O bônus vale desde o desbloqueio. Cada companheiro equipado recebe 1 XP por abate.</p>
+      <div class="gearActions">
+        <button type="button" id="companionSlot"></button>
+        <button type="button" id="companionCap"></button>
+      </div>
+      <ul id="companionList"></ul>
+    </section>
+  </div>
+</dialog>
 <dialog id="luckMenu" aria-labelledby="luckTitle">
   <div class="missionHeader"><h2 id="luckTitle">Trevos da sorte</h2><button type="button" id="luckClose" autofocus>Voltar</button></div>
   <p id="luckBalance"></p>
@@ -456,7 +491,7 @@ function generate(seed, floor) {
   for (const id of free.splice(0,2)) place(id,'heal',{value:25});
   const enemies = free.slice(0,Math.min(11+floor*2,25)).map((id,i) => {
     const brute = i % 4 === 3;
-    const max = townEnemyHP((brute ? 34 : 20) + Math.min(floor-1,14)*3);
+    const max = enemyHealth((brute ? 34 : 20) + Math.min(floor-1,14)*3);
     return {id,...center(id),hp:max,max,brute,hit:0,value:brute?11:7};
   });
   return {cells,exit,objects,enemies};
@@ -483,13 +518,13 @@ let ranks, points, xp, heroLevel, bars, batch, confirmingRefund, remainder;
 const skillRows = [], batchButtons = [];
 const skillLimit = 100;
 const xpNeeded = () => 24 + (heroLevel-1)*12;
-const forgeRank = () => 1+ranks[3]+petStats[7]+fairBoost[5]+relics[3]+townSwordBoost;
-const bonus = i => (1+ranks[i]*(i===0 || i===1 || i===2 || i===4 ? .05 : .01))*(1+(petStats[({0:0,6:3,7:4})[i]]||0)/100)*(i===0?fairBoost[0]*relicMultiplier(0):(i===6||i===7)&&level<=Math.floor(.8*fairies.highest)?1+fairBoost[4]/100:1);
+const forgeRank = () => 1+ranks[3]+petStats[7]+fairBoost[5]+relics[3]+townSwordBoost+companionSwordBoost;
+const bonus = i => (1+ranks[i]*(i===0 || i===1 || i===2 || i===4 ? .05 : .01))*(1+(petStats[({0:0,6:3,7:4})[i]]||0)/100)*(i===0?fairBoost[0]*relicMultiplier(0):(i===6||i===7)&&level<=Math.floor(.8*fairies.highest)?1+fairBoost[4]/100:1)*(i===6?companionBoosts[6]:i===7?companionBoosts[5]:1);
 const reach = () => (ORBIT + ranks[5]*.4)*(1+petStats[5]/100)*relicMultiplier(5);
 
 // Carry hundredths so small drops receive the displayed percentage over time.
 function dropAmount(base,i) {
-  const hundredths = base*(100+5*ranks[i])*(1+(i===1 || i===2?petStats[i]:0)/100)*fairBoost[i===4?3:i]*relicMultiplier(i)*(equipmentBoosts[i]??1)*chronicleBoosts[i]*townBoosts[i]+remainder[i];
+  const hundredths = base*(100+5*ranks[i])*(1+(i===1 || i===2?petStats[i]:0)/100)*fairBoost[i===4?3:i]*relicMultiplier(i)*(equipmentBoosts[i]??1)*chronicleBoosts[i]*townBoosts[i]*companionBoosts[i]+remainder[i];
   remainder[i] = hundredths%100;
   return Math.floor(hundredths/100);
 }
@@ -928,7 +963,7 @@ function enterRaid(i){
   const rng=randomGenerator(mapSeed);
   for(let n=sites.length-1;n>0;n--){const j=Math.floor(rng()*(n+1));[sites[n],sites[j]]=[sites[j],sites[n]];}
   world.enemies=sites.slice(0,raidTarget[i]).map((id,n)=>{
-    const brute=n%6===5,max=townEnemyHP((brute?24:12)*(1+.35*(raidBook.levels[i]-1)));
+    const brute=n%6===5,max=enemyHealth((brute?24:12)*(1+.35*(raidBook.levels[i]-1)));
     return {id,...center(id),brute,max,hp:max,hit:0,value:0};
   });
   record('Entrada na sala de '+raidTypes[i]+' · '+world.enemies.length+' monstros.');
@@ -947,7 +982,7 @@ function finishRaid(win){
 function raidReward(){
   const i=raid.i,rank=raidBook.levels[i];
   const base=i<2?(i===0?6:4)*rank:1+Math.floor(Math.random()*(1+Math.floor(rank/10)));
-  const amount=i===0?Math.floor(base*equipmentBoosts[1]*chronicleBoosts[1]*townBoosts[1]):base;
+  const amount=i===0?Math.floor(base*equipmentBoosts[1]*chronicleBoosts[1]*townBoosts[1]*companionBoosts[1]):base;
   if(i===0)gold+=amount;
   if(i===1){gainXP(amount);}
   if(i===2)raidBook.gems+=amount;
@@ -965,7 +1000,7 @@ let relics=Array(6).fill(0),offeredFloor=0;
 const relicRows=[];
 const relicMultiplier=i=>1+relics[i]*relicRates[i]/100;
 const relicCost=i=>Math.round((relics[i]+1)*(i===3?1000:i===5?200:50)*Math.pow(i===3?1.2:i===5?1.5:1.1,relics[i]));
-const rebirthDrop=()=>Math.round(level*(level+1)/2*(1+ranks[4]*.05)*relicMultiplier(4)*fairBoost[3]*chronicleBoosts[4]*townBoosts[4]);
+const rebirthDrop=()=>Math.round(level*(level+1)/2*(1+ranks[4]*.05)*relicMultiplier(4)*fairBoost[3]*chronicleBoosts[4]*townBoosts[4]*companionBoosts[4]);
 function buildRelics(){
   try{const data=JSON.parse(localStorage.getItem(relicKey));
     if(data && Number.isSafeInteger(data.bars)&&data.bars>=0 && Array.isArray(data.levels)&&data.levels.length===6&&data.levels.every(n=>Number.isSafeInteger(n)&&n>=0)){
@@ -994,10 +1029,7 @@ function buildRelics(){
     if(!$('rebirthDialog').open)return;
     $('rebirthDialog').close();
     if(!canRebirth()||level!==offeredFloor)return;
-    const reward=rebirthDrop();
-    bars+=reward;level=Math.floor(level/2);
-    switchTab(0);enterFloor(100);
-    record('Renascimento · +'+reward+' barras antigas. Retorno ao andar '+level+'.');
+    if(!performRebirth(false))record('O navegador não conseguiu salvar o renascimento.');
   });
 }
 function canRebirth(){return activeTab===4 && level>=50 && !raid && !dead && !pressedReset;}
@@ -1606,7 +1638,7 @@ const townNav=[];
 const townUnlocked=()=>fairies.highest>=townFloor;
 const forgeUnlocked=()=>fairies.highest>=forgeFloor;
 const townPerkBonus=index=>town.perks[index]?10:0;
-const townEnemyHP=hp=>Math.max(1,Math.round(hp/townEnemyFactor));
+const enemyHealth=hp=>Math.max(1,Math.round(hp/(townEnemyFactor*companionBoosts[3])));
 
 function validTownRelic(relic) {
   return relic && whole(relic.stat,0,4) && whole(relic.grade,0,3) && whole(relic.level,1,100);
@@ -2072,8 +2104,262 @@ function buildLuck() {
   $('luckReset').addEventListener('click',resetCloverAllocation);
 }
 
+const managerFloor=50, managerTriggerCap=200;
+const managerRewards={shards:10,picks:2,scrolls:10,xp:1};
+const companionSpecs=[
+  {name:'Batedora do Véu',effect:'dano',base:4,step:.6},
+  {name:'Mercador de Âmbar',effect:'ouro',base:4,step:.6},
+  {name:'Leitora de Runas',effect:'XP',base:4,step:.5},
+  {name:'Vigia do Abismo',effect:'divisor de vida inimiga',base:3,step:.4},
+  {name:'Cartógrafa das Cinzas',effect:'barras antigas',base:5,step:.6},
+  {name:'Andarilho das Pontes',effect:'velocidade de movimento',base:2,step:.2},
+  {name:'Guardião do Anel',effect:'velocidade de ataque',base:2,step:.2},
+  {name:'Ferreira da Aurora',effect:'níveis de geração das espadas',base:1,step:0}
+];
+let retinue={
+  manager:{enabled:false,level:1,xp:0,day:dayStamp(),uses:0,streak:0},
+  scrolls:0,slots:1,levelCap:100,unlocked:[],equipped:[]
+};
+let companionBoosts=Array(7).fill(1), companionSwordBoost=0;
+const companionRows=[];
+const managerAvailable=()=>fairies.highest>=managerFloor;
+const managerTrigger=()=>Math.max(managerFloor,Math.min(managerTriggerCap,Math.floor(fairies.highest*.8)));
+const managerDailyLimit=level=>10+2*(level-1);
+const managerStreakLimit=level=>level+1;
+const managerXPGoal=level=>10*level;
+const companionXPGoal=level=>20*level;
+const companionUnlockCost=index=>10*(index+1);
+const companionSlotCost=()=>25*retinue.slots;
+const companionCapCost=()=>50+5*(retinue.levelCap-100);
+const companionValue=(index,level)=>index===7?1+Math.floor((level-1)/10):
+  companionSpecs[index].base+companionSpecs[index].step*(level-1);
+
+function validRetinue(state) {
+  const m=state?.manager;
+  if(!m || !flag(m.enabled) || !whole(m.level,1) || !whole(m.xp,0,managerXPGoal(m.level)-1) ||
+      typeof m.day!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(m.day) ||
+      !whole(m.uses,0,managerDailyLimit(m.level)) || !whole(m.streak,0,managerStreakLimit(m.level)) ||
+      !natural(state.scrolls) || !whole(state.slots,1,4) || !whole(state.levelCap,100,500) || state.levelCap%10 ||
+      !Array.isArray(state.unlocked) || state.unlocked.length>companionSpecs.length ||
+      !Array.isArray(state.equipped) || state.equipped.length>state.slots) return false;
+  return state.unlocked.every(c=>c&&whole(c.level,1,state.levelCap)&&whole(c.xp,0,companionXPGoal(c.level)-1)&&
+    (c.level<state.levelCap||c.xp===0)) &&
+    state.equipped.every(i=>whole(i,0,state.unlocked.length-1)) && new Set(state.equipped).size===state.equipped.length;
+}
+
+function refreshCompanionBoosts() {
+  companionBoosts=Array(7).fill(1);
+  for(let i=0;i<7;i++){
+    const companion=retinue.unlocked[i];
+    if(companion)companionBoosts[i]=1+companionValue(i,companion.level)/100;
+  }
+  companionSwordBoost=retinue.unlocked[7]?companionValue(7,retinue.unlocked[7].level):0;
+}
+
+function grantCompanionXP() {
+  let leveled=false;
+  for(const index of retinue.equipped){
+    const companion=retinue.unlocked[index];
+    if(companion.level>=retinue.levelCap)continue;
+    companion.xp++;
+    if(companion.xp>=companionXPGoal(companion.level)){
+      companion.xp=0;
+      companion.level++;
+      leveled=true;
+      record(companionSpecs[index].name+' chegou ao nível '+companion.level+'.');
+    }
+  }
+  if(leveled)refreshCompanionBoosts();
+}
+
+function advanceManagerDay() {
+  const today=dayStamp();
+  if(today<=retinue.manager.day)return false;
+  retinue={...retinue,manager:{...retinue.manager,day:today,uses:0}};
+  return true;
+}
+
+function extendManagerRun() {
+  const old=retinue.manager;
+  const manager={...old,xp:old.xp+managerRewards.xp,uses:old.uses+1,streak:old.streak+1};
+  if(manager.xp>=managerXPGoal(manager.level)){
+    manager.xp-=managerXPGoal(manager.level);
+    manager.level++;
+  }
+  manager.enabled=manager.uses<managerDailyLimit(manager.level)&&manager.streak<managerStreakLimit(manager.level);
+  retinue={...retinue,manager,scrolls:retinue.scrolls+managerRewards.scrolls};
+  equipment.shards+=managerRewards.shards;
+  town.picks+=managerRewards.picks;
+}
+
+function performRebirth(automatic) {
+  const scene={world,player,buddy,trail,visited,mapSeed,runes,path,sparks,flowCell};
+  const previous={level,bars,retinue,shards:equipment.shards,picks:town.picks};
+  const reward=rebirthDrop();
+  bars+=reward;
+  level=Math.floor(level/2);
+  if(automatic)extendManagerRun();
+  prepareFloor(100);
+  if(!saveGame()){
+    ({world,player,buddy,trail,visited,mapSeed,runes,path,sparks,flowCell}=scene);
+    ({level,bars,retinue}=previous);
+    equipment.shards=previous.shards;
+    town.picks=previous.picks;
+    return false;
+  }
+  switchTab(0);
+  showFloorEntry();
+  const details=automatic?' · +'+managerRewards.shards+' fragmentos, +'+managerRewards.picks+
+    ' picaretas e +'+managerRewards.scrolls+' pergaminhos':'';
+  record('Renascimento'+(automatic?' automático':'')+' · +'+reward+' barras antigas'+details+
+    '. Retorno ao andar '+level+'.');
+  if(automatic && !retinue.manager.enabled)record('Gerente pausado ao atingir um limite.');
+  return true;
+}
+
+function tryManagerRebirth() {
+  if(!retinue.manager.enabled || raid || paused || dead || pressedReset || player.hp<=0 || level<managerFloor)return false;
+  advanceManagerDay();
+  const manager=retinue.manager;
+  if(manager.uses>=managerDailyLimit(manager.level) || manager.streak>=managerStreakLimit(manager.level)){
+    manager.enabled=false;
+    saveGame();
+    return false;
+  }
+  if(level<managerTrigger())return false;
+  if(performRebirth(true))return true;
+  retinue.manager.enabled=false;
+  record('Gerente pausado. O navegador não conseguiu salvar o renascimento.');
+  return false;
+}
+
+function saveRetinue(next,message,gemCost=0) {
+  if(!$('retinueMenu').open || !managerAvailable() || raidBook.gems<gemCost)return;
+  const previous=retinue, gems=raidBook.gems;
+  retinue=next;
+  raidBook.gems-=gemCost;
+  if(!saveGame()){
+    retinue=previous;
+    raidBook.gems=gems;
+    $('retinueNotice').textContent=saveReadOnly?'Há um salvamento mais recente. Recarregue a página.':
+      'O navegador não conseguiu salvar. Tente novamente.';
+    return;
+  }
+  refreshCompanionBoosts();
+  updateHUD();
+  $('retinueNotice').textContent=message;
+  paintRetinue();
+}
+
+function toggleManager() {
+  advanceManagerDay();
+  const old=retinue.manager;
+  if(!old.enabled && old.uses>=managerDailyLimit(old.level))return;
+  const manager={...old,enabled:!old.enabled,streak:old.enabled?old.streak:0};
+  saveRetinue({...retinue,manager},manager.enabled?'Gerente ativado.':'Gerente pausado.');
+}
+
+function actOnCompanion(index) {
+  const name=companionSpecs[index].name;
+  if(index===retinue.unlocked.length){
+    const cost=companionUnlockCost(index);
+    if(retinue.scrolls<cost)return;
+    saveRetinue({...retinue,scrolls:retinue.scrolls-cost,unlocked:[...retinue.unlocked,{level:1,xp:0}]},
+      name+' agora concede seu bônus passivo.');
+    return;
+  }
+  if(index>=retinue.unlocked.length)return;
+  const equipped=retinue.equipped.includes(index);
+  if(!equipped&&retinue.equipped.length>=retinue.slots)return;
+  const slots=equipped?retinue.equipped.filter(i=>i!==index):[...retinue.equipped,index];
+  saveRetinue({...retinue,equipped:slots},equipped?name+' mantém o bônus passivo.':name+' agora recebe XP por abate.');
+}
+
+function buyCompanionSlot() {
+  if(retinue.slots>=4)return;
+  saveRetinue({...retinue,slots:retinue.slots+1},'Vaga de companheiro desbloqueada.',companionSlotCost());
+}
+
+function raiseCompanionCap() {
+  const cost=companionCapCost();
+  if(retinue.levelCap>=500 || retinue.scrolls<cost)return;
+  saveRetinue({...retinue,scrolls:retinue.scrolls-cost,levelCap:retinue.levelCap+10},
+    'Limite de nível dos companheiros aumentado.');
+}
+
+function paintRetinue() {
+  const unlocked=managerAvailable();
+  $('retinueLock').hidden=unlocked;
+  $('retinueLock').textContent='Disponível no andar '+managerFloor+' · recorde '+fairies.highest+'.';
+  $('retinueContent').hidden=!unlocked;
+  if(!unlocked)return;
+  const m=retinue.manager, exhausted=m.uses>=managerDailyLimit(m.level);
+  $('managerStatus').textContent=(m.enabled?'Ativo':'Pausado')+' · Nv. '+m.level+' · '+m.xp+' / '+
+    managerXPGoal(m.level)+' XP · Gatilho no andar '+managerTrigger();
+  $('managerLimits').textContent=m.uses+' / '+managerDailyLimit(m.level)+' hoje · '+m.streak+' / '+
+    managerStreakLimit(m.level)+' consecutivos nesta ativação';
+  $('managerReward').textContent='Por renascimento: barras antigas, '+managerRewards.shards+' fragmentos, '+
+    managerRewards.picks+' picaretas, '+managerRewards.scrolls+' pergaminhos e '+managerRewards.xp+' XP do gerente.';
+  $('managerToggle').textContent=m.enabled?'Pausar gerente':exhausted?'Limite diário atingido':'Ativar gerente';
+  $('managerToggle').disabled=exhausted&&!m.enabled;
+  $('companionBalance').textContent=retinue.scrolls+' pergaminhos · '+raidBook.gems+' gemas · '+
+    retinue.equipped.length+' / '+retinue.slots+' equipados · Nível máximo '+retinue.levelCap;
+  $('companionSlot').textContent=retinue.slots===4?'Todas as vagas abertas':'Abrir vaga · '+companionSlotCost()+' gemas';
+  $('companionSlot').disabled=retinue.slots===4||raidBook.gems<companionSlotCost();
+  $('companionCap').textContent=retinue.levelCap===500?'Limite máximo':'Aumentar limite · '+companionCapCost()+' pergaminhos';
+  $('companionCap').disabled=retinue.levelCap===500||retinue.scrolls<companionCapCost();
+  companionRows.forEach(({title,stat,progress,detail,button},i)=>{
+    const spec=companionSpecs[i], companion=retinue.unlocked[i];
+    title.textContent=spec.name+(companion?' · Nv. '+companion.level:'');
+    const value=companionValue(i,companion?.level??1);
+    stat.textContent='Bônus passivo · +'+value.toLocaleString('pt-BR',{maximumFractionDigits:1})+(i===7?' ':'% ')+spec.effect;
+    progress.hidden=!companion;
+    detail.hidden=!companion;
+    if(!companion){
+      const next=i===retinue.unlocked.length;
+      button.textContent=next?companionUnlockCost(i)+' pergaminhos':'Bloqueado';
+      button.disabled=!next||retinue.scrolls<companionUnlockCost(i);
+      return;
+    }
+    const equipped=retinue.equipped.includes(i), maxed=companion.level===retinue.levelCap;
+    progress.max=companionXPGoal(companion.level);
+    progress.value=maxed?progress.max:companion.xp;
+    detail.textContent=(maxed?'Nível máximo':companion.xp+' / '+progress.max+' XP')+(equipped?' · Equipado':'');
+    button.textContent=equipped?'Desequipar':'Equipar';
+    button.disabled=!equipped&&retinue.equipped.length>=retinue.slots;
+  });
+}
+
+function buildRetinue() {
+  companionSpecs.forEach((spec,i)=>{
+    const row=document.createElement('li');
+    const title=document.createElement('strong');
+    const stat=document.createElement('small');
+    const progress=document.createElement('progress');
+    const detail=document.createElement('small');
+    const button=document.createElement('button');
+    row.className='companionRow';
+    progress.setAttribute('aria-label','XP de '+spec.name);
+    button.type='button';
+    button.addEventListener('click',()=>actOnCompanion(i));
+    row.append(title,stat,progress,detail,button);
+    $('companionList').append(row);
+    companionRows.push({title,stat,progress,detail,button});
+  });
+  $('retinueOpen').addEventListener('click',()=>{
+    if(advanceManagerDay())saveGame();
+    $('retinueNotice').textContent='';
+    paintRetinue();
+    $('retinueMenu').showModal();
+  });
+  $('retinueClose').addEventListener('click',()=>$('retinueMenu').close());
+  $('managerToggle').addEventListener('click',toggleManager);
+  $('companionSlot').addEventListener('click',buyCompanionSlot);
+  $('companionCap').addEventListener('click',raiseCompanionCap);
+}
+
 const saveKey = 'laminas.save';
-const saveVersion = 8;
+const saveVersion = 9;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -2088,7 +2374,7 @@ function saveGame() {
     }
     const checkpoint=offlineHidden?offlineState.lastSeenAt:Math.max(offlineState.lastSeenAt,Date.now());
     const data=JSON.stringify({
-      version:saveVersion, equipment, chronicle, town, luck, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
+      version:saveVersion, equipment, chronicle, town, luck, retinue, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
       rootSeed, level, inventory, slotLevels, missionState, gold, kills, purchases, ranks, remainder, points,
       xp, heroLevel, batch, dead, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
@@ -2157,6 +2443,7 @@ function restoreGame() {
       (data.version>=6 && !validChronicle(data.chronicle)) ||
       (data.version>=7 && !validTown(data.town)) ||
       (data.version>=8 && !validLuck(data.luck,savedFairies?.highest)) ||
+      (data.version>=9 && !validRetinue(data.retinue)) ||
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
       ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
@@ -2182,6 +2469,8 @@ function restoreGame() {
   chronicle.sword=Math.max(chronicle.sword,...inventory);
   if (data.version>=7) town=data.town;
   if (data.version>=8) luck=data.luck;
+  if (data.version>=9) retinue=data.retinue;
+  refreshCompanionBoosts();
   refreshChronicleBoosts();
   refreshTownBoosts();
   refreshEquipmentBoosts();
@@ -2247,17 +2536,25 @@ function enterFloor(hp,throughPortal=false) {
     fairies.highest=level;
     if(opensForge)refreshTownBoosts();
   }
+  prepareFloor(hp,throughPortal);
+  showFloorEntry();
+  saveGame();
+}
+
+function prepareFloor(hp,throughPortal=false) {
   mapSeed = (rootSeed + Math.imul(level-1,0x9E3779B9)) >>> 0;
   world = generate(mapSeed,level);
   if(throughPortal && world.enemies.length && rollLuck(0))addLuckyInvaders();
   placeParty(START,hp);
   reveal();
+}
+
+function showFloorEntry() {
   paintMap();
   $('overlay').hidden = true;
   record('Entrada do andar '+level+' encontrada.');
   if(world.luckyType!==undefined)record('Incursão da sorte · '+luckyInvaders[world.luckyType].name+'.');
   updateHUD();
-  saveGame();
 }
 
 function cost() { return Math.max(1,Math.ceil((18+purchases*4)*(1-petStats[6]/100))); }
@@ -2547,7 +2844,7 @@ function burst(actor,color,count) {
 
 function bladeDamage(slot) {
   const rank=inventory[slot];
-  return Math.round(12*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*townBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
+  return Math.round(12*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*townBoosts[0]*companionBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
 }
 
 function bladeAt(index,offset=0) {
@@ -2557,6 +2854,7 @@ function bladeAt(index,offset=0) {
 
 function rewardKill(mob) {
   missionState.kills++;
+  grantCompanionXP();
   if(raid){raidReward();burst(mob,'#ffd081',9);return;}
   const reward=dropAmount(mob.value,1), apples=mob.brute?4:2;
   gold+=reward;
@@ -2570,6 +2868,7 @@ function rewardKill(mob) {
 }
 
 function update(dt) {
+  if(tryManagerRebirth())return;
   timer += dt;
   angle = (angle+dt*5.8*bonus(6))%(Math.PI*2);
   player.invulnerable = Math.max(0,player.invulnerable-dt);
@@ -2898,6 +3197,7 @@ buildEquipment();
 buildChronicle();
 buildTown();
 buildLuck();
+buildRetinue();
 $('offlineOpen').addEventListener('click',showOfflineRewards);
 $('offlineLater').addEventListener('click',()=>$('offlineMenu').close());
 $('offlineCollect').addEventListener('click',collectOffline);
@@ -2916,7 +3216,7 @@ $('reset').addEventListener('click',() => {
   $('reset').textContent='Confirmar reinício';
   updateHUD();
 });
-let nextFairyClockCheck=0, nextCheckpoint=0;
+let nextDailyCheck=0, nextCheckpoint=0;
 function loop(now) {
   const dt = Math.min((now-frame)/1000,.035);
   frame=now;
@@ -2927,16 +3227,16 @@ function loop(now) {
       if (time-offlineState.lastSeenAt>=offlineMinute) settleOffline(time);
       else saveGame();
     }
-    if(now>=nextFairyClockCheck){
-      nextFairyClockCheck=now+1000;
+    if(now>=nextDailyCheck){
+      nextDailyCheck=now+1000;
       if(activeTab===3)paintFairies();
-      if(advanceLuckDay()){
-        saveGame();
-        if($('luckMenu').open)paintLuck();
-      }
+      const luckNewDay=advanceLuckDay(), managerNewDay=advanceManagerDay();
+      if(luckNewDay||managerNewDay)saveGame();
+      if(luckNewDay&&$('luckMenu').open)paintLuck();
+      if(managerNewDay&&$('retinueMenu').open)paintRetinue();
     }
     if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open &&
-        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open && !$('chronicleMenu').open && !$('townMenu').open && !$('luckMenu').open) update(dt);
+        !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open && !$('chronicleMenu').open && !$('townMenu').open && !$('luckMenu').open && !$('retinueMenu').open) update(dt);
     render();
   }
   requestAnimationFrame(loop);
