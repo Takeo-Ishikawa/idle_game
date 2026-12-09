@@ -53,7 +53,7 @@ assert.equal(armedSlots.length,8);
 const snapshot=JSON.stringify(inventory);
 const orbitPoints=armedSlots.map((_,i)=>bladeAt(i));
 assert.equal(new Set(orbitPoints.map(p=>p.x.toFixed(2)+','+p.y.toFixed(2))).size,8);
-enterFloor(100);assert.equal(JSON.stringify(inventory),snapshot);
+enterFloor();assert.equal(JSON.stringify(inventory),snapshot);
 for(let i=5;i<6;i++){
  navigate(i);
  assert.ok($('swordPanel').hidden && !$('future').hidden);
@@ -122,7 +122,7 @@ $('refund').listeners.click();$('refund').listeners.click();
 assert.equal(points,before+sumSpent);assert.equal(bars,1);assert.ok(ranks.every(v=>v===0));
 batchButtons[2].button.listeners.click();assert.equal(skillCost(0),550);upgrade(0);assert.equal(ranks[0],100);
 upgrade(0);assert.equal(ranks[0],100);
-start(8);turnAuto(true);for(let i=0;i<18000 && level===1 && !dead;i++)update(1/60);
+start(8);turnAuto(true);for(let i=0;i<18000 && level===1;i++)update(1/60);
 assert.ok(kills>0 && heroLevel>1 && level>1 && bars>=3);
 start(7);
 navigate(2);assert.equal($('petPanel').hidden,false);assert.equal($('future').hidden,true);
@@ -159,9 +159,9 @@ const prevKills=kills,prevApples=pet.apples;
 update(.03);update(.03);assert.equal(kills,prevKills+1);assert.equal(pet.apples,prevApples+2);assert.equal(xp,8);
 $('closePet').listeners.click();assert.equal(activeTab,0);
 const savedPet=JSON.stringify(pet);
-enterFloor(100);assert.equal(JSON.stringify(pet),savedPet);
+enterFloor();assert.equal(JSON.stringify(pet),savedPet);
 turnAuto(true);
-for(let i=0;i<3200&&!dead;i++){update(.016);assert.ok(world.cells[cellAt(buddy.x,buddy.y)]);}
+for(let i=0;i<3200;i++){update(.016);assert.ok(world.cells[cellAt(buddy.x,buddy.y)]);}
 start(8);navigate(3);assert.equal($('fairyPanel').hidden,false);assert.equal($('future').hidden,true);
 const clickFair=id=>$(id).listeners.click();
 assert.equal($('fairOdds').children.length,6);assert.equal($('fairTotals').children.length,6);
@@ -179,7 +179,7 @@ start(1);navigate(4);assert.equal(relicRows.length,6);assert.equal($('rebirthBtn
 bars=5000;
 for(let i=0;i<6;i++){const b=bars,c=relicCost(i);relicRows[i].button.listeners.click();assert.equal(relics[i],1);assert.equal(bars,b-c);}
 assert.equal(relicCost(0),110);assert.equal(relicCost(3),2400);assert.equal(relicCost(5),600);
-level=51;enterFloor(100);const award=rebirthDrop(),beforeBars=bars,assets=JSON.stringify([inventory,slotLevels,ranks,gold,pet,fairies,raidBook,xp,heroLevel]);
+level=51;enterFloor();const award=rebirthDrop(),beforeBars=bars,assets=JSON.stringify([inventory,slotLevels,ranks,gold,pet,fairies,raidBook,xp,heroLevel]);
 $('rebirthBtn').listeners.click();$('rebirthCancel').listeners.click();assert.equal(level,51);
 $('rebirthBtn').listeners.click();$('rebirthConfirm').listeners.click();$('rebirthConfirm').listeners.click();
 assert.equal(level,25);assert.equal(bars,beforeBars+award);assert.equal(JSON.stringify([inventory,slotLevels,ranks,gold,pet,fairies,raidBook,xp,heroLevel]),assets);

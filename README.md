@@ -4,7 +4,8 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 
 ## Estado atual
 
-- Labirintos procedurais com três runas por andar, baús, cura e portal. Movimento manual com WASD, setas ou toque. O botão Auto escolhe caminhos.
+- Labirintos procedurais com três runas por andar, baús e portal. Movimento manual com WASD, setas ou toque. O botão Auto escolhe caminhos.
+- O herói atravessa o combate sem perder vida. A barra acima do mapa mostra a soma da vida dos monstros do andar ou da dungeon.
 - Oito slots orbitais e 24 espaços no inventário. Selecione origem e destino para equipar, trocar ou fundir duas espadas iguais no inventário. Cada posição orbital tem seu próprio nível de melhoria.
 - Oito skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate. Fadas com 24 cartas, três tiers, invocações e tela de revelação.
 - Cinco dungeons em sala aberta. Ouro e XP têm 50 inimigos, Gemas tem 10 e Pet e Fadas têm 20. Todos aparecem na entrada. A saída retorna ao andar original.

@@ -47,8 +47,12 @@ canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .stat{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:10px}
 .stat strong{color:var(--white);font-variant-numeric:tabular-nums}
 .stat .gold{color:var(--gold)}
-.health{height:6px;border-radius:3px;overflow:hidden;background:#2b3436;margin-top:7px}
-.health span{height:100%;display:block;background:#8bdbb2;transition:width .2s}
+.encounterHealth{padding:0 15px 10px}
+.encounterHealth .stat{margin:0 0 5px}
+.encounterHealth progress{appearance:none;display:block;width:100%;height:7px;border:0;border-radius:4px;overflow:hidden;background:#2b3436;color:#e39d89}
+.encounterHealth progress::-webkit-progress-bar{background:#2b3436}
+.encounterHealth progress::-webkit-progress-value{background:#e39d89}
+.encounterHealth progress::-moz-progress-bar{background:#e39d89}
 .objective{padding-top:11px;margin-top:13px;border-top:1px solid var(--line);font-size:13px;color:#d0ded8;min-height:47px}
 .runes{display:flex;gap:7px;margin-top:9px}
 .runes i{width:20px;height:12px;border:1px solid #3c5753;border-radius:3px;background:#1b2a2b}
@@ -189,6 +193,10 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
 <main>
   <section class="board" aria-label="Campo de jogo">
     <div class="toolbar"><div class="map-title" id="floor">Andar 01</div><div class="toolbar-right"><button type="button" id="missions" aria-haspopup="dialog">Missões</button><button id="dungeons">Dungeons</button><button id="auto" aria-pressed="false">Auto: desligado</button><button id="pause" aria-pressed="false">Pausar</button></div></div>
+    <div class="encounterHealth">
+      <div class="stat"><span id="enemyHealthLabel">Vida dos monstros</span><strong id="enemyHealthValue"></strong></div>
+      <progress id="enemyHealthMeter" aria-labelledby="enemyHealthLabel"></progress>
+    </div>
     <div class="viewport">
       <canvas width="912" height="624" tabindex="0" aria-label="Labirinto. Use as setas, WASD ou toque em um piso para andar."></canvas>
       <div class="overlay" id="overlay" hidden><section><h2 id="overlayTitle"></h2><p id="overlayText"></p><button id="overlayButton" class="primary"></button></section></div>
@@ -263,7 +271,6 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
   <aside class="rail" aria-label="Expedição e registro">
     <section class="card">
       <h2>Expedição</h2>
-      <div class="stat"><span>Vida</span><strong id="life">100 / 100</strong></div><div class="health"><span id="healthBar"></span></div>
       <div class="stat"><span>Ouro</span><strong class="gold" id="gold">12</strong></div>
       <div class="stat"><span>Monstros derrotados</span><strong id="kills">0</strong></div>
       <div class="objective" id="goal"></div>
@@ -488,7 +495,6 @@ function generate(seed, floor) {
     [free[i],free[j]] = [free[j],free[i]];
   }
   for (const id of free.splice(0,5)) place(id,'chest',{value:9+Math.floor(rand()*6)});
-  for (const id of free.splice(0,2)) place(id,'heal',{value:25});
   const enemies = free.slice(0,Math.min(11+floor*2,25)).map((id,i) => {
     const brute = i % 4 === 3;
     const max = enemyHealth((brute ? 34 : 20) + Math.min(floor-1,14)*3);
@@ -497,7 +503,7 @@ function generate(seed, floor) {
   return {cells,exit,objects,enemies};
 }
 
-let world, player, visited, rootSeed, mapSeed, level, armedSlots, gold, kills, purchases, runes, paused, dead, auto, path, pressedReset;
+let world, player, visited, rootSeed, mapSeed, level, armedSlots, gold, kills, purchases, runes, paused, auto, path, pressedReset;
 let angle = 0, timer = 0, frame = 0, flowCell = -1, flow, log = [], sparks = [], hudCache = '';
 let floorArt = document.createElement('canvas');
 floorArt.width = canvas.width;
@@ -572,12 +578,12 @@ function paintSkills() {
     row.effect.textContent = effectLabel(i,ranks[i])+(next<=skillLimit?' → '+effectLabel(i,next):'');
     row.button.textContent = ranks[i]===skillLimit?'Máximo':next>skillLimit?'Excede o limite':skillCost(i)+' pts';
     row.button.setAttribute('aria-label','Subir '+batch+' níveis em '+skillNames[i]+' por '+skillCost(i)+' pontos');
-    row.button.disabled = dead || pressedReset || next>skillLimit || points<skillCost(i);
+    row.button.disabled = pressedReset || next>skillLimit || points<skillCost(i);
   }
   for (const b of batchButtons) b.button.setAttribute('aria-pressed',String(batch===b.n));
   $('refundHint').textContent = 'O portal concede barras antigas. Uma barra devolve todos os pontos investidos.';
   $('refund').textContent = confirmingRefund?'Confirmar · 1 barra':'Redistribuir pontos';
-  $('refund').disabled = dead || pressedReset || !bars || !ranks.some(Boolean);
+  $('refund').disabled = pressedReset || !bars || !ranks.some(Boolean);
   $('cancelRefund').hidden = !confirmingRefund;
 }
 
@@ -594,7 +600,7 @@ function buildSkills() {
     el.className='skillRow';
     button.addEventListener('click',()=>{
       const price=skillCost(i);
-      if (activeTab!==1 || dead || pressedReset || ranks[i]+batch>skillLimit || points<price) return;
+      if (activeTab!==1 || pressedReset || ranks[i]+batch>skillLimit || points<price) return;
       points-=price;
       ranks[i]+=batch;
       saveGame();
@@ -608,7 +614,7 @@ function buildSkills() {
   });
   $('cancelRefund').addEventListener('click',()=>{confirmingRefund=false;paintSkills()});
   $('refund').addEventListener('click',()=>{
-    if (activeTab!==1 || dead || pressedReset || !bars || !ranks.some(Boolean)) return;
+    if (activeTab!==1 || pressedReset || !bars || !ranks.some(Boolean)) return;
     if (confirmingRefund) {
       points += ranks.reduce((sum,lv,i)=>sum+skillCost(i,0,lv),0);
       ranks.fill(0);
@@ -672,7 +678,7 @@ function loadPet() {
 }
 
 function trainPet() {
-  if (activeTab!==2 || dead || pressedReset || pet.level>=lastPetLevel || pet.apples<petPrice()) return;
+  if (activeTab!==2 || pressedReset || pet.level>=lastPetLevel || pet.apples<petPrice()) return;
   const oldForms=availableForms();
   pet.apples-=petPrice();
   if (Math.random()*100<petChance()) {
@@ -700,7 +706,7 @@ function petSprite(el,form) {
 function paintPet() {
   if (activeTab!==2) return;
   refreshStats();
-  $('petHud').textContent='Andar '+level+'　·　Vida '+player.hp+'/100　·　Ouro '+gold+'　·　Nv. '+heroLevel+'　·　XP '+xp+'/'+xpNeeded();
+  $('petHud').textContent='Andar '+level+'　·　Ouro '+gold+'　·　Nv. '+heroLevel+'　·　XP '+xp+'/'+xpNeeded();
   const count=availableForms(),max=count===36,locked=previewForm>count;
   $('petApples').textContent='🍎 '+pet.apples;
   const card=(id,n)=>{
@@ -713,9 +719,9 @@ function paintPet() {
   $('evoLv').textContent=max?'Forma final':'Nv. '+petGate(count+1);
   $('chance').textContent=max?'—':petChance()+'%';
   $('price').textContent=max?'—':'🍎 '+petPrice();
-  $('petFeed').disabled=max || dead || pressedReset || pet.apples<petPrice();
+  $('petFeed').disabled=max || pressedReset || pet.apples<petPrice();
   $('petStatus').textContent=petMessage;
-  $('petWear').disabled=locked || previewForm===pet.form || dead || pressedReset;
+  $('petWear').disabled=locked || previewForm===pet.form || pressedReset;
   $('petWear').textContent='Forma '+previewForm+' · '+(locked?'nível '+petGate(previewForm):previewForm===pet.form?'equipada':'equipar');
   $('petAttributes').replaceChildren(...[0,4,1,5,2,6,3,7].map(i=>{
     const row=document.createElement('div'),value=document.createElement('strong');
@@ -748,7 +754,7 @@ function buildPets() {
   }
   $('petFeed').addEventListener('click',trainPet);
   $('petWear').addEventListener('click',()=>{
-    if (dead || pressedReset || activeTab!==2 || previewForm>availableForms()) return;
+    if (pressedReset || activeTab!==2 || previewForm>availableForms()) return;
     pet.form=previewForm;
     petMessage='Forma '+pet.form+' equipada.';
     saveGame();
@@ -850,7 +856,7 @@ function drawFairy(){
 }
 function summonFairies(amount,cost){
   resetDaily();
-  if(activeTab!==3 || dead || pressedReset || fairies.rubies<cost || (!cost && !fairies.free))return;
+  if(activeTab!==3 || pressedReset || fairies.rubies<cost || (!cost && !fairies.free))return;
   if(cost)fairies.rubies-=cost;else fairies.free--;
   const drawn=new Map(), leveled=[], results=[];
   for(let j=0;j<amount;j++){
@@ -883,7 +889,7 @@ function revealFairies(results){
 function paintFairies(){
   if(activeTab!==3)return;
   resetDaily();
-  const state=JSON.stringify([fairies,fairTier,dead,pressedReset,fairReport]);
+  const state=JSON.stringify([fairies,fairTier,pressedReset,fairReport]);
   if(state===fairView)return;
   fairView=state;
   $('rubyBalance').textContent='♦ '+fairies.rubies+' rubis';
@@ -904,9 +910,9 @@ function paintFairies(){
     card.append(pic,title,copies,bar,effect);return card;
   }));
   $('fairFree').textContent='Invocar 4 grátis · '+fairies.free+'/2';
-  $('fairFree').disabled=dead||pressedReset||!fairies.free;
-  $('fairFour').disabled=dead||pressedReset||fairies.rubies<40;
-  $('fairTwelve').disabled=dead||pressedReset||fairies.rubies<100;
+  $('fairFree').disabled=pressedReset||!fairies.free;
+  $('fairFour').disabled=pressedReset||fairies.rubies<40;
+  $('fairTwelve').disabled=pressedReset||fairies.rubies<100;
   $('fairResult').textContent=fairReport;
   $('revealBalance').textContent='♦ '+fairies.rubies+' rubis';
   $('againFree').textContent='Mais 4 grátis · '+fairies.free+'/2';
@@ -925,7 +931,7 @@ function buildRaids(){
     if(v && [v.keys,v.levels].every((a,j)=>Array.isArray(a)&&a.length===5&&a.every(n=>Number.isSafeInteger(n)&&n>=j)) && Number.isSafeInteger(v.gems)&&v.gems>=0 && Number.isInteger(v.next)&&v.next>=0&&v.next<5) raidBook=v;
   }catch{}
   $('dungeons').addEventListener('click',()=>{
-    if(dead||pressedReset)return;
+    if(pressedReset)return;
     if(raid){finishRaid(false);return;}
     paintRaids();$('raidMenu').showModal();
   });
@@ -942,7 +948,7 @@ function paintRaids(){
   }));
 }
 function enterRaid(i){
-  if(raid||dead||pressedReset||!raidBook.keys[i])return;
+  if(raid||pressedReset||!raidBook.keys[i])return;
   const origin={world,player,buddy,trail,visited,mapSeed,runes,auto,paused};
   raidBook.keys[i]--;
   raid={i,origin,killed:0,earned:0};
@@ -958,7 +964,7 @@ function enterRaid(i){
     }
   }
   world={cells,objects:[],enemies:[],exit:entry};
-  placeParty(entry,100);
+  placeParty(entry);
   visited.fill(1);
   const rng=randomGenerator(mapSeed);
   for(let n=sites.length-1;n>0;n--){const j=Math.floor(rng()*(n+1));[sites[n],sites[j]]=[sites[j],sites[n]];}
@@ -1012,7 +1018,7 @@ function buildRelics(){
     card.className='relicCard';icon.style.backgroundImage='url('+relicIcons+')';icon.style.backgroundPosition=(i*20)+'% 0';
     button.addEventListener('click',()=>{
       const price=relicCost(i);
-      if(activeTab!==4||dead||pressedReset||bars<price)return;
+      if(activeTab!==4||pressedReset||bars<price)return;
       bars-=price;relics[i]++;saveGame();paintRelics();updateHUD();
     });
     body.append(title,detail);card.append(icon,body,button);$('relicList').append(card);
@@ -1032,7 +1038,7 @@ function buildRelics(){
     if(!performRebirth(false))record('O navegador não conseguiu salvar o renascimento.');
   });
 }
-function canRebirth(){return activeTab===4 && level>=50 && !raid && !dead && !pressedReset;}
+function canRebirth(){return activeTab===4 && level>=50 && !raid && !pressedReset;}
 function rebirthSummary(){return 'Voltar do andar '+level+' ao '+Math.floor(level/2)+' e receber '+rebirthDrop().toLocaleString('pt-BR')+' barras antigas.';}
 function paintRelics(){
   if(activeTab!==4)return;
@@ -1042,7 +1048,7 @@ function paintRelics(){
     title.textContent=relicNames[i]+' · Nv. '+relics[i];
     detail.textContent='+'+relics[i]*step+suffix+' → +'+(relics[i]+1)*step+suffix;
     button.textContent='Melhorar · '+price.toLocaleString('pt-BR')+' barras';
-    button.disabled=dead||pressedReset||bars<price;
+    button.disabled=pressedReset||bars<price;
   });
   $('rebirthInfo').textContent=raid?'Conclua a dungeon para renascer.':level<50?'Disponível no andar 50. Andar atual: '+level+'.':rebirthSummary();
   $('rebirthBtn').disabled=!canRebirth();
@@ -2199,7 +2205,7 @@ function performRebirth(automatic) {
   bars+=reward;
   level=Math.floor(level/2);
   if(automatic)extendManagerRun();
-  prepareFloor(100);
+  prepareFloor();
   if(!saveGame()){
     ({world,player,buddy,trail,visited,mapSeed,runes,path,sparks,flowCell}=scene);
     ({level,bars,retinue}=previous);
@@ -2218,7 +2224,7 @@ function performRebirth(automatic) {
 }
 
 function tryManagerRebirth() {
-  if(!retinue.manager.enabled || raid || paused || dead || pressedReset || player.hp<=0 || level<managerFloor)return false;
+  if(!retinue.manager.enabled || raid || paused || pressedReset || level<managerFloor)return false;
   advanceManagerDay();
   const manager=retinue.manager;
   if(manager.uses>=managerDailyLimit(manager.level) || manager.streak>=managerStreakLimit(manager.level)){
@@ -2359,7 +2365,7 @@ function buildRetinue() {
 }
 
 const saveKey = 'laminas.save';
-const saveVersion = 9;
+const saveVersion = 10;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -2376,7 +2382,7 @@ function saveGame() {
     const data=JSON.stringify({
       version:saveVersion, equipment, chronicle, town, luck, retinue, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
       rootSeed, level, inventory, slotLevels, missionState, gold, kills, purchases, ranks, remainder, points,
-      xp, heroLevel, batch, dead, angle
+      xp, heroLevel, batch, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
     if (data!==lastSave) {
       localStorage.setItem(saveKey,data);
@@ -2405,7 +2411,7 @@ function readScene(scene) {
       !flag(scene.auto) || !flag(scene.paused) ||
       (map.luckyType!==undefined && !whole(map.luckyType,0,luckyInvaders.length-1))) return null;
   const {player:hero,buddy:petActor,trail,path}=scene;
-  if (!position(hero) || !whole(hero.hp,0,100) || !Number.isFinite(hero.invulnerable) ||
+  if (!position(hero) ||
       ![-1,1].includes(hero.dx) || !map.cells[cellAt(hero.x,hero.y)] ||
       !position(petActor) || ![petActor.face,petActor.cooldown,petActor.attack].every(Number.isFinite) ||
       !Array.isArray(trail) || !trail.length || !trail.every(p=>position(p)&&Number.isFinite(p.d)) ||
@@ -2414,7 +2420,9 @@ function readScene(scene) {
       (o.kind==='rune'||(['chest','heal'].includes(o.kind)&&natural(o.value)))) ||
       !Array.isArray(map.enemies) || !map.enemies.every(m=>position(m)&&tileId(m.id)&&
       [m.hp,m.max,m.hit,m.value].every(Number.isFinite))) return null;
-  return {...scene,path:path??[],world:{...map,cells:Uint8Array.from(map.cells)},visited:Uint8Array.from(scene.visited)};
+  return {...scene,player:{x:hero.x,y:hero.y,dx:hero.dx},path:path??[],
+    world:{...map,cells:Uint8Array.from(map.cells),objects:map.objects.filter(o=>o.kind!=='heal')},
+    visited:Uint8Array.from(scene.visited)};
 }
 
 function restoreGame() {
@@ -2446,7 +2454,7 @@ function restoreGame() {
       (data.version>=9 && !validRetinue(data.retinue)) ||
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
-      ![1,10,100].includes(data.batch) || !flag(data.dead) || !Number.isFinite(data.angle) ||
+      ![1,10,100].includes(data.batch) || !Number.isFinite(data.angle) ||
       !savedPet || savedPet.schema!==2 || !whole(savedPet.level,1,lastPetLevel) ||
       !whole(savedPet.form,1,formAt(savedPet.level)) || ![savedPet.apples,savedPet.failures].every(natural) ||
       !savedFairies || !series(savedFairies.copies,24,natural) || !whole(savedFairies.free,0,2) ||
@@ -2455,7 +2463,7 @@ function restoreGame() {
       !series(savedRaids.levels,raidTypes.length,n=>whole(n,1)) || !natural(savedRaids.gems) ||
       !whole(savedRaids.next,0,raidTypes.length-1) || !series(data.relics,relicNames.length,natural)) return false;
 
-  ({rootSeed,level,inventory,gold,kills,purchases,ranks,remainder,points,xp,heroLevel,batch,dead,angle,
+  ({rootSeed,level,inventory,gold,kills,purchases,ranks,remainder,points,xp,heroLevel,batch,angle,
     pet,fairies,raidBook,relics,bars}=data);
   ({world,player,buddy,trail,visited,mapSeed,runes,auto,path,paused}=scene);
   raid=origin?{...data.raid,origin}:null;
@@ -2483,16 +2491,10 @@ function restoreGame() {
   $('reset').textContent='Nova expedição';
   switchTab(0);
   paintMap();
-  if (dead) showDefeat();
-  else $('overlay').hidden=true;
+  $('overlay').hidden=true;
   record(raid?'Dungeon retomada · '+raidTypes[raid.i]+'.':'Expedição retomada no andar '+level+'.');
   updateHUD();
   return data.version;
-}
-
-function showDefeat() {
-  openOverlay('Fim da expedição','Você chegou ao andar '+level+' e derrotou '+kills+' monstros.',
-    'Tentar de novo',()=>start());
 }
 
 function start(seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
@@ -2514,13 +2516,13 @@ function start(seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
   switchTab(0);
   gold = 12;
   kills = purchases = 0;
-  auto = paused = dead = pressedReset = false;
+  auto = paused = pressedReset = false;
   log = [];
-  enterFloor(100);
+  enterFloor();
 }
 
-function placeParty(entry,hp){
-  player = {...center(entry),hp,invulnerable:0,dx:1};
+function placeParty(entry){
+  player = {...center(entry),dx:1};
   buddy={x:player.x-10,y:player.y+8,face:1,cooldown:.45,attack:0,moving:false};
   trail=[{x:buddy.x,y:buddy.y,d:0},{x:player.x,y:player.y,d:distance(buddy,player)}];
   visited = new Uint8Array(COLS*ROWS);
@@ -2530,22 +2532,22 @@ function placeParty(entry,hp){
   flowCell = -1;
 }
 
-function enterFloor(hp,throughPortal=false) {
+function enterFloor(throughPortal=false) {
   if(level>fairies.highest){
     const opensForge=fairies.highest<forgeFloor && level>=forgeFloor;
     fairies.highest=level;
     if(opensForge)refreshTownBoosts();
   }
-  prepareFloor(hp,throughPortal);
+  prepareFloor(throughPortal);
   showFloorEntry();
   saveGame();
 }
 
-function prepareFloor(hp,throughPortal=false) {
+function prepareFloor(throughPortal=false) {
   mapSeed = (rootSeed + Math.imul(level-1,0x9E3779B9)) >>> 0;
   world = generate(mapSeed,level);
   if(throughPortal && world.enemies.length && rollLuck(0))addLuckyInvaders();
-  placeParty(START,hp);
+  placeParty(START);
   reveal();
 }
 
@@ -2634,7 +2636,7 @@ function paintItems() {
 }
 
 function chooseItem(index) {
-  if (dead || pressedReset || activeTab !== 0) return;
+  if (pressedReset || activeTab !== 0) return;
   if (selected === -1 || selected === index) {
     selected = selected === index || !inventory[index] ? -1 : index;
   } else {
@@ -2680,7 +2682,7 @@ function buildSlotUpgrades() {
     button.addEventListener('click',()=>{
       const level=slotLevels[slot];
       const cost=slotCost(level);
-      if (!$('slotMenu').open || activeTab!==0 || dead || pressedReset || level>=slotLimit || gold<cost) return;
+      if (!$('slotMenu').open || activeTab!==0 || pressedReset || level>=slotLimit || gold<cost) return;
       gold-=cost;
       slotLevels[slot]++;
       saveGame();
@@ -2693,7 +2695,7 @@ function buildSlotUpgrades() {
     slotRows.push({title,detail,button});
   }
   $('upgradeSlots').addEventListener('click',()=>{
-    if (activeTab!==0 || dead || pressedReset) return;
+    if (activeTab!==0 || pressedReset) return;
     paintSlotUpgrades();
     $('slotMenu').showModal();
   });
@@ -2713,7 +2715,12 @@ function buildArsenal() {
 }
 
 function updateHUD() {
-  const key = JSON.stringify([pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,missionState.merges,player.hp,runes,armedSlots.length,paused,dead,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
+  let remaining=0,total=0;
+  for(const monster of world.enemies){
+    total+=monster.max;
+    remaining+=Math.max(0,monster.hp);
+  }
+  const key = JSON.stringify([remaining,total,pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,missionState.merges,runes,armedSlots.length,paused,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
   if (key === hudCache) return;
   hudCache = key;paintRelics();
   paintMissionBadge();
@@ -2724,10 +2731,11 @@ function updateHUD() {
   paintSkills();
   $('floor').textContent = 'Andar '+String(level).padStart(2,'0');
   $('dungeons').textContent=raid?'Sair da dungeon':'Dungeons';
-  $('dungeons').disabled=dead||pressedReset;
+  $('dungeons').disabled=pressedReset;
   if(raid)$('floor').textContent=raidTypes[raid.i]+' · Nv. '+raidBook.levels[raid.i];
-  $('life').textContent = player.hp+' / 100';
-  $('healthBar').style.width = player.hp+'%';
+  $('enemyHealthValue').textContent = remaining.toLocaleString('pt-BR')+' / '+total.toLocaleString('pt-BR');
+  $('enemyHealthMeter').max = Math.max(1,total);
+  $('enemyHealthMeter').value = remaining;
   $('gold').textContent = gold;
   $('kills').textContent = kills;
   $('seedLabel').textContent = 'Semente do andar '+mapSeed.toString(16).toUpperCase().padStart(8,'0');
@@ -2743,17 +2751,17 @@ function updateHUD() {
   $('auto').setAttribute('aria-pressed',String(auto));
   $('pause').setAttribute('aria-pressed',String(paused));
   $('pause').textContent = paused ? 'Retomar' : 'Pausar';
-  $('pause').disabled = $('auto').disabled = dead || pressedReset;
+  $('pause').disabled = $('auto').disabled = pressedReset;
   const bagFull = inventory.indexOf(0,MAX_BLADES) === -1;
   $('buy').textContent = bagFull ? 'Inventário cheio' : 'Comprar espada nv. '+forgeRank()+' · '+cost()+' ouro';
-  $('buy').disabled = dead || pressedReset || bagFull || gold < cost();
-  $('upgradeSlots').disabled = dead || pressedReset;
+  $('buy').disabled = pressedReset || bagFull || gold < cost();
+  $('upgradeSlots').disabled = pressedReset;
   $('wallet').textContent = 'Ouro · '+gold;
 }
 
 function buy() {
   const space = inventory.indexOf(0,MAX_BLADES);
-  if (dead || pressedReset || space === -1 || gold < cost()) return;
+  if (pressedReset || space === -1 || gold < cost()) return;
   gold -= cost();
   purchases++;
   const lucky=rollLuck(1);
@@ -2796,7 +2804,7 @@ function chooseAuto(from, paths) {
     return best;
   }
   if (runes === RUNE_COUNT) return world.exit;
-  const candidates = world.objects.filter(o => !o.gone && (o.kind !== 'heal' || player.hp <= 62));
+  const candidates = world.objects.filter(o => !o.gone);
   const score = o => paths.depths[o.id] + (o.kind === 'rune' ? 1 : 0);
   candidates.sort((a,b) => score(a)-score(b));
   return candidates[0]?.id ?? world.exit;
@@ -2871,7 +2879,6 @@ function update(dt) {
   if(tryManagerRebirth())return;
   timer += dt;
   angle = (angle+dt*5.8*bonus(6))%(Math.PI*2);
-  player.invulnerable = Math.max(0,player.invulnerable-dt);
   const left = keys.has('a') || keys.has('arrowleft'), right = keys.has('d') || keys.has('arrowright');
   const up = keys.has('w') || keys.has('arrowup'), down = keys.has('s') || keys.has('arrowdown');
   const dx = Number(right)-Number(left), dy = Number(down)-Number(up);
@@ -2901,18 +2908,13 @@ function update(dt) {
   }
 
   for (const item of world.objects) {
-    if (item.gone || distance(player,item)>17 || item.kind==='heal' && player.hp===100) continue;
+    if (item.gone || distance(player,item)>17) continue;
     item.gone = true;
     if (item.kind === 'rune') {
       runes++;
       savePending=true;
       burst(item,'#8af3c5',12);
       record(runes === RUNE_COUNT ? 'As três runas abriram o portal.' : 'Runa encontrada.');
-    } else if (item.kind === 'heal') {
-      player.hp = Math.min(100,player.hp+item.value);
-      savePending=true;
-      burst(item,'#9fe5a4',8);
-      record('Santuário recuperou vida.');
     } else {
       const reward = dropAmount(item.value,1);
       gold += reward;
@@ -2953,16 +2955,8 @@ function update(dt) {
         mob.hp -= bladeDamage(armedSlots[blade]);
         mob.hit = .23/bonus(6);
         burst(mob,'#b0f9df',5);
-        if (mob.hp <= 0) {
-          rewardKill(mob);
-          continue;
-        }
+        if (mob.hp <= 0) rewardKill(mob);
       }
-    }
-    if (distance(mob,player)<19 && player.invulnerable===0) {
-      player.hp = Math.max(0,player.hp-(mob.brute?13:7));
-      player.invulnerable = .72;
-      burst(player,'#ef9c9c',7);
     }
   }
   sparks = sparks.filter(s => s.left > 0);
@@ -2972,12 +2966,8 @@ function update(dt) {
     spark.y += spark.vy*dt;
   }
 
-  if(raid && (raid.killed===raidTarget[raid.i] || player.hp<=0)){finishRaid(raid.killed===raidTarget[raid.i]);return;}
-  if (player.hp <= 0) {
-    dead = true;
-    showDefeat();
-    savePending=true;
-  } else if (runes === RUNE_COUNT && distance(player,center(world.exit)) < 17) {
+  if(raid && raid.killed===raidTarget[raid.i]){finishRaid(true);return;}
+  if (!raid && runes === RUNE_COUNT && distance(player,center(world.exit)) < 17) {
     const ingots = dropAmount(2+level,4);
     const keyType=raidBook.next;raidBook.keys[keyType]++;raidBook.next=(keyType+1)%5;
     bars += ingots;
@@ -2986,7 +2976,7 @@ function update(dt) {
     record('Portal atravessado · +'+ingots+' barras antigas, 10 maçãs, 10 rubis e chave de '+raidTypes[keyType]+'.');
     if(rollLuck(2))grantLuckyReward(luckyDrops[Math.floor(Math.random()*luckyDrops.length)],'Achado da sorte');
     level++;
-    enterFloor(Math.min(100,player.hp+35),true);
+    enterFloor(true);
   }
   updateHUD();
   if(savePending)saveGame();
@@ -3066,10 +3056,6 @@ function itemArt(o) {
     ellipse(0,7,12,4,'#142b29');
     shape([[0,-13-pulse*2],[7,-4],[0,7],[-7,-4]],'#7ee6c2','#d4fff0');
     shape([[0,-10],[4,-4],[0,4]],'#d2fff0');
-  } else {
-    glow(0,0,22,'#bfff8c4d');
-    ellipse(0,5,11,6,'#435e42');
-    ctx.fillStyle='#bbe7a1';ctx.fillRect(-2,-9,4,16);ctx.fillRect(-7,-4,14,5);
   }
   ctx.restore();
 }
@@ -3115,7 +3101,6 @@ function heroArt() {
   ctx.strokeStyle='#a2efd43d';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,reach(),0,Math.PI*2);ctx.stroke();
   ellipse(0,10,13,5,'#081214ab');
   ctx.scale(player.dx,1);
-  if (player.invulnerable>0 && Math.floor(timer*16)%2) ctx.globalAlpha=.52;
   shape([[-9,-1],[-5,-11],[5,-12],[10,-5],[10,10],[4,13],[-10,10]],'#275554','#8ecfbc');
   shape([[-3,-11],[2,-15],[7,-12],[9,-7],[3,-3],[-3,-5]],'#b0eee3','#335b5d');
   shape([[3,-9],[9,-10],[8,-6],[4,-6]],'#263d43');
@@ -3173,7 +3158,7 @@ window.addEventListener('keydown',event => {
 window.addEventListener('keyup',event => keys.delete(event.key.toLowerCase()));
 window.addEventListener('blur',() => keys.clear());
 canvas.addEventListener('pointerdown',event => {
-  if (dead || pressedReset || paused || event.button !== 0) return;
+  if (pressedReset || paused || event.button !== 0) return;
   const rect=canvas.getBoundingClientRect();
   const x=(event.clientX-rect.left)*canvas.width/rect.width, y=(event.clientY-rect.top)*canvas.height/rect.height;
   const destination=cellAt(x,y);
@@ -3202,7 +3187,7 @@ $('offlineOpen').addEventListener('click',showOfflineRewards);
 $('offlineLater').addEventListener('click',()=>$('offlineMenu').close());
 $('offlineCollect').addEventListener('click',collectOffline);
 $('reset').addEventListener('click',() => {
-  if (dead || pressedReset) { start(); return; }
+  if (pressedReset) { start(); return; }
   pressedReset=true;
   pauseBeforeReset=paused;
   paused=true;
@@ -3235,7 +3220,7 @@ function loop(now) {
       if(luckNewDay&&$('luckMenu').open)paintLuck();
       if(managerNewDay&&$('retinueMenu').open)paintRetinue();
     }
-    if (!paused && !dead && !$('raidMenu').open && !$('rebirthDialog').open &&
+    if (!paused && !$('raidMenu').open && !$('rebirthDialog').open &&
         !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open && !$('chronicleMenu').open && !$('townMenu').open && !$('luckMenu').open && !$('retinueMenu').open) update(dt);
     render();
   }
