@@ -1077,3 +1077,40 @@ vm.runInContext(`
 `,openGame(heroStore));
 vm.runInContext('assert.equal(heroSkin,47)',openGame(heroStore));
 console.log('OK: seleção, cancelamento, movimento, dungeon, persistência e falha ao salvar personagem.');
+
+const monsterStore=new Map();
+vm.runInContext(`
+  start(42);
+  assert.ok(world.enemies.every(m=>m.monsterType>=1 && m.monsterType<=26));
+  const original=world.enemies.map(monsterAppearance).join();
+  for(let i=0;i<5;i++){
+    raidBook.keys[i]=1;
+    enterRaid(i);
+    assert.ok(world.enemies.every(m=>monsterAppearance(m)===36+i));
+    finishRaid(false);
+    assert.equal(world.enemies.map(monsterAppearance).join(),original);
+  }
+  level=100;enterFloor();
+  assert.ok(world.enemies.every(m=>m.monsterType>=27 && m.monsterType<=35));
+  level=50;enterFloor();
+  assert.ok(world.enemies.every(m=>m.max===(m.monsterType>26?2064:2034)));
+  addLuckyInvaders();
+  assert.ok(world.enemies.slice(0,5).every(m=>m.monsterType===36+world.luckyType));
+  const mob=world.enemies[6];
+  mob.hp=0;rewardKill(mob);render();
+  assert.equal(monsterFalls.length,1);
+  for(let i=0;i<22;i++)update(.032);
+  assert.ok(monsterFalls.every(f=>f.x!==mob.x||f.y!==mob.y));
+  saveGame();
+`,openGame(monsterStore));
+const monsterSave=JSON.parse(monsterStore.get('laminas.save'));
+const firstType=monsterSave.scene.world.enemies[0].monsterType;
+assert.equal(vm.runInContext('monsterAppearance(world.enemies[0])',openGame(monsterStore)),firstType);
+for(const mob of monsterSave.scene.world.enemies)delete mob.monsterType;
+monsterStore.set('laminas.save',JSON.stringify(monsterSave));
+vm.runInContext(`
+  assert.equal(level,50);
+  assert.ok(world.enemies.every(m=>whole(monsterAppearance(m),1,40)));
+  render();
+`,openGame(monsterStore));
+console.log('OK: tipos especiais, dungeons, sorte, animação de derrota e partidas antigas.');

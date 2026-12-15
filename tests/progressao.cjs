@@ -215,3 +215,18 @@ vm.runInContext('heroAtlas.decode()',context).then(()=>{
   `,context);
   console.log('OK: 208 quadros dos 48 personagens renderizados.');
 }).catch(error=>{console.error(error);process.exitCode=1;});
+
+vm.runInContext('monsterAtlas.decode()',context).then(()=>{
+  vm.runInContext(`
+    const monsterSample=document.createElement('canvas').getContext('2d');
+    for(let i=0;i<169;i++){
+      monsterSample.clearRect(0,0,64,64);
+      assert.ok(drawMonsterFrame(monsterSample,i,32,32,64));
+      assert.ok(monsterSample.getImageData(0,0,64,64).data.some((v,k)=>k%4===3 && v>0));
+    }
+    for(let id=1;id<=40;id++){
+      enemyArt({monsterType:id,id,x:32,y:32,hp:1,max:2,hit:.1,lucky:id>35,brute:false});
+    }
+  `,context);
+  console.log('OK: 160 quadros dos monstros e 9 de derrota.');
+}).catch(error=>{console.error(error);process.exitCode=1;});
