@@ -25,7 +25,6 @@ function openGame(savedStore = new Map(),clock) {
     },
     createElement: tag => tag === 'canvas' ? createCanvas(912,624) : element()
   };
-  document.getElementById('runes').children = [element(),element(),element()];
   const localStorage = {getItem:k=>savedStore.get(k)??null,setItem:(k,v)=>savedStore.set(k,v)};
   const context = vm.createContext({localStorage,console,document,window,crypto,assert,Image,requestAnimationFrame(){}});
   if(clock) context.Date=class extends Date {
@@ -73,9 +72,9 @@ vm.runInContext(`
   start(12);level=8;enterFloor();
   gold=287;xp=10;points=4;purchases=3;ranks[0]=5;
   inventory.fill(5,0,MAX_BLADES);refreshArmedSlots();
-  const rune=world.objects.find(o=>o.kind==='rune');
-  player.x=rune.x;player.y=rune.y;update(0);
-  assert.equal(runes,1);assert.equal(rune.gone,true);
+  const firstEnemy=world.enemies[0];
+  firstEnemy.hp-=7;update(0);
+  assert.equal(portalOpen(),false);
   const explorationPosition={x:player.x,y:player.y};
   enterRaid(0);
   assert.equal(raid.origin.player.x,explorationPosition.x);
@@ -94,7 +93,7 @@ vm.runInContext(`
   assert.equal(inventory[armedSlots[0]],5);assert.equal(ranks[0],5);
   for(let n=0;n<25000 && raid;n++)update(1/60);
   assert.equal(raid,null);assert.equal(raidBook.levels[0],3);assert.equal(gold,887);
-  assert.equal(runes,1);assert.equal('hp' in player,false);assert.ok(world.objects.find(o=>o.kind==='rune').gone);
+  assert.equal(world.enemies[0].hp,world.enemies[0].max-7);assert.equal('hp' in player,false);
   assert.equal(world.cells.length,COLS*ROWS);assert.equal(visited.length,COLS*ROWS);
 `,resumed);
 vm.runInContext('gold=1;window.listeners.pagehide()',session);
@@ -103,14 +102,14 @@ vm.runInContext(`
   assert.equal(raid,null);assert.equal(raidBook.levels[0],3);assert.equal(gold,887);
   const before={bars,apples:pet.apples,rubies:fairies.rubies,keys:raidBook.keys[0]};
   const portal=center(world.exit);
-  player.x=portal.x;player.y=portal.y;runes=3;update(0);
+  player.x=portal.x;player.y=portal.y;world.enemies.forEach(m=>m.hp=0);update(0);
   assert.equal(level,9);
   assert.equal(bars,before.bars+10);assert.equal(pet.apples,before.apples+10);
   assert.equal(fairies.rubies,before.rubies+10);assert.equal(raidBook.keys[0],before.keys+1);
 `,returned);
 const nextFloor = openGame(storage);
 vm.runInContext(`
-  assert.equal(level,9);assert.equal(runes,0);assert.equal(bars,810);
+  assert.equal(level,9);assert.equal(portalOpen(),false);assert.equal(bars,810);
   assert.equal(raidBook.keys[0],2);assert.equal(raidBook.levels[0],3);
   level=50;enterFloor();switchTab(4);
   $('rebirthBtn').listeners.click();window.listeners.pagehide();
@@ -139,7 +138,7 @@ vm.runInContext(`
   assert.equal('hp' in player,false);assert.equal('invulnerable' in player,false);
   assert.ok(!world.objects.some(o=>o.kind==='heal'));
   const migrated=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(migrated.version,10);assert.equal('dead' in migrated,false);
+  assert.equal(migrated.version,11);assert.equal('dead' in migrated,false);
   assert.equal('hp' in migrated.scene.player,false);
 
   start(2);angle=0;
@@ -169,7 +168,7 @@ const migrated=openGame(previousSave);
 vm.runInContext(`
   assert.equal(gold,150);assert.equal(inventory[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,10);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
@@ -193,7 +192,7 @@ const adventurer=openGame(missionSave);
 vm.runInContext(`
   assert.equal(missionState.kills,24);
   assert.equal(slotLevels[6],2);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,10);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
   const rowFor=id=>missionRows.find(row=>row.mission.id===id);
   const claim=id=>rowFor(id).button.listeners.click();
   $('missions').listeners.click();
@@ -219,7 +218,7 @@ vm.runInContext(`
   $('petFeed').listeners.click();Math.random=originalRandom;
   assert.equal(missionProgress().forms,1);
 
-  runes=3;Object.assign(player,center(world.exit));update(0);
+  world.enemies.forEach(m=>m.hp=0);Object.assign(player,center(world.exit));update(0);
   assert.equal(missionProgress().floor,5);
   inventory.fill(5,0,MAX_BLADES);refreshArmedSlots();
   enterRaid(2);$('dungeons').listeners.click();
@@ -398,7 +397,7 @@ clock.now+=14*60*60_000;
 vm.runInContext(`
   assert.equal(offlineState.pending.minutes,0);
   assert.equal(gold,1812);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,10);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
 `,openGame(olderStorage,clock));
 console.log('OK: ganhos offline, aba em segundo plano, adiamento, coleta única, limite, migração e falha de gravação.');
 
@@ -489,7 +488,7 @@ previousVersion.offlineState.pending={minutes:2,gold:24,xp:12};
 priorGearSave.set('laminas.save',JSON.stringify(previousVersion));
 vm.runInContext(`
   const persisted=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(persisted.version,10);
+  assert.equal(persisted.version,11);
   assert.equal(equipment.items.length,0);
   assert.equal(equipment.free,3);
   assert.equal(persisted.offlineState.pending.minutes,2);
@@ -595,7 +594,7 @@ v5.inventory[10]=11;
 v5.heroLevel=7;
 oldChronicleSave.set('laminas.save',JSON.stringify(v5));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,10);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
   assert.equal(chronicle.sword,11);assert.equal(chronicle.hero,7);
   assert.equal(fairies.highest,50);assert.equal(chronicle.title,0);
   $('chronicleOpen').listeners.click();
@@ -720,7 +719,7 @@ vm.runInContext(`
   assert.equal(townUnlocked(),true);
   assert.equal(equipment.shards,180);
   assert.equal(offlineState.pending.pickMinutes,0);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,10);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
 `,openGame(townLegacyStorage,townClock));
 console.log('OK: Cidade, cinco locais, mineração, troca, relíquias, bênçãos, escudo, picaretas offline e migração.');
 
@@ -732,7 +731,7 @@ vm.runInContext(`
   const invest=i=>luckRows[i].button.listeners.click();
   const leaveFloor=()=>{
     Object.assign(player,center(world.exit));
-    runes=3;
+    world.enemies.forEach(m=>m.hp=0);
     update(0);
   };
   press('luckOpen');
@@ -798,7 +797,7 @@ vm.runInContext(`
   for(let i=0;i<4;i++){
     const apples=pet.apples;
     Object.assign(player,center(world.exit));
-    runes=3;update(0);
+    world.enemies.forEach(m=>m.hp=0);update(0);
     assert.equal(pet.apples,apples+10);
     assert.equal(world.luckyType,i<3?0:undefined);
   }
@@ -832,7 +831,7 @@ legacyLuck.version=7;
 delete legacyLuck.luck;
 legacyLuckStorage.set('laminas.save',JSON.stringify(legacyLuck));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,10);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
   assert.equal(cloversEarned(fairies.highest),4);
   assert.equal(luck.used.join(','),'0,0,0');
   assert.equal(luck.ranks.join(','),'0,0,0');
@@ -949,9 +948,55 @@ v8.version=8;
 delete v8.retinue;
 legacyRetinueStorage.set('laminas.save',JSON.stringify(v8));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,10);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
   assert.equal(managerAvailable(),true);assert.equal(retinue.manager.enabled,false);
   assert.equal(retinue.unlocked.length,0);assert.equal(retinue.scrolls,0);
   assert.equal(equipment.shards,40);assert.equal(town.picks,18);
 `,openGame(legacyRetinueStorage,retinueClock));
 console.log('OK: gerente, gatilho, renascimento e cotas, companheiros, XP de dungeon, bônus, migração e rollback.');
+
+const campaignStore=new Map();
+vm.runInContext(`
+  start(178);
+  for(const [floor,count,base] of [[1,10,50],[2,10,71],[7,10,184],[10,20,260],
+    [11,10,286],[15,10,400],[20,20,558],[50,30,2034],[100,50,8092],
+    [200,50,64574],[500,50,10446720],[1000,50,21826544950]]){
+    const values=new Set();
+    for(let seed=0;seed<40;seed++){
+      const w=generate(seed,floor);
+      assert.equal(w.enemies.length,count);
+      assert.equal(new Set(w.enemies.map(e=>e.id)).size,count);
+      assert.ok(w.objects.every(o=>o.kind==='chest'));
+      for(const mob of w.enemies) values.add(mob.max);
+    }
+    assert.deepEqual([...values].sort(),floor===50?[2034,2064]:[base]);
+  }
+  Object.assign(player,center(world.exit));
+  world.enemies.slice(1).forEach(m=>m.hp=0);
+  update(0);
+  assert.equal(level,1);
+  assert.equal(portalOpen(),false);
+  world.enemies[0].hp=0;
+  update(0);
+  assert.equal(level,2);
+  assert.equal(portalOpen(),false);
+  for(let seed=0;seed<10;seed++){
+    start(seed);turnAuto(true);
+    for(let i=0;i<6000 && level===1;i++)update(.033);
+    assert.equal(level,2);
+    assert.equal(kills,10);
+  }
+  saveGame();
+`,openGame(campaignStore));
+const legacyMap=JSON.parse(campaignStore.get('laminas.save'));
+legacyMap.version=10;
+legacyMap.scene.runes=3;
+legacyMap.scene.world.objects.push({...legacyMap.scene.world.objects[0],kind:'rune'});
+campaignStore.set('laminas.save',JSON.stringify(legacyMap));
+vm.runInContext(`
+  assert.equal(level,2);
+  assert.ok(world.objects.every(o=>o.kind==='chest'));
+  assert.equal(portalOpen(),false);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
+`,openGame(campaignStore));
+console.log('OK: 480 labirintos, progressão de vida, portal, modo automático e migração de runas.');

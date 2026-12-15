@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lâminas do Labirinto</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1012;--panel:#121a1d;--line:#263639;--muted:#98aaa8;--white:#eaf1ed;--mint:#a4ebca;--gold:#f2cc82}
@@ -54,9 +54,6 @@ canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .encounterHealth progress::-webkit-progress-value{background:#e39d89}
 .encounterHealth progress::-moz-progress-bar{background:#e39d89}
 .objective{padding-top:11px;margin-top:13px;border-top:1px solid var(--line);font-size:13px;color:#d0ded8;min-height:47px}
-.runes{display:flex;gap:7px;margin-top:9px}
-.runes i{width:20px;height:12px;border:1px solid #3c5753;border-radius:3px;background:#1b2a2b}
-.runes i.on{background:#92e9c5;border-color:#a0ebcf;box-shadow:0 0 10px #77dcb16a}
 .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:11px 0 10px}
 .slot{aspect-ratio:1;border:1px solid #2f4344;border-radius:6px;display:grid;place-content:center;position:relative;text-align:center;background:#0f1618;color:#536865;font-size:17px}
 .slot.filled{background:#213432;color:var(--mint);border-color:#497264}
@@ -183,16 +180,49 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
 .missionRow[data-ready="true"] button{background:var(--mint);color:#142d26}.raidEntry{display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #354a40;padding:8px;border-radius:7px}.raidEntry small{grid-column:1;color:var(--muted)}.raidEntry button{grid-column:2;grid-row:1/span 2}#raidWallet{color:var(--gold);margin:8px 0}@media(max-width:440px){.toolbar{flex-wrap:wrap}.toolbar-right{gap:3px}}
 #relicList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.relicCard{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:5px;background:#202c28;border:1px solid #465344;border-radius:8px;padding:9px}.relicCard i{width:32px;height:32px;background-size:600% 100%;image-rendering:pixelated}.relicCard small{display:block;color:#bdcebd}.relicCard button{grid-column:1/-1;font-size:13px}.rebirthBox,#rebirthDialog{background:#232c29;padding:12px;border-radius:9px;border:1px solid #536656;margin-top:12px}.rebirthBox h2,#rebirthDialog h2{font:600 21px Georgia,serif}.rebirthBox p,#rebirthDialog p{margin:8px 0;font-size:14px}#rebirthDialog{margin:auto;color:var(--white);max-width:min(460px,94vw)}#rebirthDialog::backdrop{background:#050a0bd9}#relicWallet{color:var(--gold)}
 </style>
-</head>
+<meta name="theme-color" content="#101d1d">
+<style>
+body{background:#080f11;touch-action:manipulation}
+.shell{max-width:480px;background:linear-gradient(#182d29,#10191b 52%);min-height:100svh;padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom))}
+main{display:block}.rail,.mark{display:none!important}
+header{height:48px;gap:6px;margin:0;padding:0 10px;border-bottom:1px solid #40564b;position:relative;z-index:6}
+h1{font: bold clamp(16px,5vw,22px) Georgia;color:#ffe3ae;letter-spacing:-.5px}.brand p{display:none}
+#wallet{margin-left:auto;color:#ffda83;font-size:13px;font-weight:750}
+summary{cursor:pointer;list-style:none;padding:9px 6px;font-size:12px;color:#cdede1}summary::-webkit-details-marker{display:none}
+.drawer{position:absolute;right:6px;top:100%;padding:8px;background:#12211f;box-shadow:0 12px 22px #0009;border:1px solid #52675a;border-radius:12px;display:grid;gap:5px}
+.drawer button{font-size:13px;padding:11px;text-align:left}.reset{color:#ffb9a6}
+.board,.arsenal{border:0;border-radius:0;background:transparent}
+.toolbar{padding:4px 8px;min-height:42px;gap:4px;flex-wrap:nowrap}.map-title{font-size:13px;gap:5px;color:#b3f6d7;flex-shrink:1}.toolbar-right{gap:3px;flex-shrink:0}
+.toolbar button{font-size:clamp(10px,2.95vw,12px);padding:0 clamp(4px,1.5vw,8px);height:34px;border-radius:7px}
+.encounterHealth{padding:0 9px 6px}.encounterHealth .stat,.encounterHealth strong{font:500 11px system-ui;color:#e4c6b7;margin:0 0 3px}.encounterHealth progress{height:4px}
+.viewport canvas{width:100%}.viewport{border-bottom:1px solid #3e554b}
+.overlay{overflow:auto}.overlay h2{font-size:22px}.overlay p{font-size:13px}
+main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
+#resourcePanel{padding:8px 9px}.grouphead{margin-bottom:6px;gap:5px}.grouphead h2{font-size:17px;color:#ffdfab}
+.grouphead span{font-size:11px;color:#b4cfc3}.slotHeading button{font-size:11px;padding:7px;color:#b7f4d7}
+.cells{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.equipped{margin-bottom:9px}
+.item{height:clamp(36px,10.8vw,48px);background:#182527;border-color:#2e4140}.equipped .item{height:clamp(45px,13vw,56px);background:linear-gradient(#214438,#142f29);border-color:#386453}
+.equipped .item.has{background:radial-gradient(#466f52,#224635);border-color:#679b79}.item .pos{display:none}.item .slotLevel{font-size:8px;left:0;bottom:1px;padding:1px}
+.item .rank{right:1px;bottom:1px}.equipped .sword-icon{margin-top:-7px}.item .vacancy{font-size:21px}
+.item.can-fuse{border-color:#ffce71;box-shadow:inset 0 0 9px #edac3944}.item[aria-pressed=true]{outline:2px solid #f5ce84}
+#itemHelp{font-size:clamp(10px,2.98vw,12px);margin:6px 0 8px;text-align:center;color:#abc9be}
+.bagActions{display:grid;grid-template-columns:1.4fr 1fr;padding:0;border:0;gap:6px}.bagActions button{min-height:41px;font-size:12px;padding:4px}
+#buy{background:linear-gradient(#ffde95,#eab362);color:#30200e;border-color:#f7d393}
+#resourceNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);z-index:5;background:#142122;box-shadow:0 -4px 12px #050d1044;padding-bottom:env(safe-area-inset-bottom)}
+#resourceNav button{font-size:clamp(10px,2.85vw,12px);padding:7px 0;height:64px;color:#bcd0cb}
+#resourceNav img{display:block;width:32px;height:30px;object-fit:contain;image-rendering:pixelated;margin:0 auto 4px}
+#resourceNav button[aria-current=page]{background:linear-gradient(#305445,#1a322a);color:#baffdf;box-shadow:inset 0 3px #94efc4}
+@media(max-width:359px){.map-title:before{display:none}.toolbar{padding:4px}.toolbar button{padding:0 3px}.slotHeading h2{font-size:15px}.item .slotLevel{font-size:7px}.item .sword-icon{transform:scale(.84)}}
+</style></head>
 <body>
 <div class="shell">
 <header>
-  <div class="brand"><div class="mark" aria-hidden="true">✧</div><div><h1>Lâminas do Labirinto</h1><p>Explore as ruínas, fortaleça seu arsenal e encontre a saída.</p></div></div>
-  <button class="reset" id="reset">Nova expedição</button>
+  <div class="brand"><div class="mark" aria-hidden="true">✧</div><div><h1>Lâminas do Labirinto</h1></div></div><span id="wallet" title="Ouro"></span>
+  <details id="more"><summary>☰ Menu</summary><div class="drawer"><button type="button" id="retinueOpen" aria-haspopup="dialog">Gerente e companheiros</button><button type="button" id="luckOpen" aria-haspopup="dialog">Trevos</button><button type="button" id="townOpen" aria-haspopup="dialog">Cidade</button><button type="button" id="chronicleOpen" aria-haspopup="dialog">Marcos e títulos</button><button type="button" id="offlineOpen" aria-haspopup="dialog" hidden>Ganhos offline</button><button class="reset" id="reset">Nova expedição</button></div></details>
 </header>
 <main>
   <section class="board" aria-label="Campo de jogo">
-    <div class="toolbar"><div class="map-title" id="floor">Andar 01</div><div class="toolbar-right"><button type="button" id="missions" aria-haspopup="dialog">Missões</button><button id="dungeons">Dungeons</button><button id="auto" aria-pressed="false">Auto: desligado</button><button id="pause" aria-pressed="false">Pausar</button></div></div>
+    <div class="toolbar"><div class="map-title" id="floor">Andar 01</div><div class="toolbar-right"><button type="button" id="missions" aria-haspopup="dialog">Missões</button><button id="dungeons">Dungeons</button><button id="auto" aria-pressed="false">Auto</button><button id="pause" aria-pressed="false">Pausar</button></div></div>
     <div class="encounterHealth">
       <div class="stat"><span id="enemyHealthLabel">Vida dos monstros</span><strong id="enemyHealthValue"></strong></div>
       <progress id="enemyHealthMeter" aria-labelledby="enemyHealthLabel"></progress>
@@ -201,15 +231,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
       <canvas width="912" height="624" tabindex="0" aria-label="Labirinto. Use as setas, WASD ou toque em um piso para andar."></canvas>
       <div class="overlay" id="overlay" hidden><section><h2 id="overlayTitle"></h2><p id="overlayText"></p><button id="overlayButton" class="primary"></button></section></div>
     </div>
-    <div class="controls">
-      <div class="keytip">Mover com WASD, setas ou toque no mapa</div>
-      <button type="button" id="retinueOpen" aria-haspopup="dialog">Gerente e companheiros</button>
-      <button type="button" id="luckOpen" aria-haspopup="dialog">Trevos</button>
-      <button type="button" id="townOpen" aria-haspopup="dialog">Cidade</button>
-      <button type="button" id="chronicleOpen" aria-haspopup="dialog">Marcos e títulos</button>
-      <button type="button" id="offlineOpen" aria-haspopup="dialog" hidden>Ganhos offline</button>
-      <div class="legend"><span><i class="dot" style="background:#f19696"></i>Monstro</span><span><i class="dot" style="background:#f2cc82"></i>Ouro</span><span><i class="dot" style="background:#91f0c8"></i>Runa</span><span><i class="dot" style="background:#b9a5fe"></i>Portal</span></div>
-    </div>
+
   </section>
   <section class="arsenal" aria-label="Equipamento e recursos">
     <div id="resourcePanel">
@@ -219,7 +241,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
         <div class="grouphead"><h2>Inventário</h2><span id="stored"></span></div>
         <div class="cells reserve" id="bag" role="group" aria-label="Inventário de espadas"></div>
         <p id="itemHelp" aria-live="polite"></p>
-        <div class="bagActions"><span id="wallet"></span><button id="buy"></button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
+        <div class="bagActions"><button id="buy"></button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
       </div>
       <section id="skillPanel" hidden aria-label="Skills">
         <div class="grouphead"><h2>Habilidades passivas</h2><strong id="points"></strong></div>
@@ -238,7 +260,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
          <section class="upgradeBox"><h3>Melhorar pet</h3><div class="petTerms"><span>Chance<strong id="chance"></strong></span><span>Custo<strong id="price"></strong></span></div><button id="petFeed">Melhorar</button></section>
          <section class="petCard"><h3>Próxima evolução</h3><div class="artCard" id="nextArt" role="img" aria-label="Carta da próxima evolução"></div><strong id="evoLv"></strong></section>
         </div>
-        <p class="petHint">Cada falha acrescenta 1 ponto percentual à chance da próxima tentativa.</p><p id="petStatus" role="status"></p>
+        <p class="petHint">Cada falha acrescenta 1 ponto percentual à chance da próxima tentativa.</p><button type="button" id="petMode" hidden></button><p id="petStatus" role="status"></p>
         <h3>Atributos</h3><div id="petAttributes"></div>
         <div class="petForecast"><section><h3>Próximo nível</h3><p id="nextLevelBonus"></p></section><section><h3>Próxima evolução</h3><div id="nextFormBonus"></div></section></div>
         <details><summary>Formas do companheiro</summary><div id="petForms"></div><button id="petWear"></button></details>
@@ -266,7 +288,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
       </section>
       <div id="future" hidden><h2 id="futureTitle"></h2><p>Disponível em uma próxima versão.</p></div>
     </div>
-    <nav id="resourceNav" aria-label="Recursos do jogo"><button type="button" id="tab0" aria-controls="resourcePanel"><b aria-hidden="true">⚔</b>Espadas</button><button type="button" id="tab1" aria-controls="resourcePanel"><b aria-hidden="true">ϟ</b>Skills</button><button type="button" id="tab2" aria-controls="resourcePanel"><b aria-hidden="true">♞</b>Pet</button><button type="button" id="tab3" aria-controls="resourcePanel"><b aria-hidden="true">✧</b>Fadas</button><button type="button" id="tab4" aria-controls="resourcePanel"><b aria-hidden="true">◈</b>Artefatos</button><button type="button" id="tab5" aria-controls="resourcePanel"><b aria-hidden="true">⚖</b>Shop</button></nav>
+    <nav id="resourceNav" aria-label="Recursos do jogo"><button type="button" id="tab0" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAC6ElEQVR4nO3ZTUgUYRzH8e9U3jp0yF40KAghigp18w0rNUq9ROXBqAzCKAojI+pgBw2pQx1asiIqL0qRBz1EkBKakmiaJil1aJPA1IpF8lAEdXg6zP4Zn9nZlWp1m9Xfaed5npln+Oyzz/PMjlFRVqoIk+GhUQAaOlqMcO1mKwuifQN/mkUieO1WNQAr12/RGnx6+9L8cBIF0Zd2n7C94MKpowBcqrkHWOIP25vNBjkFUZV2n7B/vEcryEjbCARLS2SsR2tMu07YAFPqUZ1Xq3jRO6Qdl504rh339XcBcL/2CTB70q4UlmjSdmGJjHF7Zkva1cISBVBRVup4gqyMB0sLAfCkZgHWfL0/pwCYOemYEJY4SouwJNQeZKakY0pYogCKt+c7VspK2fruq1Yuu7xDe3YB0OabjIh0TApLHKVFuM03qZWPv+kFrBXRW10l7bQ+SzLjHZ946rv9jvfmOuGg/XCYGAANHS0KYGfBPgAWrs0za31NAOQlLQEgYUMaYK2cGflFgcs0KgiWru2q0nvLqlIQLB3TwhID4GlzkyZ9tvIOAAMPzgPWWN99uByw5nO7tD1x/a/Ddj4nhCWa9KZ0c2VLPnAFCJa+fKMWsKQTl8YBUFezF4BfgYv2vxoH4MPI6kCJX+vUdcKRXOcVWGNZItLxCekAjL2fAMBbuQKA1JQEwJItv/gZgM6xvtiYh2diz6pJD/aY/2f8GBoBoGjHFwC2Zm/WTppOVjIvPCUKIDvRA1iy9jS2Lgfge1IxAAPt52JL+F/mYS3ZiR7HlcuaDVLM4+vm07XIGrm3AVi3LVVOURBa2nXCEZ+Hf6qbjpWDd01Zz7HHWnlyzlUAFq/K1cq/jT4DgqXnhUVYdl2ygk2RtfepIFh6zXCh1kj2xXNaWBLqrdR0fSmAksx4AE4fMfcezzvNb+pM3UfAhcIRm4en5G+/NQOgvtuvAFKSTNmJZd5Atfmk4jrh/+LtZojYfwvunCV+AwwQBKWmOSuOAAAAAElFTkSuQmCC">Espadas</button><button type="button" id="tab1" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAsCAYAAAATmipGAAADfElEQVR4nN2Z3UtUQRiHn422rAysiLKUpOjL2O1D+yQTLIguoi6UCIkIK5JIutnoDyiIvAmDDBOiLqKyLtIL66JiayEotdqsUDME+8S0jZIEg+3i+O7ZOWdnd0UJpt/NYWaO7zn7zG/mnffoIYWWZ2VE49tvI0PSL21PqhjjoQn/4iHjoYm6ASFZtn0uAG/e/7AGuqxL9uwMuTVKEo0XcfOJOjUQSQwujqxOSYmLivPyEva392UCBhHV+ufIqmUJSQR7epS2EJ2ZNTorygzt3DgdgKNXTirj3taXABTtagMMIury6Ob5hVGAmucHAPuXVR58lDDA576hkavVFsJCqiM8DYDOwS9jelFjiLqMJUR1mjT1XdKA4tVrT08B9oxs3XsTsGfAKVn1tfVblH7zPdo/2A7AisVTAHt1Consqeq+KV48XrVD6R92xD0b2AxA/QVrRsSzEveb9ytgr4Wl/sGR97HMby5Rp2IkNRlIVnVr2ycA/IcssuJNUcGaeQA89lv9wcbEcWWfvvgi5mUPGETUtep1GSndffBu52nAJlpW2QC4zwoyU7IWRK+7fgP2uRfTiMY8miojpfKqU+JZ3anLqVT3mUdUVJJz2dGTOaqAVavPA/Y+6JRuZqTf6U2ReUQlI0mNFGqLAPCgy7pK1SnSZaRzNc0AND35mfTBoz2/GkM09rN0VeetZ98BKF07I2EAWa2SyyUDDResBCB8ySJ8ojoE2F7U1UiSmZzVq1FEo2ATE0LiTZ3Es+nWTOnWSPnbrgIGE42teifJPcXbk/7hjeA9QNn3FDmJj1XmEdXVMot8OQC8afql9O9esAeA/J1q5up+9QHQE489Z/8ZwL0P62QeUZEzAwkhyAJgaW4RAB29jwHYsM4HwLzsXAAKAl4ArnNUidPaaVVR1afqAKhrDI6MNKf1osYQjd+rouAmKtqUewyAkoXrAWh4YZ3cJ+dFEt5fXmF5L0Z6iVcZF8L7ysqVft33VGOIxnvUA/A2MqQctSt8AcAm6Z9lnQVq/3QDEAq2KAFlRsJVQaXfv7IYsEmLJOfLd1AiajyRMUS1CbrCF4iCm2S436pGy++UjupBTu8LSakEbt+fA0DoY8v/41HA/TWvtsXKIJWFJ5U2SWbDoSi4M9RhTU2lk7lERR0DD4F4z5xJr0B3KyH5usY+x38Ee5POkDFE/wIiBVKrKMTtqQAAAABJRU5ErkJggg==">Skills</button><button type="button" id="tab2" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAAsCAYAAAA5KtvpAAADtElEQVR4nO2ZT0hUURjFzwxqiOWMEjYunEYpirKxQfrnwo3UIlqIqzYtxAhSyJXQola1a2WLglAkcNHKWrhxIYFCVCKDVlJYOinBJKGOFWGZtrgdx/vNu++NzbiI985muH/nzv1953t37vNhhxQKndjI53zJ5JgvH/P48zHJ/6Scd81E8kHbAdtxfU/iWvnDmf2W/RYTywCAtdfrWv2/EvcIO0kSjUaPa+0ln0Ytx7U2xwAA/dO/LdufLX4EAJRHglo9CVNsXxhcBLB90h5hk0i2+VKrZfvMhPJkQ+ErAEBXWxMAYHh8BkCmZwuPRrXyrzeTtt9v8vh2SXuEpUhWerWmLqaVzxcp7zbV19jOd6d3WCtPCI/S61JOETIyMgvAmbRH2OmEVFCr79HlXWoKejZbSdJTJWEAaS+bSFPtL1RuaChX3maW5/PaRNp1hAtMDZ2dLQCAa4e+afWtj6YBpHe0Z1UFRFeWX0iyHNfR1AwAIE86VXrWRJzrOOJXnp6qVRESgopUSdp1hLP2cGNjNQCg7+JBAMDdd7sBAPG4IpFIJLT+T6+f1comsk6S8weDdVr726UlAMDhsjKtfmpdkZZncI8wCYfDetPcnCJD0rGY8pTJ45J4ciOsla+21Nsu7GX/Q63M564kTcLU6Wq/tj6qu3sAgEc4kzDJBgIrAIBUqlTr70ScXqfoyeezurfWA/OWC+RzlpKRQ0UiEW0dJEoxW3uEKZImWZMkcSkZAZSMBEpmfz5nKX+qSq3PN2c53hSRHmEpEi6qUh4qXlH/cyVRebamSuaXLfubZIoE6v7AuGU9vU+v81+TR/ivNs/S8oRVcaEcALA8ocrcKdabxDuoH6XHAABFAjAjRYpk+CmJyyyezt7WZE1yHWEfyaaJ7tE6/JxXWTJ6swIAMNQ+CACorDyJreOkTPfJsv/qaMJyPCNK5gjTc5nZmf3vndJvXq70vgfgZsLyTQF3hGSpyVsLWlmOu/FZ3SLyNpFZ3kkmb2eb5Z1yC9fjOsLGGw+pZHwNQHonb++z9y4VrPsKIDM3sJ47XxxQ9d+rgvqEKfs7KkZoKGb/UxZU6nExYXpPEpp6/AVA5jsf2V9mY2ozEs7p46QkWafbRycxIid7hrw7LQBb3jA4ZGWTJAlT9s82MvL1xl/KIywJU/REtm/rTGdzmU0ZQTtFVMp1hDe3mzuc7MhtQnk2p1f5GYrtze0LcpR7Cedb9Kokut1ckG+5jnDef3AyOeazoxaKFTiee3dSriP8B2H2ua9zAjKLAAAAAElFTkSuQmCC">Pet</button><button type="button" id="tab3" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAACwklEQVR4nN2ZvW4TQRSFPxOgscs0yQOkQ0JyKhcIJNq4RkLQIFG6SaSYJ4gjQeOSMsiIOmlTIKG48kpIdHkA8gJOkygshe+xPXd3bOOgROPT7M7u7N+3d+89M1shojZredn2DjeV2DF3oQf3efFlVKAlsg3WANjmCoABjwHocwPcH+nkCD+M7dipPwna21k2Wqm9BaA97OVwe9Kxb0Xy50+XsJ70YPdd2OP7iGzXYrpxywt6ovpWxqq9CtvDI/WvQMqEo3peB6BjMXz8jxfwRFuWZTZ234cd7U2eZN9GbU/atAKE7UlF1utw+AWA/dobIJ4tRHYeUekk+wXAefUZAFu2/WP1JQB7l6c5pEz4B38AuLBY3YgccMbMtFkkW7c3ZUR1fl85pXVbnue/AdiqbAb70yUs6cnHlc3UtnzZMSKxWJZEtkhUeTcku6jSJyyJiKQK17alSPeHvaBfy5HrOqLeBRZ0eQrAV8sOXukSPiOvADS5ygGOFcuOhGIwdzHadZ7gQ/YzaHvP4N9glLhTuoSnFJCWlCW8m1O+blilGjhXNyEXxrYn7NvKv8rH0koQluQNAtIXnz4DUxXMpIqlirnPIyAeq/NidmDLPcsarJwf9qNnERzYmK6f9UqPE9lDrku3e+IFRXywlBzh6LzEQf0pMPGpTYs5ZYtG7XVwXHN4BIC+6ZJ5jKC/8nyMqM7n7zFdwp6sKthmSV9TqTGOEfbyxGfd27SSI7yAW4vmy1Lig4IHKSfddt5iAeJAgoQrfgwmzYjdecphEsuqiN69zVMJ8UQrnWp/o1CBFvOnMSmWd6ytN+h9c0xT8xHB9vQIj9eKs4bLnjPw00rWiuVWZISyXn0BFOchvJIjPJ0BYlM6y86wB2NDzejLm8Q8hEYY3gdLyRGernT/+69QaSzH1Cx+M6vhJe7iX9s8uNJC95Ic4b+DNvcooV3YXQAAAABJRU5ErkJggg==">Fadas</button><button type="button" id="tab4" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAsCAYAAAAXb/p7AAAD5ElEQVR4nNWZb2hNYRzHP5OV/GteiLikWNsL+bPRUvdu1vJCKS8obfmTDENpK7xF3nhBbhOtjTCavKBEeTV/dq/WsBn5M39uxCWSKCYRx4vf+d2z57nn2kg65/fm3Oc5v+c5537O9/d7fs85efyh1c0pdobid/FTkdFOp87n/em1AIb9zaD/acMHc7CJ3Z95yjh/oHyX0W7okPb49BUAVk9tBGA/S415hko0vASVXFfBOgC6rowEIL+7GYB44yUAEknxvxF94Y7sBqCl5prbng1A64uofQkHBicZXoK2lVV+AaCl5jUAZ9snAJBX2QRAxPVrP9nl/loMQNWqMrctmiz7eFSaY+TwuLDAAbj85KMvyfARVO3Vbp4BwL3dZwDoL1xh+C2regvAuZ/SbivZKD9EgpTHNxj+7166YnXJqbYpkEPkZ9JXk4EnmPXcI9MlX42fIlGX0YxrRbP6AYhFJTrXt1UA0LPvCQAl2woNfyW3ZMwjY/yju6MMv8f9b4BsLYafoJL5XirEDq3Za/jbJJSQmk16dKTSOP/ZXXEyGnVNtRh4gpko9qL3BwCJpKyhsaWS7+I7Jf8pkfrdrmbSa40Jt849CHgkE8k77pmKv7rBwBPMaDBX9Db19gHg3JK81t0jJOdtuGhMpOfVNtV2GG1bm/VbZaXRNV3tQucnwIvmwBPMuRZn/nGv2V9aMslof3MOARCLHAMgvnMi4K1E6q/kVZOaFWJRs9+2wBPMaFCjOFcem7VeNJPf7f9P1VRTOk7J2PnQNjsPqgWe4HCN3q4Cid4iGn0d77YIGVuDqiU9b5udNyn0dctpwSdod+jaamvRJqemmlStaaXd0GrmyejkecDAvYo5b7yxx+jXfBh8gunUebPHrXi9KkXI2FFs5zUll3x1C/CIqWk/LDH6VcPgr+HAExxYDzoAB1ZPAbJ3bWrPOvcAMO3rK2AoxMRiK822bTqvmj7ZwBPMGcXPR0wGvHcsdqa3yekuT8lrv67NpSXNxnjV8I7jcr2sWHCfbigIOgB1c4p9Hew9xO2r24Fscrapdhu0LDTLw4zm0qkzWUMHNkJBEIDO2WsAWHDnBOBV1rl2XVsmuVH5UA7XvptPoKPeX3NHDj8FIJGSSr24qgaAvvY23xsMD0Elp+9MVHueViTKVHuty2uNiV4/+ADA2B+LACiPmxfy5jHJDWahIJgH0NTb5wBUN28zHJ51+g/cM86sVhKOWzmXXwe8KkV3d/kTZM1Np8R/4XupXiryhWh1jhsMPEG/t5q+30FUe7qCnJ4v/Xb02l8BbA3rOLXqm7+9l3ASzGVD+sL0r+8h8AR/AS7ffrTSCkz6AAAAAElFTkSuQmCC">Artefatos</button><button type="button" id="tab5" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAAsCAYAAAAq/ZsdAAAE5klEQVR4nOWaPY8cRRCGn7Vv5TvrdMiAjbBkCOhxQIgIkOECBEKaCwA5JifaSXDgn+DAEtLufyC0RHJjAgQ6o5NDEkQwnYDAkmXxZfu4712Cqup11+zaR+jZSma7e7qmr96uqrerr4dJKCc8KUXImjQxb8e6xyxRPcN6CEBp002tPcvqRHpaousKup60KtVzauak51im1glhArBZ19YGQFvUI7XIsDqR4lAKNoVatFFsilLb5Ya0bYKautGNUSA/yrrS/pC/r1IVGzq/8wjBBCAMBtoUW8SoGDXqBWrJzUb6YwJUER2N5FmaRdWm5pLaT08suznc1P58YVWlOyF9Vj7clIPsvTjayP6WziG01O5SZKwZxHRlKVHLLFbXIWsbgLUiV+j7YZBHSwMiqt4U/pwMg37PfGqkPlgY4jIQR/m8RUBIJNhejzFvm8Fje86T0ihS1IqEzk/TLFw535kuwLUNCb8OJ4uDkO3VxvKSt6S3UGPzLAppVIoyUOmE4Uj0lS5qzrN4S5qnT1gchJqh5hn1oXoom7hQBhCYvZeDQllrhk9UI6hlVW9ZOMbhDD/SfNYo9KVyv1rf84zBZHEQqtQXhlh0sqglFgtDyRMtLqbNEhmPmiga9Z260vxkPumjpipIbF13RPRcLs4Os4uD0EAtFQqxUGXnD41aZqnkQuZSGuRiouk596pNr0VFm26IOcUxFFn/pg5U/nym0n2EIoaAsV01TTTTysOiTULInMcfbI1p6JtN8OOqJ3Ey6Sii5sGY91fYSXU2CewcQq3zkLHY6WZOFECHy3zYmIRKdIZLQcwPpHFj903WTvrm0fE2mezmeahVUwiakZdX+wAcnBXgTj94DMBkMgbg3OW3ADh+9DcAf9y9DcDRPw8AGL/8JgCXPvkCgMM//wLg5y8/Ez0H+wBcvPKxfO/cKwC8+sZ7srCzsqyLey/petYA+GlZkLn34zYAcZQYR0cR+m53ewLw/soV6VEfunDhMgDjwwMAllZWAdi9/wsAx2rh8d6/AJxeFpO+9unnokeR/PD4bQB+XROEfz8vm+LeN18BcP/O1wD0114E4GjnEQCn+n39/mG24OO9HXnu72b9W7t3Zd6J//TnRJYmjPMeZQZrIY9y05hyKX8/cTCJdvtHli9kbw8szj1U9Q8l4fzGC9Lx+DwAr69r9AyeR+dRLrr8F2vRN9E6a+cQ6n27e2cC8MHKej5SWlXG5YHCWbBpZvZbvmrIuVwRBbno8tf0eOXy0Jz85fPQ1k5XfWjr9vcA3Lh1E4DrV68B00posoMiUQ6MKeR1OZNaK542r9dofW1OlSiU7lylv8xHakU0MRijluo7Ft04kkf3EFraU8J95hlvxvxIaT7iDV+ab/it732hcb443QpZM3E8f1+lsl3/AMC7HwnD6B5C/TP9k73pzzGGROHZuYqrvM6t0xhwJ6zIepmMJQGtr77TTS43t6YQa2eqwu5/BBl/LLI8VAa7sVM9aVyfHhETl+9SXc9OqBrVpuc1kd6p/Ip2cRBqb3ntUN+xOl20iqj21y1ncz8SEK62beK5nJWR3EVg9BdDKouDUMAxBS9NntFxte7W3Wqrrb7mEJw2rYitVSPznWdEwe4hdP3qtR7AjVs3s//cmLLhOSaJdjsxZ3juJ/9nwkk+a9OffpHUOYT+A+hitpnMXrC3AAAAAElFTkSuQmCC">Loja</button></nav>
   </section>
   <aside class="rail" aria-label="Expedição e registro">
     <section class="card">
@@ -274,7 +296,6 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
       <div class="stat"><span>Ouro</span><strong class="gold" id="gold">12</strong></div>
       <div class="stat"><span>Monstros derrotados</span><strong id="kills">0</strong></div>
       <div class="objective" id="goal"></div>
-      <div class="runes" id="runes" aria-hidden="true"><i></i><i></i><i></i></div>
     </section>
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
   </aside>
@@ -329,7 +350,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
   <p id="chronicleNotice" role="status"></p>
   <section aria-labelledby="titlesHeading">
     <h3 id="titlesHeading">Títulos</h3>
-    <p id="currentTitle"></p>
+    <p id="currentTitle"></p><p id="hpBonus"></p><button type="button" id="claimHp"></button>
     <p id="nextTitle"></p>
     <div id="titleRequirements">
       <label><span id="titleFloorLabel"></span><progress id="titleFloorBar"></progress></label>
@@ -401,7 +422,7 @@ main:has(#fairyPanel:not([hidden])){display:block}main:has(#fairyPanel:not([hidd
 'use strict';
 const COLS = 19, ROWS = 13, TILE = 48;
 const START = 1 + COLS;
-const ORBIT = 28, MAX_BLADES = 8, RUNE_COUNT = 3;
+const ORBIT = 28, MAX_BLADES = 8;
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const $ = id => document.getElementById(id);
@@ -447,6 +468,25 @@ function flood(cells, start) {
   return {depths, prev, queue};
 }
 
+// Progressão da campanha. A sala de dungeon usa a própria tabela.
+function stageCount(n){
+  return n%100===0?50:n%50===0?30:n%10===0?20:10;
+}
+function stageHealth(n,special,reduction=0){
+  const exponent=Math.max(1,n-reduction);
+  const hp=30+(special?10:20)*n*Math.pow(1.014,exponent);
+  return Math.min(1e300,(special?2:1)*Math.round(hp));
+}
+function stageReduction(petMode){
+  const elfSteps=Math.floor(town.blessings[0]/10);
+  const shield=townEnemyFactor/(1+elfSteps*blessingRates[0]);
+  const petFactor=petMode?1+petStats[0]/100:1;
+  return 997*chronicle.title + 165.619*(chronicle.hpMarks??0)
+    + 49.856*elfSteps + Math.log(shield*companionBoosts[3]*petFactor)/Math.log(1.014);
+}
+function showHP(value){
+  return value<1e6?value.toLocaleString('pt-BR'):value.toExponential(2).replace('.',',').replace('e+','e');
+}
 function generate(seed, floor) {
   const rand = randomGenerator(seed);
   const cells = new Uint8Array(COLS * ROWS);
@@ -485,25 +525,25 @@ function generate(seed, floor) {
     return obj;
   }
   place(1+2*COLS,'chest',{value:8});
-  for (const [from,to] of [[.18,.38],[.47,.66],[.73,.95]]) {
-    const pool = available.slice(Math.floor(available.length*from),Math.floor(available.length*to)).filter(id => !reserved.has(id));
-    place(pool[Math.floor(rand()*pool.length)],'rune');
-  }
   const free = available.filter(id => !reserved.has(id));
   for (let i=free.length-1; i>0; i--) {
     const j = Math.floor(rand()*(i+1));
     [free[i],free[j]] = [free[j],free[i]];
   }
   for (const id of free.splice(0,5)) place(id,'chest',{value:9+Math.floor(rand()*6)});
-  const enemies = free.slice(0,Math.min(11+floor*2,25)).map((id,i) => {
+  const petMode=pet.level>=2000 && pet.reduceEnemies===true;
+  const reduction=stageReduction(petMode);
+  const enemies = free.slice(0,stageCount(floor)).map((id,i) => {
     const brute = i % 4 === 3;
-    const max = enemyHealth((brute ? 34 : 20) + Math.min(floor-1,14)*3);
+    // Nos múltiplos de 50, os tipos 27 a 35 usam a segunda fórmula.
+    const special=floor%100===0 || (floor%50===0 && Math.floor(rand()*35)+1>26);
+    const max = stageHealth(floor,special,reduction);
     return {id,...center(id),hp:max,max,brute,hit:0,value:brute?11:7};
   });
-  return {cells,exit,objects,enemies};
+  return {cells,exit,objects,enemies,petMode};
 }
 
-let world, player, visited, rootSeed, mapSeed, level, armedSlots, gold, kills, purchases, runes, paused, auto, path, pressedReset;
+let world, player, visited, rootSeed, mapSeed, level, armedSlots, gold, kills, purchases, paused, auto, path, pressedReset;
 let angle = 0, timer = 0, frame = 0, flowCell = -1, flow, log = [], sparks = [], hudCache = '';
 let floorArt = document.createElement('canvas');
 floorArt.width = canvas.width;
@@ -525,7 +565,7 @@ const skillRows = [], batchButtons = [];
 const skillLimit = 100;
 const xpNeeded = () => 24 + (heroLevel-1)*12;
 const forgeRank = () => 1+ranks[3]+petStats[7]+fairBoost[5]+relics[3]+townSwordBoost+companionSwordBoost;
-const bonus = i => (1+ranks[i]*(i===0 || i===1 || i===2 || i===4 ? .05 : .01))*(1+(petStats[({0:0,6:3,7:4})[i]]||0)/100)*(i===0?fairBoost[0]*relicMultiplier(0):(i===6||i===7)&&level<=Math.floor(.8*fairies.highest)?1+fairBoost[4]/100:1)*(i===6?companionBoosts[6]:i===7?companionBoosts[5]:1);
+const bonus = i => (1+ranks[i]*(i===0 || i===1 || i===2 || i===4 ? .05 : .01))*(1+(i===0 && world?.petMode?0:(petStats[({0:0,6:3,7:4})[i]]||0))/100)*(i===0?fairBoost[0]*relicMultiplier(0):(i===6||i===7)&&level<=Math.floor(.8*fairies.highest)?1+fairBoost[4]/100:1)*(i===6?companionBoosts[6]:i===7?companionBoosts[5]:1);
 const reach = () => (ORBIT + ranks[5]*.4)*(1+petStats[5]/100)*relicMultiplier(5);
 
 // Carry hundredths so small drops receive the displayed percentage over time.
@@ -721,6 +761,9 @@ function paintPet() {
   $('price').textContent=max?'—':'🍎 '+petPrice();
   $('petFeed').disabled=max || pressedReset || pet.apples<petPrice();
   $('petStatus').textContent=petMessage;
+  $('petMode').hidden=pet.level<2000;
+  $('petMode').textContent=pet.reduceEnemies?'Próximo andar · Reduzir vida inimiga':'Próximo andar · Aumentar dano';
+  $('petMode').setAttribute('aria-pressed',String(!!pet.reduceEnemies));
   $('petWear').disabled=locked || previewForm===pet.form || pressedReset;
   $('petWear').textContent='Forma '+previewForm+' · '+(locked?'nível '+petGate(previewForm):previewForm===pet.form?'equipada':'equipar');
   $('petAttributes').replaceChildren(...[0,4,1,5,2,6,3,7].map(i=>{
@@ -740,6 +783,12 @@ function paintPet() {
 }
 function buildPets() {
   pet=loadPet();
+  $('petMode').addEventListener('click',()=>{
+    if(pet.level<2000 || pressedReset)return;
+    pet.reduceEnemies=!pet.reduceEnemies;
+    petMessage='A troca do bônus de dano do pet vale a partir do próximo andar.';
+    saveGame();paintPet();
+  });
   refreshStats();
   $('closePet').addEventListener('click',()=>switchTab(0));
   for(let n=1;n<=36;n++) {
@@ -949,7 +998,7 @@ function paintRaids(){
 }
 function enterRaid(i){
   if(raid||pressedReset||!raidBook.keys[i])return;
-  const origin={world,player,buddy,trail,visited,mapSeed,runes,auto,paused};
+  const origin={world,player,buddy,trail,visited,mapSeed,auto,paused};
   raidBook.keys[i]--;
   raid={i,origin,killed:0,earned:0};
   $('raidMenu').close();switchTab(0);
@@ -979,7 +1028,7 @@ function enterRaid(i){
 function finishRaid(win){
   const {i,origin,killed,earned}=raid;
   if(win)raidBook.levels[i]++;
-  ({world,player,buddy,trail,visited,mapSeed,runes,auto,paused}=origin);
+  ({world,player,buddy,trail,visited,mapSeed,auto,paused}=origin);
   raid=null;path=[];sparks=[];flowCell=-1;paintMap();
   record((win?'Dungeon concluída':'Retorno da dungeon')+' · '+killed+' abates · '+earned+' '+raidLoot[i]+'.');
   hudCache='';updateHUD();
@@ -1497,7 +1546,7 @@ const titleReady = title => Boolean(title && fairies.highest>=title.floor && chr
 
 function validChronicle(state) {
   return state && whole(state.sword,1) && whole(state.hero,1) &&
-    whole(state.title,0,chronicleTitles.length) &&
+    whole(state.title,0,chronicleTitles.length) && whole(state.hpMarks??0,0,Number.MAX_SAFE_INTEGER) &&
     series(state.milestones,milestoneTracks.length,(tier,i)=>whole(tier,0,milestoneTracks[i].goals.length));
 }
 
@@ -1538,6 +1587,10 @@ function paintChronicle() {
   const bonuses=refreshChronicleBoosts().flatMap((percent,i)=>percent?['+'+percent+'% '+chronicleStats[i]]:[]);
   $('chronicleBonus').textContent=bonuses.length?'Bônus permanentes · '+bonuses.join(' · '):
     'Desbloqueie marcos e títulos para ativar bônus permanentes.';
+  const nextMark=((chronicle.hpMarks??0)+1)*1000;
+  $('claimHp').disabled=fairies.highest<nextMark;
+  $('claimHp').textContent='Resgatar redução de vida · Andar '+nextMark;
+  $('hpBonus').textContent='Redução da vida nos novos andares · '+chronicle.title+' título(s) e '+(chronicle.hpMarks??0)+' marco(s) de 1.000 andares. O expoente mínimo é 1.';
   const records=milestoneRecords();
   milestoneRows.forEach(({name,bar,detail,button},i)=>{
     const track=milestoneTracks[i], tier=chronicle.milestones[i], goal=track.goals[tier];
@@ -1586,6 +1639,11 @@ function claimTitle() {
 }
 
 function buildChronicle() {
+  $('claimHp').addEventListener('click',()=>{
+    const hpMarks=(chronicle.hpMarks??0)+1;
+    if(!$('chronicleMenu').open || fairies.highest<hpMarks*1000)return;
+    saveChronicle({...chronicle,hpMarks},0,'Redução de vida ativada para os próximos andares.');
+  });
   milestoneTracks.forEach((track,index)=>{
     const row=document.createElement('li');
     const name=document.createElement('strong');
@@ -1883,7 +1941,7 @@ function paintElves(panel) {
   town.blessings.forEach((level,i)=>{
     const cost=blessingCost(level), percent=Math.round(100*blessingRates[i]*Math.floor(level/10));
     rows.append(townRow(names[i]+' · Nv. '+level,
-      i===0?'Divisor de vida ×'+(1+percent/100).toLocaleString('pt-BR'):'Bônus +'+percent+'%',
+      i===0?'Andares · −'+(49.856*Math.floor(level/10)).toLocaleString('pt-BR')+' no expoente. Dungeons · ÷'+(1+percent/100).toLocaleString('pt-BR'):'Bônus +'+percent+'%',
       townButton(level===100?'Nível máximo':cost+(cost===1?' esmeralda':' esmeraldas'),
         ()=>upgradeBlessing(i),level===100||town.emerald<cost)));
   });
@@ -2199,7 +2257,7 @@ function extendManagerRun() {
 }
 
 function performRebirth(automatic) {
-  const scene={world,player,buddy,trail,visited,mapSeed,runes,path,sparks,flowCell};
+  const scene={world,player,buddy,trail,visited,mapSeed,path,sparks,flowCell};
   const previous={level,bars,retinue,shards:equipment.shards,picks:town.picks};
   const reward=rebirthDrop();
   bars+=reward;
@@ -2207,7 +2265,7 @@ function performRebirth(automatic) {
   if(automatic)extendManagerRun();
   prepareFloor();
   if(!saveGame()){
-    ({world,player,buddy,trail,visited,mapSeed,runes,path,sparks,flowCell}=scene);
+    ({world,player,buddy,trail,visited,mapSeed,path,sparks,flowCell}=scene);
     ({level,bars,retinue}=previous);
     equipment.shards=previous.shards;
     town.picks=previous.picks;
@@ -2365,12 +2423,12 @@ function buildRetinue() {
 }
 
 const saveKey = 'laminas.save';
-const saveVersion = 10;
+const saveVersion = 11;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
   if (saveReadOnly) return false;
-  const scene = {world,player,buddy,trail,visited,mapSeed,runes,auto,path,
+  const scene = {world,player,buddy,trail,visited,mapSeed,auto,path,
     paused:pressedReset?pauseBeforeReset:paused};
   try {
     // A tab with an older copy must not overwrite a newer save.
@@ -2407,7 +2465,7 @@ const position = p => p && Number.isFinite(p.x) && Number.isFinite(p.y) &&
 function readScene(scene) {
   const map=scene?.world;
   if (!map || !series(map.cells,COLS*ROWS,bit) || !tileId(map.exit) || !map.cells[map.exit] ||
-      !series(scene.visited,COLS*ROWS,bit) || !mapId(scene.mapSeed) || !whole(scene.runes,0,RUNE_COUNT) ||
+      !series(scene.visited,COLS*ROWS,bit) || !mapId(scene.mapSeed) ||
       !flag(scene.auto) || !flag(scene.paused) ||
       (map.luckyType!==undefined && !whole(map.luckyType,0,luckyInvaders.length-1))) return null;
   const {player:hero,buddy:petActor,trail,path}=scene;
@@ -2420,8 +2478,8 @@ function readScene(scene) {
       (o.kind==='rune'||(['chest','heal'].includes(o.kind)&&natural(o.value)))) ||
       !Array.isArray(map.enemies) || !map.enemies.every(m=>position(m)&&tileId(m.id)&&
       [m.hp,m.max,m.hit,m.value].every(Number.isFinite))) return null;
-  return {...scene,player:{x:hero.x,y:hero.y,dx:hero.dx},path:path??[],
-    world:{...map,cells:Uint8Array.from(map.cells),objects:map.objects.filter(o=>o.kind!=='heal')},
+  return {...scene,player:{x:hero.x,y:hero.y,dx:hero.dx},path:scene.auto?[]:(path??[]),
+    world:{...map,cells:Uint8Array.from(map.cells),objects:map.objects.filter(o=>o.kind==='chest')},
     visited:Uint8Array.from(scene.visited)};
 }
 
@@ -2465,7 +2523,7 @@ function restoreGame() {
 
   ({rootSeed,level,inventory,gold,kills,purchases,ranks,remainder,points,xp,heroLevel,batch,angle,
     pet,fairies,raidBook,relics,bars}=data);
-  ({world,player,buddy,trail,visited,mapSeed,runes,auto,path,paused}=scene);
+  ({world,player,buddy,trail,visited,mapSeed,auto,path,paused}=scene);
   raid=origin?{...data.raid,origin}:null;
   if (data.version>=2) slotLevels=data.slotLevels;
   missionState=data.version>=3?data.missionState:{kills:data.kills,merges:0,claimed:[]};
@@ -2528,7 +2586,6 @@ function placeParty(entry){
   visited = new Uint8Array(COLS*ROWS);
   path = [];
   sparks = [];
-  runes = 0;
   flowCell = -1;
 }
 
@@ -2573,9 +2630,10 @@ function refreshArmedSlots() {
 const tabTitles = ['Espadas','Skills','Pet','Fadas','Artefatos','Shop'];
 let inventory, selected = -1, activeTab = 0;
 const itemButtons = [];
-const instructions = 'Toque em uma espada e depois no destino. No inventário, junte duas do mesmo nível para fundir.';
+const instructions = 'Toque em duas espadas iguais do inventário para fundir.';
 
 function switchTab(index) {
+  window.scrollTo?.(0,0); $('more').open=false;
   if(index!==3 && $('fairReveal').open)$('fairReveal').close();
   if(index!==0 && $('slotMenu').open)$('slotMenu').close();
   activeTab = index;
@@ -2630,7 +2688,7 @@ function paintItems() {
       button.append(empty);
     }
   });
-  $('itemHelp').textContent = rankSelected ? 'Espada de nível '+rankSelected+' selecionada. Escolha o destino ou toque nela para cancelar.' : instructions;
+  $('itemHelp').textContent = rankSelected ? 'Nv. '+rankSelected+' · Toque no destino ou repita para cancelar.' : instructions;
   $('count').textContent = armedSlots.length+' / '+MAX_BLADES;
   $('stored').textContent = inventory.slice(MAX_BLADES).filter(Boolean).length+' / '+BAG_SIZE;
 }
@@ -2715,12 +2773,13 @@ function buildArsenal() {
 }
 
 function updateHUD() {
-  let remaining=0,total=0;
+  let remaining=0,total=0,alive=0;
   for(const monster of world.enemies){
+    if(monster.hp>0)alive++;
     total+=monster.max;
     remaining+=Math.max(0,monster.hp);
   }
-  const key = JSON.stringify([remaining,total,pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,missionState.merges,runes,armedSlots.length,paused,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
+  const key = JSON.stringify([remaining,total,alive,pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,missionState.merges,armedSlots.length,paused,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
   if (key === hudCache) return;
   hudCache = key;paintRelics();
   paintMissionBadge();
@@ -2730,33 +2789,33 @@ function updateHUD() {
   paintPet();
   paintSkills();
   $('floor').textContent = 'Andar '+String(level).padStart(2,'0');
-  $('dungeons').textContent=raid?'Sair da dungeon':'Dungeons';
+  $('dungeons').textContent=raid?'Sair':'Dungeons';
   $('dungeons').disabled=pressedReset;
   if(raid)$('floor').textContent=raidTypes[raid.i]+' · Nv. '+raidBook.levels[raid.i];
-  $('enemyHealthValue').textContent = remaining.toLocaleString('pt-BR')+' / '+total.toLocaleString('pt-BR');
+  $('enemyHealthValue').textContent = showHP(remaining)+' / '+showHP(total);
   $('enemyHealthMeter').max = Math.max(1,total);
   $('enemyHealthMeter').value = remaining;
   $('gold').textContent = gold;
   $('kills').textContent = kills;
   $('seedLabel').textContent = 'Semente do andar '+mapSeed.toString(16).toUpperCase().padStart(8,'0');
-  $('goal').textContent = runes === RUNE_COUNT ? 'Portal aberto. Atravesse para descer.' : 'Encontre as 3 runas para abrir o portal. '+runes+' / '+RUNE_COUNT;
-  $('runes').hidden=Boolean(raid);
+  const objective=portalOpen()?'Portal aberto · Atravesse para avançar':'Monstros restantes · '+alive+' / '+world.enemies.length;
+  $('enemyHealthLabel').textContent=objective;
+  $('goal').textContent=objective;
   if(raid)$('goal').textContent='Abates '+raid.killed+' / '+raidTarget[raid.i]+' · '+raid.earned+' '+raidLoot[raid.i];
   else if(world.luckyType!==undefined){
     const remaining=world.enemies.filter(mob=>mob.lucky&&mob.hp>0).length;
     if(remaining)$('goal').textContent+=' Incursão da sorte · '+remaining+' invasores de '+luckyInvaders[world.luckyType].name+'.';
   }
-  [...$('runes').children].forEach((rune,i) => rune.classList.toggle('on',i<runes));
-  $('auto').textContent = auto ? 'Auto: ligado' : 'Auto: desligado';
+  $('auto').textContent = auto ? 'Auto ✓' : 'Auto';
   $('auto').setAttribute('aria-pressed',String(auto));
   $('pause').setAttribute('aria-pressed',String(paused));
   $('pause').textContent = paused ? 'Retomar' : 'Pausar';
   $('pause').disabled = $('auto').disabled = pressedReset;
   const bagFull = inventory.indexOf(0,MAX_BLADES) === -1;
-  $('buy').textContent = bagFull ? 'Inventário cheio' : 'Comprar espada nv. '+forgeRank()+' · '+cost()+' ouro';
+  $('buy').textContent = bagFull ? 'Inventário cheio' : '+ Espada nv. '+forgeRank()+' · '+cost()+' ouro';
   $('buy').disabled = pressedReset || bagFull || gold < cost();
   $('upgradeSlots').disabled = pressedReset;
-  $('wallet').textContent = 'Ouro · '+gold;
+  $('wallet').textContent = '◈ '+gold.toLocaleString('pt-BR');
 }
 
 function buy() {
@@ -2798,16 +2857,17 @@ function movePath(destination, paths, from) {
 }
 
 function chooseAuto(from, paths) {
-  if(raid){
-    let best=from,min=Infinity;
-    for(const mob of world.enemies){const id=cellAt(mob.x,mob.y);if(mob.hp>0 && paths.depths[id]<min){min=paths.depths[id];best=id;}}
-    return best;
+  let target=from, nearest=Infinity;
+  for(const mob of world.enemies){
+    if(mob.hp<=0)continue;
+    const id=cellAt(mob.x,mob.y),steps=paths.depths[id];
+    if(steps>=0 && steps<nearest){target=id;nearest=steps;}
   }
-  if (runes === RUNE_COUNT) return world.exit;
-  const candidates = world.objects.filter(o => !o.gone);
-  const score = o => paths.depths[o.id] + (o.kind === 'rune' ? 1 : 0);
-  candidates.sort((a,b) => score(a)-score(b));
-  return candidates[0]?.id ?? world.exit;
+  return portalOpen()?world.exit:target;
+}
+
+function portalOpen(){
+  return !raid && world.enemies.every(mob=>mob.hp<=0);
 }
 
 function clearSight(a,b) {
@@ -2861,6 +2921,7 @@ function bladeAt(index,offset=0) {
 }
 
 function rewardKill(mob) {
+  if(auto && !raid) path=[];
   missionState.kills++;
   grantCompanionXP();
   if(raid){raidReward();burst(mob,'#ffd081',9);return;}
@@ -2910,19 +2971,12 @@ function update(dt) {
   for (const item of world.objects) {
     if (item.gone || distance(player,item)>17) continue;
     item.gone = true;
-    if (item.kind === 'rune') {
-      runes++;
-      savePending=true;
-      burst(item,'#8af3c5',12);
-      record(runes === RUNE_COUNT ? 'As três runas abriram o portal.' : 'Runa encontrada.');
-    } else {
       const reward = dropAmount(item.value,1);
       gold += reward;
       burst(item,'#ffd081',9);
       pet.apples+=4;
       savePending=true;
       record('Baú aberto · +'+reward+' ouro e 4 maçãs.');
-    }
   }
 
   stepBuddy(dt);
@@ -2967,7 +3021,7 @@ function update(dt) {
   }
 
   if(raid && raid.killed===raidTarget[raid.i]){finishRaid(true);return;}
-  if (!raid && runes === RUNE_COUNT && distance(player,center(world.exit)) < 17) {
+  if (portalOpen() && distance(player,center(world.exit)) < 17) {
     const ingots = dropAmount(2+level,4);
     const keyType=raidBook.next;raidBook.keys[keyType]++;raidBook.next=(keyType+1)%5;
     bars += ingots;
@@ -3051,18 +3105,13 @@ function itemArt(o) {
     ctx.fillStyle='#633c28';ctx.fillRect(-11,-5,22,14);
     ctx.fillStyle='#ce9658';ctx.fillRect(-11,-7,22,6);ctx.fillRect(-8,-7,3,16);ctx.fillRect(5,-7,3,16);
     ctx.fillStyle='#ffe3a0';ctx.fillRect(-2,-2,4,5);
-  } else if (o.kind === 'rune') {
-    glow(0,0,26,'#88ffd16c');
-    ellipse(0,7,12,4,'#142b29');
-    shape([[0,-13-pulse*2],[7,-4],[0,7],[-7,-4]],'#7ee6c2','#d4fff0');
-    shape([[0,-10],[4,-4],[0,4]],'#d2fff0');
   }
   ctx.restore();
 }
 
 function portalArt() {
   const {x,y}=center(world.exit);
-  const isOpen=runes===RUNE_COUNT;
+  const isOpen=portalOpen();
   glow(x,y,35,isOpen?'#bd98ffad':'#a18bdb55');
   ctx.save();ctx.translate(x,y);
   ellipse(0,10,18,6,'#19172b');
@@ -3226,6 +3275,9 @@ function loop(now) {
   }
   requestAnimationFrame(loop);
 }
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#more') || e.target.closest('button')) $('more').open=false;
+});
 const restoredVersion=restoreGame();
 if (restoredVersion) settleOffline(Date.now(),restoredVersion<saveVersion);
 else start();

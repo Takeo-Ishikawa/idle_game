@@ -15,6 +15,7 @@ main.getBoundingClientRect = () => ({left:0,top:0,width:912,height:624});
 const window = element();
 const document = {
   addEventListener(){},
+  addEventListener(){},
   querySelector: () => main,
   getElementById(id) {
     if (!elements.has(id)) elements.set(id,element());
@@ -22,7 +23,6 @@ const document = {
   },
   createElement: tag => tag === 'canvas' ? createCanvas(912,624) : element()
 };
-document.getElementById('runes').children = [element(),element(),element()];
 const savedStore = new Map();
 const localStorage = {getItem:k=>savedStore.get(k)??null,setItem:(k,v)=>savedStore.set(k,v)};
 const context = vm.createContext({localStorage,console,document,window,crypto,assert,Image,requestAnimationFrame(){}});

@@ -4,7 +4,8 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 
 ## Estado atual
 
-- Labirintos procedurais com três runas por andar, baús e portal. Movimento manual com WASD, setas ou toque. O botão Auto escolhe caminhos.
+- Labirintos procedurais com baús e portal. Derrote todos os monstros para abrir a saída. Use WASD, setas ou toque. Auto procura o inimigo mais próximo pelo caminho livre e depois segue ao portal.
+- Interface para celular com navegação fixa e atalhos no Menu superior.
 - O herói atravessa o combate sem perder vida. A barra acima do mapa mostra a soma da vida dos monstros do andar ou da dungeon.
 - Oito slots orbitais e 24 espaços no inventário. Selecione origem e destino para equipar, trocar ou fundir duas espadas iguais no inventário. Cada posição orbital tem seu próprio nível de melhoria.
 - Oito skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate. Fadas com 24 cartas, três tiers, invocações e tela de revelação.
@@ -18,7 +19,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - A Cidade abre no andar 15 e reúne biblioteca, mina, elfos e mercado. A forja abre no andar 30.
 - Trevos desbloqueiam efeitos de sorte para incursões, compras de espadas e conclusão de andares.
 - Gerente de renascimento e companheiros são desbloqueados pelo recorde de andar 50.
-- A aba Shop é um espaço reservado. A entrega atual é HTML para navegador.
+- A aba Loja é um espaço reservado. A entrega atual é HTML para navegador.
 
 ## Arquivos e sprites
 
@@ -40,10 +41,10 @@ Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Ma
 4. **Ganhos offline (concluído).** Ao voltar, o painel mostra os minutos acumulados e as recompensas em ouro, XP, maçãs, gemas e rubis. A contagem começa na primeira abertura desta versão e acumula até oito horas por coleta. Por minuto são ganhos 4 + andar em ouro e 2 + metade do andar arredondada para baixo em XP, com o valor do andar limitado a 100 para esse cálculo. Cada 5, 20 e 30 minutos gera uma maçã, um rubi e uma gema, respectivamente. O botão Depois guarda o saldo no salvamento.
 5. Em seguida, avaliar compra e fusão automáticas, melhoria automática de skills, seleção de skins, loja, consumíveis e bônus temporários.
 6. **Equipamentos e desmontagem (concluído).** Em Espadas, abra Equipamentos após alcançar o andar 10. As três primeiras invocações são grátis e dão uma peça para cada posição. As seguintes custam 10 gemas. Há quatro raridades e três conjuntos. As peças podem ser melhoradas até o nível 100 com fragmentos. Desmontar devolve os fragmentos investidos e concede fragmentos de acordo com a raridade. Peças, posições equipadas e fragmentos permanecem no renascimento e em novas expedições.
-7. **Marcos e títulos (concluído).** Abra Marcos e títulos abaixo do mapa. Os marcos acompanham maior andar, recorde de nível do herói, dungeons concluídas e melhor espada obtida por compra ou fusão. Cada trilha tem três metas com resgate manual de gemas e bônus permanentes. Os seis títulos exigem simultaneamente um recorde de andar e de espada. Os dois recordes e o título sobrevivem a novas expedições. Ao migrar um salvamento antigo, o registro de espada começa na melhor peça do inventário ou dos slots orbitais, e o recorde de nível começa no nível atual do herói.
-8. **Cidade (concluído).** Abra Cidade abaixo do mapa. Minere com as dez picaretas iniciais, adquiridas depois no mercado ou nos ganhos offline desde o desbloqueio. Os topázios invocam relíquias permanentes da biblioteca e as esmeraldas melhoram as bênçãos dos elfos. O mercado troca gemas comuns e gemas de mercado por recursos. Do andar 30 em diante, a forja consome fragmentos de equipamento para temperar o escudo e reforçar conjuntos. Falhas rendem brasas para melhorar ou sortear posições do escudo.
-9. **Trevos e drops de sorte (concluído).** Abra Trevos abaixo do mapa. O primeiro trevo vem ao alcançar o andar 15 e os seguintes a cada cinco novos andares de recorde, inclusive para salvamentos anteriores. Distribua os trevos entre incursões (até 4 ativações por dia), espadas compradas com cinco níveis extras (até 50 por dia) e achados no portal (1 por dia). Cada trevo acrescenta 3, 5 ou 4 pontos percentuais de chance, respectivamente, até 60%. É possível redistribuir os trevos uma vez por dia. Os limites viram com a data local e continuam contando após a redistribuição.
-10. **Gerente e companheiros (concluído).** Abra Gerente e companheiros abaixo do mapa após alcançar o andar 50. O gerente renasce no andar equivalente a 80% do recorde, limitado aos andares 50 a 200. Cada renascimento preserva a progressão, devolve o jogador à metade do andar e concede barras antigas, 10 fragmentos, 2 picaretas, 10 pergaminhos e 1 XP do gerente. O nível inicial permite 10 renascimentos diários e 2 consecutivos por ativação. Cada nível acrescenta 2 ao limite diário e 1 ao consecutivo.
+7. **Marcos e títulos (concluído).** Abra Marcos e títulos no Menu superior. Os marcos acompanham maior andar, recorde de nível do herói, dungeons concluídas e melhor espada obtida por compra ou fusão. Cada trilha tem três metas com resgate manual de gemas e bônus permanentes. Os seis títulos exigem simultaneamente um recorde de andar e de espada. Os dois recordes e o título sobrevivem a novas expedições. Ao migrar um salvamento antigo, o registro de espada começa na melhor peça do inventário ou dos slots orbitais, e o recorde de nível começa no nível atual do herói.
+8. **Cidade (concluído).** Abra Cidade no Menu superior. Minere com as dez picaretas iniciais, adquiridas depois no mercado ou nos ganhos offline desde o desbloqueio. Os topázios invocam relíquias permanentes da biblioteca e as esmeraldas melhoram as bênçãos dos elfos. O mercado troca gemas comuns e gemas de mercado por recursos. Do andar 30 em diante, a forja consome fragmentos de equipamento para temperar o escudo e reforçar conjuntos. Falhas rendem brasas para melhorar ou sortear posições do escudo.
+9. **Trevos e drops de sorte (concluído).** Abra Trevos no Menu superior. O primeiro trevo vem ao alcançar o andar 15 e os seguintes a cada cinco novos andares de recorde, inclusive para salvamentos anteriores. Distribua os trevos entre incursões (até 4 ativações por dia), espadas compradas com cinco níveis extras (até 50 por dia) e achados no portal (1 por dia). Cada trevo acrescenta 3, 5 ou 4 pontos percentuais de chance, respectivamente, até 60%. É possível redistribuir os trevos uma vez por dia. Os limites viram com a data local e continuam contando após a redistribuição.
+10. **Gerente e companheiros (concluído).** Abra Gerente e companheiros no Menu superior após alcançar o andar 50. O gerente renasce no andar equivalente a 80% do recorde, limitado aos andares 50 a 200. Cada renascimento preserva a progressão, devolve o jogador à metade do andar e concede barras antigas, 10 fragmentos, 2 picaretas, 10 pergaminhos e 1 XP do gerente. O nível inicial permite 10 renascimentos diários e 2 consecutivos por ativação. Cada nível acrescenta 2 ao limite diário e 1 ao consecutivo.
 11. **Progressão dos companheiros.** Os oito companheiros são liberados em ordem com pergaminhos. O bônus passivo vale desde o desbloqueio. Cada equipado recebe 1 XP por abate, inclusive em dungeons, e o próximo nível pede 20 vezes o nível atual em XP. Gemas abrem até quatro vagas, e pergaminhos elevam o teto de nível inicial de 100. Os companheiros constituem um sistema próprio além do pet. Rankings, configurações, códigos e transferência de progresso também estão pendentes.
 
 ### Pontos de entrada
@@ -53,3 +54,16 @@ No HTML, procure `start` e `enterFloor` para inicialização, `update` para a si
 ### Verificação
 
 Com Node.js 22 ou superior, execute `npm install` e `npm test`. Para mudanças de interface, teste também no navegador em largura de celular. Confira movimentação por toque, oito espadas equipadas, compra e fusão, invocação de 4 e 12 fadas, saída da dungeon e confirmação ou cancelamento do renascimento.
+
+## Progressão dos labirintos
+
+Cada novo andar usa 10 monstros. Múltiplos de 10 usam 20, múltiplos de 50 usam 30 e múltiplos de 100 usam 50. A maior regra aplicável prevalece. Os tipos 27 a 35 usam vida especial nos múltiplos de 50. Nos múltiplos de 100 todos usam vida especial.
+
+Para o andar n, o expoente e equivale a n menos as reduções, com mínimo de 1.
+
+- Vida comum = round(30 + 20 × n × 1,014^e)
+- Vida especial = 2 × round(30 + 10 × n × 1,014^e)
+
+Títulos, marcos resgatados a cada mil andares, bênçãos dos elfos, escudo e companheiros podem reduzir o expoente. No nível 2.000 do pet, escolha entre dano e redução de vida para o próximo andar. Invasores da sorte mantêm o acréscimo de 30%. Dungeons seguem sua própria tabela.
+
+A versão 11 de `laminas.save` descarta runas antigas e preserva o mapa e a vida dos monstros em andamento. A nova distribuição vale a partir do próximo andar gerado.
