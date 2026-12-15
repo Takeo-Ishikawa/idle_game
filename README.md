@@ -7,7 +7,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - Labirintos procedurais com baús e portal. Derrote todos os monstros para abrir a saída. Use WASD, setas ou toque. Auto procura o inimigo mais próximo pelo caminho livre e depois segue ao portal.
 - Os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
 - Interface para celular com navegação fixa e atalhos no Menu superior.
-- Em Menu → Personagens, escolha uma das 48 aparências, confira a caminhada e toque em Usar personagem. A seleção é cosmética e fica em `heroSkin` no salvamento. Os 208 quadros de repouso e caminhada estão embutidos no HTML.
+- Em Menu → Personagens, escolha uma das 49 aparências, confira a caminhada e toque em Usar personagem. A seleção é cosmética e fica em `heroSkin` no salvamento. A Maga Astral ocupa a posição 49. Os 213 quadros de repouso e caminhada estão embutidos no HTML.
 - O herói atravessa o combate sem perder vida. A barra acima do mapa mostra a soma da vida dos monstros do andar ou da dungeon.
 - Oito slots orbitais e 24 espaços no inventário. Selecione origem e destino para equipar, trocar ou fundir duas espadas iguais no inventário. Cada posição orbital tem seu próprio nível de melhoria.
 - A forja ajusta todas as espadas equipadas e guardadas pela variação do nível de geração. Fusões, bônus de sorte e melhorias de posição são preservados. Redistribuir pontos remove das espadas a parte concedida pela habilidade. Partidas anteriores mantêm os níveis salvos até a próxima mudança de forja.

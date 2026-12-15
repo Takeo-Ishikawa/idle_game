@@ -1053,7 +1053,7 @@ console.log('OK: forja, 32 posições, seis fontes de bônus, reembolso, dano, f
 const heroStore=new Map();
 vm.runInContext(`
   assert.equal(heroSkin,0);
-  assert.equal(heroButtons.length,48);
+  assert.equal(heroButtons.length,49);
   const before=JSON.stringify([inventory,slotLevels,gold,bladeDamage(0)]);
   $('heroOpen').listeners.click();
   heroButtons[17].listeners.click();
@@ -1114,3 +1114,20 @@ vm.runInContext(`
   render();
 `,openGame(monsterStore));
 console.log('OK: tipos especiais, dungeons, sorte, animação de derrota e partidas antigas.');
+
+vm.runInContext(`
+  assert.equal(heroSkin,47);
+  assert.equal(heroLabel(47),'Personagem 48');
+  $('heroOpen').listeners.click();
+  heroButtons[48].listeners.click();
+  assert.equal($('heroName').textContent,'Personagem 49 · Maga Astral');
+  assert.equal(heroSkin,47);
+  $('heroApply').listeners.click();
+  assert.equal(heroSkin,48);
+  raidBook.keys[1]=1;enterRaid(1);
+  assert.equal(heroSkin,48);
+  finishRaid(false);
+  assert.equal(heroSkin,48);
+`,openGame(heroStore));
+vm.runInContext('assert.equal(heroSkin,48)',openGame(heroStore));
+console.log('OK: seleção da Maga Astral, dungeon e recarga da personagem 49.');
