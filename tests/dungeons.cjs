@@ -1000,3 +1000,52 @@ vm.runInContext(`
   assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
 `,openGame(campaignStore));
 console.log('OK: 480 labirintos, progressão de vida, portal, modo automático e migração de runas.');
+
+const forgeStore=new Map();
+vm.runInContext(`
+  start(93);
+  inventory[8]=3;inventory[9]=6;inventory[31]=8;inventory[7]=2;
+  slotLevels[0]=3;refreshArmedSlots();
+  const checkForge=base=>{
+    assert.equal(forgeRank(),base);
+    for(let i=0;i<32;i++){
+      const offset=({0:0,7:1,8:2,9:5,31:7})[i];
+      assert.equal(inventory[i],offset===undefined?0:base+offset);
+    }
+    assert.equal(slotLevels[0],3);
+  };
+  const damage=bladeDamage(0);
+  switchTab(1);
+  const upgrade=()=>skillRows[3].button.listeners.click();
+  upgrade();checkForge(2);assert.ok(bladeDamage(0)>damage);
+  points=1000;batch=10;upgrade();checkForge(12);
+  bars=2000;
+  $('refund').listeners.click();$('refund').listeners.click();checkForge(1);
+  assert.equal(chronicle.sword,19);
+  batch=1;upgrade();checkForge(2);
+  switchTab(4);relicRows[3].button.listeners.click();checkForge(3);
+  switchTab(2);pet.level=24;pet.apples=100;Math.random=()=>0;
+  trainPet();checkForge(4);
+  switchTab(3);Math.random=()=>.99999;summonFairies(4,0);checkForge(6);
+  switchTab(0);level=50;enterFloor();
+  $('townMenu').showModal();
+  const next={...town,relics:[null,null,null,null,{stat:4,level:5,grade:1}]};
+  const write=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error('quota')};
+  saveTown(next,'');checkForge(6);
+  localStorage.setItem=write;saveTown(next,'');checkForge(9);
+  $('townMenu').close();$('retinueMenu').showModal();
+  const unlocked=Array.from({length:8},()=>({level:1,xp:0}));
+  saveRetinue({...retinue,unlocked,equipped:[7]},'');checkForge(10);
+  unlocked[7].level=10;unlocked[7].xp=companionXPGoal(10)-1;
+  grantCompanionXP();checkForge(11);
+  gold=500;buy();assert.equal(inventory[10],11);
+  assert.ok(saveGame());
+`,openGame(forgeStore));
+vm.runInContext(`
+  assert.equal(forgeRank(),11);
+  assert.equal(inventory[0],11);assert.equal(inventory[31],18);
+  assert.equal(inventory[10],11);assert.equal(chronicle.sword,19);
+  assert.equal(slotLevels[0],3);
+`,openGame(forgeStore));
+console.log('OK: forja, 32 posições, seis fontes de bônus, reembolso, dano, falha de gravação e recarga.');

@@ -8,6 +8,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - Interface para celular com navegação fixa e atalhos no Menu superior.
 - O herói atravessa o combate sem perder vida. A barra acima do mapa mostra a soma da vida dos monstros do andar ou da dungeon.
 - Oito slots orbitais e 24 espaços no inventário. Selecione origem e destino para equipar, trocar ou fundir duas espadas iguais no inventário. Cada posição orbital tem seu próprio nível de melhoria.
+- A forja ajusta todas as espadas equipadas e guardadas pela variação do nível de geração. Fusões, bônus de sorte e melhorias de posição são preservados. Redistribuir pontos remove das espadas a parte concedida pela habilidade. Partidas anteriores mantêm os níveis salvos até a próxima mudança de forja.
 - Oito skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate. Fadas com 24 cartas, três tiers, invocações e tela de revelação.
 - Cinco dungeons em sala aberta. Ouro e XP têm 50 inimigos, Gemas tem 10 e Pet e Fadas têm 20. Todos aparecem na entrada. A saída retorna ao andar original.
 - Dez missões de progresso cumulativo com recompensa manual em gemas ou rubis.
