@@ -1049,3 +1049,31 @@ vm.runInContext(`
   assert.equal(slotLevels[0],3);
 `,openGame(forgeStore));
 console.log('OK: forja, 32 posições, seis fontes de bônus, reembolso, dano, falha de gravação e recarga.');
+
+const heroStore=new Map();
+vm.runInContext(`
+  assert.equal(heroSkin,0);
+  assert.equal(heroButtons.length,48);
+  const before=JSON.stringify([inventory,slotLevels,gold,bladeDamage(0)]);
+  $('heroOpen').listeners.click();
+  heroButtons[17].listeners.click();
+  $('heroClose').listeners.click();
+  assert.equal(heroSkin,0);
+  $('heroOpen').listeners.click();
+  heroButtons[47].listeners.click();
+  const write=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error('quota')};
+  $('heroApply').listeners.click();
+  assert.equal(heroSkin,0);
+  assert.ok($('heroMenu').open);
+  localStorage.setItem=write;
+  $('heroApply').listeners.click();
+  assert.equal(heroSkin,47);
+  assert.equal(JSON.stringify([inventory,slotLevels,gold,bladeDamage(0)]),before);
+  keys.add('d');update(.03);assert.ok(walkTime>0);assert.equal(player.dx,1);
+  keys.clear();update(.03);assert.equal(walkTime,0);
+  raidBook.keys[0]=1;enterRaid(0);assert.equal(heroSkin,47);
+  finishRaid(false);assert.equal(heroSkin,47);saveGame();
+`,openGame(heroStore));
+vm.runInContext('assert.equal(heroSkin,47)',openGame(heroStore));
+console.log('OK: seleção, cancelamento, movimento, dungeon, persistência e falha ao salvar personagem.');
