@@ -202,6 +202,13 @@ vm.runInContext('heroAtlas.decode()',context).then(()=>{
     sample.translate(50,50);
     let framesChecked=0;
     for(let id=0;id<heroCount;id++){
+      // A pose frontal deve ser a mesma após caminhar em qualquer direção.
+      const calls=[];
+      const probe={save(){},restore(){},scale(){assert.fail("Repouso espelhado")},drawImage(...args){calls.push(args.slice(1,3))}};
+      for(const direction of [-1,1])drawCharacter(probe,id,0,36,direction);
+      const idle=[id%2*500,Math.floor(id/2)*100];
+      assert.deepEqual(calls,[idle,idle]);
+      assert.equal(heroButtons[id].style.backgroundPosition,((id%2*5)*100/9)+"% "+(Math.floor(id/2)*100/24)+"%");
       for(let f=0;f<(id<16 || id===48?5:4);f++){
         sample.clearRect(-50,-50,100,100);
         assert.ok(drawCharacter(sample,id,f?(f-.5)/6:0,36,1));
