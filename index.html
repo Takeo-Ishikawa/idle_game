@@ -535,22 +535,14 @@ function generate(seed, floor) {
   }
   const {depths,queue} = flood(cells,START);
   const exit = queue.at(-1);
-  const available = queue.filter(id => depths[id] >= 4 && id !== exit);
-  const reserved = new Set([START,exit]);
-  const objects = [];
-  function place(id, kind, data={}) {
-    reserved.add(id);
-    const obj = {id,...center(id),kind,...data};
-    objects.push(obj);
-    return obj;
-  }
-  place(1+2*COLS,'chest',{value:8});
-  const free = available.filter(id => !reserved.has(id));
+  const free = queue.filter(id => depths[id] >= 4 && id !== exit);
   for (let i=free.length-1; i>0; i--) {
     const j = Math.floor(rand()*(i+1));
     [free[i],free[j]] = [free[j],free[i]];
   }
-  for (const id of free.splice(0,5)) place(id,'chest',{value:9+Math.floor(rand()*6)});
+  // Preserva as posições e os sorteios de inimigos das sementes anteriores.
+  free.splice(0,5);
+  for(let i=0;i<5;i++)rand();
   const petMode=pet.level>=2000 && pet.reduceEnemies===true;
   const reduction=stageReduction(petMode);
   const appearance=randomGenerator(seed ^ 0x53af4621);
@@ -564,7 +556,7 @@ function generate(seed, floor) {
     const max = stageHealth(floor,special,reduction);
     return {id,monsterType,...center(id),hp:max,max,brute,hit:0,value:brute?11:7};
   });
-  return {cells,exit,objects,enemies,petMode};
+  return {cells,exit,objects:[],enemies,petMode};
 }
 
 let world, player, visited, rootSeed, mapSeed, level, armedSlots, gold, kills, purchases, paused, auto, path, pressedReset;
@@ -2537,7 +2529,7 @@ function readScene(scene) {
       !Array.isArray(map.enemies) || !map.enemies.every(m=>position(m)&&tileId(m.id)&&
       [m.hp,m.max,m.hit,m.value].every(Number.isFinite))) return null;
   return {...scene,player:{x:hero.x,y:hero.y,dx:hero.dx},path:scene.auto?[]:(path??[]),
-    world:{...map,cells:Uint8Array.from(map.cells),objects:map.objects.filter(o=>o.kind==='chest')},
+    world:{...map,cells:Uint8Array.from(map.cells),objects:[]},
     visited:Uint8Array.from(scene.visited)};
 }
 
@@ -3039,17 +3031,6 @@ function update(dt) {
     reveal();
   }
 
-  for (const item of world.objects) {
-    if (item.gone || distance(player,item)>17) continue;
-    item.gone = true;
-      const reward = dropAmount(item.value,1);
-      gold += reward;
-      burst(item,'#ffd081',9);
-      pet.apples+=4;
-      savePending=true;
-      record('Baú aberto · +'+reward+' ouro e 4 maçãs.');
-  }
-
   stepBuddy(dt);
   const points = armedSlots.map((_,i) => bladeAt(i));
   for (const mob of world.enemies) {
@@ -3165,19 +3146,6 @@ function glow(x,y,r,color) {
   const g=ctx.createRadialGradient(x,y,1,x,y,r);
   g.addColorStop(0,color);g.addColorStop(1,'transparent');
   ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
-}
-
-function itemArt(o) {
-  const pulse=.5+.5*Math.sin(timer*3 + o.id);
-  ctx.save();ctx.translate(o.x,o.y);
-  if (o.kind === 'chest') {
-    glow(0,0,23,'#ffc16264');
-    ellipse(0,8,13,4,'#080c0d99');
-    ctx.fillStyle='#633c28';ctx.fillRect(-11,-5,22,14);
-    ctx.fillStyle='#ce9658';ctx.fillRect(-11,-7,22,6);ctx.fillRect(-8,-7,3,16);ctx.fillRect(5,-7,3,16);
-    ctx.fillStyle='#ffe3a0';ctx.fillRect(-2,-2,4,5);
-  }
-  ctx.restore();
 }
 
 function portalArt() {
@@ -3439,7 +3407,6 @@ function render() {
     ctx.stroke();ctx.setLineDash([]);
   }
   if(canSeeExit(view))portalArt();
-  for (const o of world.objects) if (!o.gone && nearby(o,view)) itemArt(o);
   for(const fall of monsterFalls){
     if(fall.scene===world)drawMonsterFrame(ctx,160+Math.min(8,Math.floor((timer-fall.at)*14)),fall.x,fall.y,50);
   }

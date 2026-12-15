@@ -966,7 +966,7 @@ vm.runInContext(`
       const w=generate(seed,floor);
       assert.equal(w.enemies.length,count);
       assert.equal(new Set(w.enemies.map(e=>e.id)).size,count);
-      assert.ok(w.objects.every(o=>o.kind==='chest'));
+      assert.equal(w.objects.length,0);
       for(const mob of w.enemies) values.add(mob.max);
     }
     assert.deepEqual([...values].sort(),floor===50?[2034,2064]:[base]);
@@ -991,11 +991,15 @@ vm.runInContext(`
 const legacyMap=JSON.parse(campaignStore.get('laminas.save'));
 legacyMap.version=10;
 legacyMap.scene.runes=3;
-legacyMap.scene.world.objects.push({...legacyMap.scene.world.objects[0],kind:'rune'});
+legacyMap.scene.world.objects.push(
+  {id:20,x:72,y:72,kind:'rune'},
+  {id:39,x:72,y:120,kind:'chest',value:8},
+  {id:40,x:120,y:120,kind:'chest',value:12,gone:true}
+);
 campaignStore.set('laminas.save',JSON.stringify(legacyMap));
 vm.runInContext(`
   assert.equal(level,2);
-  assert.ok(world.objects.every(o=>o.kind==='chest'));
+  assert.equal(world.objects.length,0);
   assert.equal(portalOpen(),false);
   assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,11);
 `,openGame(campaignStore));
@@ -1131,3 +1135,17 @@ vm.runInContext(`
 `,openGame(heroStore));
 vm.runInContext('assert.equal(heroSkin,48)',openGame(heroStore));
 console.log('OK: seleção da Maga Astral, dungeon e recarga da personagem 49.');
+
+const oldChests=new Map();
+vm.runInContext('start(41);gold=703;pet.apples=41;raidBook.keys[0]=1;enterRaid(0);saveGame()',openGame(oldChests));
+const oldRaid=JSON.parse(oldChests.get('laminas.save'));
+oldRaid.raid.origin.world.objects.push({id:39,x:72,y:120,kind:'chest',value:8});
+oldChests.set('laminas.save',JSON.stringify(oldRaid));
+vm.runInContext(`
+  assert.ok(raid);
+  finishRaid(false);
+  assert.equal(world.objects.length,0);
+  Object.assign(player,center(39));update(0);
+  assert.equal(gold,703);assert.equal(pet.apples,41);
+`,openGame(oldChests));
+console.log('OK: retorno de dungeon antiga sem baús e sem alteração de saldo.');

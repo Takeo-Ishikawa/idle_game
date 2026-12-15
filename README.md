@@ -4,7 +4,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 
 ## Estado atual
 
-- Labirintos procedurais com baús e portal. Derrote todos os monstros para abrir a saída. Use WASD, setas ou toque. Auto procura o inimigo mais próximo pelo caminho livre e depois segue ao portal.
+- Os baús estão temporariamente desativados, inclusive em andares salvos. Derrote todos os monstros para abrir a saída. Use WASD, setas ou toque. Auto procura o inimigo mais próximo pelo caminho livre e depois segue ao portal.
 - Os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
 - A câmera acompanha o personagem e esconde a saída até ela ficar próxima e visível. Em Menu → Zoom, alterne entre 2×, 2,5× e 3×. As dungeons continuam exibindo a sala inteira. A preferência fica em `laminas.zoom` e as partidas continuam em `laminas.save`.
 - Interface para celular com navegação fixa e atalhos no Menu superior.
