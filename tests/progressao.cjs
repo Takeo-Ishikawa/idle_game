@@ -194,7 +194,7 @@ vm.runInContext('petAtlas.decode()',context).then(() => {
  console.log('Atlas de caminhada e ataque decodificado e renderizado.');
 });
 
-vm.runInContext('heroAtlas.decode()',context).then(()=>{
+vm.runInContext('Promise.all([heroAtlas.decode(),astralAtlas.decode()])',context).then(()=>{
   vm.runInContext(`
     assert.equal(heroAtlas.naturalWidth,1000);
     assert.equal(heroAtlas.naturalHeight,2500);
@@ -206,9 +206,9 @@ vm.runInContext('heroAtlas.decode()',context).then(()=>{
       const calls=[];
       const probe={save(){},restore(){},scale(){assert.fail("Repouso espelhado")},drawImage(...args){calls.push(args.slice(1,3))}};
       for(const direction of [-1,1])drawCharacter(probe,id,0,36,direction);
-      const idle=[id%2*500,Math.floor(id/2)*100];
+      const idle=id===48?[0,0]:[id%2*500,Math.floor(id/2)*100];
       assert.deepEqual(calls,[idle,idle]);
-      assert.equal(heroButtons[id].style.backgroundPosition,((id%2*5)*100/9)+"% "+(Math.floor(id/2)*100/24)+"%");
+      assert.equal(heroButtons[id].style.backgroundPosition,id===48?"0% 0%":((id%2*5)*100/9)+"% "+(Math.floor(id/2)*100/24)+"%");
       for(let f=0;f<(id<16 || id===48?5:4);f++){
         sample.clearRect(-50,-50,100,100);
         assert.ok(drawCharacter(sample,id,f?(f-.5)/6:0,36,1));
