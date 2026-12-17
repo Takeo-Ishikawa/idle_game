@@ -1007,7 +1007,7 @@ console.log('OK: 480 labirintos, progressão de vida, portal, modo automático e
 
 const forgeStore=new Map();
 vm.runInContext(`
-  start(93);
+  start(93);level=petFloor;enterFloor();
   inventory[8]=3;inventory[9]=6;inventory[31]=8;inventory[7]=2;
   slotLevels[0]=3;refreshArmedSlots();
   const checkForge=base=>{
@@ -1030,7 +1030,7 @@ vm.runInContext(`
   switchTab(4);relicRows[3].button.listeners.click();checkForge(3);
   switchTab(2);pet.level=24;pet.apples=100;Math.random=()=>0;
   trainPet();checkForge(4);
-  switchTab(3);Math.random=()=>.99999;summonFairies(4,0);checkForge(6);
+  const oldRank=forgeRank();fairies.copies[23]=4;legacyBonuses();adjustSwords(oldRank);checkForge(6);
   switchTab(0);level=50;enterFloor();
   $('townMenu').showModal();
   const next={...town,relics:[null,null,null,null,{stat:4,level:5,grade:1}]};
@@ -1057,7 +1057,26 @@ console.log('OK: forja, 32 posições, seis fontes de bônus, reembolso, dano, f
 const heroStore=new Map();
 vm.runInContext(`
   assert.equal(heroSkin,0);
+  level=summonFloor;enterFloor();
   assert.equal(heroButtons.length,49);
+  $('heroOpen').listeners.click();heroButtons[47].listeners.click();
+  assert.ok($('heroApply').disabled);$('heroApply').listeners.click();assert.equal(heroSkin,0);
+  $('heroClose').listeners.click();
+  switchTab(3);Math.random=()=>.9999;
+  heroShards[48]=49;heroShards[47]=41;
+  const originalWrite=localStorage.setItem;
+  localStorage.setItem=()=>{throw Error('quota')};
+  summonHeroes(1);assert.equal(ownedHeroes.length,1);assert.equal(fairies.rubies,25);
+  localStorage.setItem=originalWrite;
+  assert.equal(heroShards[48],49);
+  summonHeroes(1);$('revealOK').listeners.click();assert.equal(heroShards[48],9);
+  Math.random=()=>.97;summonHeroes(1);switchTab(0);
+  assert.equal(heroShards[47],1);
+  heroShards[48]+=50;showHero(48);
+  localStorage.setItem=()=>{throw Error('quota')};
+  upgradeHero();assert.equal(heroShards[48],59);assert.equal(heroUpgrades[48],0);
+  localStorage.setItem=originalWrite;upgradeHero();$('heroClose').listeners.click();
+  assert.ok(ownedHeroes.includes(48)&&ownedHeroes.includes(47));assert.equal(fairies.rubies,5);
   const before=JSON.stringify([inventory,slotLevels,gold,bladeDamage(0)]);
   $('heroOpen').listeners.click();
   heroButtons[17].listeners.click();
@@ -1080,6 +1099,11 @@ vm.runInContext(`
   finishRaid(false);assert.equal(heroSkin,47);saveGame();
 `,openGame(heroStore));
 vm.runInContext('assert.equal(heroSkin,47)',openGame(heroStore));
+const legacyHeroStore=new Map(heroStore);
+const oldHero=JSON.parse(legacyHeroStore.get('laminas.save'));
+delete oldHero.ownedHeroes;delete oldHero.heroShards;delete oldHero.heroUpgrades;
+legacyHeroStore.set('laminas.save',JSON.stringify(oldHero));
+vm.runInContext('assert.deepEqual(ownedHeroes,[0,47]);assert.equal(fairies.rubies,5)',openGame(legacyHeroStore));
 console.log('OK: seleção, cancelamento, movimento, dungeon, persistência e falha ao salvar personagem.');
 
 const monsterStore=new Map();
@@ -1133,7 +1157,7 @@ vm.runInContext(`
   finishRaid(false);
   assert.equal(heroSkin,48);
 `,openGame(heroStore));
-vm.runInContext('assert.equal(heroSkin,48)',openGame(heroStore));
+vm.runInContext('assert.equal(heroSkin,48);assert.equal(heroShards[48],9);assert.equal(heroUpgrades[48],1)',openGame(heroStore));
 console.log('OK: seleção da Maga Astral, dungeon e recarga da personagem 49.');
 
 const oldChests=new Map();
@@ -1149,3 +1173,32 @@ vm.runInContext(`
   assert.equal(gold,703);assert.equal(pet.apples,41);
 `,openGame(oldChests));
 console.log('OK: retorno de dungeon antiga sem baús e sem alteração de saldo.');
+
+const gatesStore=new Map();
+vm.runInContext(`
+  start(1);
+  assert.equal(bonus(0),1);
+  const startingApples=pet.apples,startingRubies=fairies.rubies;
+  switchTab(2);trainPet();assert.equal(activeTab,0);assert.equal(pet.apples,startingApples);
+  switchTab(3);summonHeroes(1);assert.equal(activeTab,0);assert.equal(fairies.rubies,startingRubies);
+  $('heroOpen').listeners.click();assert.ok(!$('heroMenu').open);
+  level=2;enterFloor();buddy.cooldown=0;
+  world.enemies=[{x:buddy.x,y:buddy.y,hp:1}];stepBuddy(.1);assert.equal(world.enemies[0].hp,1);
+  level=3;enterFloor();switchTab(2);assert.equal(activeTab,2);assert.equal(petStats[0],12);
+  level=6;enterFloor();switchTab(3);assert.equal(activeTab,2);
+  level=7;enterFloor();switchTab(3);assert.equal(activeTab,3);
+  summonHeroes(1);assert.equal(fairies.rubies,startingRubies-10);switchTab(0);
+  level=14;enterFloor();assert.ok(!townUnlocked());
+  level=15;enterFloor();assert.ok(townUnlocked());
+  start(5);assert.equal(level,1);saveGame();
+`,openGame(gatesStore));
+vm.runInContext(`
+  assert.equal(level,1);assert.ok(petUnlocked()&&summonUnlocked()&&townUnlocked());
+  assert.equal(petStats[0],12);
+`,openGame(gatesStore));
+vm.runInContext(`
+  start(58);turnAuto(true);
+  for(let i=0;i<12000 && level<3;i++)update(.033);
+  assert.equal(level,3);assert.equal(kills,20);assert.ok(petUnlocked());
+`,openGame());
+console.log('OK: pet, heróis, cidade, modo automático sem pet e permanência após reinício e recarga.');

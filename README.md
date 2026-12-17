@@ -8,15 +8,17 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 - Os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
 - A câmera acompanha o personagem e esconde a saída até ela ficar próxima e visível. Em Menu → Zoom, alterne entre 2×, 2,5× e 3×. As dungeons continuam exibindo a sala inteira. A preferência fica em `laminas.zoom` e as partidas continuam em `laminas.save`.
 - Interface para celular com navegação fixa e atalhos no Menu superior.
-- Em Menu → Personagens, escolha uma das 49 aparências, confira a caminhada e toque em Usar personagem. A seleção é cosmética e fica em `heroSkin` no salvamento. Todos ficam de frente ao parar, independentemente da direção anterior. A Maga Astral ocupa a posição 49. A caminhada acompanha oito direções. A Maga usa 21 quadros de 160 × 160 e aparece 50% maior, mantendo a colisão e o alcance das espadas.
+- O maior andar alcançado libera o Pet no 3, a invocação e o aprimoramento de heróis no 7 e a Cidade no 15. As liberações permanecem após renascer ou iniciar outra expedição. Maçãs e rubis acumulam desde o início. Antes do andar 3, o pet não acompanha o personagem nem concede bônus.
+- Em Heróis, invoque 1 por 10 rubis ou 5 por 45. Cada sorteio entrega de 1 a 10 fragmentos de um dos 49 personagens, com chances iguais e repetições. Ao juntar 50 do mesmo herói, ele é liberado automaticamente e o excedente fica disponível. Toque no retrato para gastar 50 fragmentos por aprimoramento e ganhar 10% de dano por nível adicional enquanto o herói estiver ativo. Cada novo herói soma 5% ao bônus de dano da coleção. A coleção persiste no renascimento. O primeiro personagem é gratuito e partidas antigas também mantêm o personagem ativo, os rubis e os bônus anteriores. Os desbloqueios anteriores permanecem disponíveis.
+- Toque no retrato na aba Heróis ou em Menu → Personagens para ver a caminhada e usar um herói desbloqueado. A escolha fica em `heroSkin` e a coleção em `ownedHeroes`. Todos ficam de frente ao parar, independentemente da direção anterior. A Maga Astral ocupa a posição 49. A caminhada acompanha oito direções. A Maga usa 21 quadros de 160 × 160 e aparece 50% maior, mantendo a colisão e o alcance das espadas.
 - O herói atravessa o combate sem perder vida. A barra acima do mapa mostra a soma da vida dos monstros do andar ou da dungeon.
 - Oito slots orbitais e 24 espaços no inventário. Selecione origem e destino para equipar, trocar ou fundir duas espadas iguais no inventário. Cada posição orbital tem seu próprio nível de melhoria.
 - A forja ajusta todas as espadas equipadas e guardadas pela variação do nível de geração. Fusões, bônus de sorte e melhorias de posição são preservados. Redistribuir pontos remove das espadas a parte concedida pela habilidade. Partidas anteriores mantêm os níveis salvos até a próxima mudança de forja.
-- Oito skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate. Fadas com 24 cartas, três tiers, invocações e tela de revelação.
-- Cinco dungeons em sala aberta. Ouro e XP têm 50 inimigos, Gemas tem 10 e Pet e Fadas têm 20. Todos aparecem na entrada. A saída retorna ao andar original.
+- Oito skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate.
+- Cinco dungeons em sala aberta. Ouro e XP têm 50 inimigos, Gemas tem 10 e Pet e Rubis têm 20. Todos aparecem na entrada. A saída retorna ao andar original.
 - Dez missões de progresso cumulativo com recompensa manual em gemas ou rubis.
 - Seis artefatos permanentes. A partir do andar 50, o renascimento concede barras antigas e retorna à metade do andar, preservando os equipamentos e a progressão do personagem.
-- Salvamento automático no navegador. A expedição retoma o mapa, a posição, o equipamento e o progresso, inclusive dentro de uma dungeon. A primeira abertura migra pets, fadas, dungeons, artefatos e barras da versão anterior.
+- Salvamento automático no navegador. A expedição retoma o mapa, a posição, o equipamento e o progresso, inclusive dentro de uma dungeon. A primeira abertura migra pets, bônus das antigas fadas, dungeons, artefatos e barras da versão anterior.
 - Ganhos offline são exibidos no retorno ao jogo e ficam disponíveis até a coleta manual.
 - Equipamentos desbloqueiam no andar 10. Capacete, armadura e calçado podem completar conjuntos de dano, ouro e XP.
 - Marcos e títulos usam recordes da conta e concedem gemas e bônus permanentes.
@@ -35,7 +37,7 @@ RPG idle de exploração com combate por espadas orbitais. Abra `index.html` no 
 | `assets/cidade-subterranea.webp` | Panorama original usado na Cidade e nas entradas dos cinco locais. |
 | `tests/` | Simulações do jogo com Canvas e DOM simplificado para verificar regras, progressão e dungeons. |
 
-Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Master. Os visuais jogáveis estão disponíveis para a futura seleção de personagens. Espadas, pets, fadas e ícones dos artefatos usados hoje estão incorporados ao jogo.
+Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Master. As fadas ficam arquivadas no pacote. Espadas, pets, heróis e ícones dos artefatos usados hoje estão incorporados ao jogo.
 
 ## Continuar o desenvolvimento
 
@@ -53,11 +55,11 @@ Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Ma
 
 ### Pontos de entrada
 
-No HTML, procure `start` e `enterFloor` para inicialização, `update` para a simulação, `render` para o desenho e `switchTab` para navegação. Cada painel tem funções próprias, como `buildSkills`, `buildPets`, `buildFairies`, `buildRaids` e `buildRelics`. A exploração e as dungeons compartilham o combate, mas a dungeon usa uma sala aberta e guarda o estado de origem.
+No HTML, procure `start` e `enterFloor` para inicialização, `update` para a simulação, `render` para o desenho e `switchTab` para navegação. Cada painel tem funções próprias, como `buildSkills`, `buildPets`, `buildHeroes`, `buildRaids` e `buildRelics`. A exploração e as dungeons compartilham o combate, mas a dungeon usa uma sala aberta e guarda o estado de origem.
 
 ### Verificação
 
-Com Node.js 22 ou superior, execute `npm install` e `npm test`. Para mudanças de interface, teste também no navegador em largura de celular. Confira movimentação por toque, oito espadas equipadas, compra e fusão, invocação de 4 e 12 fadas, saída da dungeon e confirmação ou cancelamento do renascimento.
+Com Node.js 22 ou superior, execute `npm install` e `npm test`. Para mudanças de interface, teste também no navegador em largura de celular. Confira movimentação por toque, oito espadas equipadas, compra e fusão, invocações de fragmentos, desbloqueio e aprimoramento, seleção após a revelação, saída da dungeon e confirmação ou cancelamento do renascimento.
 
 ## Progressão dos labirintos
 
