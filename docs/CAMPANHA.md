@@ -85,7 +85,11 @@ O [Vale dos Uivos Silenciosos](VALE.md) ocupa os andares 251 a 300. No Espelho d
 
 ### Andar 350 · Basilisco das Mil Faces
 
-No [Palácio das Mil Faces](PALACIO.md), o herói distingue o Basilisco de suas cópias pelas ondas na água. O Senhor dos Espelhos revela que o ladrão roubou o reflexo de um dos guardiões. O gerador geral retorna no andar 351.
+No [Palácio das Mil Faces](PALACIO.md), o herói distingue o Basilisco de suas cópias pelas ondas na água. O Senhor dos Espelhos revela que o ladrão roubou o reflexo de um dos guardiões. O portal leva às Pontes de Calcário.
+
+### Andar 400 · Rainha dos Ecos
+
+No [Abismo das Vozes Roubadas](ABISMO.md), o herói segue uma voz familiar até o Anfiteatro do Abismo. A Rainha usa ondas de retorno e uma revoada que repete o trajeto do jogador. Após a purificação, a Dama da Harmonia revela que conseguiu esconder a lembrança do dia da separação. O gerador geral retorna no andar 401.
 
 ## Onde alterar
 
@@ -99,9 +103,10 @@ No [Palácio das Mil Faces](PALACIO.md), o herói distingue o Basilisco de suas 
 | Salamandras | `paintFoundry`, `stepForge`, `forgeEvade`, `forgeFX`, `drawForgeReturn` | `newts`, `kiln`, `lord`, `forgePoses`, `forgeEffects`, `rebirthForge` |
 | Lobos | `winterMap`, `snowTrail`, `packMove`, `stepIce`, `evadeIce`, `drawWolfCast`, `drawAuroraReturn` | `wolfSheet`, `iceQueen`, `winterProps`, `wolfPoses`, `wolfFx`, `auroraReturn` |
 | Serpentes | `paintPalace`, `stalkGlass`, `stepGlass`, `dodgeGlass`, `glassMagic`, `drawGlassReturn` | `vipers`, `palaceArt`, `basilisk`, `maskPoses`, `maskFx`, `glassReturn` |
+| Morcegos | `paintAbyss`, `batCalls`, `stepEcho`, `dodgeEcho`, `echoMagic`, `drawHarmony` | `batSheet`, `caveArt`, `echoQueen`, `echoPoses`, `echoFx`, `harmonySheet` |
 
 ## Persistência e testes
 
 A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 3.510 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei, da Imperatriz, do Soberano, da Loba e do Basilisco a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201, 249–251, 299–301 e 349–351. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 4.010 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei, da Imperatriz, do Soberano, da Loba, do Basilisco e da Rainha a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201, 249–251, 299–301, 349–351 e 399–401. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).

@@ -47,6 +47,6 @@ Os seis atlas WebP em `assets/campanha` usam grades de 4 × 4 com células de 33
 | loba-efeitos.webp | Lua, gelo, cortes e vórtice, quatro quadros por efeito |
 | loba-aurora.webp | 16 quadros de derrota e renascimento |
 
-Execute `npm test` na raiz. A suíte verifica os atlas, os braseiros, a cobertura contra o frio, as sete purificações e a passagem ao 301 em Auto a 30 e 60 atualizações por segundo. Gere a versão portátil com `npm run demo -- laminas-espelhos.html`.
+Execute `npm test` na raiz. A suíte verifica os atlas, os braseiros, a cobertura contra o frio, as oito purificações e a passagem ao 301 em Auto a 30 e 60 atualizações por segundo. Gere a versão portátil com `npm run demo -- laminas-harmonia.html`.
 
 O seletor fornece quatro espadas de grau 13 nos corredores e grau 12 na câmara para dar tempo de observar os golpes. Entrar pelo portal preserva as espadas da campanha. Ainda falta validar em celular físico e avaliar o equilíbrio com equipamento obtido em uma campanha contínua.

@@ -1088,7 +1088,8 @@ vm.runInContext(`
   }
   level=300;enterFloor();
   assert.ok(world.ice && world.throne && world.enemies.some(m=>m.king));
-  level=400;enterFloor();
+  level=400;enterFloor();assert(world.echo&&world.throne);
+  level=500;enterFloor();
   assert.ok(world.enemies.every(m=>m.monsterType>=27 && m.monsterType<=35));
   level=350;enterFloor();assert(world.glass&&world.throne);
   level=450;enterFloor();
