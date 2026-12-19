@@ -1,6 +1,7 @@
 const vm = require('vm');
 const assert = require('node:assert/strict');
-const openGame = require('./game.cjs');
+// Os testes de economia abrem dezenas de partidas. O desenho com imagens reais fica nas outras suítes.
+const openGame = (store,clock) => require('./game.cjs')(store,clock,'',class {naturalWidth=0});
 const context = openGame();
 vm.runInContext(`
 start(12);inventory.fill(3,0,MAX_BLADES);refreshArmedSlots();
@@ -926,7 +927,7 @@ vm.runInContext(`
   start(178);
   for(const [floor,count,base] of [[1,10,50],[2,10,71],[7,10,184],[10,null,260],
     [11,null,286],[15,null,400],[20,null,558],[50,9,2034],[100,9,stageHealth(100,false)],
-    [200,null,64574],[500,null,10446720],[1000,null,21826544950]]){
+    [200,9,stageHealth(200,false)],[500,null,10446720],[1000,null,21826544950]]){
     const values=new Set();
     for(let seed=0;seed<40;seed++){
       const w=generate(seed,floor);
@@ -1085,7 +1086,7 @@ vm.runInContext(`
     finishRaid(false);
     assert.equal(world.enemies.map(monsterAppearance).join(),original);
   }
-  level=200;enterFloor();
+  level=300;enterFloor();
   assert.ok(world.enemies.every(m=>m.monsterType>=27 && m.monsterType<=35));
   level=250;enterFloor();
   assert.ok(world.enemies.every(m=>m.max===stageHealth(250,m.monsterType>26,stageReduction(false))));

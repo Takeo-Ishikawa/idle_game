@@ -1,6 +1,6 @@
 # Campanha e manutenção
 
-O herói desfaz a corrupção que aprisionou três irmãos. Em cada encontro, a derrota da criatura revela um guardião que reconhece o herói e pede ajuda para a família. O último gesto do Senhor da Terra indica a passagem para o próximo território.
+O herói desfaz a corrupção que aprisionou quatro irmãos. Em cada encontro, a derrota da criatura revela um guardião que reconhece o herói e pede ajuda para a família. O último gesto do Senhor da Terra indica a passagem para a [Catedral dos Ventos Perdidos](CATEDRAL.md).
 
 ## Exploração e combate
 
@@ -69,7 +69,11 @@ O atlas [earthCycle.webp](../assets/campanha/earthCycle.webp) tem 4 colunas e 3 
 | 08–10 | 3,31 s | O Senhor da Terra se ajoelha, levanta e agradece com a mão no peito. |
 | 11 | Terceira fala | Estende o braço. O portal permanece fechado até a confirmação. |
 
-A animação inicial dura 4,8 s. O quadro 10 espera pelo diálogo. A duração total depende da leitura e da presença de guardas. As falas ficam em `waterLines`, `forestLines` e `earthLines`.
+A animação inicial dura 4,8 s. O quadro 10 espera pelo diálogo. A duração total depende da leitura e da presença de guardas. As falas ficam em `waterLines`, `forestLines`, `earthLines` e `windLines`.
+
+### Andar 200 · Imperatriz das Mariposas
+
+A [Catedral dos Ventos Perdidos](CATEDRAL.md) ocupa os andares 151 a 200. O herói cruza o Claustro das Plumas, as Galerias dos Lamentos e o Santuário dos Céus Mortos até o altar da Catedral do Último Suspiro. A Imperatriz domina vento, pó, almas e sinos. Livre do casulo, a Dama dos Ventos indica o caminho ao próximo irmão. O andar 201 ainda utiliza o gerador geral.
 
 ## Onde alterar
 
@@ -79,9 +83,10 @@ A animação inicial dura 4,8 s. O quadro 10 espera pelo diálogo. A duração t
 | Slimes | `stepQueen`, `slimeArt` | `slimeAtlas`, `queenAtlas`, `castSheet`, `effectSheet`, `furySheet`, `deathAtlas`, `pureAtlas` |
 | Aranhas | `paintGrove`, `metamorphosis` e `forestSpells` | `spiderSheet`, `matSheet`, `huntSheet`, `huntFx`, `leapSheet`, `cycle`, `silkLady` |
 | Escorpiões | `stepSandKing`, `sandDanger`, `sandEvade`, `scorpionArt`, `drawEarthReturn` | `scorpSheet`, `kingSheet`, `sandPoses`, `sandEffects`, `earthCycle` |
+| Mariposas | `paintCathedral`, `mothArt`, `stepWind`, `windEvade`, `paintWind`, `windRebirth` | `cathedral`, `moths`, `empress`, `empressCasts`, `empressFx`, `windCycle` |
 
 ## Persistência e testes
 
 A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 1.510 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e luta automática do Rei a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101 e 149–151. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 2.010 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei e da Imperatriz a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151 e 199–201. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).

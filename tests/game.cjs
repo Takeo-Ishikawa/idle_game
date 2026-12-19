@@ -8,7 +8,7 @@ function element() {
     append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},
     showModal(){this.open=true},close(){this.open=false},focus(){},setAttribute(){},addEventListener(name,handler){this.listeners[name]=handler}};
 }
-function openGame(savedStore = new Map(),clock,search='') {
+function openGame(savedStore = new Map(),clock,search='',ImageClass=Image) {
   const elements = new Map();
   const main = createCanvas(912,624);
   Object.assign(main,element());
@@ -31,7 +31,7 @@ function openGame(savedStore = new Map(),clock,search='') {
     createElement: tag => tag === 'canvas' ? createCanvas(912,624) : element()
   };
   const localStorage = {getItem:k=>savedStore.get(k)??null,setItem:(k,v)=>savedStore.set(k,v)};
-  const context = vm.createContext({localStorage,console,document,window,crypto,assert,Image,requestAnimationFrame(){}});
+  const context = vm.createContext({localStorage,console,document,window,crypto,assert,Image:ImageClass,requestAnimationFrame(){}});
   if(clock) context.Date=class extends Date {
     constructor(...args){super(...(args.length?args:[clock.now]));}
     static now(){return clock.now;}

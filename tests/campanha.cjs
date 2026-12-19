@@ -5,11 +5,16 @@ const store=new Map();
 const game=openGame(store);
 const run=(script,context=game)=>vm.runInContext(script,context);
 async function check(){
-  await run('Promise.all([earthCycle,kingSheet,sandPoses,sandEffects,templeSheet,scorpSheet,slimeAtlas,spiderSheet,queenAtlas,matSheet,cycle,silkLady,pureAtlas,deathAtlas].map(img=>img.decode()))');
+  await run('Promise.all([windCycle,empressCasts,empressFx,mothSheet,empressSheet,cathedralSheet,earthCycle,kingSheet,sandPoses,sandEffects,templeSheet,scorpSheet,slimeAtlas,spiderSheet,queenAtlas,matSheet,cycle,silkLady,pureAtlas,deathAtlas].map(img=>img.decode()))');
   run(`
     start(41);
     assert.ok($('mapTools').hidden);
     assert.equal(saveKey,'laminas.save');
+    assert.equal(empressCasts.naturalWidth,1216);assert.equal(empressFx.naturalWidth,896);
+    for(const [row,kind] of Object.keys(windMoves).entries()){
+      const duration=windMoves[kind][2];
+      castTiming[kind].forEach((time,frame)=>assert.equal(windPose({kind,duration,left:duration-time-.001}),4*row+frame));
+    }
     assert.equal(earthCycle.naturalWidth,1152);assert.equal(earthCycle.naturalHeight,864);
     assert.equal(maxLife(),100);assert.equal(maxLife(2),120);
     player.grace=0;
@@ -17,16 +22,18 @@ async function check(){
     stepContact(.02);assert.equal(player.hp,94);
     stepContact(.1);assert.equal(player.hp,94);
     world.enemies[0].hp=0;rewardKill(world.enemies[0]);assert.equal(player.hp,94);
-    for(let floor=1;floor<=151;floor++)for(let seed=1;seed<=10;seed++){
+    for(let floor=1;floor<=201;floor++)for(let seed=1;seed<=10;seed++){
       const w=generate(seed,floor);
       const depths=flood(w.cells,w.entry??(w.cols+1),w.cols).depths;
       assert(depths[w.exit]>0 && w.enemies.every(m=>depths[m.id]>0));
-      assert.equal(!!w.throne,[50,100,150].includes(floor));
+      assert.equal(!!w.throne,[50,100,150,200].includes(floor));
       assert.equal(!!w.forest,floor>=51&&floor<=100);
       assert.equal(!!w.sand,floor>=101&&floor<=150);
+      assert.equal(!!w.wind,floor>=151&&floor<=200);
+      if(w.wind)assert(w.enemies.every(m=>whole(m.moth,0,5)));
       if(floor<=150)assert(w.enemies.every(m=>whole(w.sand?m.scorpion:m.slime,0,5)));
     }
-    for(const n of [50,100,150]){
+    for(const n of [50,100,150,200]){
       level=n;enterFloor();assert.equal(cameraView().zoom,2);
       const boss=world.enemies.find(m=>m.king);
       boss.hp=0;rewardKill(boss);
@@ -37,10 +44,18 @@ async function check(){
         if(n===150)assert.equal(earthFrame(boss.deathTime),k);
         render();
       }
+      if(n===200){
+        assert.equal(windCycle.naturalWidth,1248);
+        for(const [k,t] of windTimes.entries()){
+          boss.deathTime=t;assert.equal(windFrame(t),k);assert(!portalOpen());render();
+        }
+        assert.equal(windFrame(4.8),12);
+      }
       boss.deathTime=4.8;
       assert(audienceStep(.01));
       for(let i=0;i<3;i++){
         assert.equal(world.audience.page,i);assert(!portalOpen());
+        if(n===200)assert.equal(windFrame(4.8),13+i);
         if(n===150)assert.equal(earthFrame(4.8),i===2?11:10);
         render();advanceAudience();
       }
@@ -78,6 +93,18 @@ async function check(){
       assert(king.furious);assert.equal(level,151);
     `,duel);
   }
-  console.log('OK 1510 mapas, combate, três purificações, portais, modo de teste separado e migração v11.');
+  for(const fps of [30,60]){
+    const duel=openGame(new Map(),undefined,'?teste=1');
+    duel.fps=fps;
+    run(`
+      $('demoFloor').value='200';$('demoGo').listeners.click();
+      const king=world.enemies.find(m=>m.king), moves=new Set();
+      turnAuto(true);
+      for(let f=0;f<fps*180&&level===200;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      assert.equal(moves.size,4);
+      assert(king.furious);assert.equal(level,201);
+    `,duel);
+  }
+  console.log('OK 2010 mapas, combate, quatro purificações, portais, modo de teste separado e migração v11.');
 }
 check().catch(e=>{console.error(e);process.exitCode=1});
