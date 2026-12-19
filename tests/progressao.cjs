@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {createCanvas,Image} = require('@napi-rs/canvas');
 
 function element() {
-  return {style:{},listeners:{},classList:{toggle(){}},hidden:true,children:[],
+  return {dataset:{},style:{},listeners:{},classList:{toggle(){}},hidden:true,children:[],
     append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},
     showModal(){this.open=true},close(){this.open=false},focus(){},setAttribute(){},addEventListener(name,handler){this.listeners[name]=handler}};
 }
@@ -102,7 +102,7 @@ start(3);
 assert.equal(slotLevels[4],3);
 navigate(1);
 assert.equal($('skillPanel').hidden,false);assert.equal($('future').hidden,true);
-assert.equal(skillRows.length,8);assert.equal(points,1);
+assert.equal(skillRows.length,9);assert.equal(points,1);
 const upgrade=i=>skillRows[i].button.listeners.click();
 upgrade(3); assert.equal(points,0);
 gold=250;buy();assert.equal(inventory[10],2);

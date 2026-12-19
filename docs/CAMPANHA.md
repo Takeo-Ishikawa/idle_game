@@ -1,0 +1,87 @@
+# Campanha e manutenção
+
+O herói desfaz a corrupção que aprisionou três irmãos. Em cada encontro, a derrota da criatura revela um guardião que reconhece o herói e pede ajuda para a família. O último gesto do Senhor da Terra indica a passagem para o próximo território.
+
+## Exploração e combate
+
+- **Percurso.** `generate` escava o labirinto, cria salas e caminhos alternativos e usa `flood` para escolher uma saída distante e alcançável. `mazePlan` começa em 19 × 13 células. A partir do andar 10 ele combina crescimento logarítmico limitado, variação pela semente e salas de desafio. A semente e o andar determinam a planta.
+- **Leitura do mapa.** A névoa cobre áreas inexploradas. O minimapa abre o mapa panorâmico. Arrastar reposiciona a visão, e os controles de zoom ou gesto de pinça alteram a escala. O mapa ampliado pausa a ação. `drawActors` ordena os personagens das áreas temáticas pelo contato com o chão. O herói pode passar por trás dos chefes.
+- **Vida.** `maxLife` calcula `100 + 5 × (nível − 1) + 10 × Vida máxima`. A habilidade ocupa o índice 8. Ganhar capacidade preserva a proporção de PV. Abates não curam. Os ataques têm recarga individual, sem imunidade geral após um golpe. Dois inimigos podem causar dano no mesmo instante. A entrada e o retorno após derrota têm uma breve proteção.
+- **Contato.** `stepContact` exige alcance e linha de visão. A preparação inicial dura 45% do intervalo. Sair do alcance interrompe essa preparação. A cadência dos chefes passa de 2 para 1,9 s com metade da vida. As magias têm temporizadores próprios. A teia reduz o movimento e o veneno causa dano periódico.
+- **Derrota do jogador.** Após três segundos, `stepLife` reposiciona o grupo na entrada e os sobreviventes nos pontos de origem. Mantém a exploração, os abates, o dano já aplicado aos sobreviventes e as recompensas. O renascimento voluntário com artefatos é um sistema separado, descrito no [README](../README.md).
+- **Saída.** O andar comum exige eliminar todos os monstros. Nas câmaras, `rewardKill` encerra os ataques do chefe. `audienceStep` aguarda o tempo da purificação e a eliminação dos guardas. O diálogo tem três falas. Toque para avançar ou aguarde no modo Auto. `advanceAudience` só concede passagem ao concluir a última. Então `portalOpen` permite seguir.
+
+## Evoluções e territórios
+
+Cada família tem seis estágios comuns e uma sétima forma soberana. A cada oito andares muda o estágio dominante. Um em cada quatro inimigos mantém o estágio anterior quando disponível. As câmaras são abertas e começam com oito guardas ao redor do chefe.
+
+| Slimes | Forma predominante | Aranhas | Forma predominante | Escorpiões | Forma predominante |
+| --- | --- | --- | --- | --- | --- |
+| 1–8 | I | 51–58 | Filhotes | 101–108 | Areias |
+| 9–16 | II | 59–66 | Tecelãs | 109–116 | Pinças de Cobre |
+| 17–24 | III | 67–74 | Venenosas | 117–124 | Ferrões de Jade |
+| 25–32 | IV | 75–82 | Caçadoras | 125–132 | Couraças de Osso |
+| 33–40 | V | 83–90 | Couraçadas | 133–140 | Obsidiana |
+| 41–49 | VI | 91–99 | Devoradoras | 141–149 | Guarda Real |
+
+### Andar 50 · Dama Abissal
+
+O Berçário de Musgo dá lugar às Galerias Fósseis no 17 e ao Abismo de Âmbar no 33. A Dama gigante ocupa o trono entre slimes do primeiro estágio. Expressões e poses sinalizam a fúria a partir de metade da vida. A forma purificada é a Dama das Águas.
+
+| Golpe | Resposta |
+| --- | --- |
+| Chamado da ninhada | Abra espaço para enfrentar os reforços de diferentes estágios. |
+| Poços abissais | Saia das áreas marcadas. |
+| Fenda do eclipse | Evite as faixas que atravessam a arena. |
+| Maré de âmbar | Afaste-se do centro. |
+
+### Andar 100 · Matriarca das Teias
+
+A Floresta Sepultada usa solo orgânico, raízes e teias. Tecelãs prendem o herói e Venenosas aplicam toxina. A Matriarca combina perseguição, salto e controle do espaço. A transformação passa por um casulo e revela a Dama das Florestas, com vestes de seda e expressão de preocupação pelos irmãos.
+
+| Golpe | Resposta |
+| --- | --- |
+| Bote | Saia da sombra do salto. |
+| Fio de captura | Corra para romper o fio antes do bote. |
+| Marcha da cria | Atravesse a brecha na fileira. |
+| Presas tóxicas | Mude de direção entre rajadas. |
+
+### Andar 150 · Rei Escorpião
+
+O Sepulcro do Sol usa arenito, obsidiana, ouro e jade. As Couraças de Osso ganham 18% de vida. Ferrões de Jade e Guarda Real aplicam veneno. O Rei mantém o torso humano, pinças douradas e ferrão de jade. Cada golpe tem poses e efeitos próprios. Ao entrar em fúria, ele começa pela Ruptura solar, reduz o descanso entre golpes e acrescenta uma ferroada à sequência.
+
+| Golpe | Preparação | Dano direto por acerto | Resposta |
+| --- | --- | --- | --- |
+| Ferrão de jade | 0,96 s | 23 e veneno | Mantenha-se em movimento entre os três alvos sucessivos, quatro na fúria. |
+| Pinças de ouro | 1,55 s | 52 | Escape pela lateral da zona de esmagamento. |
+| Sob a areia | 2,35 s | 56 | Saia do rastro depois que o destino for fixado. |
+| Ruptura solar | 1,95 s | 48 | Entre na área segura junto ao Rei ou saia do anel. |
+
+![Doze poses do Rei no piso do Sepulcro do Sol](rei-escorpiao.webp)
+
+O atlas [earthCycle.webp](../assets/campanha/earthCycle.webp) tem 4 colunas e 3 linhas de 288 × 288 pixels em ordem de leitura. Os [PNGs e dados de animação](../arte/rei-escorpiao) usam numeração a partir de zero. A base de cada quadro em `earthFeet` mantém a figura apoiada no chão.
+
+| Quadros | Início | Ação |
+| --- | --- | --- |
+| 00–02 | 0 s | O Rei recua, segura o peito e cai. |
+| 03–05 | 1,03 s | A carapaça fecha e forma o casulo de obsidiana. |
+| 06–07 | 2,38 s | A fissura de jade se abre e expõe a forma humana. |
+| 08–10 | 3,31 s | O Senhor da Terra se ajoelha, levanta e agradece com a mão no peito. |
+| 11 | Terceira fala | Estende o braço. O portal permanece fechado até a confirmação. |
+
+A animação inicial dura 4,8 s. O quadro 10 espera pelo diálogo. A duração total depende da leitura e da presença de guardas. As falas ficam em `waterLines`, `forestLines` e `earthLines`.
+
+## Onde alterar
+
+| Sistema | Funções em index.html | Atlas em assets/campanha |
+| --- | --- | --- |
+| Andares, colisão e câmera | `mazePlan`, `generate`, `throneRoom`, `setSlimes`, `cameraView`, `drawChart` | `denProps`, `groveSheet`, `soil`, `templeSheet` |
+| Slimes | `stepQueen`, `slimeArt` | `slimeAtlas`, `queenAtlas`, `castSheet`, `effectSheet`, `furySheet`, `deathAtlas`, `pureAtlas` |
+| Aranhas | `paintGrove`, `metamorphosis` e `forestSpells` | `spiderSheet`, `matSheet`, `huntSheet`, `huntFx`, `leapSheet`, `cycle`, `silkLady` |
+| Escorpiões | `stepSandKing`, `sandDanger`, `sandEvade`, `scorpionArt`, `drawEarthReturn` | `scorpSheet`, `kingSheet`, `sandPoses`, `sandEffects`, `earthCycle` |
+
+## Persistência e testes
+
+A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
+
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 1.510 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e luta automática do Rei a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101 e 149–151. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).

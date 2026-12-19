@@ -1,0 +1,12 @@
+{
+  "personagem": "Rei Escorpião / Senhor da Terra",
+  "atlas": "../../assets/campanha/earthCycle.webp",
+  "colunas": 4, "linhas": 3, "largura": 288, "altura": 288,
+  "ordem": "da esquerda para a direita, de cima para baixo, a partir de 0",
+  "ancoraX": 144,
+  "ancoraY": [278,278,277,278,266,270,269,270,278,277,279,279],
+  "inicioEmSegundos": [0,0.32,0.65,1.03,1.42,1.86,2.38,2.88,3.31,3.78,4.26,null],
+  "poses": ["recuo","dor","queda","fechamento","carapaça","casulo","ruptura","libertação","ajoelhado","erguendo-se","gratidão","passagem"],
+  "fimDoRenascimento": 4.8,
+  "quadroFinal": "Manter 10 até a terceira fala. Exibir 11 durante a última fala e após a autorização. Abrir o portal somente ao concluir o diálogo."
+}

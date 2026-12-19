@@ -1,43 +1,8 @@
-const vm = require('vm');
-const fs = require('fs');
-const assert = require('node:assert/strict');
-const {createCanvas,Image} = require('@napi-rs/canvas');
-
-function element() {
-  return {style:{},listeners:{},classList:{toggle(){}},hidden:true,children:[],
-    append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},
-    showModal(){this.open=true},close(){this.open=false},focus(){},setAttribute(){},addEventListener(name,handler){this.listeners[name]=handler}};
-}
-function openGame(savedStore = new Map(),clock) {
-  const elements = new Map();
-  const main = createCanvas(912,624);
-  Object.assign(main,element());
-  main.getBoundingClientRect = () => ({left:0,top:0,width:912,height:624});
-  const window = element();
-  const document = {
-    hidden:false,
-    listeners:{},
-    addEventListener(name,handler){this.listeners[name]=handler;},
-    querySelector: () => main,
-    getElementById(id) {
-      if (!elements.has(id)) elements.set(id,element());
-      return elements.get(id);
-    },
-    createElement: tag => tag === 'canvas' ? createCanvas(912,624) : element()
-  };
-  const localStorage = {getItem:k=>savedStore.get(k)??null,setItem:(k,v)=>savedStore.set(k,v)};
-  const context = vm.createContext({localStorage,console,document,window,crypto,assert,Image,requestAnimationFrame(){}});
-  if(clock) context.Date=class extends Date {
-    constructor(...args){super(...(args.length?args:[clock.now]));}
-    static now(){return clock.now;}
-  };
-  const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');
-  vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
-  return context;
-}
+const vm = require('node:vm');
+const openGame = require('./game.cjs');
 vm.runInContext(`
 start(42);
-assert.equal(cameraView().zoom,2.5);
+assert.equal(cameraView().zoom,2);
 canvas.getBoundingClientRect=()=>({left:11,top:33,width:360,height:246});
 for(let i=0;i<3;i++){
   const v=cameraView();
@@ -53,10 +18,10 @@ for(let i=0;i<3;i++){
   }
   player={...center(world.exit),dx:1};assert.ok(canSeeExit(cameraView()));render();
   player=old;
-  $('zoomBtn').listeners.click();
+  assert.equal(cameraView().zoom,2);
 }
 raidBook.keys[0]=1;enterRaid(0);assert.equal(cameraView().zoom,1);render();
-finishRaid(false);assert.equal(cameraView().zoom,2.5);
+finishRaid(false);assert.equal(cameraView().zoom,2);
 console.log('OK camera');
 `,openGame())
 
