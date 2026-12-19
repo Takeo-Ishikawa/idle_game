@@ -1,6 +1,6 @@
 # Lâminas do Labirinto
 
-RPG idle de exploração com espadas orbitais. Nos primeiros 400 andares, o herói atravessa oito territórios e liberta oito guardiões da mesma família. A campanha continua com labirintos procedurais depois do Abismo das Vozes Roubadas.
+RPG idle de exploração com espadas orbitais. Nos primeiros 450 andares, o herói atravessa nove territórios e liberta nove guardiões da mesma família. A campanha continua com labirintos procedurais depois do Jardim das Memórias Petrificadas.
 
 | Andares | Território | Guardião | Forma purificada |
 | --- | --- | --- | --- |
@@ -12,23 +12,24 @@ RPG idle de exploração com espadas orbitais. Nos primeiros 400 andares, o her�
 | 251–300 | [Vale dos Uivos Silenciosos](docs/VALE.md) | Loba do Inverno | Dama da Aurora |
 | 301–350 | [Palácio das Mil Faces](docs/PALACIO.md) | Basilisco das Mil Faces | Senhor dos Espelhos |
 | 351–400 | [Abismo das Vozes Roubadas](docs/ABISMO.md) | Rainha dos Ecos | Dama da Harmonia |
+| 401–450 | [Jardim das Memórias Petrificadas](docs/JARDIM.md) | Rei dos Galhos Brancos | Senhor da Memória |
 
 [Campanha, combate e animações](docs/CAMPANHA.md) · [Planejamento e pendências](docs/PLANEJAMENTO.md) · [Quadros do Rei](arte/rei-escorpiao)
 
-![Morcegos do Eco e Anfiteatro do Abismo](docs/abismo.webp)
+![Cervos de Marfim e Clareira da Mesa Vazia](docs/jardim.webp)
 
 ## Como jogar e testar
 
 Abra `index.html` mantendo a pasta `assets` ao lado. Para usar sempre a mesma origem de salvamento, execute `python -m http.server 8000` na raiz e abra [a campanha](http://localhost:8000/).
 
-Para testar a Rainha dos Ecos diretamente, abra [o seletor de mapas](http://localhost:8000/?teste=1), escolha **Andar 400**, clique em **Gerar mapa** e ative **Auto** ou jogue manualmente. Gerar um mapa reinicia a expedição de teste e fornece nível e espadas de demonstração. A campanha usa `laminas.save` e os testes usam `teste-slimes.save`. Se trocar de navegador, porta ou aparelho, o progresso local não é transferido.
+Para testar o Rei dos Galhos Brancos diretamente, abra [o seletor de mapas](http://localhost:8000/?teste=1), escolha **Andar 450**, clique em **Gerar mapa** e ative **Auto** ou jogue manualmente. Gerar um mapa reinicia a expedição de teste e fornece nível e espadas de demonstração. A campanha usa `laminas.save` e os testes usam `teste-slimes.save`. Se trocar de navegador, porta ou aparelho, o progresso local não é transferido.
 
-Com Node.js, execute `npm run demo -- laminas-harmonia.html` para produzir `laminas-harmonia.html`. Esse arquivo incorpora as imagens e abre no modo de teste sem servidor. Para publicar mudanças no jogo, edite a fonte e os recursos separados.
+Com Node.js, execute `npm run demo -- laminas-memoria.html` para produzir `laminas-memoria.html`. Esse arquivo incorpora as imagens e abre no modo de teste sem servidor. Para publicar mudanças no jogo, edite a fonte e os recursos separados.
 
 ## Estado atual
 
-- Os baús estão temporariamente desativados, inclusive em andares salvos. Derrote todos os monstros para abrir a saída dos andares comuns. Nas oito câmaras, termine também o diálogo com o guardião. Use WASD, setas ou toque. Auto procura o inimigo mais próximo pelo caminho livre e depois segue ao portal.
-- Fora das oito famílias temáticas, os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
+- Os baús estão temporariamente desativados, inclusive em andares salvos. Derrote todos os monstros para abrir a saída dos andares comuns. Nas nove câmaras, termine também o diálogo com o guardião. Use WASD, setas ou toque. Auto procura o inimigo mais próximo pelo caminho livre e depois segue ao portal.
+- Fora das nove famílias temáticas, os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
 - A câmera segue o herói com zoom fixo de 2× em labirintos e câmaras de chefes. As dungeons de recursos mostram a sala inteira. Abra o minimapa para mover a visão panorâmica, ampliar e identificar herói, inimigos e saída nas áreas reveladas.
 - Interface para celular com navegação fixa e atalhos no Menu superior.
 - O maior andar alcançado libera o Pet no 3, a invocação e o aprimoramento de heróis no 7 e a Cidade no 15. As liberações permanecem após renascer ou iniciar outra expedição. Maçãs e rubis acumulam desde o início. Antes do andar 3, o pet não acompanha o personagem nem concede bônus.
@@ -89,7 +90,7 @@ Com Node.js 22 ou superior, execute `npm install` e `npm test`. Para mudanças d
 
 ## Progressão dos labirintos
 
-Nos andares 1 a 9 há 10 monstros. A partir do 10, `mazePlan` varia dimensões e quantidade conforme andar e semente. Os múltiplos de 50 recebem mapas ampliados, exceto 50, 100, 150, 200, 250, 300, 350 e 400, que têm câmaras próprias, oito guardas e um chefe com seis vezes a vida comum. A partir do 401, os tipos especiais seguem a regra de múltiplos de 50 e 100.
+Nos andares 1 a 9 há 10 monstros. A partir do 10, `mazePlan` varia dimensões e quantidade conforme andar e semente. Os múltiplos de 50 recebem mapas ampliados, exceto 50, 100, 150, 200, 250, 300, 350, 400 e 450, que têm câmaras próprias, oito guardas e um chefe com seis vezes a vida comum. A partir do 451, os tipos especiais seguem a regra de múltiplos de 50 e 100.
 
 Para o andar n, o expoente e equivale a n menos as reduções, com mínimo de 1.
 
@@ -98,4 +99,4 @@ Para o andar n, o expoente e equivale a n menos as reduções, com mínimo de 1.
 
 Títulos, marcos resgatados a cada mil andares, bênçãos dos elfos, escudo e companheiros podem reduzir o expoente. No nível 2.000 do pet, escolha entre dano e redução de vida para o próximo andar. Invasores da sorte mantêm o acréscimo de 30%. Dungeons seguem sua própria tabela.
 
-A versão 13 de `laminas.save` migra mapas antigos e inclui Vida máxima na nona posição. Um mapa anterior sem câmara em 50, 100, 150, 200, 250, 300, 350 ou 400 é substituído pela arena correspondente. Veja as regras de migração e a verificação antes de publicar em [Campanha](docs/CAMPANHA.md).
+A versão 13 de `laminas.save` migra mapas antigos e inclui Vida máxima na nona posição. Um mapa anterior sem câmara em 50, 100, 150, 200, 250, 300, 350, 400 ou 450 é substituído pela arena correspondente. Veja as regras de migração e a verificação antes de publicar em [Campanha](docs/CAMPANHA.md).

@@ -36,7 +36,7 @@ Ao atingir metade dos PV, a Rainha interrompe o ataque, entra em fúria e invert
 
 ## A Dama da Harmonia
 
-Na queda, as asas se desfazem em partículas douradas. A luz se reúne nas mãos da guardiã e forma uma lira. A animação dura 4,8 s. O diálogo só começa após a derrota dos guardas e o fim da transformação. Conclua a terceira fala para abrir o portal do andar 401.
+Na queda, as asas se desfazem em partículas douradas. A luz se reúne nas mãos da guardiã e forma uma lira. A animação dura 4,8 s. O diálogo só começa após a derrota dos guardas e o fim da transformação. Conclua a terceira fala para abrir o portal do andar 401, nos [Pomares de Alabastro](JARDIM.md).
 
 ![Da queda ao retorno da guardiã com a lira](renascimento-rainha.webp)
 

@@ -89,7 +89,11 @@ No [Palácio das Mil Faces](PALACIO.md), o herói distingue o Basilisco de suas 
 
 ### Andar 400 · Rainha dos Ecos
 
-No [Abismo das Vozes Roubadas](ABISMO.md), o herói segue uma voz familiar até o Anfiteatro do Abismo. A Rainha usa ondas de retorno e uma revoada que repete o trajeto do jogador. Após a purificação, a Dama da Harmonia revela que conseguiu esconder a lembrança do dia da separação. O gerador geral retorna no andar 401.
+No [Abismo das Vozes Roubadas](ABISMO.md), o herói segue uma voz familiar até o Anfiteatro do Abismo. A Rainha usa ondas de retorno e uma revoada que repete o trajeto do jogador. Após a purificação, a Dama da Harmonia revela que conseguiu esconder a lembrança do dia da separação. O portal leva aos Pomares de Alabastro.
+
+### Andar 450 · Rei dos Galhos Brancos
+
+No [Jardim das Memórias Petrificadas](JARDIM.md), conduza as investidas dos cervos contra as estátuas para abrir atalhos. Na clareira, cada estátua quebrada revela um detalhe da última reunião da família. O Senhor da Memória oferece uma semente e pede ao herói que procure o nome esquecido. O gerador geral retorna no andar 451.
 
 ## Onde alterar
 
@@ -104,9 +108,10 @@ No [Abismo das Vozes Roubadas](ABISMO.md), o herói segue uma voz familiar até 
 | Lobos | `winterMap`, `snowTrail`, `packMove`, `stepIce`, `evadeIce`, `drawWolfCast`, `drawAuroraReturn` | `wolfSheet`, `iceQueen`, `winterProps`, `wolfPoses`, `wolfFx`, `auroraReturn` |
 | Serpentes | `paintPalace`, `stalkGlass`, `stepGlass`, `dodgeGlass`, `glassMagic`, `drawGlassReturn` | `vipers`, `palaceArt`, `basilisk`, `maskPoses`, `maskFx`, `glassReturn` |
 | Morcegos | `paintAbyss`, `batCalls`, `stepEcho`, `dodgeEcho`, `echoMagic`, `drawHarmony` | `batSheet`, `caveArt`, `echoQueen`, `echoPoses`, `echoFx`, `harmonySheet` |
+| Cervos | `ivoryMap`, `paintGarden`, `deerRush`, `breakIvory`, `stepStag`, `stagSpell`, `drawMemory` | `deerSheet`, `gardenArt`, `stagKing`, `stagPoses`, `stagFx`, `memorySheet` |
 
 ## Persistência e testes
 
 A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 4.010 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei, da Imperatriz, do Soberano, da Loba, do Basilisco e da Rainha a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201, 249–251, 299–301, 349–351 e 399–401. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 4.510 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei Escorpião, da Imperatriz, do Soberano, da Loba, do Basilisco, da Rainha e do Rei dos Galhos Brancos a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201, 249–251, 299–301, 349–351, 399–401 e 449–451. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).

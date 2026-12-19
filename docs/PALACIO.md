@@ -42,4 +42,4 @@ A máscara se rompe e as serpentes viram vidro. Aos 1,85 s, o Senhor dos Espelho
 
 Em `assets/campanha`, `mirrors.webp` contém o cenário, `vipers.webp` as seis evoluções e `basilisk.webp` as poses de base. Os atlas `basilisco-poses.webp` e `basilisco-efeitos.webp` trazem quatro quadros por golpe. Em `basilisco-retorno.webp`, leia os 16 quadros por linha, da esquerda para a direita. Esses três atlas usam células de 336 × 336 px em grade 4 × 4. Para ajustar o ritmo da transformação, edite `glassTimes` em `index.html`.
 
-Execute `npm test` para verificar os atlas, a sequência de purificação, o bloqueio do portal e a passagem automática ao 351 a 30 e 60 atualizações por segundo. Para revisão manual, gere a demonstração com `npm run demo -- laminas-harmonia.html`.
+Execute `npm test` para verificar os atlas, a sequência de purificação, o bloqueio do portal e a passagem automática ao 351 a 30 e 60 atualizações por segundo. Para revisão manual, gere a demonstração com `npm run demo -- laminas-memoria.html`.
