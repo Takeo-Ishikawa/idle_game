@@ -81,7 +81,11 @@ A [Forja do Coração Adormecido](FORJA.md) ocupa os andares 201 a 250. As salam
 
 ### Andar 300 · Loba do Inverno
 
-O [Vale dos Uivos Silenciosos](VALE.md) ocupa os andares 251 a 300. No Espelho da Aurora, a Loba convoca a alcateia, atravessa o gelo e cobre a arena de neve. A Dama da Aurora revela que o responsável pelas correntes usava um rosto familiar, mas não tinha reflexo. O andar 301 retoma o gerador geral.
+O [Vale dos Uivos Silenciosos](VALE.md) ocupa os andares 251 a 300. No Espelho da Aurora, a Loba convoca a alcateia, atravessa o gelo e cobre a arena de neve. A Dama da Aurora revela que o responsável pelas correntes usava um rosto familiar, mas não tinha reflexo. O portal leva ao Átrio das Máscaras.
+
+### Andar 350 · Basilisco das Mil Faces
+
+No [Palácio das Mil Faces](PALACIO.md), o herói distingue o Basilisco de suas cópias pelas ondas na água. O Senhor dos Espelhos revela que o ladrão roubou o reflexo de um dos guardiões. O gerador geral retorna no andar 351.
 
 ## Onde alterar
 
@@ -94,9 +98,10 @@ O [Vale dos Uivos Silenciosos](VALE.md) ocupa os andares 251 a 300. No Espelho d
 | Mariposas | `paintCathedral`, `mothArt`, `stepWind`, `windEvade`, `paintWind`, `windRebirth` | `cathedral`, `moths`, `empress`, `empressCasts`, `empressFx`, `windCycle` |
 | Salamandras | `paintFoundry`, `stepForge`, `forgeEvade`, `forgeFX`, `drawForgeReturn` | `newts`, `kiln`, `lord`, `forgePoses`, `forgeEffects`, `rebirthForge` |
 | Lobos | `winterMap`, `snowTrail`, `packMove`, `stepIce`, `evadeIce`, `drawWolfCast`, `drawAuroraReturn` | `wolfSheet`, `iceQueen`, `winterProps`, `wolfPoses`, `wolfFx`, `auroraReturn` |
+| Serpentes | `paintPalace`, `stalkGlass`, `stepGlass`, `dodgeGlass`, `glassMagic`, `drawGlassReturn` | `vipers`, `palaceArt`, `basilisk`, `maskPoses`, `maskFx`, `glassReturn` |
 
 ## Persistência e testes
 
 A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 3.010 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei, da Imperatriz, do Soberano e da Loba a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201, 249–251 e 299–301. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 3.510 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei, da Imperatriz, do Soberano, da Loba e do Basilisco a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201, 249–251, 299–301 e 349–351. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).

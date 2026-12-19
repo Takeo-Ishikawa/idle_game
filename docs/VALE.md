@@ -24,7 +24,7 @@ A Loba do Inverno começa com oito guardas. Abaixo de metade dos PV, o brilho da
 - **Presas do Inverno** anuncia três investidas com uma fileira de cristais. Atravesse a trajetória antes do salto.
 - **Nevasca Eterna** reduz a visibilidade e causa lentidão e dano fora do calor dos dois braseiros.
 
-Após a derrota, a Loba cai e a Dama da Aurora se ergue. A purificação dura 4,8 s. O diálogo aguarda a eliminação de todos os guardas e batedores. A última das três falas libera o andar 301, que volta ao gerador geral.
+Após a derrota, a Loba cai e a Dama da Aurora se ergue. A purificação dura 4,8 s. O diálogo aguarda a eliminação de todos os guardas e batedores. A última das três falas libera o andar 301, no [Palácio das Mil Faces](PALACIO.md).
 
 ![Uivo, mergulho, investida e nevasca](golpes-loba.webp)
 
@@ -47,6 +47,6 @@ Os seis atlas WebP em `assets/campanha` usam grades de 4 × 4 com células de 33
 | loba-efeitos.webp | Lua, gelo, cortes e vórtice, quatro quadros por efeito |
 | loba-aurora.webp | 16 quadros de derrota e renascimento |
 
-Execute `npm test` na raiz. A suíte verifica os atlas, os braseiros, a cobertura contra o frio, as seis purificações e a passagem ao 301 em Auto a 30 e 60 atualizações por segundo. Gere a versão portátil com `npm run demo -- laminas-aurora.html`.
+Execute `npm test` na raiz. A suíte verifica os atlas, os braseiros, a cobertura contra o frio, as sete purificações e a passagem ao 301 em Auto a 30 e 60 atualizações por segundo. Gere a versão portátil com `npm run demo -- laminas-espelhos.html`.
 
 O seletor fornece quatro espadas de grau 13 nos corredores e grau 12 na câmara para dar tempo de observar os golpes. Entrar pelo portal preserva as espadas da campanha. Ainda falta validar em celular físico e avaliar o equilíbrio com equipamento obtido em uma campanha contínua.

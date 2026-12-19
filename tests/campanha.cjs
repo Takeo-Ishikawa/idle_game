@@ -5,10 +5,18 @@ const store=new Map();
 const game=openGame(store);
 const run=(script,context=game)=>vm.runInContext(script,context);
 async function check(){
-  await run('Promise.all([auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge,newts,kiln,lord,windCycle,empressCasts,empressFx,mothSheet,empressSheet,cathedralSheet,earthCycle,kingSheet,sandPoses,sandEffects,templeSheet,scorpSheet,slimeAtlas,spiderSheet,queenAtlas,matSheet,cycle,silkLady,pureAtlas,deathAtlas].map(img=>img.decode()))');
+  await run('Promise.all([glassReturn,maskPoses,maskFx,basilisk,palaceArt,vipers,auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge,newts,kiln,lord,windCycle,empressCasts,empressFx,mothSheet,empressSheet,cathedralSheet,earthCycle,kingSheet,sandPoses,sandEffects,templeSheet,scorpSheet,slimeAtlas,spiderSheet,queenAtlas,matSheet,cycle,silkLady,pureAtlas,deathAtlas].map(img=>img.decode()))');
   run(`
     start(41);
-    for(const sheet of [auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge]){assert.equal(sheet.naturalWidth,1344);assert.equal(sheet.naturalHeight,1344)}
+    for(const sheet of [glassReturn,maskPoses,maskFx,auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge]){assert.equal(sheet.naturalWidth,1344);assert.equal(sheet.naturalHeight,1344)}
+    const sample=document.createElement("canvas").getContext("2d");
+    for(const sheet of [glassReturn,maskPoses,maskFx])for(let n=0;n<16;n++){
+      sample.clearRect(0,0,64,64);
+      sample.drawImage(sheet,n%4*336,Math.floor(n/4)*336,336,336,0,0,64,64);
+      const data=sample.getImageData(0,0,64,64).data;
+      let visible=0;for(let j=3;j<data.length;j+=4)if(data[j]>100)visible++;
+      assert(visible>100,"Quadro vazio do Basilisco "+n);
+    }
     for(const [row,kind] of Object.keys(frostMoves).entries()){
       const duration=frostMoves[kind][2],seen=new Set();
       for(let n=0;n<duration*60;n++)seen.add(wolfFrame({kind,duration,left:duration-n/60,phase:n%60/60}));
@@ -30,22 +38,24 @@ async function check(){
     stepContact(.02);assert.equal(player.hp,94);
     stepContact(.1);assert.equal(player.hp,94);
     world.enemies[0].hp=0;rewardKill(world.enemies[0]);assert.equal(player.hp,94);
-    for(let floor=1;floor<=301;floor++)for(let seed=1;seed<=10;seed++){
+    for(let floor=1;floor<=351;floor++)for(let seed=1;seed<=10;seed++){
       const w=generate(seed,floor);
       const depths=flood(w.cells,w.entry??(w.cols+1),w.cols).depths;
       assert(depths[w.exit]>0 && w.enemies.every(m=>depths[m.id]>0));
-      assert.equal(!!w.throne,[50,100,150,200,250,300].includes(floor));
+      assert.equal(!!w.throne,[50,100,150,200,250,300,350].includes(floor));
       assert.equal(!!w.forest,floor>=51&&floor<=100);
       assert.equal(!!w.sand,floor>=101&&floor<=150);
       assert.equal(!!w.wind,floor>=151&&floor<=200);
       assert.equal(!!w.forge,floor>=201&&floor<=250);
       assert.equal(!!w.ice,floor>=251&&floor<=300);
+      assert.equal(!!w.glass,floor>=301&&floor<=350);
+      if(w.glass)assert(w.enemies.every(m=>whole(m.viper,0,5)));
       if(w.ice)assert(w.enemies.every(m=>whole(m.wolf,0,5)));
       if(w.forge)assert(w.enemies.every(m=>whole(m.newt,0,5)));
       if(w.wind)assert(w.enemies.every(m=>whole(m.moth,0,5)));
       if(floor<=150)assert(w.enemies.every(m=>whole(w.sand?m.scorpion:m.slime,0,5)));
     }
-    for(const n of [50,100,150,200,250,300]){
+    for(const n of [50,100,150,200,250,300,350]){
       level=n;enterFloor();assert.equal(cameraView().zoom,2);
       const boss=world.enemies.find(m=>m.king);
       boss.hp=0;rewardKill(boss);
@@ -71,6 +81,14 @@ async function check(){
         }
         assert.equal(auroraFrame(4.8),15)
       }
+      if(n===350){
+        assert.equal(glassTimes.length,16);
+        for(const [i,t] of glassTimes.entries()){
+          boss.deathTime=t;assert.equal(glassFrame(t),i);
+          assert(!audienceStep(.01));assert(!portalOpen());render();
+        }
+        assert.equal(glassFrame(4.8),15)
+      }
       boss.deathTime=4.8;
       assert(audienceStep(.01));
       for(let i=0;i<3;i++){
@@ -92,6 +110,27 @@ async function check(){
     snowTrail(4.1);assert.equal(world.prints.length,1);
     const storm={kind:'storm',fires:[{x:100,y:100}]};
     assert(iceDanger(storm,{x:200,y:100}));assert(!iceDanger(storm,{x:101,y:100}));
+  `);
+  run(`
+    assert.equal(vipers.naturalHeight,1440);assert.equal(basilisk.naturalWidth,1152);assert.equal(palaceArt.naturalWidth,1024);
+    level=350;enterFloor();
+    const chief=world.enemies.find(m=>m.king);
+    for(let j=0;j<4;j++){
+      Object.assign(chief,center(chief.id));world.ritual={index:j,rest:0};
+      stepGlass(chief,.01);render();
+      const cast=world.ritual.cast,seen=new Set();
+      for(let tick=0;tick<cast.duration*60;tick++){
+        const left=cast.duration-tick/60;
+        seen.add(maskFrame({...cast,left,fired:left<=(j===3?.94:.43)}))
+      }
+      assert.deepEqual([...seen],[0,1,2,3].map(x=>4*j+x));
+      assert.equal(world.enemies.length,9);
+      if(j===1)assert.equal(world.ritual.cast.copies.length,2);
+    }
+    chief.furious=true;world.ritual={index:1,rest:0};
+    Object.assign(player,mirrorPosts(chief)[0]);
+    stepGlass(chief,.01);Object.assign(player,center(chief.id));stepGlass(chief,2);
+    assert(world.ritual.broken);
   `);
   const before=store.get('laminas.save');
   const demo=openGame(store,undefined,'?teste=1');
@@ -158,6 +197,18 @@ async function check(){
       assert(king.furious);assert.equal(level,301);
     `,duel);
   }
+  for(const fps of [30,60]){
+    const duel=openGame(new Map(),undefined,'?teste=1');
+    duel.fps=fps;
+    run(`
+      $('demoFloor').value='350';$('demoGo').listeners.click();
+      const king=world.enemies.find(m=>m.king), moves=new Set();
+      turnAuto(true);
+      for(let f=0;f<fps*180&&level===350;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      assert.equal(moves.size,4);
+      assert(king.furious);assert.equal(level,351);
+    `,duel);
+  }
   run(`
     level=250;enterFloor();
     const smith=world.enemies.find(m=>m.king);
@@ -174,6 +225,6 @@ async function check(){
     assert.equal(world.cells[slag.id],0);
     resetMetal();assert.equal(world.cells[slag.id],1);assert(fireRisk(cast,behind));
   `,game);
-  console.log('OK 3010 mapas, combate, seis purificações, portais, modo de teste separado e migração v11.');
+  console.log('OK 3510 mapas, combate, sete purificações, portais, modo de teste separado e migração v11.');
 }
 check().catch(e=>{console.error(e);process.exitCode=1});
