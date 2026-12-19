@@ -26,7 +26,7 @@ O Soberano da Forja começa acorrentado no centro, com oito guardas. A câmera m
 - **Correntes do Cativeiro** puxam o herói quando o caminho está livre.
 - **Martelo da Criação** abre seis fissuras e quebra as coberturas. Procure um novo abrigo para o próximo sopro.
 
-Ao perder metade da vida, o Soberano rompe as correntes e muda a ordem e o intervalo dos ataques. Após a derrota, ele renasce como Senhor das Chamas. Elimine os guardas restantes para ouvir a revelação sobre as correntes que aprisionaram os irmãos. O portal leva ao andar 251, ainda genérico.
+Ao perder metade da vida, o Soberano rompe as correntes e muda a ordem e o intervalo dos ataques. Após a derrota, ele renasce como Senhor das Chamas. Elimine os guardas restantes para ouvir a revelação sobre as correntes que aprisionaram os irmãos. O portal leva ao [Vale dos Uivos Silenciosos](VALE.md), onde a chama do guardião acende os braseiros.
 
 ## Arte e validação
 

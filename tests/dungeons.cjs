@@ -1087,6 +1087,8 @@ vm.runInContext(`
     assert.equal(world.enemies.map(monsterAppearance).join(),original);
   }
   level=300;enterFloor();
+  assert.ok(world.ice && world.throne && world.enemies.some(m=>m.king));
+  level=400;enterFloor();
   assert.ok(world.enemies.every(m=>m.monsterType>=27 && m.monsterType<=35));
   level=350;enterFloor();
   assert.ok(world.enemies.every(m=>m.max===stageHealth(350,m.monsterType>26,stageReduction(false))));

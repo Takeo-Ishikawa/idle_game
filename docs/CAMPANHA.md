@@ -77,7 +77,11 @@ A [Catedral dos Ventos Perdidos](CATEDRAL.md) ocupa os andares 151 a 200. O her�
 
 ### Andar 250 · Soberano da Forja
 
-A [Forja do Coração Adormecido](FORJA.md) ocupa os andares 201 a 250. As salamandras ensinam a reconhecer as brasas e a escória. Na Grande Bigorna, o metal solidificado protege do sopro até que o martelo destrua a cobertura. O Senhor das Chamas revela a origem das correntes. O gerador geral volta no 251.
+A [Forja do Coração Adormecido](FORJA.md) ocupa os andares 201 a 250. As salamandras ensinam a reconhecer as brasas e a escória. Na Grande Bigorna, o metal solidificado protege do sopro até que o martelo destrua a cobertura. O Senhor das Chamas revela a origem das correntes. A chama que ele entrega ao herói permite despistar os lobos.
+
+### Andar 300 · Loba do Inverno
+
+O [Vale dos Uivos Silenciosos](VALE.md) ocupa os andares 251 a 300. No Espelho da Aurora, a Loba convoca a alcateia, atravessa o gelo e cobre a arena de neve. A Dama da Aurora revela que o responsável pelas correntes usava um rosto familiar, mas não tinha reflexo. O andar 301 retoma o gerador geral.
 
 ## Onde alterar
 
@@ -89,9 +93,10 @@ A [Forja do Coração Adormecido](FORJA.md) ocupa os andares 201 a 250. As salam
 | Escorpiões | `stepSandKing`, `sandDanger`, `sandEvade`, `scorpionArt`, `drawEarthReturn` | `scorpSheet`, `kingSheet`, `sandPoses`, `sandEffects`, `earthCycle` |
 | Mariposas | `paintCathedral`, `mothArt`, `stepWind`, `windEvade`, `paintWind`, `windRebirth` | `cathedral`, `moths`, `empress`, `empressCasts`, `empressFx`, `windCycle` |
 | Salamandras | `paintFoundry`, `stepForge`, `forgeEvade`, `forgeFX`, `drawForgeReturn` | `newts`, `kiln`, `lord`, `forgePoses`, `forgeEffects`, `rebirthForge` |
+| Lobos | `winterMap`, `snowTrail`, `packMove`, `stepIce`, `evadeIce`, `drawWolfCast`, `drawAuroraReturn` | `wolfSheet`, `iceQueen`, `winterProps`, `wolfPoses`, `wolfFx`, `auroraReturn` |
 
 ## Persistência e testes
 
 A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 2.510 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei, da Imperatriz e do Soberano a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201 e 249–251. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 3.010 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei, da Imperatriz, do Soberano e da Loba a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201, 249–251 e 299–301. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).
