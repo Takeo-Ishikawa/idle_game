@@ -1,6 +1,6 @@
 # Campanha e manutenção
 
-O herói desfaz a corrupção que aprisionou quatro irmãos. Em cada encontro, a derrota da criatura revela um guardião que reconhece o herói e pede ajuda para a família. O último gesto do Senhor da Terra indica a passagem para a [Catedral dos Ventos Perdidos](CATEDRAL.md).
+O herói desfaz a corrupção que aprisionou os guardiões. Em cada encontro, a derrota da criatura revela um guardião que reconhece o herói e pede ajuda para a família. O último gesto do Senhor da Terra indica a passagem para a [Catedral dos Ventos Perdidos](CATEDRAL.md).
 
 ## Exploração e combate
 
@@ -73,7 +73,11 @@ A animação inicial dura 4,8 s. O quadro 10 espera pelo diálogo. A duração t
 
 ### Andar 200 · Imperatriz das Mariposas
 
-A [Catedral dos Ventos Perdidos](CATEDRAL.md) ocupa os andares 151 a 200. O herói cruza o Claustro das Plumas, as Galerias dos Lamentos e o Santuário dos Céus Mortos até o altar da Catedral do Último Suspiro. A Imperatriz domina vento, pó, almas e sinos. Livre do casulo, a Dama dos Ventos indica o caminho ao próximo irmão. O andar 201 ainda utiliza o gerador geral.
+A [Catedral dos Ventos Perdidos](CATEDRAL.md) ocupa os andares 151 a 200. O herói cruza o Claustro das Plumas, as Galerias dos Lamentos e o Santuário dos Céus Mortos até o altar da Catedral do Último Suspiro. A Imperatriz domina vento, pó, almas e sinos. Livre do casulo, a Dama dos Ventos indica o caminho ao próximo irmão. O portal leva às Galerias de Cinza.
+
+### Andar 250 · Soberano da Forja
+
+A [Forja do Coração Adormecido](FORJA.md) ocupa os andares 201 a 250. As salamandras ensinam a reconhecer as brasas e a escória. Na Grande Bigorna, o metal solidificado protege do sopro até que o martelo destrua a cobertura. O Senhor das Chamas revela a origem das correntes. O gerador geral volta no 251.
 
 ## Onde alterar
 
@@ -84,9 +88,10 @@ A [Catedral dos Ventos Perdidos](CATEDRAL.md) ocupa os andares 151 a 200. O her�
 | Aranhas | `paintGrove`, `metamorphosis` e `forestSpells` | `spiderSheet`, `matSheet`, `huntSheet`, `huntFx`, `leapSheet`, `cycle`, `silkLady` |
 | Escorpiões | `stepSandKing`, `sandDanger`, `sandEvade`, `scorpionArt`, `drawEarthReturn` | `scorpSheet`, `kingSheet`, `sandPoses`, `sandEffects`, `earthCycle` |
 | Mariposas | `paintCathedral`, `mothArt`, `stepWind`, `windEvade`, `paintWind`, `windRebirth` | `cathedral`, `moths`, `empress`, `empressCasts`, `empressFx`, `windCycle` |
+| Salamandras | `paintFoundry`, `stepForge`, `forgeEvade`, `forgeFX`, `drawForgeReturn` | `newts`, `kiln`, `lord`, `forgePoses`, `forgeEffects`, `rebirthForge` |
 
 ## Persistência e testes
 
 A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 2.010 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei e da Imperatriz a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151 e 199–201. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 2.510 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei, da Imperatriz e do Soberano a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201 e 249–251. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).

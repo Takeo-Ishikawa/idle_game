@@ -1088,8 +1088,8 @@ vm.runInContext(`
   }
   level=300;enterFloor();
   assert.ok(world.enemies.every(m=>m.monsterType>=27 && m.monsterType<=35));
-  level=250;enterFloor();
-  assert.ok(world.enemies.every(m=>m.max===stageHealth(250,m.monsterType>26,stageReduction(false))));
+  level=350;enterFloor();
+  assert.ok(world.enemies.every(m=>m.max===stageHealth(350,m.monsterType>26,stageReduction(false))));
   addLuckyInvaders();
   assert.ok(world.enemies.slice(0,5).every(m=>m.monsterType===36+world.luckyType));
   const mob=world.enemies[6];
@@ -1105,7 +1105,7 @@ assert.equal(vm.runInContext('monsterAppearance(world.enemies[0])',openGame(mons
 for(const mob of monsterSave.scene.world.enemies)delete mob.monsterType;
 monsterStore.set('laminas.save',JSON.stringify(monsterSave));
 vm.runInContext(`
-  assert.equal(level,250);
+  assert.equal(level,350);
   assert.ok(world.enemies.every(m=>whole(monsterAppearance(m),1,40)));
   render();
 `,openGame(monsterStore));
