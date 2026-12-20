@@ -81,3 +81,21 @@ run(`
   assert.equal(protectedItems[3],true);
 `);
 console.log('OK: navegação, proteção, fusão, lotes, reserva, autoequipar, persistência, histórico e reversão.');
+run(`
+  start(123);
+  turnAuto(true);
+  switchTab(1);
+  for(let floor=50;floor<=500;floor+=50){
+    level=floor;
+    enterFloor();
+    assert.equal(activeTab,1);
+    assert.ok(world.throne);
+    for(const mob of world.enemies){mob.hp=0;mob.deathTime=4.8;}
+    assert.ok(audienceStep(.01));
+    assert.equal(world.audience.page,0);
+    assert.equal(portalOpen(),false);
+    for(let i=0;i<3;i++)audienceStep(60);
+    assert.ok(portalOpen(),'Portal fechado no andar '+floor);
+  }
+`,openGame());
+console.log('OK: diálogos automáticos dos dez guardiões durante a evolução.');
