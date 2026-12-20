@@ -93,7 +93,11 @@ No [Abismo das Vozes Roubadas](ABISMO.md), o herói segue uma voz familiar até 
 
 ### Andar 450 · Rei dos Galhos Brancos
 
-No [Jardim das Memórias Petrificadas](JARDIM.md), conduza as investidas dos cervos contra as estátuas para abrir atalhos. Na clareira, cada estátua quebrada revela um detalhe da última reunião da família. O Senhor da Memória oferece uma semente e pede ao herói que procure o nome esquecido. O gerador geral retorna no andar 451.
+No [Jardim das Memórias Petrificadas](JARDIM.md), conduza as investidas dos cervos contra as estátuas para abrir atalhos. Na clareira, cada estátua quebrada revela um detalhe da última reunião da família. O Senhor da Memória oferece uma semente e pede ao herói que procure o nome esquecido. A semente germina na lombada de um livro no andar 451.
+
+### Andar 500 · Arquivista das Asas Negras
+
+No [Arquivo dos Nomes Apagados](ARQUIVO.md), as espadas podem cortar a tinta fresca dos corvos. Na Câmara do Décimo Nome, interromper a Rasura Real revela uma frase aos poucos. A Dama da Palavra entrega uma pena dourada e autoriza a passagem após a terceira fala. O gerador geral retorna no andar 501.
 
 ## Onde alterar
 
@@ -109,9 +113,10 @@ No [Jardim das Memórias Petrificadas](JARDIM.md), conduza as investidas dos cer
 | Serpentes | `paintPalace`, `stalkGlass`, `stepGlass`, `dodgeGlass`, `glassMagic`, `drawGlassReturn` | `vipers`, `palaceArt`, `basilisk`, `maskPoses`, `maskFx`, `glassReturn` |
 | Morcegos | `paintAbyss`, `batCalls`, `stepEcho`, `dodgeEcho`, `echoMagic`, `drawHarmony` | `batSheet`, `caveArt`, `echoQueen`, `echoPoses`, `echoFx`, `harmonySheet` |
 | Cervos | `ivoryMap`, `paintGarden`, `deerRush`, `breakIvory`, `stepStag`, `stagSpell`, `drawMemory` | `deerSheet`, `gardenArt`, `stagKing`, `stagPoses`, `stagFx`, `memorySheet` |
+| Corvos | `paintArchive`, `crowScripts`, `advanceInk`, `followInk`, `stepArchive`, `dodgeArchive`, `archiveFloor`, `drawWord` | `crowSheet`, `archivist`, `libraryArt`, `inkPoses`, `inkFx`, `wordSheet` |
 
 ## Persistência e testes
 
 A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 4.510 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei Escorpião, da Imperatriz, do Soberano, da Loba, do Basilisco, da Rainha e do Rei dos Galhos Brancos a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201, 249–251, 299–301, 349–351, 399–401 e 449–451. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 5.010 mapas da campanha, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei Escorpião, da Imperatriz, do Soberano, da Loba, do Basilisco, da Rainha dos Ecos, do Rei dos Galhos Brancos e da Arquivista a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo` e os andares 49–51, 99–101, 149–151, 199–201, 249–251, 299–301, 349–351, 399–401, 449–451 e 499–501. Confira ainda a lista de [validação manual](PLANEJAMENTO.md).

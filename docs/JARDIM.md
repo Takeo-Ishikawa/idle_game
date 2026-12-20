@@ -40,7 +40,7 @@ A galhada floresce, a máscara se parte e o guardião recupera a forma humana. A
 
 ![A última primavera e a semente dourada](renascimento-galhos.webp)
 
-A transformação dura 4,8 s. O diálogo aguarda o fim da animação e a derrota dos guardas. Conclua a terceira fala para liberar o portal do andar 451.
+A transformação dura 4,8 s. O diálogo aguarda o fim da animação e a derrota dos guardas. Conclua a terceira fala para liberar o portal do andar 451 e entrar no [Arquivo dos Nomes Apagados](ARQUIVO.md).
 
 ## Recursos e validação
 

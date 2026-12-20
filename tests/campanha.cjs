@@ -5,10 +5,10 @@ const store=new Map();
 const game=openGame(store);
 const run=(script,context=game)=>vm.runInContext(script,context);
 async function check(){
-  await run('Promise.all([memorySheet,stagPoses,stagFx,deerSheet,stagKing,gardenArt,harmonySheet,echoPoses,echoFx,batSheet,echoQueen,caveArt,glassReturn,maskPoses,maskFx,basilisk,palaceArt,vipers,auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge,newts,kiln,lord,windCycle,empressCasts,empressFx,mothSheet,empressSheet,cathedralSheet,earthCycle,kingSheet,sandPoses,sandEffects,templeSheet,scorpSheet,slimeAtlas,spiderSheet,queenAtlas,matSheet,cycle,silkLady,pureAtlas,deathAtlas].map(img=>img.decode()))');
+  await run('Promise.all([wordSheet,inkPoses,inkFx,crowSheet,archivist,libraryArt,memorySheet,stagPoses,stagFx,deerSheet,stagKing,gardenArt,harmonySheet,echoPoses,echoFx,batSheet,echoQueen,caveArt,glassReturn,maskPoses,maskFx,basilisk,palaceArt,vipers,auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge,newts,kiln,lord,windCycle,empressCasts,empressFx,mothSheet,empressSheet,cathedralSheet,earthCycle,kingSheet,sandPoses,sandEffects,templeSheet,scorpSheet,slimeAtlas,spiderSheet,queenAtlas,matSheet,cycle,silkLady,pureAtlas,deathAtlas].map(img=>img.decode()))');
   run(`
     start(41);
-    for(const [atlas,w,h] of [[deerSheet,720,1440],[stagKing,1152,1152],[gardenArt,1024,1024],[batSheet,720,1440],[echoQueen,1152,1152],[caveArt,1024,1024]]){
+    for(const [atlas,w,h] of [[crowSheet,720,1440],[archivist,1152,1152],[libraryArt,1024,1024],[deerSheet,720,1440],[stagKing,1152,1152],[gardenArt,1024,1024],[batSheet,720,1440],[echoQueen,1152,1152],[caveArt,1024,1024]]){
       assert.equal(atlas.naturalWidth,w);assert.equal(atlas.naturalHeight,h)
     }
     for(const [row,kind] of Object.keys(echoMoves).entries()){
@@ -28,15 +28,28 @@ async function check(){
         assert.equal([...poses].join(),expected);assert.equal([...effects].join(),expected)
       }
     }
+    for(const [row,kind] of Object.keys(archiveMoves).entries()){
+      const duration=archiveMoves[kind][2];
+      for(const fps of [30,60]){
+        const poses=new Set(),effects=new Set();
+        for(let j=0;j<duration*fps;j++){
+          const c={kind,duration,left:duration-j/fps};
+          poses.add(inkPose(c));effects.add(inkEffect(c));
+          if(kind==='erase')effects.add(inkEffect({...c,cut:true}))
+        }
+        const expected=[0,1,2,3].map(i=>i+row*4).join();
+        assert.equal([...poses].join(),expected);assert.equal([...effects].sort((a,b)=>a-b).join(),expected)
+      }
+    }
     const cry={kind:'scream',duration:3.6,x:0,y:0,dx:1,dy:0,range:200};
     assert(echoRisk(cry,{x:100,y:0},1.575));assert(echoRisk(cry,{x:100,y:0},2.925));
     assert(!echoRisk(cry,{x:100,y:58},1.575));
     assert(!echoRisk(cry,{x:100,y:0},2.25));
     const track={kind:'flock',duration:3.35,route:[{x:0,y:0},{x:100,y:0}]};
     assert(!echoRisk(track,{x:0,y:0},.8));assert(echoRisk(track,{x:50,y:0},2.05));
-    for(const sheet of [memorySheet,stagPoses,stagFx,harmonySheet,echoPoses,echoFx,glassReturn,maskPoses,maskFx,auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge]){assert.equal(sheet.naturalWidth,1344);assert.equal(sheet.naturalHeight,1344)}
+    for(const sheet of [wordSheet,inkPoses,inkFx,memorySheet,stagPoses,stagFx,harmonySheet,echoPoses,echoFx,glassReturn,maskPoses,maskFx,auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge]){assert.equal(sheet.naturalWidth,1344);assert.equal(sheet.naturalHeight,1344)}
     const sample=document.createElement("canvas").getContext("2d");
-    for(const sheet of [memorySheet,stagPoses,stagFx,harmonySheet,echoPoses,echoFx,glassReturn,maskPoses,maskFx])for(let n=0;n<16;n++){
+    for(const sheet of [wordSheet,inkPoses,inkFx,memorySheet,stagPoses,stagFx,harmonySheet,echoPoses,echoFx,glassReturn,maskPoses,maskFx])for(let n=0;n<16;n++){
       sample.clearRect(0,0,64,64);
       sample.drawImage(sheet,n%4*336,Math.floor(n/4)*336,336,336,0,0,64,64);
       const data=sample.getImageData(0,0,64,64).data;
@@ -64,11 +77,11 @@ async function check(){
     stepContact(.02);assert.equal(player.hp,94);
     stepContact(.1);assert.equal(player.hp,94);
     world.enemies[0].hp=0;rewardKill(world.enemies[0]);assert.equal(player.hp,94);
-    for(let floor=1;floor<=451;floor++)for(let seed=1;seed<=10;seed++){
+    for(let floor=1;floor<=501;floor++)for(let seed=1;seed<=10;seed++){
       const w=generate(seed,floor);
       const depths=flood(w.cells,w.entry??(w.cols+1),w.cols).depths;
       assert(depths[w.exit]>0 && w.enemies.every(m=>depths[m.id]>0));
-      assert.equal(!!w.throne,[50,100,150,200,250,300,350,400,450].includes(floor));
+      assert.equal(!!w.throne,[50,100,150,200,250,300,350,400,450,500].includes(floor));
       assert.equal(!!w.forest,floor>=51&&floor<=100);
       assert.equal(!!w.sand,floor>=101&&floor<=150);
       assert.equal(!!w.wind,floor>=151&&floor<=200);
@@ -77,6 +90,7 @@ async function check(){
       assert.equal(!!w.glass,floor>=301&&floor<=350);
       assert.equal(!!w.echo,floor>=351&&floor<=400);
       assert.equal(!!w.ivory,floor>=401&&floor<=450);
+      assert.equal(!!w.archive,floor>=451&&floor<=500);if(w.archive)assert(w.enemies.every(m=>whole(m.crow,0,5)));
       if(w.ivory){
         assert(w.enemies.every(m=>whole(m.deer,0,5)));
         assert(w.statues.length>0&&w.statues.every(id=>!w.cells[id]));
@@ -88,7 +102,7 @@ async function check(){
       if(w.wind)assert(w.enemies.every(m=>whole(m.moth,0,5)));
       if(floor<=150)assert(w.enemies.every(m=>whole(w.sand?m.scorpion:m.slime,0,5)));
     }
-    for(const n of [50,100,150,200,250,300,350,400,450]){
+    for(const n of [50,100,150,200,250,300,350,400,450,500]){
       level=n;enterFloor();assert.equal(cameraView().zoom,2);
       const boss=world.enemies.find(m=>m.king);
       boss.hp=0;rewardKill(boss);
@@ -138,6 +152,14 @@ async function check(){
         }
         assert.equal(memoryFrame(4.8),15)
       }
+      if(n===500){
+        assert.equal(wordTimes.length,16);
+        for(const [i,t] of wordTimes.entries()){
+          boss.deathTime=t;assert.equal(wordFrame(t),i);
+          assert(!audienceStep(.01));assert(!portalOpen());render();
+        }
+        assert.equal(wordFrame(4.8),15)
+      }
       boss.deathTime=4.8;
       assert(audienceStep(.01));
       for(let i=0;i<3;i++){
@@ -185,6 +207,27 @@ async function check(){
   // persistência e combate não precisam de outra cópia das texturas por partida.
   class UnloadedImage { naturalWidth=0; naturalHeight=0; complete=false }
   const openLogicGame=(saved,clock,search)=>openGame(saved,clock,search,UnloadedImage);
+  run(`
+    start(41);level=500;enterFloor();Object.assign(player,center(world.enemies.find(m=>m.king).id));
+    player.grace=0;
+    for(const count of [1,8]){
+      armedSlots=Array.from({length:count},(_,i)=>i);
+      world.ritual={cast:{kind:'erase'}};
+      drawStroke({x:player.x+ORBIT,y:player.y},Math.PI/2,true);
+      for(let i=0;i<60;i++){
+        angle=-Math.PI/2+i*.06;
+        advanceInk(1/60,armedSlots.map((_,j)=>bladeAt(j)))
+      }
+      assert.equal(world.ink.length,0);assert(world.ritual.cast.cut);assert.equal(world.fragments,count===1?1:2)
+    }
+    const hp=player.hp;
+    const line=drawStroke(player,0);advanceInk(line.wet+.01,[]);
+    assert.equal(player.hp,hp-24);angle=0;advanceInk(.2,[bladeAt(0)]);
+    assert.equal(world.ink.length,1);assert.equal(player.hp,hp-24);
+    advanceInk(1,[]);assert.equal(world.ink.length,0);
+    drawStroke({x:player.x+85,y:player.y},Math.PI/2,true);
+    advanceInk(2.25,[]);assert.equal(player.hp,hp-98);
+  `,openLogicGame(new Map()));
   const grove=new Map();
   run(`
     start(41);level=409;enterFloor();
@@ -245,6 +288,18 @@ async function check(){
     assert.equal(memoryFrame(king.deathTime),11);assert(!portalOpen());
     king.deathTime=4.8;assert(!audienceStep(.01));assert(!portalOpen());
   `,openLogicGame(orchardSave,undefined,'?teste=1'));
+  const inkSave=new Map();
+  run(`
+    $('demoFloor').value='500';$('demoGo').listeners.click();
+    const king=world.enemies.find(m=>m.king);
+    king.hp=0;rewardKill(king);king.deathTime=3.2;saveGame();
+  `,openLogicGame(inkSave,undefined,'?teste=1'));
+  run(`
+    const king=world.enemies.find(m=>m.king);
+    assert.equal(level,500);assert.equal(king.deathTime,3.2);
+    assert.equal(wordFrame(king.deathTime),11);assert(!portalOpen());
+    king.deathTime=4.8;assert(!audienceStep(.01));assert(!portalOpen());
+  `,openLogicGame(inkSave,undefined,'?teste=1'));
   const old=JSON.parse(run("start(13);heroLevel=12;gold=789;saveGame();localStorage.getItem(saveKey)",legacy));
   old.version=11;old.ranks.pop();old.remainder.pop();delete old.scene.player.hp;
   delete old.scene.world.rows;delete old.scene.world.cols;
@@ -334,6 +389,18 @@ async function check(){
       assert(king.furious);assert.equal(level,451);
     `,duel);
   }
+  for(const fps of [30,60]){
+    const duel=openLogicGame(new Map(),undefined,'?teste=1');
+    duel.fps=fps;
+    run(`
+      $('demoFloor').value='500';$('demoGo').listeners.click();
+      const king=world.enemies.find(m=>m.king), moves=new Set();
+      turnAuto(true);
+      for(let f=0;f<fps*180&&level===500;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      assert.equal(moves.size,4);
+      assert(king.furious);assert.equal(level,501);
+    `,duel);
+  }
   run(`
     level=250;enterFloor();
     const smith=world.enemies.find(m=>m.king);
@@ -350,6 +417,6 @@ async function check(){
     assert.equal(world.cells[slag.id],0);
     resetMetal();assert.equal(world.cells[slag.id],1);assert(fireRisk(cast,behind));
   `,game);
-  console.log('OK 4510 mapas, combate, nove purificações, portais, modo de teste separado e migração v11.');
+  console.log('OK 5010 mapas, combate, dez purificações, portais, modo de teste separado e migração v11.');
 }
 check().catch(e=>{console.error(e);process.exitCode=1});
