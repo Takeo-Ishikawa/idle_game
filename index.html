@@ -93,16 +93,16 @@ main{grid-template-areas:"board rail" "arsenal rail";row-gap:12px}
 @media(max-width:740px){main{grid-template-areas:"board" "arsenal" "rail"}.rail .card:last-child{grid-column:auto}.viewport canvas{width:100%}#resourcePanel{padding:10px}.cells{gap:3px}.pos{font-size:8px!important;top:2px;left:2px}.item{height:39px}.equipped .item{height:44px}.grouphead h2{font-size:18px}#resourceNav button{font-size:11px}#itemHelp{font-size:12px}}
 #skillPanel h2{margin:0}#points{color:var(--gold);font-size:14px}.skillSummary,.bulkRow,.refundRow{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}.skillSummary,.skillHint,.bulkRow,.refundRow span{color:#acbfb8;font-size:12px}.skillHint{margin:4px 0 12px}#xpMeter{width:100%;height:8px;accent-color:#9ce2c2}.bulkRow{border-top:1px solid var(--line);padding:9px 0}#batchGroup{display:flex;gap:4px}#batchGroup button,.refundRow button{padding:6px 9px;font-size:12px}#batchGroup [aria-pressed=true]{color:#d0ffe9;background:#345b4e}#skillList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.skillRow{padding:9px;border:1px solid #354742;border-radius:7px;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}.skillRow strong{font-size:14px}.skillRow small{color:#afc4b9;font-size:12px}.skillRow button{grid-column:2;grid-row:1/span 2;font-size:12px;padding:7px}.refundRow{margin-top:10px;justify-content:flex-start}.refundRow span{flex:1} @media(max-width:620px){#skillList{grid-template-columns:1fr}}
 #petApples{color:var(--gold);font-size:14px}.petDetail,.petActions{display:flex;align-items:center;gap:10px}.petDetail{padding:9px;border:1px solid #3b5049;border-radius:8px;background:#1c3029}.petDetail p,#petMilestone,#petStatus{font-size:12px;color:#b6cdc1;margin:4px 0}.petActions button{font-size:13px}#petMeter{width:100%;height:8px;accent-color:#a1d6a8;margin-top:9px}#petStatus{min-height:1.4em;margin:7px 0 12px}#petForms{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}#petForms button{height:44px;position:relative;display:grid;place-items:center;padding:0;overflow:hidden}#petForms button[aria-pressed=true]{border-color:#e5c486}.petSprite,#petPortrait{display:block;width:48px;height:48px;image-rendering:pixelated;flex-shrink:0}.petSprite{transform:scale(.68);margin:-3px}.petLocked .petSprite{filter:grayscale(1);opacity:.46}#petForms small{position:absolute;right:2px;bottom:1px;font-size:9px;color:#d2e3da;background:#192522c9}.petActions{flex-wrap:wrap}@media(max-width:600px){#petForms{grid-template-columns:repeat(6,minmax(0,1fr))}}
-main:has(#petPanel:not([hidden])){display:block}main:has(#petPanel:not([hidden])) .rail,main:has(#petPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#petPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
+
 .petBar,.petTerms,.petStage,.petForecast,#petAttributes{display:grid;gap:9px}.petBar{grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}.petBar button{justify-self:end}.petStage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);align-items:center;margin-top:14px;text-align:center}
 #petPanel h3{font:600 17px Georgia,serif;margin:8px 0}.artCard{width:min(118px,100%);aspect-ratio:118/138;margin:0 auto;background-size:600% 600%;image-rendering:pixelated}.petCard strong{font-size:14px;color:var(--gold)}.petTerms{grid-template-columns:1fr 1fr}.petTerms span,#petAttributes div,.petForecast section{background:#1c2a29;border:1px solid #364843;padding:8px;border-radius:6px}.petTerms span,.petHint{font-size:12px;color:#abc1b6}.petTerms strong{display:block;color:var(--white)}#petFeed{width:100%;margin-top:6px;background:#345b4e}.petHint{text-align:center}.petForecast,#petAttributes{grid-template-columns:1fr 1fr}#petAttributes{gap:4px}#petAttributes div{display:flex;justify-content:space-between;font-size:13px}.petForecast{margin:12px 0}.petForecast p{margin:3px 0;color:var(--mint);font-size:13px}#petPanel summary{cursor:pointer;padding:8px 0}#petWear{margin-top:8px}@media(max-width:520px){.petStage,.petTerms{gap:3px}#petPanel h3{font-size:14px}.petTerms span{padding:5px 1px}#petAttributes div{font-size:11px;padding:6px}.petForecast{gap:5px}}
 .petHud{font-size:12px;color:#b6cbbf;border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:8px}.petCard{position:relative}.petCard>strong{position:absolute;bottom:4%;left:0;right:0;color:#412f25;font-size:clamp(10px,2.3vw,15px)}
-main:has(#heroesPanel:not([hidden])){display:block}main:has(#heroesPanel:not([hidden])) .rail,main:has(#heroesPanel:not([hidden])) .board:has(.overlay[hidden]){display:none}main:has(#heroesPanel:not([hidden])) .arsenal{max-width:850px;margin:auto}
+
 #rubyBalance{color:#ffb2bf;font-size:14px}
 .heroActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .heroActions button{background:linear-gradient(#904160,#52283e);color:#fff2d9;border-color:#cb7890;padding:11px 2px;font-size:13px}
 #heroSummary{font-weight:bold;color:#fcda96;text-align:center;margin:12px 0}
-#heroStatus{font-size:13px;text-align:center;color:#bde8d1}
+#heroSummonStatus{font-size:13px;text-align:center;color:#bde8d1}
 #collection,#revealCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:12px 0}
 #collection button,#revealCards button{padding:2px;font-size:11px;color:#b3edd0;min-width:0;background:radial-gradient(#33584b,#162622)}
 #collection [aria-current=true]{border-color:#ffdd8c;color:#ffdd8c}
@@ -201,7 +201,7 @@ main:has(#heroesPanel:not([hidden])){display:block}main:has(#heroesPanel:not([hi
 <style>
 body{background:#080f11;touch-action:manipulation}
 .shell{max-width:480px;background:linear-gradient(#182d29,#10191b 52%);min-height:100svh;padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom))}
-main{display:block}.rail,.mark{display:none!important}
+main{display:block}.mark{display:none}
 header{height:48px;gap:6px;margin:0;padding:0 10px;border-bottom:1px solid #40564b;position:relative;z-index:6}
 h1{font: bold clamp(16px,5vw,22px) Georgia;color:#ffe3ae;letter-spacing:-.5px}.brand p{display:none}
 #wallet{margin-left:auto;color:#ffda83;font-size:13px;font-weight:750}
@@ -214,7 +214,7 @@ summary{cursor:pointer;list-style:none;padding:9px 6px;font-size:12px;color:#cde
 .encounterHealth{padding:0 9px 6px}.encounterHealth .stat,.encounterHealth strong{font:500 11px system-ui;color:#e4c6b7;margin:0 0 3px}.encounterHealth progress{height:4px}
 .viewport canvas{width:100%}.viewport{border-bottom:1px solid #3e554b}
 .overlay{overflow:auto}.overlay h2{font-size:22px}.overlay p{font-size:13px}
-main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
+
 #resourcePanel{padding:8px 9px}.grouphead{margin-bottom:6px;gap:5px}.grouphead h2{font-size:17px;color:#ffdfab}
 .grouphead span{font-size:11px;color:#b4cfc3}.slotHeading button{font-size:11px;padding:7px;color:#b7f4d7}
 .cells{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.equipped{margin-bottom:9px}
@@ -299,32 +299,301 @@ main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
 #heroLife::-webkit-progress-bar{background:#302326}
 #heroLife::-webkit-progress-value{background:var(--hp)}
 #heroLife::-moz-progress-bar{background:var(--hp)}
-#heroStatus{font-size:11px;color:#f0cf96}
+#heroCombatStatus{font-size:11px;color:#f0cf96}
 #fallen:not([hidden]){position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:7px;background:#160f19d9;color:#ffe4b2;font:14px system-ui;pointer-events:none}
 #fallen strong{font:24px Georgia;color:#ffb79c}
+
+/* Expedição responsiva */
+[hidden]{display:none!important}
+:root{--brass:#796044;--paper:#ffe4ad;--edge:#354a47;--metal:#17282a;--ruby:#ff9eab}
+body{background:radial-gradient(ellipse at 50% 0,#1b3534,#091215 75%);font-family:system-ui,"DejaVu Sans",sans-serif}
+.shell{max-width:720px;background:#101d20;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{height:auto;min-height:52px;padding:6px 12px;background:linear-gradient(100deg,#203633,#142326);border-color:var(--brass)}
+#captain{width:36px;height:36px;flex:none;border:1px solid var(--brass);border-radius:8px;background-color:#0d1b1c}
+.brand{gap:9px;min-width:0}
+h1{font-size:clamp(16px,4vw,24px);line-height:1.06}
+#rubies,#wallet,summary{white-space:nowrap}
+#rubies{font-size:13px;font-weight:700;color:var(--ruby)}
+.drawer{width:min(282px,94vw);max-height:80vh}
+button,summary{transition:background-color .16s,box-shadow .16s,filter .16s}
+button:active:not(:disabled){filter:brightness(1.32)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+button:disabled{opacity:.62}
+#expedition{display:block}
+#side{grid-area:rail;min-width:0}
+#expedition>#side{display:none}
+.card,.board,.arsenal,dialog#report,dialog#preferences{background:linear-gradient(135deg,#192c2d,#121f23);border-color:var(--edge)}
+.board,.arsenal{min-width:0}
+.region{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:10px 12px 4px;color:var(--paper)}
+.region strong{font:600 18px Georgia,serif}
+#nextBoss,#recordFloor,#metricsHint,.hint,#history,#adventureGoal,#battleHelp{font-size:12px;line-height:1.45;color:#b6cbc8}
+#journey{grid-column:1/-1;width:100%;height:5px;border:0;appearance:none;accent-color:var(--gold)}
+#journey::-webkit-progress-bar{background:#32423f;border-radius:3px}
+#journey::-webkit-progress-value{background:linear-gradient(90deg,#bb844c,#f4d58f);border-radius:3px}
+#reportOpen,.pulse button{font-size:12px;padding:5px 9px;color:#abf4d5;min-height:32px}
+.toolbar{padding:4px 12px 7px;gap:6px;flex-wrap:wrap}
+.toolbar-right{flex-wrap:wrap;gap:5px}
+.toolbar button{min-height:37px;height:auto;font-size:12px;padding:5px 9px}
+#floor{font-size:15px;color:var(--mint)}
+#lifeRow,.pulse,.encounterHealth{padding:3px 12px 6px}
+#lifeRow,#heroCombatStatus,.encounterHealth .stat,.encounterHealth strong{font-size:12px}
+.pulse{display:flex;align-items:center;justify-content:space-between;color:#a8d8ff;font-size:12px;flex-wrap:wrap;gap:4px}
+#liveDps{color:var(--gold);font-variant-numeric:tabular-nums}
+#battleHelp{padding:9px 12px;border-bottom:1px solid var(--edge)}
+#denTitle{font-size:13px}
+.viewport{align-items:flex-start}
+.viewport>canvas{width:100%;height:auto}
+#miniMap{min-height:50px}
+#resourcePanel,#adventure{padding:12px}
+#resourceNav{width:min(100%,720px);background:#142528;border-top:1px solid var(--brass);grid-area:nav}
+#resourceNav button{position:relative;height:66px;font-size:clamp(10px,2.65vw,12px);font-weight:600}
+#resourceNav b{font:24px/30px Georgia,serif;color:var(--gold);margin:0 auto 4px}
+#resourceNav button[data-badge]:not([data-badge=""])::after{content:attr(data-badge);position:absolute;right:2px;top:2px;color:#231d12;background:var(--gold);padding:1px 4px;border-radius:8px;font-size:11px}
+#subNav,.actions,.shortcuts{display:flex;gap:5px;flex-wrap:wrap}
+#subNav{padding:10px 10px 0}
+#subNav button,.actions button,.shortcuts button{flex:1 0 auto;padding:7px;font-size:12px;min-height:39px}
+#subNav button[data-lock]:not([data-lock=""])::after{content:attr(data-lock);margin-left:6px;color:var(--gold)}
+#subNav button[aria-current=page],.actions button[aria-pressed=true]{background:#2b4a43;color:#acffda;border-color:#79bc9f}
+#heroIcon{display:inline-block;width:23px;height:23px;vertical-align:middle;margin:0 5px 0 0}
+#future,#adventure{padding-top:12px}
+#future h2,#adventure h2,.card h2,dialog#report h2,dialog#preferences h2{font:600 20px Georgia,serif;color:var(--paper)}
+.shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.shortcuts button{min-height:52px}
+#slots,#bag{gap:5px}
+#slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+#bag{grid-template-columns:repeat(6,minmax(0,1fr))}
+.item,.equipped .item{height:51px}
+.item .slotLevel,.item .rank{font-size:11px;padding:2px;bottom:1px}
+.item .slotLevel{color:#b0d5ff;top:1px;bottom:auto}
+.item .rank{font-weight:bold;color:#ffe1a0}
+.item[data-protected=yes]::after{content:'◆';position:absolute;top:0;right:2px;color:var(--gold);font-size:13px}
+.item.has[data-tier="1"]{border-color:#5fc298}
+.item.has[data-tier="2"]{border-color:#69b8ff}
+.item.has[data-tier="3"]{border-color:#c394fd}
+.item.has[data-tier="4"]{border-color:#f6bf63}
+.item.has.can-fuse{border-color:#ffe283;box-shadow:inset 0 0 10px #ecae4966}
+#itemHelp,.slotHeading button{font-size:12px}
+#swordDetail{background:#132222;border:1px solid var(--brass);border-radius:9px;padding:9px;margin:8px 0}
+#comparison{font-size:13px;color:#fbd294;margin-bottom:7px}
+#amounts{margin:8px 0}
+#amounts button{flex:1;padding:5px}
+#amounts #best{flex:2.8;white-space:nowrap;color:var(--mint)}
+.bagActions button{min-height:46px;font-size:13px}
+#buy{background:linear-gradient(#ffdf9d,#e9ae57);border-color:#ffdc93;color:#251b0e}
+#automation{margin:9px 0 4px;border:1px solid var(--edge);border-radius:8px;background:#102023;padding:0 8px}
+#automation summary{padding:11px 0;list-style:inside;font-size:13px}
+#summaryAuto{float:right;color:var(--gold);font-size:12px}
+#automation label,#preferences label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin:10px 0}
+#reserve{width:34%;min-width:70px;border:1px solid var(--edge);border-radius:5px;padding:7px;background:#142629;color:var(--gold)}
+#autoReason,.hint,#history p{margin:8px 0}
+#preferences,#report{color:var(--white);width:min(94vw,450px);max-height:85vh;border:1px solid var(--brass);border-radius:14px}
+#preferences label{justify-content:start;min-height:42px}
+#preferences input{width:20px;height:20px;accent-color:var(--mint)}
+#preferences::backdrop,#report::backdrop{background:#03090bd9}
+#history{border-bottom:1px solid var(--edge)}
+#metrics .stat:first-child strong{color:var(--gold)}
+#metrics .stat{flex-wrap:wrap}
+#history p{font-variant-numeric:tabular-nums}
+.large :is(button,summary,label,.hint,.stat,.skillHint,.log,#itemHelp,#liveXP,#liveDps,#nextBoss,#recordFloor,#heroCombatStatus,#battleHelp,#metricsHint,#history,.rank,.slotLevel){font-size:15px!important}
+.large #resourceNav button{font-size:13px!important}
+.large #amounts{display:grid;grid-template-columns:repeat(3,1fr)}
+.large #amounts #best{grid-column:1/-1}
+.large .toolbar-right{flex-shrink:1}
+body.quiet *,body.quiet *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:no-preference){
+  .arsenal section:not([hidden]),#swordDetail:not([hidden]),dialog[open]{animation:showPanel .18s ease-out}
+  @keyframes showPanel{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media(max-width:979px){
+  #battleBoard.compact:not(.interrupted){position:sticky;top:0;z-index:3;background:#16272a}
+  #battleBoard.compact:not(.interrupted) .region,#battleBoard.compact:not(.interrupted) .viewport,#battleBoard.compact:not(.interrupted) #denTitle,#battleBoard.compact:not(.interrupted) #arenaBar,#battleBoard.compact:not(.interrupted) #battleHelp{display:none}
+  #battleBoard.compact.interrupted{position:relative}
+  .toolbar-right{flex:1 1 auto;justify-content:flex-end}
+  #resourceNav{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:540px){
+  .toolbar{display:grid;grid-template-columns:1fr;padding:3px 8px 6px;gap:5px}
+  .toolbar-right{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .toolbar button{font-size:11px;padding:4px 1px;overflow-wrap:anywhere}
+  #floor{font-size:13px}
+  #nextBoss{font-size:11px}
+  #resourcePanel{padding:9px}
+  #resourceNav button{letter-spacing:-.35px}
+  #battleHelp{display:none}
+  #expedition:not([data-mode=tab0]):not([data-mode=goBattle]) .toolbar{display:flex;flex-wrap:nowrap}
+  #battleBoard.compact #missions,#battleBoard.compact #dungeons{display:none}
+  #expedition:not([data-mode=tab0]):not([data-mode=goBattle]) .toolbar-right{display:flex}
+  #expedition:not([data-mode=tab0]):not([data-mode=goBattle]) .toolbar button{padding:4px 7px}
+}
+@media(max-width:419px){
+  #resourceNav{grid-template-columns:repeat(3,1fr)}
+  #resourceNav button{display:flex;justify-content:center;align-items:center;gap:3px;height:42px;font-size:11px}
+  #resourceNav img,#resourceNav b{width:21px;height:21px;margin:0;font-size:17px;line-height:21px}
+  .shell{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+  #captain{width:28px;height:28px}
+  header{padding:6px;gap:4px}
+  h1{font-size:15px}
+  #summaryAuto{font-size:11px}
+  .item,.equipped .item{height:46px}
+  .grouphead{flex-wrap:wrap}
+}
+@media(min-width:980px){
+  .shell{max-width:1680px;padding:0 16px 20px;background:transparent}
+  header{margin-bottom:14px;border-radius:0 0 12px 12px;height:64px;padding:8px 18px;gap:18px}
+  #wallet,#rubies,summary{font-size:15px}
+  #expedition{display:grid;grid-template-columns:minmax(200px,20fr) minmax(0,52fr) minmax(330px,28fr);grid-template-areas:"nav board arsenal" "rail board arsenal";grid-template-rows:auto minmax(0,1fr);gap:12px;align-items:start}
+  #expedition>#side{display:block}
+  #resourceNav{position:static;transform:none;width:100%;grid-template-columns:repeat(3,1fr);border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+  #resourceNav button{font-size:11px}
+  .board,.arsenal{border:1px solid var(--edge);border-radius:13px}
+  .board{position:sticky;top:8px}
+  .arsenal,#expedition>#side{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#587467 #112125}
+  .arsenal{max-height:calc(100vh - 94px)}
+  #expedition>#side{max-height:calc(100vh - 240px)}
+  #reportOpen,#returnBattle{display:none}
+  #nextBoss{grid-column:1/-1}
+  .region{padding:15px 14px 8px}
+  .region strong{font-size:21px}
+  .toolbar-right{flex:1;justify-content:flex-end}
+  #resourcePanel{padding:12px}
+  .card{padding:13px}
+  .viewport>canvas{max-width:calc((100vh - 310px)*1.46);min-width:65%}
+}
+
+/* Ações principais ao alcance do polegar. */
+#battleBoard .toolbar-right{gap:5px}
+#battleBoard .toolbar button{line-height:1.15}
+#battleBoard .region{padding-top:8px}
+#battleBoard .region #journey{height:4px}
+#denTitle{padding:4px}
+#report .rail{display:grid}
+#battleBoard .viewport>canvas{max-width:100%}
+#resourceNav button[data-badge]:not([data-badge=""])::after{font-family:system-ui,sans-serif}
+#expedition.large #resourceNav{grid-template-columns:repeat(3,minmax(0,1fr))}
+#expedition.large #resourceNav button{min-width:0;height:auto;min-height:45px;overflow-wrap:anywhere}
+@media(min-width:980px){
+  #battleBoard .viewport>canvas{max-width:calc(146vh - 495px)}
+  #battleBoard .region{padding-top:13px}
+  #battleBoard .region strong{letter-spacing:-.25px}
+  #side .stat{font-size:12px}
+  #resourceNav button{overflow-wrap:normal}
+}
+@media(max-width:979px){
+  #battleBoard{display:flex;flex-direction:column}
+  #battleBoard .region{grid-template-columns:minmax(0,1fr) auto;gap:3px 6px}
+  #battleBoard #recordFloor{display:none}
+  #battleBoard #nextBoss{grid-area:2/1}
+  #battleBoard #reportOpen{grid-area:1/2/3/3}
+  #battleBoard .region #journey{grid-row:3}
+  #battleBoard .pulse{padding-bottom:4px}
+  #battleBoard .encounterHealth{padding-bottom:4px}
+  #battleBoard #denTitle{display:none}
+  #battleBoard .viewport{order:4}
+  #battleBoard #battleHelp{order:5}
+  #battleBoard .viewport>canvas{max-width:calc(115vh - 345px);min-width:80%}
+  #battleBoard .toolbar{padding:2px 9px 5px}
+  #amounts{margin:5px 0}
+  #amounts button{min-height:35px}
+  .bagActions button{min-height:42px}
+  .shell:has(.large){padding-bottom:150px}
+}
+@media(min-width:360px) and (max-width:979px){
+  #expedition:not(.large) #slots{grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+  #expedition:not(.large) #slots .item{height:56px}
+  #slots .slotLevel{top:0;left:0;padding:0 1px}
+  #slots .rank{right:0;bottom:0;padding:0 1px}
+  #slots .sword-icon{margin:0}
+}
+@media(max-width:540px){
+  #battleBoard .toolbar{display:flex;align-items:center;flex-wrap:wrap}
+  #battleBoard .toolbar-right{flex:1 1 100%}
+  #battleBoard .toolbar button{font-size:11px}
+  #battleBoard .region strong{font-size:16px}
+  #battleBoard .region #nextBoss{font-size:11px}
+  #battleBoard .encounterHealth .stat{font-size:11px}
+  #battleBoard .encounterHealth strong{font-size:11px}
+  #battleBoard #lifeRow{padding-bottom:3px}
+  #expedition:not([data-mode=tab0]):not([data-mode=goBattle]) #battleBoard .toolbar-right{flex:1 1 auto}
+
+}
+@media(max-width:359px){
+  #resourceNav img,#resourceNav b{display:none}
+  #resourceNav button{font-size:12px}
+  #resourceNav button[data-badge]:not([data-badge=""])::after{top:-1px}
+  #expedition:not(.large) #slots{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+  #slots .item{height:55px}
+  #slots .sword-icon{transform:scale(.8)}
+  #captain{display:none}
+  #amounts #best{font-size:11px}
+}
+
+
+@media(min-width:980px) and (max-width:1220px){
+  #expedition{grid-template-columns:225px minmax(0,1fr) 340px}
+  #battleBoard .toolbar{display:grid;grid-template-columns:1fr}
+  #battleBoard .toolbar-right{justify-content:space-between}
+  #battleBoard .toolbar button{padding:4px;font-size:11px;flex:auto}
+  #resourceNav button{letter-spacing:-.25px}
+}
+@media(max-width:419px){
+  #resourceNav button[data-badge]:not([data-badge=""])::after{position:static;font-size:10px;padding:1px 3px}
+  #resourceNav button[data-badge]:not([data-badge=""]) img,#resourceNav button[data-badge]:not([data-badge=""]) b{display:none}
+  #resourceNav button{letter-spacing:-.35px}
+  #unlockNotice{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media(max-width:979px) and (max-height:490px){
+  #battleBoard.compact:not(.interrupted){position:relative}
+}
+@media(min-width:980px) and (max-height:560px){
+  .board{position:relative;top:auto}
+  .arsenal,#expedition>#side{max-height:none}
+}
+#automation label{flex-wrap:wrap}
+#automation summary{white-space:normal}
+#resourceNav button{min-width:0}
+#expedition.large #resourceNav button{letter-spacing:-.25px}
+#expedition.large .toolbar{flex-wrap:wrap}
+#expedition.large #summaryAuto{float:none;display:block}
+#expedition.large .swordOptions{grid-template-columns:1fr}
+#expedition.large .bagActions{grid-template-columns:1fr}
+#expedition.large #bag{grid-template-columns:repeat(4,minmax(0,1fr))}
+#expedition.large .item{height:62px}
+#expedition.large #slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+#expedition.large .slotLevel{bottom:auto;top:0}
+#expedition.large #resourceNav button{overflow-wrap:anywhere}
+@media(max-width:520px){
+  #expedition.large #resourceNav img,#expedition.large #resourceNav b{display:none}
+  #expedition.large #resourceNav button{font-size:12px!important}
+}
 </style></head>
 <body>
 <div class="shell">
 <header>
-  <div class="brand"><div class="mark" aria-hidden="true">✧</div><div><h1>Lâminas do Labirinto</h1></div></div><span id="wallet" title="Ouro"></span>
-  <details id="more"><summary>☰ Menu</summary><div class="drawer"><button id="heroOpen" aria-haspopup="dialog">Personagens</button><button type="button" id="retinueOpen" aria-haspopup="dialog">Gerente e companheiros</button><button type="button" id="luckOpen" aria-haspopup="dialog">Trevos</button><button type="button" id="townOpen" aria-haspopup="dialog">Cidade</button><button type="button" id="chronicleOpen" aria-haspopup="dialog">Marcos e títulos</button><button type="button" id="offlineOpen" aria-haspopup="dialog" hidden>Ganhos offline</button><button class="reset" id="reset">Nova expedição</button></div></details>
+  <div class="brand"><span id="captain" class="portrait" aria-hidden="true"></span><div><h1>Lâminas do Labirinto</h1></div></div><span id="wallet" title="Ouro"></span>
+  <span id="rubies" title="Rubis"></span><details id="more"><summary>☰ Menu</summary><div class="drawer"><button id="optionsOpen">Acessibilidade e efeitos</button><button id="heroOpen" aria-haspopup="dialog">Aparências</button><button type="button" id="retinueOpen" aria-haspopup="dialog">Gerente e companheiros</button><button type="button" id="luckOpen" aria-haspopup="dialog">Trevos</button><button type="button" id="townOpen" aria-haspopup="dialog">Cidade</button><button type="button" id="chronicleOpen" aria-haspopup="dialog">Marcos e títulos</button><button type="button" id="offlineOpen" aria-haspopup="dialog" hidden>Ganhos offline</button><button class="reset" id="reset">Nova expedição</button></div></details>
 </header>
 <div id="mapTools" hidden style="padding:6px 8px;background:#1b302e;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;color:#b4e5d1">
   <div><b>Teste de mapas</b><br><span id="demoGrid"></span></div>
   <select id="demoFloor" aria-label="Andar de teste" style="font:inherit;border:1px solid #648f7b;background:#10201d;color:#ffdb9c;padding:8px 3px;border-radius:6px"><option value="1" >Andar 1</option><option value="2" >Andar 2</option><option value="3" >Andar 3</option><option value="4" >Andar 4</option><option value="5" >Andar 5</option><option value="6" >Andar 6</option><option value="7" >Andar 7</option><option value="8" >Andar 8</option><option value="9" >Andar 9</option><option value="10" >Andar 10</option><option value="11" >Andar 11</option><option value="12" >Andar 12</option><option value="13" >Andar 13</option><option value="14" >Andar 14</option><option value="15" >Andar 15</option><option value="16" >Andar 16</option><option value="17" >Andar 17</option><option value="18" >Andar 18</option><option value="19" >Andar 19</option><option value="20" >Andar 20</option><option value="21" >Andar 21</option><option value="22" >Andar 22</option><option value="23" >Andar 23</option><option value="24" >Andar 24</option><option value="25" >Andar 25</option><option value="26" >Andar 26</option><option value="27" >Andar 27</option><option value="28" >Andar 28</option><option value="29" >Andar 29</option><option value="30" >Andar 30</option><option value="31" >Andar 31</option><option value="32" >Andar 32</option><option value="33" >Andar 33</option><option value="34" >Andar 34</option><option value="35" >Andar 35</option><option value="36" >Andar 36</option><option value="37" >Andar 37</option><option value="38" >Andar 38</option><option value="39" >Andar 39</option><option value="40" >Andar 40</option><option value="41" >Andar 41</option><option value="42" >Andar 42</option><option value="43" >Andar 43</option><option value="44" >Andar 44</option><option value="45" >Andar 45</option><option value="46" >Andar 46</option><option value="47" >Andar 47</option><option value="48" >Andar 48</option><option value="49" >Andar 49</option><option value="50">Andar 50</option><option value="51" >Andar 51</option><option value="52">Andar 52</option><option value="53">Andar 53</option><option value="54">Andar 54</option><option value="55">Andar 55</option><option value="56">Andar 56</option><option value="57">Andar 57</option><option value="58">Andar 58</option><option value="59">Andar 59</option><option value="60">Andar 60</option><option value="61">Andar 61</option><option value="62">Andar 62</option><option value="63">Andar 63</option><option value="64">Andar 64</option><option value="65">Andar 65</option><option value="66">Andar 66</option><option value="67">Andar 67</option><option value="68">Andar 68</option><option value="69">Andar 69</option><option value="70">Andar 70</option><option value="71">Andar 71</option><option value="72">Andar 72</option><option value="73">Andar 73</option><option value="74">Andar 74</option><option value="75">Andar 75</option><option value="76">Andar 76</option><option value="77">Andar 77</option><option value="78">Andar 78</option><option value="79">Andar 79</option><option value="80">Andar 80</option><option value="81">Andar 81</option><option value="82">Andar 82</option><option value="83">Andar 83</option><option value="84">Andar 84</option><option value="85">Andar 85</option><option value="86">Andar 86</option><option value="87">Andar 87</option><option value="88">Andar 88</option><option value="89">Andar 89</option><option value="90">Andar 90</option><option value="91">Andar 91</option><option value="92">Andar 92</option><option value="93">Andar 93</option><option value="94">Andar 94</option><option value="95">Andar 95</option><option value="96">Andar 96</option><option value="97">Andar 97</option><option value="98">Andar 98</option><option value="99">Andar 99</option><option value="100">Andar 100</option><option value="101">Andar 101</option><option value="102">Andar 102</option><option value="103">Andar 103</option><option value="104">Andar 104</option><option value="105">Andar 105</option><option value="106">Andar 106</option><option value="107">Andar 107</option><option value="108">Andar 108</option><option value="109">Andar 109</option><option value="110">Andar 110</option><option value="111">Andar 111</option><option value="112">Andar 112</option><option value="113">Andar 113</option><option value="114">Andar 114</option><option value="115">Andar 115</option><option value="116">Andar 116</option><option value="117">Andar 117</option><option value="118">Andar 118</option><option value="119">Andar 119</option><option value="120">Andar 120</option><option value="121">Andar 121</option><option value="122">Andar 122</option><option value="123">Andar 123</option><option value="124">Andar 124</option><option value="125">Andar 125</option><option value="126">Andar 126</option><option value="127">Andar 127</option><option value="128">Andar 128</option><option value="129">Andar 129</option><option value="130">Andar 130</option><option value="131">Andar 131</option><option value="132">Andar 132</option><option value="133">Andar 133</option><option value="134">Andar 134</option><option value="135">Andar 135</option><option value="136">Andar 136</option><option value="137">Andar 137</option><option value="138">Andar 138</option><option value="139">Andar 139</option><option value="140">Andar 140</option><option value="141">Andar 141</option><option value="142">Andar 142</option><option value="143">Andar 143</option><option value="144">Andar 144</option><option value="145">Andar 145</option><option value="146">Andar 146</option><option value="147">Andar 147</option><option value="148">Andar 148</option><option value="149">Andar 149</option><option value="150">Andar 150</option><option value="151">Andar 151</option><option value="152">Andar 152</option><option value="153">Andar 153</option><option value="154">Andar 154</option><option value="155">Andar 155</option><option value="156">Andar 156</option><option value="157">Andar 157</option><option value="158">Andar 158</option><option value="159">Andar 159</option><option value="160">Andar 160</option><option value="161">Andar 161</option><option value="162">Andar 162</option><option value="163">Andar 163</option><option value="164">Andar 164</option><option value="165">Andar 165</option><option value="166">Andar 166</option><option value="167">Andar 167</option><option value="168">Andar 168</option><option value="169">Andar 169</option><option value="170">Andar 170</option><option value="171">Andar 171</option><option value="172">Andar 172</option><option value="173">Andar 173</option><option value="174">Andar 174</option><option value="175">Andar 175</option><option value="176">Andar 176</option><option value="177">Andar 177</option><option value="178">Andar 178</option><option value="179">Andar 179</option><option value="180">Andar 180</option><option value="181">Andar 181</option><option value="182">Andar 182</option><option value="183">Andar 183</option><option value="184">Andar 184</option><option value="185">Andar 185</option><option value="186">Andar 186</option><option value="187">Andar 187</option><option value="188">Andar 188</option><option value="189">Andar 189</option><option value="190">Andar 190</option><option value="191">Andar 191</option><option value="192">Andar 192</option><option value="193">Andar 193</option><option value="194">Andar 194</option><option value="195">Andar 195</option><option value="196">Andar 196</option><option value="197">Andar 197</option><option value="198">Andar 198</option><option value="199">Andar 199</option><option value="200">Andar 200</option><option value="201">Andar 201</option><option value="202">Andar 202</option><option value="203">Andar 203</option><option value="204">Andar 204</option><option value="205">Andar 205</option><option value="206">Andar 206</option><option value="207">Andar 207</option><option value="208">Andar 208</option><option value="209">Andar 209</option><option value="210">Andar 210</option><option value="211">Andar 211</option><option value="212">Andar 212</option><option value="213">Andar 213</option><option value="214">Andar 214</option><option value="215">Andar 215</option><option value="216">Andar 216</option><option value="217">Andar 217</option><option value="218">Andar 218</option><option value="219">Andar 219</option><option value="220">Andar 220</option><option value="221">Andar 221</option><option value="222">Andar 222</option><option value="223">Andar 223</option><option value="224">Andar 224</option><option value="225">Andar 225</option><option value="226">Andar 226</option><option value="227">Andar 227</option><option value="228">Andar 228</option><option value="229">Andar 229</option><option value="230">Andar 230</option><option value="231">Andar 231</option><option value="232">Andar 232</option><option value="233">Andar 233</option><option value="234">Andar 234</option><option value="235">Andar 235</option><option value="236">Andar 236</option><option value="237">Andar 237</option><option value="238">Andar 238</option><option value="239">Andar 239</option><option value="240">Andar 240</option><option value="241">Andar 241</option><option value="242">Andar 242</option><option value="243">Andar 243</option><option value="244">Andar 244</option><option value="245">Andar 245</option><option value="246">Andar 246</option><option value="247">Andar 247</option><option value="248">Andar 248</option><option value="249">Andar 249</option><option value="250">Andar 250</option><option value="251">Andar 251</option><option value="252">Andar 252</option><option value="253">Andar 253</option><option value="254">Andar 254</option><option value="255">Andar 255</option><option value="256">Andar 256</option><option value="257">Andar 257</option><option value="258">Andar 258</option><option value="259">Andar 259</option><option value="260">Andar 260</option><option value="261">Andar 261</option><option value="262">Andar 262</option><option value="263">Andar 263</option><option value="264">Andar 264</option><option value="265">Andar 265</option><option value="266">Andar 266</option><option value="267">Andar 267</option><option value="268">Andar 268</option><option value="269">Andar 269</option><option value="270">Andar 270</option><option value="271">Andar 271</option><option value="272">Andar 272</option><option value="273">Andar 273</option><option value="274">Andar 274</option><option value="275">Andar 275</option><option value="276">Andar 276</option><option value="277">Andar 277</option><option value="278">Andar 278</option><option value="279">Andar 279</option><option value="280">Andar 280</option><option value="281">Andar 281</option><option value="282">Andar 282</option><option value="283">Andar 283</option><option value="284">Andar 284</option><option value="285">Andar 285</option><option value="286">Andar 286</option><option value="287">Andar 287</option><option value="288">Andar 288</option><option value="289">Andar 289</option><option value="290">Andar 290</option><option value="291">Andar 291</option><option value="292">Andar 292</option><option value="293">Andar 293</option><option value="294">Andar 294</option><option value="295">Andar 295</option><option value="296">Andar 296</option><option value="297">Andar 297</option><option value="298">Andar 298</option><option value="299">Andar 299</option><option value="300">Andar 300</option><option value="301">Andar 301</option><option value="302">Andar 302</option><option value="303">Andar 303</option><option value="304">Andar 304</option><option value="305">Andar 305</option><option value="306">Andar 306</option><option value="307">Andar 307</option><option value="308">Andar 308</option><option value="309">Andar 309</option><option value="310">Andar 310</option><option value="311">Andar 311</option><option value="312">Andar 312</option><option value="313">Andar 313</option><option value="314">Andar 314</option><option value="315">Andar 315</option><option value="316">Andar 316</option><option value="317">Andar 317</option><option value="318">Andar 318</option><option value="319">Andar 319</option><option value="320">Andar 320</option><option value="321">Andar 321</option><option value="322">Andar 322</option><option value="323">Andar 323</option><option value="324">Andar 324</option><option value="325">Andar 325</option><option value="326">Andar 326</option><option value="327">Andar 327</option><option value="328">Andar 328</option><option value="329">Andar 329</option><option value="330">Andar 330</option><option value="331">Andar 331</option><option value="332">Andar 332</option><option value="333">Andar 333</option><option value="334">Andar 334</option><option value="335">Andar 335</option><option value="336">Andar 336</option><option value="337">Andar 337</option><option value="338">Andar 338</option><option value="339">Andar 339</option><option value="340">Andar 340</option><option value="341">Andar 341</option><option value="342">Andar 342</option><option value="343">Andar 343</option><option value="344">Andar 344</option><option value="345">Andar 345</option><option value="346">Andar 346</option><option value="347">Andar 347</option><option value="348">Andar 348</option><option value="349">Andar 349</option><option value="350">Andar 350</option><option value="351">Andar 351</option><option value="352">Andar 352</option><option value="353">Andar 353</option><option value="354">Andar 354</option><option value="355">Andar 355</option><option value="356">Andar 356</option><option value="357">Andar 357</option><option value="358">Andar 358</option><option value="359">Andar 359</option><option value="360">Andar 360</option><option value="361">Andar 361</option><option value="362">Andar 362</option><option value="363">Andar 363</option><option value="364">Andar 364</option><option value="365">Andar 365</option><option value="366">Andar 366</option><option value="367">Andar 367</option><option value="368">Andar 368</option><option value="369">Andar 369</option><option value="370">Andar 370</option><option value="371">Andar 371</option><option value="372">Andar 372</option><option value="373">Andar 373</option><option value="374">Andar 374</option><option value="375">Andar 375</option><option value="376">Andar 376</option><option value="377">Andar 377</option><option value="378">Andar 378</option><option value="379">Andar 379</option><option value="380">Andar 380</option><option value="381">Andar 381</option><option value="382">Andar 382</option><option value="383">Andar 383</option><option value="384">Andar 384</option><option value="385">Andar 385</option><option value="386">Andar 386</option><option value="387">Andar 387</option><option value="388">Andar 388</option><option value="389">Andar 389</option><option value="390">Andar 390</option><option value="391">Andar 391</option><option value="392">Andar 392</option><option value="393">Andar 393</option><option value="394">Andar 394</option><option value="395">Andar 395</option><option value="396">Andar 396</option><option value="397">Andar 397</option><option value="398">Andar 398</option><option value="399">Andar 399</option><option value="400">Andar 400</option><option value="401">Andar 401</option><option value="402">Andar 402</option><option value="403">Andar 403</option><option value="404">Andar 404</option><option value="405">Andar 405</option><option value="406">Andar 406</option><option value="407">Andar 407</option><option value="408">Andar 408</option><option value="409">Andar 409</option><option value="410">Andar 410</option><option value="411">Andar 411</option><option value="412">Andar 412</option><option value="413">Andar 413</option><option value="414">Andar 414</option><option value="415">Andar 415</option><option value="416">Andar 416</option><option value="417">Andar 417</option><option value="418">Andar 418</option><option value="419">Andar 419</option><option value="420">Andar 420</option><option value="421">Andar 421</option><option value="422">Andar 422</option><option value="423">Andar 423</option><option value="424">Andar 424</option><option value="425">Andar 425</option><option value="426">Andar 426</option><option value="427">Andar 427</option><option value="428">Andar 428</option><option value="429">Andar 429</option><option value="430">Andar 430</option><option value="431">Andar 431</option><option value="432">Andar 432</option><option value="433">Andar 433</option><option value="434">Andar 434</option><option value="435">Andar 435</option><option value="436">Andar 436</option><option value="437">Andar 437</option><option value="438">Andar 438</option><option value="439">Andar 439</option><option value="440">Andar 440</option><option value="441">Andar 441</option><option value="442">Andar 442</option><option value="443">Andar 443</option><option value="444">Andar 444</option><option value="445">Andar 445</option><option value="446">Andar 446</option><option value="447">Andar 447</option><option value="448">Andar 448</option><option value="449">Andar 449</option><option value="450">Andar 450</option><option value="451">Andar 451</option><option value="452">Andar 452</option><option value="453">Andar 453</option><option value="454">Andar 454</option><option value="455">Andar 455</option><option value="456">Andar 456</option><option value="457">Andar 457</option><option value="458">Andar 458</option><option value="459">Andar 459</option><option value="460">Andar 460</option><option value="461">Andar 461</option><option value="462">Andar 462</option><option value="463">Andar 463</option><option value="464">Andar 464</option><option value="465">Andar 465</option><option value="466">Andar 466</option><option value="467">Andar 467</option><option value="468">Andar 468</option><option value="469">Andar 469</option><option value="470">Andar 470</option><option value="471">Andar 471</option><option value="472">Andar 472</option><option value="473">Andar 473</option><option value="474">Andar 474</option><option value="475">Andar 475</option><option value="476">Andar 476</option><option value="477">Andar 477</option><option value="478">Andar 478</option><option value="479">Andar 479</option><option value="480">Andar 480</option><option value="481">Andar 481</option><option value="482">Andar 482</option><option value="483">Andar 483</option><option value="484">Andar 484</option><option value="485">Andar 485</option><option value="486">Andar 486</option><option value="487">Andar 487</option><option value="488">Andar 488</option><option value="489">Andar 489</option><option value="490">Andar 490</option><option value="491">Andar 491</option><option value="492">Andar 492</option><option value="493">Andar 493</option><option value="494">Andar 494</option><option value="495">Andar 495</option><option value="496">Andar 496</option><option value="497">Andar 497</option><option value="498">Andar 498</option><option value="499">Andar 499</option><option value="500" selected>Andar 500</option><option value="501">Andar 501</option><option value="1000" >Andar 1000</option></select>
   <button id="demoGo" style="font-size:12px;white-space:nowrap;padding:8px;background:#ffda91;color:#281d10">Gerar mapa</button>
 </div>
-<main>
-  <section class="board" aria-label="Campo de jogo">
-    <div class="toolbar"><div class="map-title" id="floor">Andar 01</div><div class="toolbar-right"><button type="button" id="missions" aria-haspopup="dialog">Missões</button><button id="dungeons">Dungeons</button><button id="auto" aria-pressed="false">Auto</button><button id="pause" aria-pressed="false">Pausar</button></div></div>
-    <div id="lifeRow"><span aria-hidden="true">♥</span><strong id="heroPV"></strong><progress id="heroLife" aria-label="Vida do herói" max="100" value="100"></progress><span id="heroStatus"></span></div>
+<main id="expedition">
+  <section id="battleBoard" class="board" aria-label="Campo de jogo">
+    <div class="region"><strong id="regionName"></strong><span id="recordFloor"></span>
+      <progress id="journey" max="50" aria-label="Progresso no território"></progress>
+      <span id="nextBoss"></span><button id="reportOpen" aria-haspopup="dialog">Expedição</button>
+    </div>
+    <div class="toolbar"><div class="map-title" id="floor">Andar 01</div><div class="toolbar-right"><button type="button" id="missions" aria-haspopup="dialog">Missões</button><button id="dungeons">Masmorras</button><button id="auto" aria-pressed="false">Auto</button><button id="pause" aria-pressed="false">Pausar</button></div></div>
+    <div id="lifeRow"><span aria-hidden="true">♥</span><strong id="heroPV"></strong><progress id="heroLife" aria-label="Vida do herói" max="100" value="100"></progress><span id="heroCombatStatus"></span></div>
+    <div class="pulse"><span id="liveXP"></span><strong id="liveDps"></strong><button id="returnBattle" hidden>Ver combate</button></div>
     <div class="encounterHealth">
       <div class="stat"><span id="enemyHealthLabel">Vida dos monstros</span><strong id="enemyHealthValue"></strong></div>
       <progress id="enemyHealthMeter" aria-labelledby="enemyHealthLabel"></progress>
     </div>
     <div id="denTitle" hidden></div>
     <div id="arenaBar" hidden>
-      <div id="kingHealth" hidden><strong id="kingName"></strong><progress aria-label="Vida da Dama Abissal" id="kingHP"></progress><span id="spellHint"></span></div>
+      <div id="kingHealth" hidden><strong id="kingName"></strong><progress id="kingHP" aria-labelledby="kingName"></progress><span id="spellHint"></span></div>
       <span id="arenaClear">Trono da Dama Abissal</span>
       
     </div>
@@ -339,24 +608,42 @@ main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
       <div class="overlay" id="overlay" hidden><section><h2 id="overlayTitle"></h2><p id="overlayText"></p><button id="overlayButton" class="primary"></button></section></div>
     </div>
 
+    <div id="battleHelp">Toque no chão ou use WASD e setas para andar. As espadas atacam sozinhas.</div>
   </section>
   <section class="arsenal" aria-label="Equipamento e recursos">
-    <div id="resourcePanel">
+    <div id="subNav" hidden>
+        <button id="tab1">Habilidades</button><button id="tab4">Artefatos</button>
+        <button id="tab2">Companheiro</button><button id="tab3"><span id="heroIcon" class="portrait" aria-hidden="true"></span>Heróis</button>
+      </div>
+      <div id="adventure" hidden><h2>Expedição</h2><p id="adventureGoal"></p>
+        <div class="shortcuts"><button data-open="missions">Missões</button><button id="raidLink" data-open="dungeons">Masmorras</button><button data-open="miniMap">Mapa completo</button><button data-open="reportOpen">Desempenho</button></div>
+      </div>
+      <div id="resourcePanel">
       <div id="swordPanel">
-        <div class="grouphead slotHeading"><h2>Espadas em órbita</h2><span id="count"></span><button type="button" id="upgradeSlots" aria-haspopup="dialog">Melhorar slots</button></div>
+        <div class="grouphead slotHeading"><h2>Espadas em órbita</h2><span id="count"></span><button type="button" id="upgradeSlots" aria-haspopup="dialog">Melhorar posições</button></div>
         <div class="cells equipped" id="slots" role="group" aria-label="Oito posições de equipamento"></div>
+        <div id="swordDetail" hidden>
+          <div id="comparison" role="status"></div><div class="actions"><button id="equipOne">Equipar</button><button id="fuseOne">Fundir</button><button id="protect">Proteger</button><button id="clearItem" aria-label="Cancelar seleção">✕</button></div>
+        </div>
+        <div class="actions" id="amounts"><button id="qty1">×1</button><button id="qty10">×10</button><button id="qty24">Máx.</button><button id="best">Equipar melhores</button></div>
+        <div class="bagActions"><button id="buy"></button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
+        <details id="automation"><summary>Automação <span id="summaryAuto"></span></summary>
+        <div class="swordOptions"><button id="autoFight">Combate</button><button id="autoEquip">Autoequipar</button>
+          <button type="button" id="autoBuy" aria-pressed="false" aria-label="Invocar espadas automaticamente com ouro">Auto-invocar</button>
+          <button type="button" id="autoMerge" aria-pressed="false" aria-label="Fundir espadas iguais do inventário automaticamente">Auto-fusão</button>
+        </div>
+
+          <label>Reserva de ouro para invocação automática <input id="reserve" type="number" min="0" step="1" value="0"></label>
+          <p class="hint" id="autoReason"></p>
+        </details>
         <button type="button" id="bagToggle" aria-controls="bagBody" aria-expanded="true">Inventário <span id="stored"></span><span id="bagAction"></span></button>
         <div id="bagBody">
         <div class="cells reserve" id="bag" role="group" aria-label="Inventário de espadas"></div>
         <p id="itemHelp" aria-live="polite"></p>
         </div>
-        <div class="swordOptions">
-          <button type="button" id="autoBuy" aria-pressed="false" aria-label="Invocar espadas automaticamente com ouro">Auto-invocar</button>
-          <button type="button" id="autoMerge" aria-pressed="false" aria-label="Fundir espadas iguais do inventário automaticamente">Auto-fusão</button>
-        </div>
-        <div class="bagActions"><button id="buy"></button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
+
       </div>
-      <section id="skillPanel" hidden aria-label="Skills">
+      <section id="skillPanel" hidden aria-label="Habilidades">
         <div class="grouphead"><h2>Habilidades passivas</h2><strong id="points"></strong></div>
         <div class="skillSummary"><span id="xpValue"></span><span id="barValue"></span></div>
         <progress id="xpMeter" aria-label="Experiência para o próximo nível"></progress>
@@ -365,11 +652,11 @@ main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
         <div id="skillList"></div>
         <div class="refundRow"><span id="refundHint"></span><button id="refund">Redistribuir pontos</button><button id="cancelRefund" hidden>Cancelar</button></div>
       </section>
-      <section id="petPanel" hidden aria-label="Pet">
+      <section id="petPanel" hidden aria-label="Companheiro">
         <div class="petHud" id="petHud"></div>
-        <div class="petBar"><strong id="petApples"></strong><h2>Pet</h2><button id="closePet" aria-label="Fechar painel de pet">✕</button></div>
+        <div class="petBar"><strong id="petApples"></strong><h2>Companheiro</h2><button id="closePet" aria-label="Fechar painel de companheiro">✕</button></div>
         <div class="petStage">
-         <section class="petCard"><h3>Seu pet</h3><div class="artCard" id="currentArt" role="img" aria-label="Carta do pet equipado"></div><strong id="currentLv"></strong></section>
+         <section class="petCard"><h3>Seu companheiro</h3><div class="artCard" id="currentArt" role="img" aria-label="Carta do companheiro equipado"></div><strong id="currentLv"></strong></section>
          <section class="upgradeBox"><h3>Melhorar pet</h3><div class="petTerms"><span>Chance<strong id="chance"></strong></span><span>Custo<strong id="price"></strong></span></div><button id="petFeed">Melhorar</button></section>
          <section class="petCard"><h3>Próxima evolução</h3><div class="artCard" id="nextArt" role="img" aria-label="Carta da próxima evolução"></div><strong id="evoLv"></strong></section>
         </div>
@@ -383,7 +670,7 @@ main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
         <div id="heroSummary"></div>
         <p class="skillHint">Cada invocação dá de 1 a 10 fragmentos de um herói aleatório. Junte 50 do mesmo herói para liberá-lo. Depois, use mais 50 por aprimoramento.</p>
         <div class="heroActions"><button id="summonOne">Invocar 1× · 10 rubis</button><button id="summonFive">Invocar 5× · 45 rubis</button></div>
-        <div id="heroStatus" role="status"></div>
+        <div id="heroSummonStatus" role="status"></div>
         <div id="collection"></div>
         <dialog id="heroReveal" aria-labelledby="revealTitle">
           <h2 id="revealTitle"></h2><div id="revealCards"></div>
@@ -397,20 +684,45 @@ main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
         <section class="rebirthBox"><h2>Renascimento</h2><p id="rebirthInfo"></p><button id="rebirthBtn">Renascer</button></section>
         <dialog id="rebirthDialog" aria-labelledby="rebirthTitle"><h2 id="rebirthTitle">Confirmar renascimento?</h2><p id="rebirthPreview"></p><button id="rebirthCancel" autofocus>Voltar</button> <button id="rebirthConfirm">Confirmar</button></dialog>
       </section>
-      <div id="future" hidden><h2 id="futureTitle"></h2><p>Disponível em uma próxima versão.</p></div>
+      <div id="future" hidden><h2 id="futureTitle"></h2>
+        <div class="shortcuts"><button data-open="heroOpen">Aparências</button><button data-open="retinueOpen">Gerente e equipe</button>
+        <button data-open="chronicleOpen">Marcos e títulos</button><button data-open="luckOpen">Trevos</button>
+        <button data-open="reportOpen">Registro e eficiência</button><button data-open="optionsOpen">Acessibilidade</button></div></div>
     </div>
-    <nav id="resourceNav" aria-label="Recursos do jogo"><button type="button" id="tab0" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAC6ElEQVR4nO3ZTUgUYRzH8e9U3jp0yF40KAghigp18w0rNUq9ROXBqAzCKAojI+pgBw2pQx1asiIqL0qRBz1EkBKakmiaJil1aJPA1IpF8lAEdXg6zP4Zn9nZlWp1m9Xfaed5npln+Oyzz/PMjlFRVqoIk+GhUQAaOlqMcO1mKwuifQN/mkUieO1WNQAr12/RGnx6+9L8cBIF0Zd2n7C94MKpowBcqrkHWOIP25vNBjkFUZV2n7B/vEcryEjbCARLS2SsR2tMu07YAFPqUZ1Xq3jRO6Qdl504rh339XcBcL/2CTB70q4UlmjSdmGJjHF7Zkva1cISBVBRVup4gqyMB0sLAfCkZgHWfL0/pwCYOemYEJY4SouwJNQeZKakY0pYogCKt+c7VspK2fruq1Yuu7xDe3YB0OabjIh0TApLHKVFuM03qZWPv+kFrBXRW10l7bQ+SzLjHZ946rv9jvfmOuGg/XCYGAANHS0KYGfBPgAWrs0za31NAOQlLQEgYUMaYK2cGflFgcs0KgiWru2q0nvLqlIQLB3TwhID4GlzkyZ9tvIOAAMPzgPWWN99uByw5nO7tD1x/a/Ddj4nhCWa9KZ0c2VLPnAFCJa+fKMWsKQTl8YBUFezF4BfgYv2vxoH4MPI6kCJX+vUdcKRXOcVWGNZItLxCekAjL2fAMBbuQKA1JQEwJItv/gZgM6xvtiYh2diz6pJD/aY/2f8GBoBoGjHFwC2Zm/WTppOVjIvPCUKIDvRA1iy9jS2Lgfge1IxAAPt52JL+F/mYS3ZiR7HlcuaDVLM4+vm07XIGrm3AVi3LVVOURBa2nXCEZ+Hf6qbjpWDd01Zz7HHWnlyzlUAFq/K1cq/jT4DgqXnhUVYdl2ygk2RtfepIFh6zXCh1kj2xXNaWBLqrdR0fSmAksx4AE4fMfcezzvNb+pM3UfAhcIRm4en5G+/NQOgvtuvAFKSTNmJZd5Atfmk4jrh/+LtZojYfwvunCV+AwwQBKWmOSuOAAAAAElFTkSuQmCC">Espadas</button><button type="button" id="tab1" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAsCAYAAAATmipGAAADfElEQVR4nN2Z3UtUQRiHn422rAysiLKUpOjL2O1D+yQTLIguoi6UCIkIK5JIutnoDyiIvAmDDBOiLqKyLtIL66JiayEotdqsUDME+8S0jZIEg+3i+O7ZOWdnd0UJpt/NYWaO7zn7zG/mnffoIYWWZ2VE49tvI0PSL21PqhjjoQn/4iHjoYm6ASFZtn0uAG/e/7AGuqxL9uwMuTVKEo0XcfOJOjUQSQwujqxOSYmLivPyEva392UCBhHV+ufIqmUJSQR7epS2EJ2ZNTorygzt3DgdgKNXTirj3taXABTtagMMIury6Ob5hVGAmucHAPuXVR58lDDA576hkavVFsJCqiM8DYDOwS9jelFjiLqMJUR1mjT1XdKA4tVrT08B9oxs3XsTsGfAKVn1tfVblH7zPdo/2A7AisVTAHt1Consqeq+KV48XrVD6R92xD0b2AxA/QVrRsSzEveb9ytgr4Wl/sGR97HMby5Rp2IkNRlIVnVr2ycA/IcssuJNUcGaeQA89lv9wcbEcWWfvvgi5mUPGETUtep1GSndffBu52nAJlpW2QC4zwoyU7IWRK+7fgP2uRfTiMY8miojpfKqU+JZ3anLqVT3mUdUVJJz2dGTOaqAVavPA/Y+6JRuZqTf6U2ReUQlI0mNFGqLAPCgy7pK1SnSZaRzNc0AND35mfTBoz2/GkM09rN0VeetZ98BKF07I2EAWa2SyyUDDResBCB8ySJ8ojoE2F7U1UiSmZzVq1FEo2ATE0LiTZ3Es+nWTOnWSPnbrgIGE42teifJPcXbk/7hjeA9QNn3FDmJj1XmEdXVMot8OQC8afql9O9esAeA/J1q5up+9QHQE489Z/8ZwL0P62QeUZEzAwkhyAJgaW4RAB29jwHYsM4HwLzsXAAKAl4ArnNUidPaaVVR1afqAKhrDI6MNKf1osYQjd+rouAmKtqUewyAkoXrAWh4YZ3cJ+dFEt5fXmF5L0Z6iVcZF8L7ysqVft33VGOIxnvUA/A2MqQctSt8AcAm6Z9lnQVq/3QDEAq2KAFlRsJVQaXfv7IYsEmLJOfLd1AiajyRMUS1CbrCF4iCm2S436pGy++UjupBTu8LSakEbt+fA0DoY8v/41HA/TWvtsXKIJWFJ5U2SWbDoSi4M9RhTU2lk7lERR0DD4F4z5xJr0B3KyH5usY+x38Ee5POkDFE/wIiBVKrKMTtqQAAAABJRU5ErkJggg==">Skills</button><button type="button" id="tab2" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAAsCAYAAAA5KtvpAAADtElEQVR4nO2ZT0hUURjFzwxqiOWMEjYunEYpirKxQfrnwo3UIlqIqzYtxAhSyJXQola1a2WLglAkcNHKWrhxIYFCVCKDVlJYOinBJKGOFWGZtrgdx/vNu++NzbiI985muH/nzv1953t37vNhhxQKndjI53zJ5JgvH/P48zHJ/6Scd81E8kHbAdtxfU/iWvnDmf2W/RYTywCAtdfrWv2/EvcIO0kSjUaPa+0ln0Ytx7U2xwAA/dO/LdufLX4EAJRHglo9CVNsXxhcBLB90h5hk0i2+VKrZfvMhPJkQ+ErAEBXWxMAYHh8BkCmZwuPRrXyrzeTtt9v8vh2SXuEpUhWerWmLqaVzxcp7zbV19jOd6d3WCtPCI/S61JOETIyMgvAmbRH2OmEVFCr79HlXWoKejZbSdJTJWEAaS+bSFPtL1RuaChX3maW5/PaRNp1hAtMDZ2dLQCAa4e+afWtj6YBpHe0Z1UFRFeWX0iyHNfR1AwAIE86VXrWRJzrOOJXnp6qVRESgopUSdp1hLP2cGNjNQCg7+JBAMDdd7sBAPG4IpFIJLT+T6+f1comsk6S8weDdVr726UlAMDhsjKtfmpdkZZncI8wCYfDetPcnCJD0rGY8pTJ45J4ciOsla+21Nsu7GX/Q63M564kTcLU6Wq/tj6qu3sAgEc4kzDJBgIrAIBUqlTr70ScXqfoyeezurfWA/OWC+RzlpKRQ0UiEW0dJEoxW3uEKZImWZMkcSkZAZSMBEpmfz5nKX+qSq3PN2c53hSRHmEpEi6qUh4qXlH/cyVRebamSuaXLfubZIoE6v7AuGU9vU+v81+TR/ivNs/S8oRVcaEcALA8ocrcKdabxDuoH6XHAABFAjAjRYpk+CmJyyyezt7WZE1yHWEfyaaJ7tE6/JxXWTJ6swIAMNQ+CACorDyJreOkTPfJsv/qaMJyPCNK5gjTc5nZmf3vndJvXq70vgfgZsLyTQF3hGSpyVsLWlmOu/FZ3SLyNpFZ3kkmb2eb5Z1yC9fjOsLGGw+pZHwNQHonb++z9y4VrPsKIDM3sJ47XxxQ9d+rgvqEKfs7KkZoKGb/UxZU6nExYXpPEpp6/AVA5jsf2V9mY2ozEs7p46QkWafbRycxIid7hrw7LQBb3jA4ZGWTJAlT9s82MvL1xl/KIywJU/REtm/rTGdzmU0ZQTtFVMp1hDe3mzuc7MhtQnk2p1f5GYrtze0LcpR7Cedb9Kokut1ckG+5jnDef3AyOeazoxaKFTiee3dSriP8B2H2ua9zAjKLAAAAAElFTkSuQmCC">Pet</button><button type="button" id="tab3" aria-controls="resourcePanel"><span id="heroIcon" aria-hidden="true" class="portrait"></span>Heróis</button><button type="button" id="tab4" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAsCAYAAAAXb/p7AAAD5ElEQVR4nNWZb2hNYRzHP5OV/GteiLikWNsL+bPRUvdu1vJCKS8obfmTDENpK7xF3nhBbhOtjTCavKBEeTV/dq/WsBn5M39uxCWSKCYRx4vf+d2z57nn2kg65/fm3Oc5v+c5537O9/d7fs85efyh1c0pdobid/FTkdFOp87n/em1AIb9zaD/acMHc7CJ3Z95yjh/oHyX0W7okPb49BUAVk9tBGA/S415hko0vASVXFfBOgC6rowEIL+7GYB44yUAEknxvxF94Y7sBqCl5prbng1A64uofQkHBicZXoK2lVV+AaCl5jUAZ9snAJBX2QRAxPVrP9nl/loMQNWqMrctmiz7eFSaY+TwuLDAAbj85KMvyfARVO3Vbp4BwL3dZwDoL1xh+C2regvAuZ/SbivZKD9EgpTHNxj+7166YnXJqbYpkEPkZ9JXk4EnmPXcI9MlX42fIlGX0YxrRbP6AYhFJTrXt1UA0LPvCQAl2woNfyW3ZMwjY/yju6MMv8f9b4BsLYafoJL5XirEDq3Za/jbJJSQmk16dKTSOP/ZXXEyGnVNtRh4gpko9qL3BwCJpKyhsaWS7+I7Jf8pkfrdrmbSa40Jt849CHgkE8k77pmKv7rBwBPMaDBX9Db19gHg3JK81t0jJOdtuGhMpOfVNtV2GG1bm/VbZaXRNV3tQucnwIvmwBPMuRZn/nGv2V9aMslof3MOARCLHAMgvnMi4K1E6q/kVZOaFWJRs9+2wBPMaFCjOFcem7VeNJPf7f9P1VRTOk7J2PnQNjsPqgWe4HCN3q4Cid4iGn0d77YIGVuDqiU9b5udNyn0dctpwSdod+jaamvRJqemmlStaaXd0GrmyejkecDAvYo5b7yxx+jXfBh8gunUebPHrXi9KkXI2FFs5zUll3x1C/CIqWk/LDH6VcPgr+HAExxYDzoAB1ZPAbJ3bWrPOvcAMO3rK2AoxMRiK822bTqvmj7ZwBPMGcXPR0wGvHcsdqa3yekuT8lrv67NpSXNxnjV8I7jcr2sWHCfbigIOgB1c4p9Hew9xO2r24Fscrapdhu0LDTLw4zm0qkzWUMHNkJBEIDO2WsAWHDnBOBV1rl2XVsmuVH5UA7XvptPoKPeX3NHDj8FIJGSSr24qgaAvvY23xsMD0Elp+9MVHueViTKVHuty2uNiV4/+ADA2B+LACiPmxfy5jHJDWahIJgH0NTb5wBUN28zHJ51+g/cM86sVhKOWzmXXwe8KkV3d/kTZM1Np8R/4XupXiryhWh1jhsMPEG/t5q+30FUe7qCnJ4v/Xb02l8BbA3rOLXqm7+9l3ASzGVD+sL0r+8h8AR/AS7ffrTSCkz6AAAAAElFTkSuQmCC">Artefatos</button><button type="button" id="tab5" aria-controls="resourcePanel"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADQAAAAsCAYAAAAq/ZsdAAAE5klEQVR4nOWaPY8cRRCGn7Vv5TvrdMiAjbBkCOhxQIgIkOECBEKaCwA5JifaSXDgn+DAEtLufyC0RHJjAgQ6o5NDEkQwnYDAkmXxZfu4712Cqup11+zaR+jZSma7e7qmr96uqrerr4dJKCc8KUXImjQxb8e6xyxRPcN6CEBp002tPcvqRHpaousKup60KtVzauak51im1glhArBZ19YGQFvUI7XIsDqR4lAKNoVatFFsilLb5Ya0bYKautGNUSA/yrrS/pC/r1IVGzq/8wjBBCAMBtoUW8SoGDXqBWrJzUb6YwJUER2N5FmaRdWm5pLaT08suznc1P58YVWlOyF9Vj7clIPsvTjayP6WziG01O5SZKwZxHRlKVHLLFbXIWsbgLUiV+j7YZBHSwMiqt4U/pwMg37PfGqkPlgY4jIQR/m8RUBIJNhejzFvm8Fje86T0ihS1IqEzk/TLFw535kuwLUNCb8OJ4uDkO3VxvKSt6S3UGPzLAppVIoyUOmE4Uj0lS5qzrN4S5qnT1gchJqh5hn1oXoom7hQBhCYvZeDQllrhk9UI6hlVW9ZOMbhDD/SfNYo9KVyv1rf84zBZHEQqtQXhlh0sqglFgtDyRMtLqbNEhmPmiga9Z260vxkPumjpipIbF13RPRcLs4Os4uD0EAtFQqxUGXnD41aZqnkQuZSGuRiouk596pNr0VFm26IOcUxFFn/pg5U/nym0n2EIoaAsV01TTTTysOiTULInMcfbI1p6JtN8OOqJ3Ey6Sii5sGY91fYSXU2CewcQq3zkLHY6WZOFECHy3zYmIRKdIZLQcwPpHFj903WTvrm0fE2mezmeahVUwiakZdX+wAcnBXgTj94DMBkMgbg3OW3ADh+9DcAf9y9DcDRPw8AGL/8JgCXPvkCgMM//wLg5y8/Ez0H+wBcvPKxfO/cKwC8+sZ7srCzsqyLey/petYA+GlZkLn34zYAcZQYR0cR+m53ewLw/soV6VEfunDhMgDjwwMAllZWAdi9/wsAx2rh8d6/AJxeFpO+9unnokeR/PD4bQB+XROEfz8vm+LeN18BcP/O1wD0114E4GjnEQCn+n39/mG24OO9HXnu72b9W7t3Zd6J//TnRJYmjPMeZQZrIY9y05hyKX8/cTCJdvtHli9kbw8szj1U9Q8l4fzGC9Lx+DwAr69r9AyeR+dRLrr8F2vRN9E6a+cQ6n27e2cC8MHKej5SWlXG5YHCWbBpZvZbvmrIuVwRBbno8tf0eOXy0Jz85fPQ1k5XfWjr9vcA3Lh1E4DrV68B00posoMiUQ6MKeR1OZNaK542r9dofW1OlSiU7lylv8xHakU0MRijluo7Ft04kkf3EFraU8J95hlvxvxIaT7iDV+ab/it732hcb443QpZM3E8f1+lsl3/AMC7HwnD6B5C/TP9k73pzzGGROHZuYqrvM6t0xhwJ6zIepmMJQGtr77TTS43t6YQa2eqwu5/BBl/LLI8VAa7sVM9aVyfHhETl+9SXc9OqBrVpuc1kd6p/Ip2cRBqb3ntUN+xOl20iqj21y1ncz8SEK62beK5nJWR3EVg9BdDKouDUMAxBS9NntFxte7W3Wqrrb7mEJw2rYitVSPznWdEwe4hdP3qtR7AjVs3s//cmLLhOSaJdjsxZ3juJ/9nwkk+a9OffpHUOYT+A+hitpnMXrC3AAAAAElFTkSuQmCC">Loja</button></nav>
   </section>
-  <aside class="rail" aria-label="Expedição e registro">
+  <div id="side"><aside class="rail" aria-label="Expedição e registro">
+    <section class="card">
+      <h2>Desempenho</h2><p id="metricsHint"></p>
+      <div id="metrics"></div><div id="history"></div>
+      <p class="hint">Médias por minuto de combate ativo. DPS considera dano efetivo dos últimos 10 s.</p>
+    </section>
     <section class="card">
       <h2>Expedição</h2>
+      <div class="stat"><span>Maior andar</span><strong id="personalBest"></strong></div>
       <div class="stat"><span>Ouro</span><strong class="gold" id="gold">12</strong></div>
       <div class="stat"><span>Monstros derrotados</span><strong id="kills">0</strong></div>
       <div class="objective" id="goal"></div>
     </section>
     <section class="card"><h2>Registro</h2><ul class="log" id="log" aria-live="polite"></ul><p class="seed" id="seedLabel"></p></section>
-  </aside>
+  </aside></div>
+  <nav id="resourceNav" aria-label="Navegação principal">
+    <button id="goBattle"><b>♜</b>Aventura</button>
+    <button id="tab0"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAC6ElEQVR4nO3ZTUgUYRzH8e9U3jp0yF40KAghigp18w0rNUq9ROXBqAzCKAojI+pgBw2pQx1asiIqL0qRBz1EkBKakmiaJil1aJPA1IpF8lAEdXg6zP4Zn9nZlWp1m9Xfaed5npln+Oyzz/PMjlFRVqoIk+GhUQAaOlqMcO1mKwuifQN/mkUieO1WNQAr12/RGnx6+9L8cBIF0Zd2n7C94MKpowBcqrkHWOIP25vNBjkFUZV2n7B/vEcryEjbCARLS2SsR2tMu07YAFPqUZ1Xq3jRO6Qdl504rh339XcBcL/2CTB70q4UlmjSdmGJjHF7Zkva1cISBVBRVup4gqyMB0sLAfCkZgHWfL0/pwCYOemYEJY4SouwJNQeZKakY0pYogCKt+c7VspK2fruq1Yuu7xDe3YB0OabjIh0TApLHKVFuM03qZWPv+kFrBXRW10l7bQ+SzLjHZ946rv9jvfmOuGg/XCYGAANHS0KYGfBPgAWrs0za31NAOQlLQEgYUMaYK2cGflFgcs0KgiWru2q0nvLqlIQLB3TwhID4GlzkyZ9tvIOAAMPzgPWWN99uByw5nO7tD1x/a/Ddj4nhCWa9KZ0c2VLPnAFCJa+fKMWsKQTl8YBUFezF4BfgYv2vxoH4MPI6kCJX+vUdcKRXOcVWGNZItLxCekAjL2fAMBbuQKA1JQEwJItv/gZgM6xvtiYh2diz6pJD/aY/2f8GBoBoGjHFwC2Zm/WTppOVjIvPCUKIDvRA1iy9jS2Lgfge1IxAAPt52JL+F/mYS3ZiR7HlcuaDVLM4+vm07XIGrm3AVi3LVVOURBa2nXCEZ+Hf6qbjpWDd01Zz7HHWnlyzlUAFq/K1cq/jT4DgqXnhUVYdl2ygk2RtfepIFh6zXCh1kj2xXNaWBLqrdR0fSmAksx4AE4fMfcezzvNb+pM3UfAhcIRm4en5G+/NQOgvtuvAFKSTNmJZd5Atfmk4jrh/+LtZojYfwvunCV+AwwQBKWmOSuOAAAAAElFTkSuQmCC">Arsenal</button>
+    <button id="goGrowth"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAsCAYAAAATmipGAAADfElEQVR4nN2Z3UtUQRiHn422rAysiLKUpOjL2O1D+yQTLIguoi6UCIkIK5JIutnoDyiIvAmDDBOiLqKyLtIL66JiayEotdqsUDME+8S0jZIEg+3i+O7ZOWdnd0UJpt/NYWaO7zn7zG/mnffoIYWWZ2VE49tvI0PSL21PqhjjoQn/4iHjoYm6ASFZtn0uAG/e/7AGuqxL9uwMuTVKEo0XcfOJOjUQSQwujqxOSYmLivPyEva392UCBhHV+ufIqmUJSQR7epS2EJ2ZNTorygzt3DgdgKNXTirj3taXABTtagMMIury6Ob5hVGAmucHAPuXVR58lDDA576hkavVFsJCqiM8DYDOwS9jelFjiLqMJUR1mjT1XdKA4tVrT08B9oxs3XsTsGfAKVn1tfVblH7zPdo/2A7AisVTAHt1Consqeq+KV48XrVD6R92xD0b2AxA/QVrRsSzEveb9ytgr4Wl/sGR97HMby5Rp2IkNRlIVnVr2ycA/IcssuJNUcGaeQA89lv9wcbEcWWfvvgi5mUPGETUtep1GSndffBu52nAJlpW2QC4zwoyU7IWRK+7fgP2uRfTiMY8miojpfKqU+JZ3anLqVT3mUdUVJJz2dGTOaqAVavPA/Y+6JRuZqTf6U2ReUQlI0mNFGqLAPCgy7pK1SnSZaRzNc0AND35mfTBoz2/GkM09rN0VeetZ98BKF07I2EAWa2SyyUDDResBCB8ySJ8ojoE2F7U1UiSmZzVq1FEo2ATE0LiTZ3Es+nWTOnWSPnbrgIGE42teifJPcXbk/7hjeA9QNn3FDmJj1XmEdXVMot8OQC8afql9O9esAeA/J1q5up+9QHQE489Z/8ZwL0P62QeUZEzAwkhyAJgaW4RAB29jwHYsM4HwLzsXAAKAl4ArnNUidPaaVVR1afqAKhrDI6MNKf1osYQjd+rouAmKtqUewyAkoXrAWh4YZ3cJ+dFEt5fXmF5L0Z6iVcZF8L7ysqVft33VGOIxnvUA/A2MqQctSt8AcAm6Z9lnQVq/3QDEAq2KAFlRsJVQaXfv7IYsEmLJOfLd1AiajyRMUS1CbrCF4iCm2S436pGy++UjupBTu8LSakEbt+fA0DoY8v/41HA/TWvtsXKIJWFJ5U2SWbDoSi4M9RhTU2lk7lERR0DD4F4z5xJr0B3KyH5usY+x38Ee5POkDFE/wIiBVKrKMTtqQAAAABJRU5ErkJggg==">Evolução</button>
+    <button id="goTeam"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAAsCAYAAAA5KtvpAAADtElEQVR4nO2ZT0hUURjFzwxqiOWMEjYunEYpirKxQfrnwo3UIlqIqzYtxAhSyJXQola1a2WLglAkcNHKWrhxIYFCVCKDVlJYOinBJKGOFWGZtrgdx/vNu++NzbiI985muH/nzv1953t37vNhhxQKndjI53zJ5JgvH/P48zHJ/6Scd81E8kHbAdtxfU/iWvnDmf2W/RYTywCAtdfrWv2/EvcIO0kSjUaPa+0ln0Ytx7U2xwAA/dO/LdufLX4EAJRHglo9CVNsXxhcBLB90h5hk0i2+VKrZfvMhPJkQ+ErAEBXWxMAYHh8BkCmZwuPRrXyrzeTtt9v8vh2SXuEpUhWerWmLqaVzxcp7zbV19jOd6d3WCtPCI/S61JOETIyMgvAmbRH2OmEVFCr79HlXWoKejZbSdJTJWEAaS+bSFPtL1RuaChX3maW5/PaRNp1hAtMDZ2dLQCAa4e+afWtj6YBpHe0Z1UFRFeWX0iyHNfR1AwAIE86VXrWRJzrOOJXnp6qVRESgopUSdp1hLP2cGNjNQCg7+JBAMDdd7sBAPG4IpFIJLT+T6+f1comsk6S8weDdVr726UlAMDhsjKtfmpdkZZncI8wCYfDetPcnCJD0rGY8pTJ45J4ciOsla+21Nsu7GX/Q63M564kTcLU6Wq/tj6qu3sAgEc4kzDJBgIrAIBUqlTr70ScXqfoyeezurfWA/OWC+RzlpKRQ0UiEW0dJEoxW3uEKZImWZMkcSkZAZSMBEpmfz5nKX+qSq3PN2c53hSRHmEpEi6qUh4qXlH/cyVRebamSuaXLfubZIoE6v7AuGU9vU+v81+TR/ivNs/S8oRVcaEcALA8ocrcKdabxDuoH6XHAABFAjAjRYpk+CmJyyyezt7WZE1yHWEfyaaJ7tE6/JxXWTJ6swIAMNQ+CACorDyJreOkTPfJsv/qaMJyPCNK5gjTc5nZmf3vndJvXq70vgfgZsLyTQF3hGSpyVsLWlmOu/FZ3SLyNpFZ3kkmb2eb5Z1yC9fjOsLGGw+pZHwNQHonb++z9y4VrPsKIDM3sJ47XxxQ9d+rgvqEKfs7KkZoKGb/UxZU6nExYXpPEpp6/AVA5jsf2V9mY2ozEs7p46QkWafbRycxIid7hrw7LQBb3jA4ZGWTJAlT9s82MvL1xl/KIywJU/REtm/rTGdzmU0ZQTtFVMp1hDe3mzuc7MhtQnk2p1f5GYrtze0LcpR7Cedb9Kokut1ckG+5jnDef3AyOeazoxaKFTiee3dSriP8B2H2ua9zAjKLAAAAAElFTkSuQmCC">Companhia</button>
+    <button id="goTown" aria-haspopup="dialog"><b>♖</b>Cidade</button>
+    <button id="tab5"><b>•••</b>Mais</button>
+  </nav>
 </main>
+<dialog id="report" aria-labelledby="reportTitle"><div class="grouphead"><h2 id="reportTitle">Expedição</h2><button id="reportClose">Voltar</button></div><div id="reportBody"></div></dialog>
+<dialog id="preferences" aria-labelledby="preferencesTitle">
+  <div class="grouphead"><h2 id="preferencesTitle">Acessibilidade</h2><button id="optionsClose">Voltar</button></div>
+  <label><input type="checkbox" id="lighter"> Clarear as bordas do mapa</label>
+  <label><input type="checkbox" id="outlines"> Destacar inimigos e alvo</label>
+  <label><input type="checkbox" id="lessFx"> Reduzir partículas e animações</label>
+  <label><input type="checkbox" id="largeText"> Aumentar textos da interface</label>
+  <p class="hint">O losango marca inimigos fortes. O círculo dourado indica o alvo automático. Avisos de ataques permanecem visíveis.</p>
+</dialog>
 <div id="unlockNotice" role="status" hidden></div>
 <dialog id="atlas" aria-labelledby="atlasTitle">
   <div class="atlasHead"><div><h2 id="atlasTitle"></h2><small id="atlasStats"></small></div><button id="atlasClose" autofocus>Voltar ✕</button></div>
@@ -420,7 +732,7 @@ main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
   <small id="atlasHint">Arraste para explorar · Use dois dedos para ampliar</small>
 </dialog>
 <dialog id="heroMenu" aria-labelledby="heroHeading">
-  <div class="missionHeader"><h2 id="heroHeading">Personagens</h2><button id="heroClose">Voltar</button></div>
+  <div class="missionHeader"><h2 id="heroHeading">Aparências</h2><button id="heroClose">Voltar</button></div>
   <div class="heroShow"><canvas id="heroPreview" width="100" height="100" aria-hidden="true"></canvas>
     <div><strong id="heroName"></strong><p id="heroNote" aria-live="polite"></p></div></div>
   <button id="heroUpgrade" hidden></button>
@@ -537,13 +849,13 @@ main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
   <ul id="missionList"></ul>
 </dialog>
 <dialog id="slotMenu" aria-labelledby="slotTitle" aria-describedby="slotHint">
-  <h2 id="slotTitle">Slots orbitais</h2>
+  <h2 id="slotTitle">Posições orbitais</h2>
   <p id="slotHint" class="skillHint">O bônus aumenta o dano da espada equipada nessa posição.</p>
   <p id="slotWallet" aria-live="polite"></p>
   <div id="slotList"></div>
   <button type="button" id="slotClose" autofocus>Voltar</button>
 </dialog>
-<dialog id="raidMenu" aria-labelledby="raidTitle"><h2 id="raidTitle">Dungeons</h2><p id="raidWallet"></p><div id="raidList"></div><p class="skillHint">Cada entrada consome uma chave do tipo escolhido. Atravesse o portal do labirinto para ganhar outra chave, em rodízio.</p><button id="raidClose">Voltar</button></dialog>
+<dialog id="raidMenu" aria-labelledby="raidTitle"><h2 id="raidTitle">Masmorras</h2><p id="raidWallet"></p><div id="raidList"></div><p class="skillHint">Cada entrada consome uma chave do tipo escolhido. Atravesse o portal do labirinto para ganhar outra chave, em rodízio.</p><button id="raidClose">Voltar</button></dialog>
 </div>
 <script>
 'use strict';
@@ -834,7 +1146,7 @@ function applyXP(amount) {
 
 function gainXP(base) {
   const previousLevel=heroLevel;
-  applyXP(dropAmount(base,2));
+  const earned=dropAmount(base,2);sample().exp+=earned;applyXP(earned);
   for (let reached=previousLevel+1;reached<=heroLevel;reached++) {
     record('Nível '+reached+' alcançado · +1 ponto de habilidade.');
   }
@@ -864,6 +1176,10 @@ function paintSkills() {
     const next = ranks[i]+batch;
     row.name.textContent = skillNames[i]+' · Nv. '+ranks[i];
     row.effect.textContent = effectLabel(i,ranks[i])+(next<=skillLimit?' → '+effectLabel(i,next):'');
+    if((i===0||i===3)&&next<=skillLimit&&armedSlots.length){
+      const projected=armedSlots.reduce((sum,slot)=>sum+bladeDamage(slot,inventory[slot]+(i===3?batch:0),i===0?(1+next*.05)/(1+ranks[0]*.05):1),0);
+      row.effect.textContent+=' · Dano '+short(totalPower())+' → '+short(projected);
+    }
     row.button.textContent = ranks[i]===skillLimit?'Máximo':next>skillLimit?'Excede o limite':skillCost(i)+' pts';
     row.button.setAttribute('aria-label','Subir '+batch+' níveis em '+skillNames[i]+' por '+skillCost(i)+' pontos');
     row.button.disabled = pressedReset || next>skillLimit || points<skillCost(i);
@@ -1050,7 +1366,7 @@ function buildPets() {
   $('petMode').addEventListener('click',()=>{
     if(!petUnlocked() || pet.level<2000 || pressedReset)return;
     pet.reduceEnemies=!pet.reduceEnemies;
-    petMessage='A troca do bônus de dano do pet vale a partir do próximo andar.';
+    petMessage='A troca do bônus de dano do companheiro vale a partir do próximo andar.';
     saveGame();paintPet();
   });
   refreshStats();
@@ -1101,7 +1417,9 @@ function stepBuddy(dt) {
   buddy.face=Math.sign(enemy.x-buddy.x)||buddy.face;
   buddy.cooldown=.95;
   buddy.attack=.6;
-  enemy.hp-=petPower();
+  const hitPower=petPower();
+  sample().damage+=Math.min(hitPower,enemy.hp);
+  enemy.hp-=hitPower;
   burst(enemy,'#f3c898',4);
   if(enemy.hp<=0) rewardKill(enemy);
 }
@@ -1201,7 +1519,7 @@ function summonHeroes(amount){
     heroShards=previous;
     ownedHeroes.length=before;
     fairies.rubies+=cost;
-    $('heroStatus').textContent='Não foi possível salvar. Seus rubis foram devolvidos.';
+    $('heroSummonStatus').textContent='Não foi possível salvar. Seus rubis foram devolvidos.';
     return;
   }
   heroView='';
@@ -1237,12 +1555,12 @@ function paintHeroes(){
   $('heroSummary').textContent=ownedHeroes.length+' / '+heroCount+' heróis · +'+collectionDamage()+'% de dano global';
   $('summonOne').disabled=pressedReset||fairies.rubies<10;
   $('summonFive').disabled=pressedReset||fairies.rubies<45;
-  $('heroStatus').textContent='Toque no retrato para usar ou aprimorar. Cada portal rende 10 rubis.';
+  $('heroSummonStatus').textContent='Toque no retrato para usar ou aprimorar. Cada portal rende 10 rubis.';
   const locked=heroButtons.map((_,i)=>i).filter(i=>!ownedHeroes.includes(i)).sort((a,b)=>heroShards[b]-heroShards[a]);
   $('collection').replaceChildren(...[...ownedHeroes,...locked].map(id=>heroCard(id)));
 }
 
-const raidTypes=['Ouro','XP','Gemas','Pet','Rubis'];
+const raidTypes=['Ouro','XP','Gemas','Companheiro','Rubis'];
 const raidTarget=[50,50,10,20,20],raidLoot=['ouro','XP','gemas','maçãs','rubis'];
 const raidKey=savePrefix+'.dungeons.v1';
 let raid=null,raidBook;
@@ -1304,7 +1622,7 @@ function finishRaid(win){
   ({world,player,buddy,trail,visited,mapSeed,auto,paused}=origin);
   useGrid(world);
   raid=null;walkTime=0;path=[];sparks=[];flowCell=-1;paintMap();
-  record((win?'Dungeon concluída':'Retorno da dungeon')+' · '+killed+' abates · '+earned+' '+raidLoot[i]+'.');
+  record((win?'Masmorra concluída':'Retorno da masmorra')+' · '+killed+' abates · '+earned+' '+raidLoot[i]+'.');
   hudCache='';updateHUD();
   saveGame();
 }
@@ -1312,7 +1630,7 @@ function raidReward(){
   const i=raid.i,rank=raidBook.levels[i];
   const base=i<2?(i===0?6:4)*rank:1+Math.floor(Math.random()*(1+Math.floor(rank/10)));
   const amount=i===0?Math.floor(base*equipmentBoosts[1]*chronicleBoosts[1]*townBoosts[1]*companionBoosts[1]):base;
-  if(i===0)gold+=amount;
+  if(i===0){gold+=amount;sample().coins+=amount;}
   if(i===1){gainXP(amount);}
   if(i===2)raidBook.gems+=amount;
   if(i===3)pet.apples+=amount;
@@ -1351,7 +1669,7 @@ function buildRelics(){
   $('rebirthBtn').addEventListener('click',()=>{
     if(!canRebirth())return;
     offeredFloor=level;
-    $('rebirthPreview').textContent=rebirthSummary()+' Seu personagem mantém o nível, ouro, espadas, skills, pet, heróis e artefatos.';
+    $('rebirthPreview').textContent=rebirthSummary()+' Seu personagem mantém o nível, ouro, espadas, habilidades, companheiro, heróis e artefatos.';
     $('rebirthDialog').showModal();
   });
   $('rebirthCancel').addEventListener('click',()=>$('rebirthDialog').close());
@@ -1374,7 +1692,7 @@ function paintRelics(){
     button.textContent='Melhorar · '+price.toLocaleString('pt-BR')+' barras';
     button.disabled=pressedReset||bars<price;
   });
-  $('rebirthInfo').textContent=raid?'Conclua a dungeon para renascer.':level<50?'Disponível no andar 50. Andar atual: '+level+'.':rebirthSummary();
+  $('rebirthInfo').textContent=raid?'Conclua a masmorra para renascer.':level<50?'Disponível no andar 50. Andar atual: '+level+'.':rebirthSummary();
   $('rebirthBtn').disabled=!canRebirth();
 }
 
@@ -1382,13 +1700,13 @@ const missions = [
   {id:'abates-25',metric:'kills',goal:25,title:'Derrote 25 monstros',currency:'gems',amount:10},
   {id:'fusoes-3',metric:'merges',goal:3,title:'Funda 3 pares de espadas',currency:'rubies',amount:10},
   {id:'andar-5',metric:'floor',goal:5,title:'Alcance o andar 5',currency:'gems',amount:20},
-  {id:'dungeons-1',metric:'raids',goal:1,title:'Conclua 1 dungeon',currency:'gems',amount:15},
-  {id:'formas-1',metric:'forms',goal:1,title:'Desbloqueie 1 nova forma do pet',currency:'rubies',amount:15},
+  {id:'dungeons-1',metric:'raids',goal:1,title:'Conclua 1 masmorra',currency:'gems',amount:15},
+  {id:'formas-1',metric:'forms',goal:1,title:'Desbloqueie 1 nova forma do companheiro',currency:'rubies',amount:15},
   {id:'abates-150',metric:'kills',goal:150,title:'Derrote 150 monstros',currency:'gems',amount:30},
   {id:'fusoes-15',metric:'merges',goal:15,title:'Funda 15 pares de espadas',currency:'rubies',amount:25},
   {id:'andar-15',metric:'floor',goal:15,title:'Alcance o andar 15',currency:'gems',amount:40},
-  {id:'dungeons-10',metric:'raids',goal:10,title:'Conclua 10 dungeons',currency:'gems',amount:50},
-  {id:'formas-4',metric:'forms',goal:4,title:'Desbloqueie 4 novas formas do pet',currency:'rubies',amount:40}
+  {id:'dungeons-10',metric:'raids',goal:10,title:'Conclua 10 masmorras',currency:'gems',amount:50},
+  {id:'formas-4',metric:'forms',goal:4,title:'Desbloqueie 4 novas formas do companheiro',currency:'rubies',amount:40}
 ];
 const missionRows = [];
 let missionState = {kills:0,merges:0,claimed:[]};
@@ -1413,6 +1731,7 @@ function paintMissionBadge() {
   const counts=missionProgress();
   const ready=missions.filter(m=>!missionState.claimed.includes(m.id)&&counts[m.metric]>=m.goal).length;
   $('missions').textContent=ready?'Missões ('+ready+')':'Missões';
+  badge('goBattle',ready?String(ready):'',ready?'Aventura, '+ready+' missões prontas':'Aventura');
 }
 
 function paintMissions() {
@@ -1637,9 +1956,11 @@ const completeGearSet = pieces =>
   pieces.every(item=>item && item.set===pieces[0]?.set)?gearSets[pieces[0].set]:null;
 
 function refreshEquipmentBoosts() {
-  const pieces=equipment.equipped.map(gearById);
+  equipmentBoosts=gearFactors(equipment.equipped.map(gearById));
+}
+function gearFactors(pieces){
   const fullSet=completeGearSet(pieces);
-  equipmentBoosts=gearSets.map((set,index)=>{
+  return gearSets.map((set,index)=>{
     const pieceBoost=pieces.reduce((total,item)=>total+(item?.set===index?gearPieceBoost(item):0),0);
     return (1+pieceBoost/100)*(fullSet===set?1+(set.bonus+townPerkBonus(index))/100:1);
   });
@@ -1715,6 +2036,13 @@ function paintEquipment() {
   $('gearItemTitle').textContent=gearKinds[item.slot]+' · '+set.name;
   $('gearDescription').textContent=gearRarities[item.rarity].name+' · Nv. '+item.level+
     ' · +'+gearPieceBoost(item)+'% '+set.stat+' · Conjunto completo +'+(set.bonus+townPerkBonus(item.set))+'% '+set.stat;
+  const preview=pieces.slice();
+  preview[item.slot]=pieces[item.slot]===item?null:item;
+  const changes=gearFactors(preview).flatMap((value,i)=>{
+    const delta=(value/equipmentBoosts[i]-1)*100;
+    return Math.abs(delta)<.001?[]:[gearSets[i].stat+' '+(delta>0?'+':'')+fmt(delta)+'%'];
+  });
+  $('gearDescription').textContent+=' · Ao '+(preview[item.slot]?'equipar':'remover')+': '+(changes.join(', ')||'sem alteração nos atributos');
   $('gearEquip').textContent=equipment.equipped[item.slot]===item.id?'Desequipar':'Equipar';
   const maxed=item.level===gearLevelLimit;
   $('gearUpgrade').textContent=maxed?'Nível máximo':'Melhorar · '+gearUpgradeCost(item)+' fragmentos';
@@ -1798,7 +2126,7 @@ function buildEquipment() {
 const milestoneTracks = [
   {name:'Maior andar',stat:0,boost:8,goals:[5,15,35],gems:[10,20,35]},
   {name:'Recorde de nível do herói',stat:4,boost:12,goals:[5,15,35],gems:[10,20,35]},
-  {name:'Dungeons concluídas',stat:2,boost:8,goals:[1,5,15],gems:[10,20,35]},
+  {name:'Masmorras concluídas',stat:2,boost:8,goals:[1,5,15],gems:[10,20,35]},
   {name:'Melhor espada desbloqueada',stat:1,boost:8,goals:[3,8,16],gems:[10,20,35]}
 ];
 const chronicleTitles = [
@@ -1946,9 +2274,9 @@ const petFloor=3, summonFloor=7, townFloor=15, forgeFloor=30;
 const petUnlocked=()=>fairies.highest>=petFloor;
 const summonUnlocked=()=>fairies.highest>=summonFloor;
 const unlocks=[
-  {floor:petFloor,name:'Pet',tab:2,hint:'Treine seu companheiro na aba Pet.'},
-  {floor:summonFloor,name:'Invocação de heróis',tab:3,hint:'Use rubis na aba Heróis.'},
-  {floor:townFloor,name:'Cidade',hint:'Abra a Cidade pelo Menu.'}
+  {floor:petFloor,name:'Companheiro',tab:2,hint:'Treine seu companheiro em Companhia.'},
+  {floor:summonFloor,name:'Invocação de heróis',tab:3,hint:'Use rubis em Companhia › Heróis.'},
+  {floor:townFloor,name:'Cidade',hint:'Abra a Cidade pela barra de navegação.'}
 ];
 let noticeTime=0;
 function unlockNotice(text){
@@ -1964,7 +2292,7 @@ function paintUnlocks(){
     $('tab'+tab).setAttribute('aria-label',name+(locked?' · disponível no andar '+floor:''));
   }
   $('townOpen').textContent=townUnlocked()?'Cidade':'Cidade · 🔒 Andar '+townFloor;
-  $('heroOpen').textContent=summonUnlocked()?'Personagens':'Personagens · 🔒 Andar '+summonFloor;
+  $('heroOpen').textContent=summonUnlocked()?'Aparências':'Aparências · 🔒 Andar '+summonFloor;
 }
 function checkUnlock(tab){
   const gate=unlocks.find(entry=>entry.tab===tab);
@@ -2241,11 +2569,11 @@ function paintLibrary(panel) {
 function paintElves(panel) {
   const rows=townNode('div','','townRows');
   const names=['Redução de vida inimiga','Ouro','XP','Barras antigas'];
-  panel.append(townNode('p','As bênçãos crescem a cada 10 níveis. A redução de vida vale para novos andares e dungeons.'));
+  panel.append(townNode('p','As bênçãos crescem a cada 10 níveis. A redução de vida vale para novos andares e masmorras.'));
   town.blessings.forEach((level,i)=>{
     const cost=blessingCost(level), percent=Math.round(100*blessingRates[i]*Math.floor(level/10));
     rows.append(townRow(names[i]+' · Nv. '+level,
-      i===0?'Andares · −'+(49.856*Math.floor(level/10)).toLocaleString('pt-BR')+' no expoente. Dungeons · ÷'+(1+percent/100).toLocaleString('pt-BR'):'Bônus +'+percent+'%',
+      i===0?'Andares · −'+(49.856*Math.floor(level/10)).toLocaleString('pt-BR')+' no expoente. Masmorras · ÷'+(1+percent/100).toLocaleString('pt-BR'):'Bônus +'+percent+'%',
       townButton(level===100?'Nível máximo':cost+(cost===1?' esmeralda':' esmeraldas'),
         ()=>upgradeBlessing(i),level===100||town.emerald<cost)));
   });
@@ -2749,7 +3077,7 @@ function saveGame() {
     const checkpoint=offlineHidden?offlineState.lastSeenAt:Math.max(offlineState.lastSeenAt,Date.now());
     const data=JSON.stringify({
       version:saveVersion, heroSkin, ownedHeroes, heroShards, heroUpgrades, equipment, chronicle, town, luck, retinue, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, pet, fairies, raidBook, relics, bars,
-      rootSeed, level, inventory, slotLevels, swordOptions, missionState, gold, kills, purchases, ranks, remainder, points,
+      rootSeed, level, inventory, slotLevels, swordOptions, protectedItems, reserveGold, preferences, missionState, gold, kills, purchases, ranks, remainder, points,
       xp, heroLevel, batch, angle
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
     if (data!==lastSave) {
@@ -2848,6 +3176,9 @@ function restoreGame() {
       !whole(savedRaids.next,0,raidTypes.length-1) || !series(data.relics,relicNames.length,natural)) return false;
 
   for(const key of Object.keys(swordOptions))swordOptions[key]=data.swordOptions?.[key]===true;
+  protectedItems=data.inventory.map((v,i)=>!!v&&data.protectedItems?.[i]===true);
+  reserveGold=natural(data.reserveGold)?data.reserveGold:0;
+  for(const key of Object.keys(preferences))if(typeof data.preferences?.[key]==='boolean')preferences[key]=data.preferences[key];
   heroSkin=whole(data.heroSkin,0,heroCount-1)?data.heroSkin:0;
   const unlocked=Array.isArray(data.ownedHeroes)?data.ownedHeroes.filter(id=>whole(id,0,heroCount-1)):[];
   ownedHeroes=[...new Set([0,...unlocked,heroSkin])];
@@ -2892,7 +3223,7 @@ function restoreGame() {
   switchTab(0);
   paintMap();
   $('overlay').hidden=true;
-  record(raid?'Dungeon retomada · '+raidTypes[raid.i]+'.':'Expedição retomada no andar '+level+'.');
+  record(raid?'Masmorra retomada · '+raidTypes[raid.i]+'.':'Expedição retomada no andar '+level+'.');
   updateHUD();
   return data.version;
 }
@@ -2911,6 +3242,8 @@ function start(seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
   rootSeed = seed;
   $('reset').textContent = 'Nova expedição';
   level = 1;
+  protectedItems=Array(MAX_BLADES+BAG_SIZE).fill(false);
+  elapsed=roomTime=0;samples=[];lastReport=-1;quantity=1;
   inventory = Array(MAX_BLADES+BAG_SIZE).fill(0);
   inventory[0] = inventory[MAX_BLADES] = inventory[MAX_BLADES+1] = forgeRank();
   noteSword(forgeRank());
@@ -2976,7 +3309,7 @@ function showFloorEntry() {
   updateHUD();
 }
 
-function cost() { return Math.max(1,Math.ceil((18+purchases*4)*(1-petStats[6]/100))); }
+function cost(number=purchases) { return Math.max(1,Math.ceil((18+number*4)*(1-petStats[6]/100))); }
 const BAG_SIZE = 24;
 const slotLimit = 100;
 const slotBonus = level => (level-1)*10;
@@ -2987,10 +3320,283 @@ const slotRows = [];
 function refreshArmedSlots() {
   armedSlots=inventory.slice(0,MAX_BLADES).flatMap((rank,slot)=>rank?[slot]:[]);
 }
-const tabTitles = ['Espadas','Skills','Pet','Heróis','Artefatos','Shop'];
+const tabTitles = ['Arsenal','Habilidades','Companheiro','Heróis','Artefatos','Mais'];
 let inventory, selected = -1, activeTab = 0;
 const itemButtons = [];
-const instructions = 'Toque em duas espadas iguais do inventário para fundir.';
+const instructions = 'Toque em duas espadas iguais para fundir. P indica a posição aprimorada. ◆ protege da fusão.';
+
+// Painel de expedição. Os contadores são locais à sessão, sem alterar o saldo.
+const territories=[
+  ['Labirinto dos Slimes','Dama Abissal'],['Floresta Sepultada','Matriarca das Teias'],
+  ['Sepulcro do Sol','Rei Escorpião'],['Catedral dos Ventos Perdidos','Imperatriz das Mariposas'],
+  ['Forja do Coração Adormecido','Soberano da Forja'],['Vale dos Uivos Silenciosos','Loba do Inverno'],
+  ['Palácio das Mil Faces','Basilisco das Mil Faces'],['Abismo das Vozes Roubadas','Rainha dos Ecos'],
+  ['Jardim das Memórias Petrificadas','Rei dos Galhos Brancos'],['Arquivo dos Nomes Apagados','Arquivista das Asas Negras']
+];
+const preferences={lighter:false,outlines:true,lessFx:false,largeText:false};
+let protectedItems=[],reserveGold=0,quantity=1,focusEnemy=null;
+let elapsed=0,roomTime=0,measuredWorld=null,samples=[],lastReport=-1;
+const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});
+const short=n=>n>=10000?n.toLocaleString('pt-BR',{notation:'compact',maximumFractionDigits:1}):fmt(n);
+function setLabel(id,value){
+  const el=$(id);
+  if(el.textContent!==value)el.textContent=value;
+}
+function sample(){
+  const second=Math.floor(elapsed);
+  if(samples.at(-1)?.second!==second){
+    samples.push({second,damage:0,coins:0,exp:0,defeated:0});
+    if(samples.length>301)samples.shift();
+  }
+  return samples.at(-1);
+}
+function sums(from,to){
+  const total={damage:0,coins:0,exp:0,defeated:0};
+  for(const row of samples)if(row.second>=from&&row.second<to){
+    for(const key of Object.keys(total))total[key]+=row[key];
+  }
+  return total;
+}
+function tickReport(dt){
+  if(measuredWorld!==world){measuredWorld=world;roomTime=0;focusEnemy=null;}
+  roomTime+=dt;
+  elapsed+=dt;
+  sample();
+  if(Math.floor(elapsed)!==lastReport)paintReport();
+}
+function paintReport(){
+  lastReport=Math.floor(elapsed);
+  const time=Math.max(1,Math.min(60,lastReport)),rates=sums(lastReport-time,lastReport);
+  const dps=sums(lastReport-10,lastReport).damage/Math.max(1,Math.min(lastReport,10));
+  setLabel('liveDps',short(dps)+' DPS');
+  setLabel('metricsHint','Janela de '+Math.min(60,lastReport)+' s · sessão atual');
+  const lines=[['Dano por segundo',short(dps)],['Ouro/min',short(rates.coins*60/time)],
+    ['XP/min',short(rates.exp*60/time)],['Abates/min',fmt(rates.defeated*60/time)],
+    ['Tempo no andar',Math.floor(roomTime/60)+'m '+Math.floor(roomTime%60)+'s'],
+    ['Dano das espadas',short(totalPower())],['Companheiro',petUnlocked()?'Nv. '+pet.level:'Andar 3']];
+  $('metrics').replaceChildren(...lines.map(([label,value])=>{
+    const row=document.createElement('div'),name=document.createElement('span'),num=document.createElement('strong');
+    row.className='stat';name.textContent=label;num.textContent=value;row.append(name,num);return row;
+  }));
+  const history=[];
+  for(let i=1;i<=5&&lastReport>=60*i;i++){
+    const r=sums(lastReport-60*i,lastReport-60*(i-1));
+    const line=document.createElement('p');
+    line.textContent='−'+i+' min · '+short(r.damage/60)+' DPS · '+short(r.coins)+' ouro · '+short(r.exp)+' XP · '+r.defeated+' abates';
+    history.push(line);
+  }
+  $('history').replaceChildren(...history);
+  automationStatus();
+  paintBadges();
+}
+function badge(id,value,label){
+  const el=$(id);
+  if(el.dataset.badge===value)return;
+  el.dataset.badge=value;
+  el.setAttribute('aria-label',label);
+}
+function paintBadges(){
+  const pair=!swordOptions.autoMerge&&findSwordPair();
+  badge('tab0',pair?'↑':'',pair?'Arsenal, fusão disponível':'Arsenal');
+  const canTrain=ranks.some((rank,i)=>rank<skillLimit&&points>=skillCost(i,rank,1));
+  badge('goGrowth',canTrain?String(points):'',canTrain?'Evolução, '+points+' pontos disponíveis':'Evolução');
+  const upgrade=summonUnlocked()&&ownedHeroes.some(i=>heroShards[i]>=shardCost);
+  badge('goTeam',!petUnlocked()?'🔒3':upgrade?'↑':'',!petUnlocked()?'Companhia, andar 3':upgrade?'Companhia, aprimoramento disponível':'Companhia');
+  badge('goTown',townUnlocked()?'':'🔒15',townUnlocked()?'Cidade':'Cidade, andar 15');
+}
+function expeditionHUD(){
+  const block=Math.floor((level-1)/50),region=territories[block],end=(block+1)*50;
+  setLabel('regionName',raid?'Masmorra de '+raidTypes[raid.i]:region?.[0]||'Labirinto infinito');
+  setLabel('recordFloor','Recorde · '+fairies.highest);
+  setLabel('personalBest',String(fairies.highest));
+  $('journey').hidden=!raid&&!region;
+  $('journey').max=raid?raidTarget[raid.i]:50;
+  $('journey').value=raid?raid.killed:level-block*50;
+  setLabel('nextBoss',raid?$('goal').textContent:region?(end===level?'Guardião · ':end-level+(end-level===1?' andar até ':' andares até '))+region[1]:'Andar '+level+' · Expedição livre');
+  setLabel('rubies','♦ '+short(fairies.rubies));
+  setLabel('liveXP','Nv. '+heroLevel+' · '+short(xp)+' / '+short(xpNeeded())+' XP');
+  setLabel('adventureGoal',$('goal').textContent);
+  setLabel('raidLink',raid?'Sair da masmorra':'Masmorras');
+  setLabel('battleHelp',player.down>0?'Herói derrotado · retorno automático':speaking()?'Fale com o guardião para liberar o portal.':
+    paused?'Jogo pausado':auto?'Combate automático · '+(portalOpen()?'Indo ao portal':'Buscando alvos'):
+    'Toque no chão ou use WASD e setas para andar. As espadas atacam sozinhas.');
+  portrait($('captain'),heroSkin);
+  paintPurchase();
+  automationStatus();
+  if(lastReport<0)paintReport();
+  else paintBadges();
+}
+function setSection(index,adventure=false){
+
+  const group=index===0?(adventure?'goBattle':'tab0'):index===1||index===4?'goGrowth':index===5?'tab5':'goTeam';
+  $('expedition').dataset.mode=group;
+  $('battleBoard').classList.toggle('compact',index!==0);
+  $('adventure').hidden=!adventure;
+  $('swordPanel').hidden=index!==0||adventure;
+  $('returnBattle').hidden=index===0;
+  $('subNav').hidden=index===0||index===5;
+  for(const i of [1,2,3,4])$('tab'+i).hidden=(i===1||i===4)!==(group==='goGrowth');
+  for(const key of ['goBattle','tab0','goGrowth','goTeam','tab5'])
+    $(key).setAttribute('aria-current',key===group?'page':'false');
+  $('resourcePanel').parentElement?.scrollTo?.(0,0);
+  $('resourcePanel').hidden=adventure;
+}
+function applyPreferences(){
+  for(const key of Object.keys(preferences))$(key).checked=preferences[key];
+  $('expedition').classList.toggle('large',preferences.largeText);
+  document.body?.classList.toggle('quiet',preferences.lessFx);
+  document.body?.classList.toggle('large',preferences.largeText);
+}
+function setupInterface(){
+  const click=(id,fn)=>$(id).addEventListener('click',fn);
+  click('goBattle',()=>{switchTab(0);setSection(0,true);});
+  click('returnBattle',()=>$('goBattle').click());
+  click('goGrowth',()=>switchTab(1));
+  click('goTeam',()=>switchTab(petUnlocked()&&summonUnlocked()&&ownedHeroes.some(i=>heroShards[i]>=shardCost)?3:2));
+  click('goTown',()=>$('townOpen').click());
+  click('optionsOpen',()=>$('preferences').showModal());
+  click('optionsClose',()=>$('preferences').close());
+  click('reportOpen',()=>{
+    $('reportBody').append($('side'));
+    $('report').showModal();
+  });
+  click('reportClose',()=>$('report').close());
+  $('report').addEventListener('close',()=>$('expedition').append($('side')));
+  for(const b of document.querySelectorAll?.('[data-open]')||[])b.addEventListener('click',()=>$(b.dataset.open).click());
+  for(const key of Object.keys(preferences))$(key).addEventListener('change',()=>{
+    preferences[key]=$(key).checked;
+    if(!saveGame()){preferences[key]=!preferences[key];unlockNotice('Preferência não salva.');}
+    applyPreferences();
+  });
+  click('autoFight',()=>$('auto').click());
+  click('best',()=>equipBest(true));
+  click('equipOne',()=>{if(selected>=MAX_BLADES)chooseItem(bestDestination(inventory[selected]));});
+  click('fuseOne',()=>{const other=matchSelected();if(other>=0)chooseItem(other);});
+  click('clearItem',()=>{selected=-1;paintItems();});
+  click('protect',()=>{
+    if(selected<0||pressedReset)return;
+    protectedItems[selected]=!protectedItems[selected];
+    if(!saveGame()){protectedItems[selected]=!protectedItems[selected];unlockNotice('Proteção não salva.');}
+    paintItems();
+  });
+  for(const n of [1,10,24])click('qty'+n,()=>{quantity=n;paintPurchase();});
+  $('reserve').addEventListener('change',()=>{
+    const old=reserveGold,n=Number($('reserve').value);
+    if(Number.isSafeInteger(n)&&n>=0)reserveGold=n;
+    if(!saveGame()){reserveGold=old;unlockNotice('Reserva não salva.');}
+    $('reserve').value=reserveGold;
+    automationStatus();
+  });
+}
+
+function totalPower(){
+  return armedSlots.reduce((total,i)=>total+bladeDamage(i),0);
+}
+function bestDestination(rank){
+  let best=0,delta=-Infinity;
+  for(let i=0;i<MAX_BLADES;i++){
+    const gain=bladeDamage(i,rank)-bladeDamage(i);
+    if(gain>delta){best=i;delta=gain;}
+  }
+  return best;
+}
+function exchange(i,j){
+  [inventory[i],inventory[j]]=[inventory[j],inventory[i]];
+  [protectedItems[i],protectedItems[j]]=[protectedItems[j],protectedItems[i]];
+}
+function equipBest(manual=false){
+  if(pressedReset||saveReadOnly||(!manual&&selected!==-1))return;
+  const old=inventory.slice(),locks=protectedItems.slice(),power=totalPower();
+  // Priorizar as posições mais aprimoradas e manter empates estáveis.
+  const order=slotLevels.map((_,i)=>i).sort((a,b)=>slotLevels[b]-slotLevels[a]);
+  const fixed=new Set();
+  for(const slot of order){
+    let best=slot;
+    for(let i=0;i<inventory.length;i++)if(!fixed.has(i)&&inventory[i]>inventory[best])best=i;
+    if(best!==slot)exchange(slot,best);
+    fixed.add(slot);
+  }
+  if(manual)selected=-1;
+  if(inventory.some((v,i)=>old[i]!==v)){
+    refreshArmedSlots();
+    if(!saveGame()){
+      inventory=old;protectedItems=locks;refreshArmedSlots();stopSwordAutomation();
+    }else record('Espadas equipadas · dano '+short(power)+' → '+short(totalPower()));
+    paintItems();updateHUD();
+  }else if(manual){paintItems();unlockNotice('As melhores espadas já estão equipadas.');}
+}
+function matchSelected(){
+  if(selected<MAX_BLADES||protectedItems[selected])return -1;
+  return inventory.findIndex((rank,i)=>i>=MAX_BLADES&&i!==selected&&!protectedItems[i]&&rank===inventory[selected]);
+}
+function compareSword(){
+  $('swordDetail').hidden=selected<0;
+  if(selected<0)return;
+  const rank=inventory[selected],stored=selected>=MAX_BLADES;
+  const slot=stored?bestDestination(rank):selected;
+  const power=bladeDamage(slot,rank),current=bladeDamage(slot);
+  const change=current?' ('+(power>current?'+':'')+fmt((power/current-1)*100)+'%)':'';
+  setLabel('comparison','Espada nv. '+rank+' · posição '+(slot+1)+' · dano '+(stored?short(current)+' → '+short(power)+change:short(power))+
+    (stored?' · fusão para nv. '+(rank+1):'')+(protectedItems[selected]?' · protegida':''));
+  $('equipOne').hidden=$('fuseOne').hidden=!stored;
+  $('fuseOne').disabled=matchSelected()<0;
+  setLabel('protect',protectedItems[selected]?'Desproteger':'Proteger');
+  $('protect').setAttribute('aria-pressed',String(!!protectedItems[selected]));
+}
+function quoteBatch(){
+  const free=inventory.slice(MAX_BLADES).filter(v=>!v).length;
+  let count=0,price=0;
+  while(count<Math.min(free,quantity)){
+    const next=cost(purchases+count);
+    if(quantity===24&&price+next>gold)break;
+    price+=next;count++;
+  }
+  return {count,price,free};
+}
+function paintPurchase(){
+  const {count,price,free}=quoteBatch();
+  for(const n of [1,10,24])$('qty'+n).setAttribute('aria-pressed',String(n===quantity));
+  const missing=quantity===10&&free<10;
+  setLabel('buy',!free?'Inventário cheio':missing?'Libere '+(10-free)+' posições':
+    count?'Invocar '+count+'× · '+short(price)+' ouro':'Faltam '+short(cost()-gold)+' ouro');
+  $('buy').title='Espada de nível '+forgeRank()+' · '+fmt(price)+' ouro';
+  $('buy').disabled=pressedReset||saveReadOnly||missing||!count||price>gold;
+}
+function automationStatus(){
+  $('autoFight').disabled=!!pressedReset;
+  $('autoFight').setAttribute('aria-pressed',String(auto));
+  const running=[auto,swordOptions.autoBuy,swordOptions.autoMerge,swordOptions.autoEquip].filter(Boolean).length;
+  const reasons=[];
+  if(saveReadOnly)reasons.push('Salvamento indisponível');
+  else if(paused||pressedReset)reasons.push('Jogo pausado');
+  else if(selected!==-1)reasons.push('Espadas em espera durante a seleção');
+  else{
+    if(swordOptions.autoBuy){
+      if(!inventory.includes(0,MAX_BLADES))reasons.push('Inventário cheio');
+      else if(gold-cost()<reserveGold)reasons.push(gold<cost()?'Ouro insuficiente':'Reserva de ouro atingida');
+    }
+    if(swordOptions.autoMerge&&!findSwordPair())reasons.push('Aguardando par sem proteção');
+  }
+  setLabel('summaryAuto',running?running+(running===1?' ativa':' ativas')+(reasons.length?' · em espera':''):'Desligada');
+  setLabel('autoReason',reasons.join(' · ')||'A fusão usa apenas pares da mochila. Autoequipar prioriza o maior dano.');
+}
+function outlineEnemy(mob){
+  const target=auto&&focusEnemy===mob;
+  const elite=mob.brute||mob.king||mob.monsterType>=27;
+  if(preferences.outlines&&mob.hp>0){
+    ctx.save();
+    ctx.translate(mob.x,mob.y);
+    ctx.beginPath();
+    const r=mob.king?25:13;
+    if(elite){ctx.moveTo(0,-r);ctx.lineTo(r,0);ctx.lineTo(0,r);ctx.lineTo(-r,0);ctx.closePath();}
+    else ctx.arc(0,0,r,0,Math.PI*2);
+    ctx.strokeStyle=elite?'#ffc579':'#ff9f9f99';ctx.lineWidth=1;ctx.stroke();
+    if(target){ctx.beginPath();ctx.arc(0,0,r+3,0,Math.PI*2);ctx.strokeStyle='#ffe082';ctx.lineWidth=1.7;ctx.stroke();}
+    ctx.restore();
+    ctx.save();ctx.shadowColor=target?'#ffdf7c':elite?'#fe9e76':'#eca89b';ctx.shadowBlur=target?5:2;
+    enemyArt(mob);ctx.restore();
+  }else enemyArt(mob);
+}
 
 function switchTab(index) {
   if(!checkUnlock(index))return;
@@ -2999,7 +3605,7 @@ function switchTab(index) {
   if(index!==0 && $('slotMenu').open)$('slotMenu').close();
   activeTab = index;
   selected = -1;
-  $('swordPanel').hidden = index !== 0;
+
   $('future').hidden = index < 5;
   $('relicPanel').hidden=index!==4;paintRelics();
   $('heroesPanel').hidden = index!==3;
@@ -3011,16 +3617,17 @@ function switchTab(index) {
   paintSkills();
   $('futureTitle').textContent = tabTitles[index];
   tabTitles.forEach((_,i) => $('tab'+i).setAttribute('aria-current',i===index?'page':'false'));
+  setSection(index);
   paintItems();
 }
 
-const swordOptions={collapsed:false,autoBuy:false,autoMerge:false};
+const swordOptions={collapsed:false,autoBuy:false,autoMerge:false,autoEquip:false};
 let swordClock=0;
 function paintSwordOptions(){
   $('bagBody').hidden=swordOptions.collapsed;
   $('bagToggle').setAttribute('aria-expanded',String(!swordOptions.collapsed));
   $('bagAction').textContent=swordOptions.collapsed?'Expandir ▾':'Recolher ▴';
-  for(const key of ['autoBuy','autoMerge']){
+  for(const key of ['autoBuy','autoMerge','autoEquip']){
     $(key).setAttribute('aria-pressed',String(swordOptions[key]));
   }
 }
@@ -3040,20 +3647,20 @@ function mergeSwords(from,to){
   inventory[to]=rank;
   missionState.merges++;
   noteSword(rank);
-  record('Fusão concluída. Espada de nível '+rank+'.');
+
 }
 function findSwordPair(){
   const first=new Map();
   for(let i=MAX_BLADES;i<inventory.length;i++){
     const rank=inventory[i];
-    if(!rank)continue;
+    if(!rank||protectedItems[i])continue;
     if(first.has(rank))return [i,first.get(rank)];
     first.set(rank,i);
   }
   return null;
 }
 function runSwordAutomation(dt){
-  if((!swordOptions.autoBuy&&!swordOptions.autoMerge)||selected!==-1||paused||
+  if((!swordOptions.autoBuy&&!swordOptions.autoMerge&&!swordOptions.autoEquip)||selected!==-1||paused||
      pressedReset||saveReadOnly||offlineHidden)return;
   swordClock+=dt;
   if(swordClock<1)return;
@@ -3070,13 +3677,15 @@ function runSwordAutomation(dt){
         stopSwordAutomation();
         return;
       }
+      record('Fusão automática · espada de nível '+inventory[to]+'.');
       paintItems();
     }
   }
-  if(swordOptions.autoBuy)buy();
+  if(swordOptions.autoBuy&&gold-cost()>=reserveGold)buy();
+  if(swordOptions.autoEquip)equipBest();
 }
 function stopSwordAutomation(){
-  swordOptions.autoBuy=swordOptions.autoMerge=false;
+  swordOptions.autoEquip=swordOptions.autoBuy=swordOptions.autoMerge=false;
   paintSwordOptions();
   unlockNotice('Automação desligada por falha ao salvar.');
 }
@@ -3086,9 +3695,11 @@ function paintItems() {
   itemButtons.forEach((button,i) => {
     const rank = inventory[i], equipped = i < MAX_BLADES;
     const number = equipped ? i+1 : i-MAX_BLADES+1;
-    button.className = 'item' + (rank?' has':'') + (i!==selected && !equipped && selected>=MAX_BLADES && rank && rank===rankSelected?' can-fuse':'');
+    button.dataset.tier=rank?String(Math.min(4,Math.floor((rank-1)/5))):'';
+    button.dataset.protected=protectedItems[i]?'yes':'no';
+    button.className = 'item' + (rank?' has':'') + (i!==selected && !equipped && selected>=MAX_BLADES && rank && !protectedItems[i] && !protectedItems[selected] && rank===rankSelected?' can-fuse':'');
     button.setAttribute('aria-pressed',String(i===selected));
-    button.setAttribute('aria-label',(equipped?'Órbita ':'Inventário ')+number+(equipped?', slot de nível '+slotLevels[i]:'')+(rank?', espada de nível '+rank:', vazio'));
+    button.setAttribute('aria-label',(equipped?'Órbita ':'Inventário ')+number+(equipped?', posição de nível '+slotLevels[i]:'')+(rank?', espada de nível '+rank+(protectedItems[i]?', protegida':''):', vazio'));
     button.replaceChildren();
     if (equipped) {
       const numberLabel = document.createElement('span');
@@ -3096,7 +3707,7 @@ function paintItems() {
       numberLabel.textContent = number;
       const levelLabel = document.createElement('span');
       levelLabel.className = 'slotLevel';
-      levelLabel.textContent = 'Nv.'+slotLevels[i];
+      levelLabel.textContent = 'P'+slotLevels[i];
       button.append(numberLabel,levelLabel);
     }
     if (rank) {
@@ -3119,6 +3730,8 @@ function paintItems() {
   $('itemHelp').textContent = rankSelected ? 'Nv. '+rankSelected+' · Toque no destino ou repita para cancelar.' : instructions;
   $('count').textContent = armedSlots.length+' / '+MAX_BLADES;
   $('stored').textContent = inventory.slice(MAX_BLADES).filter(Boolean).length+' / '+BAG_SIZE;
+  compareSword();
+  if(world&&gold!==undefined){automationStatus();paintBadges();}
 }
 
 function chooseItem(index) {
@@ -3128,14 +3741,19 @@ function chooseItem(index) {
     selected = selected === index || !inventory[index] ? -1 : index;
   } else {
     const rank = inventory[selected];
+    const old=inventory.slice(),locks=protectedItems.slice(),merges=missionState.merges,best=chronicle.sword;
     if (selected>=MAX_BLADES && index>=MAX_BLADES && rank===inventory[index]) {
+      if(protectedItems[selected]||protectedItems[index]){unlockNotice('Espada protegida contra fusão.');return;}
       mergeSwords(selected,index);
     } else {
-      [inventory[index],inventory[selected]] = [rank,inventory[index]];
+      exchange(index,selected);
     }
     selected = -1;
     refreshArmedSlots();
-    saveGame();
+    if(!saveGame()){
+      inventory=old;protectedItems=locks;missionState.merges=merges;chronicle.sword=best;
+      refreshArmedSlots();unlockNotice('Alteração desfeita por falha ao salvar.');
+    }else if(merges!==missionState.merges)record('Fusão concluída · espada de nível '+inventory[index]+'.');
   }
   paintItems();
   updateHUD();
@@ -3147,7 +3765,7 @@ function paintSlotUpgrades() {
     const level=slotLevels[slot];
     const cost=slotCost(level);
     const maxed=level===slotLimit;
-    title.textContent='Slot '+(slot+1)+' · Nv. '+level;
+    title.textContent='Posição '+(slot+1)+' · Nv. '+level;
     detail.textContent='Dano +'+slotBonus(level)+'%'+(maxed?'':' → +'+slotBonus(level+1)+'%');
     button.textContent=maxed?'Nível máximo':'Melhorar · '+cost.toLocaleString('pt-BR')+' ouro';
     button.disabled=maxed || gold<cost;
@@ -3188,7 +3806,7 @@ function buildSlotUpgrades() {
 function buildArsenal() {
   buildSlotUpgrades();
   $('bagToggle').addEventListener('click',()=>toggleSwordOption('collapsed'));
-  for(const key of ['autoBuy','autoMerge'])$(key).addEventListener('click',()=>toggleSwordOption(key));
+  for(const key of ['autoBuy','autoMerge','autoEquip'])$(key).addEventListener('click',()=>toggleSwordOption(key));
   for (let i=0; i<MAX_BLADES+BAG_SIZE; i++) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -3202,6 +3820,7 @@ function buildArsenal() {
 function updateHUD() {
   lifeHUD();
   const speech=speaking();
+  $('battleBoard').classList.toggle('interrupted',!!speech||pressedReset||player.down>0||!$('overlay').hidden);
   $('audience').hidden=!speech;
   if(speech){
     const page=world.audience.page;
@@ -3249,7 +3868,7 @@ function updateHUD() {
     total+=monster.max;
     remaining+=Math.max(0,monster.hp);
   }
-  const key = JSON.stringify([fairies.highest,remaining,total,alive,pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,missionState.merges,armedSlots.length,paused,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
+  const key = JSON.stringify([fairies.highest,fairies.rubies,remaining,total,alive,pet.apples,xp,heroLevel,points,bars,forgeRank(),mapSeed,level,gold,kills,missionState.merges,armedSlots.length,paused,auto,purchases,pressedReset,inventory.indexOf(0,MAX_BLADES)===-1]);
   if (key === hudCache) return;
   $('demoGrid').textContent=COLS+' × '+ROWS+' · '+world.enemies.length+' inim.';
   $('demoGo').disabled=Boolean(raid)||pressedReset;
@@ -3262,7 +3881,7 @@ function updateHUD() {
   paintPet();
   paintSkills();
   $('floor').textContent = 'Andar '+String(level).padStart(2,'0');
-  $('dungeons').textContent=raid?'Sair':'Dungeons';
+  $('dungeons').textContent=raid?'Sair':'Masmorras';
   $('dungeons').disabled=pressedReset;
   if(raid)$('floor').textContent=raidTypes[raid.i]+' · Nv. '+raidBook.levels[raid.i];
   $('enemyHealthValue').textContent = showHP(remaining)+' / '+showHP(total);
@@ -3289,16 +3908,15 @@ function updateHUD() {
     const remaining=world.enemies.filter(mob=>mob.lucky&&mob.hp>0).length;
     if(remaining)$('goal').textContent+=' Incursão da sorte · '+remaining+' invasores de '+luckyInvaders[world.luckyType].name+'.';
   }
-  $('auto').textContent = auto ? 'Auto ✓' : 'Auto';
+  $('auto').textContent = auto ? 'Combate ✓' : 'Combate auto';
+  $('auto').setAttribute('aria-label','Combate automático');
   $('auto').setAttribute('aria-pressed',String(auto));
   $('pause').setAttribute('aria-pressed',String(paused));
   $('pause').textContent = paused ? 'Retomar' : 'Pausar';
   $('pause').disabled = $('auto').disabled = pressedReset;
-  const bagFull = inventory.indexOf(0,MAX_BLADES) === -1;
-  $('buy').textContent = bagFull ? 'Inventário cheio' : '+ Espada nv. '+forgeRank()+' · '+cost()+' ouro';
-  $('buy').disabled = pressedReset || bagFull || gold < cost();
+  expeditionHUD();
   $('upgradeSlots').disabled = pressedReset;
-  $('wallet').textContent = '◈ '+gold.toLocaleString('pt-BR');
+  $('wallet').textContent = '◈ '+short(gold);
 }
 
 function buy() {
@@ -3323,6 +3941,7 @@ function buy() {
   record((lucky?'Espada da sorte':'Espada')+' de nível '+rank+' guardada no inventário.');
   paintItems();
   updateHUD();
+  return true;
 }
 
 function openOverlay(title, message, button, action) {
@@ -3462,7 +4081,7 @@ function lifeHUD(){
   if(bar.value!==player.hp)bar.value=player.hp;
   const band=player.hp<=cap*.25?'critical':player.hp<=cap*.5?'low':'ok';
   if(bar.dataset.band!==band)bar.dataset.band=band;
-  const badge=$('heroStatus'),label=player.down>0?'Retorno em '+Math.ceil(player.down)+' s':
+  const badge=$('heroCombatStatus'),label=player.down>0?'Retorno em '+Math.ceil(player.down)+' s':
     player.grace>0?'Proteção · '+Math.ceil(player.grace)+' s':player.flash>0?player.source+' −'+player.loss:
     player.silk>0?(world.archive?'Cera · ':'Teia · ')+Math.ceil(player.silk)+' s':player.toxin>0?'Veneno · '+Math.ceil(player.toxin)+' s':player.wind>0?'Perigo':band==='critical'?'Vida crítica':'Nv. '+heroLevel;
   if(badge.textContent!==label)badge.textContent=label;
@@ -3496,11 +4115,12 @@ function movePath(destination, paths, from) {
 }
 
 function chooseAuto(from, paths) {
+  focusEnemy=null;
   let target=from, nearest=Infinity;
   for(const mob of world.enemies){
     if(mob.hp<=0)continue;
     const id=cellAt(mob.x,mob.y),steps=paths.depths[id];
-    if(steps>=0 && steps<nearest){target=id;nearest=steps;}
+    if(steps>=0 && steps<nearest){target=id;nearest=steps;focusEnemy=mob;}
   }
   if(world.ice&&!world.throne&&!world.warm&&!portalOpen()){
     const fire=world.braziers.find(p=>!p.lit&&paths.depths[p.id]>0&&paths.depths[p.id]<=2);
@@ -6174,7 +6794,7 @@ function audienceStep(dt){
     world.audience={page:0,elapsed:0};
     keys.clear();path=[];walkTime=0;hudCache='';
     updateHUD();saveGame();
-  }else if(auto&&activeTab===0){
+  }else if(auto){
     const a=world.audience;
     a.elapsed+=dt;
     if(a.elapsed>=Math.max(5,(world.archive?archiveLines:world.ivory?ivoryLines:world.echo?echoLines:world.glass?mirrorLines:world.ice?iceLines:world.forge?fireLines:world.wind?windLines:world.sand?earthLines:world.forest?forestLines:waterLines)[a.page].length/14))advanceAudience();
@@ -6230,15 +6850,16 @@ function reveal() {
 }
 
 function burst(actor,color,count) {
+  if(preferences.lessFx)return;
   for (let i=0; i<count; i++) {
     const a = i/count * Math.PI*2 + timer;
     sparks.push({x:actor.x,y:actor.y,vx:Math.cos(a)*46,vy:Math.sin(a)*46,left:.40,color});
   }
 }
 
-function bladeDamage(slot) {
-  const rank=inventory[slot];
-  return Math.round(12*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*townBoosts[0]*companionBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
+function bladeDamage(slot,rank=inventory[slot],factor=1) {
+  if(!rank)return 0;
+  return Math.round(12*factor*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*townBoosts[0]*companionBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
 }
 
 function bladeAt(index,offset=0) {
@@ -6247,6 +6868,7 @@ function bladeAt(index,offset=0) {
 }
 
 function rewardKill(mob) {
+  sample().defeated++;
   if(mob.king){
     if(mob.deathTime!==undefined)return;
     mob.deathTime=0;
@@ -6265,6 +6887,7 @@ function rewardKill(mob) {
   if(raid){raidReward();burst(mob,'#ffd081',9);return;}
   const reward=dropAmount(mob.value,1), apples=mob.brute?4:2;
   gold+=reward;
+  sample().coins+=reward;
   pet.apples+=apples;
   savePending=true;
   kills++;
@@ -6791,6 +7414,7 @@ function paintSpell(){
 }
 
 function update(dt) {
+  tickReport(dt);
   if(stepLife(dt))return;
   if(world.archive&&!world.throne)crowScripts(dt);
   if(world.ivory&&!world.throne)deerRush(dt);
@@ -6887,7 +7511,9 @@ function update(dt) {
         return Math.hypot(mob.x-player.x-ux*radius,mob.y-player.y-uy*radius) < (bossRadius||(mob.brute?23:20));
       });
       if (blade >= 0) {
+        const beforeHit=mob.hp;
         mob.hp -= Math.round(bladeDamage(armedSlots[blade])*(world.ivory&&mob.dazed>0?1.6:1)*(world.forge&&mob.newt===2&&mob.strikeIn>.4 ? .8 : 1));
+        sample().damage+=beforeHit-Math.max(0,mob.hp);
         mob.hit = .23/bonus(6)*((ritual?.powder||player.pollen)?2:1);
         burst(mob,'#b0f9df',5);
         if (mob.hp <= 0) rewardKill(mob);
@@ -7817,7 +8443,7 @@ function previewCharacter(id){
   previewSkin=id;
   $('heroName').textContent=heroLabel(id);
   const locked=!ownedHeroes.includes(id);
-  $('heroNote').textContent=locked?heroShards[id]+'/'+shardCost+' fragmentos para liberar. Invoque na aba Heróis.':
+  $('heroNote').textContent=locked?heroShards[id]+'/'+shardCost+' fragmentos para liberar. Invoque em Companhia › Heróis.':
     'Nível '+(heroUpgrades[id]+1)+' · +'+heroDamage(id)+'% de dano em uso · '+heroShards[id]+' fragmentos disponíveis';
   $('heroUpgrade').hidden=locked;
   $('heroUpgrade').disabled=locked||heroShards[id]<shardCost||pressedReset;
@@ -7858,6 +8484,7 @@ function buildCharacters(){
       return;
     }
     $('heroMenu').close();
+    portrait($('captain'),heroSkin);
     paintHeroes();
   });
 }
@@ -8000,7 +8627,7 @@ function drawChart(surface,mini){
 }
 function drawMini(){
   const surface=$('miniView');
-  if(!surface.getContext || activeTab!==0 || $('atlas').open)return;
+  if(!surface.getContext || $('atlas').open)return;
   if(miniWorld===world && timer>=miniFrame && timer-miniFrame<.09)return;
   miniWorld=world;miniFrame=timer;
   const v=cameraView();
@@ -8037,7 +8664,7 @@ function zoomAtlas(factor,x=0,y=0){
 $('miniMap').addEventListener('click',()=>{
   if(pressedReset || $('atlas').open)return;
   keys.clear();
-  $('atlasTitle').textContent=raid?'Dungeon · '+raidTypes[raid.i]:'Mapa · Andar '+level;
+  $('atlasTitle').textContent=raid?'Masmorra · '+raidTypes[raid.i]:'Mapa · Andar '+level;
   const explored=world.cells.reduce((n,t,i)=>n+t*visited[i],0);
   const total=world.cells.reduce((a,b)=>a+b,0);
   $('atlasStats').textContent=Math.floor(100*explored/total)+'% explorado · Jogo pausado';
@@ -8082,7 +8709,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']){
 
 function drawActors(view){
   if(!world.throne){
-    for(const mob of world.enemies)if(mob.hp>0&&nearby(mob,view))enemyArt(mob);
+    for(const mob of world.enemies)if(mob.hp>0&&nearby(mob,view))outlineEnemy(mob);
     drawBuddy();
     heroArt();
     return;
@@ -8099,7 +8726,7 @@ function drawActors(view){
       heroArt();
     }
     else if(actor===buddy)drawBuddy();
-    else enemyArt(actor);
+    else outlineEnemy(actor);
   }
 }
 
@@ -8111,7 +8738,7 @@ function render() {
   ctx.scale(view.zoom,view.zoom);
   ctx.translate(-view.x,-view.y);
   ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(floorArt,0,0);if(world.slimeDen)denDust(view);
+  ctx.drawImage(floorArt,0,0);if(world.slimeDen&&!preferences.lessFx)denDust(view);
   for (let id=0; id<visited.length; id++) {
     if (visited[id] || !inView(center(id),view,TILE/2)) continue;
     const p=center(id);
@@ -8155,7 +8782,7 @@ function render() {
   if(world.ice&&world.throne){drawWolfFx();blizzard(view)}
   drawLife();
 
-  for (const s of sparks) {
+  if(!preferences.lessFx)for (const s of sparks) {
     ctx.globalAlpha=Math.max(0,s.left/.4);
     ctx.fillStyle=s.color;ctx.fillRect(s.x,s.y,3,3);
   }
@@ -8164,7 +8791,7 @@ function render() {
     const shade=ctx.createRadialGradient(player.x,player.y,TILE*1.45,player.x,player.y,TILE*4.6);
     shade.addColorStop(0,'#050c1000');
     shade.addColorStop(.52,'#050c1033');
-    shade.addColorStop(1,'#050c10');
+    shade.addColorStop(1,preferences.lighter?'#050c1066':'#050c10');
     ctx.fillStyle=shade;
     ctx.fillRect(view.x-1,view.y-1,view.width+2,view.height+2);
   }
@@ -8173,7 +8800,7 @@ function render() {
 
 const movement = new Set(['w','a','s','d','arrowup','arrowleft','arrowdown','arrowright']);
 window.addEventListener('keydown',event => {
-  if($('heroMenu').open||$('atlas').open)return;
+  if(event.target?.matches?.('input,select,textarea')||$('preferences').open||$('report').open||$('heroMenu').open||$('atlas').open)return;
   const key=event.key.toLowerCase();
   if (!movement.has(key) || event.altKey || event.ctrlKey || event.metaKey) return;
   event.preventDefault();keys.add(key);
@@ -8201,7 +8828,11 @@ canvas.addEventListener('pointerdown',event => {
 });
 $('auto').addEventListener('click',() => {turnAuto(!auto);saveGame();});
 $('pause').addEventListener('click',() => {paused=!paused;updateHUD();saveGame();});
-$('buy').addEventListener('click',buy);
+$('buy').addEventListener('click',()=>{
+  const {count,free,price}=quoteBatch();
+  if(saveReadOnly||pressedReset||price>gold||(quantity===10&&free<10))return;
+  for(let i=0;i<count;i++)if(!buy())break;
+});
 buildArsenal();
 buildSkills();
 buildHeroes();
@@ -8253,7 +8884,7 @@ function loop(now) {
       if(managerNewDay&&$('retinueMenu').open)paintRetinue();
     }
     if($('heroMenu').open)animatePreview(now);
-    else if (!paused && !$('atlas').open && !$('raidMenu').open && !$('rebirthDialog').open &&
+    else if (!paused && !$('preferences').open && !$('report').open && !$('atlas').open && !$('raidMenu').open && !$('rebirthDialog').open &&
         !$('slotMenu').open && !$('missionMenu').open && !$('offlineMenu').open && !$('gearMenu').open && !$('chronicleMenu').open && !$('townMenu').open && !$('luckMenu').open && !$('retinueMenu').open) update(dt);
     render();
   }
@@ -8262,10 +8893,13 @@ function loop(now) {
 document.addEventListener('click',e=>{
  if(!e.target.closest('#more') || e.target.closest('button')) $('more').open=false;
 });
+setupInterface();
 buildCharacters();
 const restoredVersion=restoreGame();
 if (restoredVersion) settleOffline(Date.now(),restoredVersion<saveVersion);
 else start();
+$('reserve').value=reserveGold;
+applyPreferences();
 if(document.hidden) suspendOffline();
 window.addEventListener('pagehide',suspendOffline);
 window.addEventListener('pageshow',resumeOffline);
@@ -8283,6 +8917,7 @@ $('demoGo').addEventListener('click',()=>{
   points=heroLevel;
   if(level>=2){
     const rank=level>=451&&level<=500?(level===500?16:17):level>=401&&level<=450?(level===450?15:16):level>=351&&level<=400?(level===400?14:15):level>=301&&level<=350?(level===350?13:14):level>=251&&level<=300?(level===300?12:13):level>=201&&level<=250?(level<223||level===250?11:12):level>=151&&level<=200?(level<171||level===200?9:10):level<=3?1:level<=6?2:level===50?5:level>=101&&level<=150?(level<125||level===150?8:9):level>=51&&level<=100?(level<65?6:7):Math.max(1,1+Math.ceil(Math.log(stageHealth(level,false)/32)/Math.log(2.15)));
+    protectedItems.fill(false);
     inventory.fill(rank,0,level<7?2:4);
     refreshArmedSlots();paintItems();
   }
