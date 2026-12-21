@@ -41,7 +41,7 @@ A ordem inicial segue a tabela. Com metade da vida, o Faroleiro entra em fúria.
 | 2,24–3,48 s | 7–9 | A luz abre as ondas e revela o guardião ajoelhado. |
 | 3,48–4,8 s | 10–12 | O Senhor das Marés se apoia no tridente e se ergue. |
 
-O tempo da transformação fica salvo em `deathTime`. A conversa começa após os 4,8 segundos e a derrota dos guardas. A terceira fala libera o portal para o marco 551. O gerador geral assume a partir daí. O [território 12](PLANEJAMENTO.md) está em avaliação.
+O tempo da transformação fica salvo em `deathTime`. A conversa começa após os 4,8 segundos e a derrota dos guardas. A terceira fala libera o portal para o marco 551. O herói chega à [Cidade das Casas Errantes](CIDADE.md).
 
 ## Recursos e validação
 

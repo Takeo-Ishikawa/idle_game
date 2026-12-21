@@ -1,7 +1,7 @@
 const vm=require('node:vm'),open=require('./game.cjs');
 const store=new Map(),session=()=>open(store,undefined,'?teste=1',class{naturalWidth=0});
 vm.runInContext(`
-for(let c=0;c<11;c++){
+for(let c=0;c<12;c++){
  let hp=0,price=0,experience=0;
  for(let i=1;i<=49;i++){
    const d=c*50+i,next=corridorHP(d,false,0);
@@ -42,7 +42,7 @@ saveGame()
 `,session());
 assertVersion();
 function assertVersion(){require('node:assert').equal(JSON.parse(store.get(key)).version,16)}
-console.log('OK economia dos onze territórios, primeiro abate e migração de vida e prêmios.');
+console.log('OK economia dos doze territórios, primeiro abate e migração de vida e prêmios.');
 // Um salvamento v15 já traz xpBase. Fortalecer uma única vez, inclusive na câmara.
 const prior=JSON.parse(store.get(key));
 prior.version=15;

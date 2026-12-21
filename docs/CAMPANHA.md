@@ -101,7 +101,11 @@ No [Arquivo dos Nomes Apagados](ARQUIVO.md), as espadas podem cortar a tinta fre
 
 ### Marco 550 · Faroleiro das Almas
 
-No [Mar Suspenso dos Náufragos](MAR.md), as lâminas acendem lanternas para atrair as águas-vivas. No Farol Invertido, a mesma ação desvia o Facho das Almas e expõe o núcleo do chefe. Depois da purificação e da conversa com o Senhor das Marés, o portal leva ao gerador geral no marco 551.
+No [Mar Suspenso dos Náufragos](MAR.md), as lâminas acendem lanternas para atrair as águas-vivas. No Farol Invertido, a mesma ação desvia o Facho das Almas e expõe o núcleo do chefe. Depois da purificação e da conversa com o Senhor das Marés, o portal leva à Cidade das Casas Errantes no marco 551.
+
+### Marco 600 · Rainha das Casas Errantes
+
+Na [Cidade das Casas Errantes](CIDADE.md), o herói usa carapaças para deter investidas. No Paço das Cem Portas, os bloqueios expõem a Rainha. A Queda das Torres cria novas coberturas. A Senhora do Abrigo libera a passagem para o gerador geral no marco 601.
 
 ## Onde alterar
 
@@ -119,9 +123,10 @@ No [Mar Suspenso dos Náufragos](MAR.md), as lâminas acendem lanternas para atr
 | Cervos | `ivoryMap`, `paintGarden`, `deerRush`, `breakIvory`, `stepStag`, `stagSpell`, `drawMemory` | `deerSheet`, `gardenArt`, `stagKing`, `stagPoses`, `stagFx`, `memorySheet` |
 | Corvos | `paintArchive`, `crowScripts`, `advanceInk`, `followInk`, `stepArchive`, `dodgeArchive`, `archiveFloor`, `drawWord` | `crowSheet`, `archivist`, `libraryArt`, `inkPoses`, `inkFx`, `wordSheet` |
 | Águas-vivas | `paintSea`, `turnTide`, `beacon`, `seaRisk`, `keeperPhase`, `tideRebirth` | `seaSheet`, `keeperPoses`, `keeperMagic`, `tideReturn` |
+| Ermitões | `cityFloor`, `march`, `palaceQueen`, `palacePhase`, `refugeFrame` | `houses`, `hermits`, `queenGestures`, `queenEffects`, `refugeAtlas` |
 
 ## Persistência e testes
 
 A versão 16 fortalece os monstros da versão 15, que introduziu as recompensas por faixa nos territórios da versão 14. A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 220 territórios, recompensas, pontos de retorno, entrada livre e 5.010 mapas do gerador geral, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei Escorpião, da Imperatriz, do Soberano, da Loba, do Basilisco, da Rainha dos Ecos, do Rei dos Galhos Brancos e da Arquivista a 30 e 60 atualizações por segundo. O teste do Farol verifica a passagem do Arquivo ao cais, o desvio do facho, os quatro golpes, os 12 quadros, a retomada e a saída no 551. Para inspeção visual, use `npm run demo -- laminas-desafio.html` e compare **Entrada**, **Perto da câmara** e **Chefe** em cada capítulo. Confira a [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 240 territórios, recompensas, pontos de retorno, entrada livre e 5.010 mapas do gerador geral, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei Escorpião, da Imperatriz, do Soberano, da Loba, do Basilisco, da Rainha dos Ecos, do Rei dos Galhos Brancos e da Arquivista a 30 e 60 atualizações por segundo. O teste do Farol verifica a passagem do Arquivo ao cais, o desvio do facho, os quatro golpes, os 12 quadros, a retomada e a saída no 551. O teste da Cidade cobre a durabilidade dos abrigos, os quatro ataques, a fúria, a transformação e o portal no 601. Para inspeção visual, use `npm run demo -- laminas-desafio.html` e compare **Entrada**, **Perto da câmara** e **Chefe** em cada capítulo. Confira a [validação manual](PLANEJAMENTO.md).

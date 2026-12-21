@@ -4,7 +4,7 @@
 
 Abra [o seletor de teste](http://localhost:8000/?teste=1) com o servidor do [README](../README.md). Selecione **1 · Entrada**, pressione **Gerar mapa** e use as setas, WASD, toque ou Auto. O seletor oferece uma partida equipada para a demonstração. Gerar mapa reinicia o teste. A gravação de teste usa teste-territorios.save.
 
-Os onze capítulos têm um mapa de 81 × 61 blocos cada. A área jogável varia conforme a semente. A saída das antigas fases desapareceu. Procure o arco dourado da câmara, indicado por um losango quando descoberto. É possível passar pelos inimigos. Ao entrar, a luta fica restrita à arena e o mapa ampliado mantém o trecho explorado. O portal para o próximo capítulo exige o chefe, os oito guardas e eventuais invocações e o fim da conversa. O conteúdo geral após o 550 mantém a geração anterior.
+Os doze capítulos têm um mapa de 81 × 61 blocos cada. A área jogável varia conforme a semente. A saída das antigas fases desapareceu. Procure o arco dourado da câmara, indicado por um losango quando descoberto. É possível passar pelos inimigos. Ao entrar, a luta fica restrita à arena e o mapa ampliado mantém o trecho explorado. O portal para o próximo capítulo exige o chefe, os oito guardas e eventuais invocações e o fim da conversa. O conteúdo geral após o 600 mantém a geração anterior.
 
 ## Perigo e progresso
 
@@ -36,9 +36,9 @@ Cada território após o primeiro soma 66% do ouro e 190% da XP da tabela inicia
 
 ## Dificuldade da campanha
 
-Os onze territórios têm multiplicadores fixos sobre a versão de equilíbrio. A função `corridorHP` interpola os ajustes por capítulo sobre `stageHealth` e adiciona 15% para elites. A vida de monstros comuns e elites cresce em 2,20 / 2,36 / 2,52 / 2,68 / 2,84 / 3,00 vezes conforme a faixa. Guardas recebem 2,4 vezes a vida anterior. Chefes têm o dobro de vida. A resistência das invocações deriva da vida do chefe. A Dama tem 24.408 PV sem reduções.
+Os doze territórios têm multiplicadores fixos sobre a versão de equilíbrio. A função `corridorHP` interpola os ajustes por capítulo sobre `stageHealth` e adiciona 15% para elites. A vida de monstros comuns e elites cresce em 2,20 / 2,36 / 2,52 / 2,68 / 2,84 / 3,00 vezes conforme a faixa. Guardas recebem 2,4 vezes a vida anterior. Chefes têm o dobro de vida. A resistência das invocações deriva da vida do chefe. A Dama tem 24.408 PV sem reduções.
 
-O dano recebido nos corredores é multiplicado por 1,8. Nas câmaras o fator começa em 2,2 e sobe 0,1 por capítulo até 3,2. Inclui contato, veneno e magias. O primeiro golpe de contato exige 30% do período de ataque nos corredores e 35% nas câmaras, antes 45%. O intervalo entre golpes continua específico de cada criatura.
+O dano recebido nos corredores é multiplicado por 1,8. Nas câmaras o fator começa em 2,2 e sobe 0,1 por capítulo até 3,3. Inclui contato, veneno e magias. O primeiro golpe de contato exige 30% do período de ataque nos corredores e 35% nas câmaras, antes 45%. O intervalo entre golpes continua específico de cada criatura.
 
 O herói mantém o progresso de combate e retorna após três segundos. É possível vencer sem morrer. A entrada da câmara continua livre. Ouro, XP, habilidades e dungeons de recursos mantêm as regras anteriores.
 

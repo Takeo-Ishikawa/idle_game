@@ -1,6 +1,6 @@
 # Lâminas do Labirinto
 
-RPG idle de exploração com espadas orbitais. Os primeiros 550 andares são marcos em onze labirintos contínuos de 81 × 61 células. O herói explora os corredores e liberta onze guardiões da mesma família. A campanha continua com labirintos procedurais depois do Mar Suspenso dos Náufragos.
+RPG idle de exploração com espadas orbitais. Os primeiros 600 andares são marcos em doze labirintos contínuos de 81 × 61 células. O herói explora os corredores e liberta doze guardiões da mesma família. A campanha continua com labirintos procedurais depois da Cidade das Casas Errantes.
 
 | Marcos | Território | Guardião | Forma purificada |
 | --- | --- | --- | --- |
@@ -15,25 +15,26 @@ RPG idle de exploração com espadas orbitais. Os primeiros 550 andares são mar
 | 401–450 | [Jardim das Memórias Petrificadas](docs/JARDIM.md) | Rei dos Galhos Brancos | Senhor da Memória |
 | 451–500 | [Arquivo dos Nomes Apagados](docs/ARQUIVO.md) | Arquivista das Asas Negras | Dama da Palavra |
 | 501–550 | [Mar Suspenso dos Náufragos](docs/MAR.md) | Faroleiro das Almas | Senhor das Marés |
+| 551–600 | [Cidade das Casas Errantes](docs/CIDADE.md) | Rainha das Casas Errantes | Senhora do Abrigo |
 
 [Campanha, combate e animações](docs/CAMPANHA.md) · [Planejamento e pendências](docs/PLANEJAMENTO.md) · [Quadros do Rei](arte/rei-escorpiao)
 
-![Faroleiro das Almas e renascimento do Senhor das Marés](docs/farol.webp)
+![A Rainha das Casas Errantes renasce como Senhora do Abrigo](docs/abrigo.webp)
 
 ## Como jogar e testar
 
 Abra `index.html` mantendo a pasta `assets` ao lado. Para usar sempre a mesma origem de salvamento, execute `python -m http.server 8000` na raiz e abra [a campanha](http://localhost:8000/).
 
-Para testar o Faroleiro das Almas diretamente, abra [o seletor de mapas](http://localhost:8000/?teste=1), escolha **11 · Chefe**, clique em **Gerar mapa** e ative **Auto** ou jogue manualmente. Gerar um mapa reinicia a expedição de teste e fornece nível e espadas de demonstração. A campanha usa `laminas.save` e os testes usam `teste-territorios.save`. Se trocar de navegador, porta ou aparelho, o progresso local não é transferido.
+Para testar a Rainha das Casas Errantes diretamente, abra [o seletor de mapas](http://localhost:8000/?teste=1), escolha **12 · Chefe**, clique em **Gerar mapa** e ative **Auto** ou jogue manualmente. Gerar um mapa reinicia a expedição de teste e fornece nível e espadas de demonstração. A campanha usa `laminas.save` e os testes usam `teste-territorios.save`. Se trocar de navegador, porta ou aparelho, o progresso local não é transferido.
 
 Com Node.js, execute `npm run demo -- laminas-desafio.html` para produzir `laminas-desafio.html`. Esse arquivo incorpora as imagens e abre no modo de teste sem servidor. Para publicar mudanças no jogo, edite a fonte e os recursos separados.
 
-Para abrir diretamente a câmara do Faroleiro na primeira execução, gere a versão portátil com `node tools/demo-mar.cjs laminas-retorno-farol.html`. Essa demonstração usa `teste-retorno-farol.save`.
+Para abrir diretamente a câmara da Rainha na primeira execução, gere a versão portátil com `node tools/demo-casas.cjs laminas-abrigo.html`. Essa demonstração usa `teste-retorno-abrigo.save`.
 
 ## Estado atual
 
 - Use WASD, setas ou toque. Procure o arco dourado. Basta alcançá-lo para entrar na câmara. Auto segue a rota até o arco e pode parar para atacar. Dentro da câmara, derrote o chefe e os demais inimigos e conclua o diálogo para liberar o portal. Os baús continuam desativados.
-- Fora das onze famílias temáticas, os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
+- Fora das doze famílias temáticas, os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
 - A câmera segue o herói com zoom fixo de 2× em labirintos e câmaras de chefes. As dungeons de recursos mostram a sala inteira. Abra o minimapa para mover a visão panorâmica, ampliar e identificar herói, inimigos e saída nas áreas reveladas.
 - Interface para celular com navegação fixa e atalhos no Menu superior.
 - O maior andar alcançado libera o Pet no 3, a invocação e o aprimoramento de heróis no 7 e a Cidade no 15. As liberações permanecem após renascer ou iniciar outra expedição. Maçãs e rubis acumulam desde o início. Antes do andar 3, o pet não acompanha o personagem nem concede bônus.
@@ -96,6 +97,6 @@ Com Node.js 22 ou superior, execute `npm install` e `npm test`. Para mudanças d
 
 A distância pelo caminho até a câmara define seis faixas de perigo. Avançar pelos 49 marcos libera os mesmos recursos dos antigos andares. Voltar a uma área mais fácil mantém o progresso. O 50º marco de cada território corresponde à câmara.
 
-Veja [Territórios e dificuldade](docs/TERRITORIOS.md) para consultar vida, dano, recompensas e resultados do Auto. O [guia da campanha](docs/CAMPANHA.md) descreve os onze encontros. A partir do 551, o gerador geral volta a criar andares independentes com saída após a eliminação dos inimigos.
+Veja [Territórios e dificuldade](docs/TERRITORIOS.md) para consultar vida, dano, recompensas e resultados do Auto. O [guia da campanha](docs/CAMPANHA.md) descreve os doze encontros. A partir do 601, o gerador geral volta a criar andares independentes com saída após a eliminação dos inimigos.
 
 O salvamento da campanha usa a versão 16. Ao retomar uma expedição antiga, termine o mapa em andamento para entrar na nova geração. Nas partidas com territórios já existentes, a migração preserva abates e a fração de vida restante dos inimigos.
