@@ -67,7 +67,7 @@ assert(protectedItems[18]);saveGame();
 `);
 run(`
 assert.equal(gold,140);assert.equal(inventory[0],6);
-start(123);world.cells.fill(1);
+start(123);equipment.equipped.fill(null);refreshEquipmentBoosts();world.cells.fill(1);
 player.x=240;player.y=240;
 for(const [dir,[dx,dy]] of [[0,1],[-1,0],[1,0],[0,-1]].entries()){
   player.swing=null;
@@ -104,10 +104,12 @@ assert.equal(dropChance({}),.1);assert.equal(dropChance({brute:true}),.25);
 assert.equal(dropChance({king:true}),1);assert.equal(dropChance({summoned:true}),0);
 swordOptions.autoEquip=true;runSwordAutomation(1);
 assert.equal(inventory[0],2);
+assert(equipment.equipped.some(id=>id!==null));
 assert(saveGame());
 `);
 run(`
 assert(progress.foundSword);assert.equal(inventory[0],2);
+assert(equipment.equipped.some(id=>id!==null));
 assert.equal(lootEffects.length,0);
 const data=JSON.parse(localStorage.getItem(saveKey));
 assert(!('purchases' in data));assert(!('autoMerge' in data.swordOptions));
@@ -118,6 +120,7 @@ selected=2;
 const cash=gold;
 dropSword({king:true,x:100,y:200});
 assert.equal(gold,cash+resale(1));assert.equal(inventory[0],2);
+assert(equipment.equipped.some(id=>id!==null));
 assert.equal(inventory[1],1);assert.equal(inventory[2],1);assert.equal(inventory[3],3);
 protectedItems.fill(true);
 const full=inventory.slice();
@@ -131,7 +134,7 @@ boss.hp=0;rewardKill(boss);assert(inventory[2]>3);
 const drops=missionState.drops;rewardKill(boss);assert.equal(missionState.drops,drops);
 `);
 run(`
-start(31);slotLevels[0]=1;
+start(31);equipment.equipped.fill(null);refreshEquipmentBoosts();slotLevels[0]=1;
 for(const [i,roll] of [.1,.56,.83,.96,.999].entries()){
   const mods=rollLootMods({},()=>roll);
   assert.equal(tierOf(mods),i);
@@ -179,7 +182,7 @@ assert(swordMods.every(m=>tierOf(m)===0));
 assert.equal(inventory[0],2);assert(protectedItems[0]);assert(saveGame());
 `)
 run(`
-start(19);world.cells.fill(1);
+start(19);equipment.equipped.fill(null);refreshEquipmentBoosts();world.cells.fill(1);
 const target={x:player.x+15,y:player.y,hp:400,max:400,hit:0};
 world.enemies=[target];
 swordMods[0]={crit:10,haste:15};
@@ -258,4 +261,57 @@ assert.equal(equipment.shards,shards+gearSalvageValue(spare));
 assert.equal(JSON.stringify(equipment.items),snapshot);
 assert(validEquipment(equipment));assert(saveGame());
 `);
+// A automação deve escolher o conjunto inteiro e respeitar configurações e menus.
+run(`
+start(12);slotLevels[0]=1;
+function piece(id,slot,set,mods={},level=1){
+  return {id,slot,set,mods,level,rarity:tierOf(mods)};
+}
+equipment={nextId:6,items:[piece(1,0,0),piece(2,1,0),piece(3,2,0),
+  piece(4,0,1,{power:6}),piece(5,0,2,{coins:10})],
+  equipped:[4,null,null],shards:0};
+refreshEquipmentBoosts();
+swordOptions.autoEquip=false;
+runSwordAutomation(2);assert.equal(equipment.equipped.join(','),'4,,');
+$('gearOpen').listeners.click();$('gearAuto').listeners.click();
+runSwordAutomation(2);assert.equal(equipment.equipped.join(','),'4,,');
+$('gearClose').listeners.click();
+selected=0;runSwordAutomation(2);assert.equal(equipment.equipped.join(','),'4,,');selected=-1;
+runSwordAutomation(1);assert.equal(equipment.equipped.join(','),'1,2,3');
+assert(completeGearSet(equipment.equipped.map(gearById)));
+const stable=lastSave;
+runSwordAutomation(1);assert.equal(lastSave,stable);
+equipment.items.push(piece(6,0,1,{power:22,haste:18,crit:16,guard:16}));
+equipment.nextId=7;runSwordAutomation(1);
+assert.equal(equipment.equipped.join(','),'6,2,3');
+assert.equal(gearMods.crit,16);assert.equal(gearMods.guard,16);
+assert(!completeGearSet(equipment.equipped.map(gearById)));
+assert.equal(bestSword(),0);
+`);
+run(`
+assert.equal(equipment.equipped.join(','),'6,2,3');assert.equal(gearMods.haste,18);
+for(const [key,[,min,max]] of Object.entries(attributes)){
+  equipment={nextId:3,items:[{id:1,slot:1,set:0,level:1,rarity:1,mods:{[key]:min}},
+    {id:2,slot:1,set:0,level:1,rarity:1,mods:{[key]:max}}],equipped:[null,1,null],shards:0};
+  refreshEquipmentBoosts();runSwordAutomation(1);
+  assert.equal(equipment.equipped[1],2,key);
+  assert.equal(gearMods[key],max);
+  equipment.items[0].mods[key]=max;
+  assert.equal(bestLoadout().equipped[1],2);
+}
+$('gearOpen').listeners.click();$('gearAuto').listeners.click();
+equipment.items[0].level=20;
+$('gearBest').listeners.click();assert.equal(equipment.equipped[1],1);
+assert(!swordOptions.autoEquip);
+$('gearClose').listeners.click();
+`)
+run(`
+assert(!swordOptions.autoEquip);assert.equal(equipment.equipped[1],1);
+swordOptions.autoEquip=true;inventory[1]=4;equipment.items[1].level=40;
+const equippedBefore=equipment.equipped.join(','),before=inventory.slice();
+const write=localStorage.setItem;localStorage.setItem=()=>{throw Error('falha de gravação')};
+runSwordAutomation(1);localStorage.setItem=write;
+assert.deepEqual(inventory,before);assert.equal(equipment.equipped.join(','),equippedBefore);
+assert(!swordOptions.autoEquip);
+`)
 console.log('Lyra OK')

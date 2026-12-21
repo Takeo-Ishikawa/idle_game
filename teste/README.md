@@ -42,6 +42,14 @@ O DPS médio considera golpes contínuos, velocidade de ataque e críticos. A ra
 
 Os equipamentos e a espada têm sorteios independentes desde o primeiro andar. O primeiro abate elegível de uma expedição garante ambos. Depois, a chance de uma peça é de 10% por monstro comum, 25% por forte e 100% por chefe. Criaturas invocadas e masmorras de recursos ficam de fora. Cada peça tem a mesma chance de ocupar um dos três espaços, começa no nível 1 e recebe um nível extra a cada 20 andares, até o nível 100.
 
-O equipamento usa a mesma tabela de raridades das espadas. Atributos iguais se somam entre as três peças e a espada, antes dos multiplicadores de conjunto. Equipar é manual. A melhoria por fragmentos aumenta o bônus da peça sem sortear os atributos novamente. Com 48 peças guardadas, novas peças viram fragmentos. O inventário inclui as equipadas.
+O equipamento usa a mesma tabela de raridades das espadas. Atributos iguais se somam entre as três peças e a espada, antes dos multiplicadores de conjunto. O botão Autoequipar controla as três peças e a espada. A melhoria por fragmentos aumenta o bônus da peça sem sortear os atributos novamente. Com 48 peças guardadas, novas peças viram fragmentos. O inventário inclui as equipadas.
 
 A versão 17 conserva os itens antigos, seus níveis, raridades, conjuntos, fragmentos e espaços equipados. O sorteio de atributos das peças anteriores é estável por identificador.
+
+## Autoequipar
+
+A mesma preferência do arsenal aparece no menu Equipamentos. Com Autoequipar ligado, Lyra verifica mudanças a cada segundo de combate. A seleção aguarda o fechamento do menu e o fim da inspeção de uma espada. Desligue a preferência para manter uma escolha manual. O botão **Equipar melhores agora** executa uma única avaliação sem mudar a preferência.
+
+A avaliação considera todas as combinações disponíveis de capacete, armadura e calçado, inclusive com espaços vazios quando falta algum tipo. Para cada combinação, escolhe a espada pelo DPS médio, já com os bônus de dano, velocidade de ataque e crítico. As peças contribuem com o nível, os bônus individuais e o conjunto completo.
+
+A pontuação multiplica o DPS pela vida efetiva relativa elevada a 0,65, pelo movimento a 0,35, pela experiência a 0,25 e pelo ouro a 0,20. A vida efetiva relativa equivale a 1 dividido pela fração de dano recebido. Empates entre combinações favorecem menos trocas. A escolha não gasta ouro ou fragmentos e não desmonta peças.

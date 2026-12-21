@@ -547,6 +547,9 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
 #tierGuide div>:first-child{text-align:left}
 #tierGuide p{margin:5px 0 10px;line-height:1.4}
 #best{color:#122621;background:#a4ebca}
+#gearAssist button{flex:1;min-height:42px;white-space:normal}
+#gearAuto[aria-pressed=true]{background:#224737;color:#b9ffdb;border-color:#66bd91}
+#gearAutoHint{font-size:12px;line-height:1.45}
 </style></head>
 <body>
 <div class="shell">
@@ -610,7 +613,7 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
             <p>Chances para cada espada, capacete, armadura ou calçado encontrado. Cada bônus é sorteado uma vez. Um crítico dobra o dano do golpe.</p>
             <div><b>Raridade</b><b>Bônus</b><b>Normal</b><b>Forte</b><b>Chefe</b></div>
           </details></div>
-        <div class="bagActions"><button id="best">Equipar a melhor</button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
+        <div class="bagActions"><button id="best">Melhor espada</button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
         <details id="automation"><summary>Automação <span id="summaryAuto"></span></summary>
         <div class="swordOptions"><button id="autoFight">Combate</button><button id="autoEquip">Autoequipar</button>
 
@@ -715,11 +718,17 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
   <div class="missionHeader"><h2 id="gearTitle">Equipamentos</h2><button type="button" id="gearClose" autofocus>Voltar</button></div>
 
   <div id="gearContent">
+    <div class="gearActions" id="gearAssist">
+      <button type="button" id="gearAuto" aria-pressed="true">Autoequipar</button>
+      <button type="button" id="gearBest">Equipar melhores agora</button>
+    </div>
+    <p id="gearAutoHint" class="hint"></p>
     <p id="gearBalances"></p>
     <div id="gearSlots" role="group" aria-label="Peças equipadas"></div>
     <p id="gearSet"></p>
     <p id="gearBonuses"></p>
-    <details id="gearRules"><summary>Como encontrar equipamentos</summary>
+    <details id="gearRules"><summary>Como obter e escolher equipamentos</summary>
+      <p>Autoequipar compara as combinações de capacete, armadura e calçado, incluindo os bônus de conjunto. Prioriza DPS médio e defesa, depois movimento, XP e ouro. A espada é escolhida pelo DPS médio.</p>
       <p>Primeiro abate garantido. Depois, a chance por monstro é de 10% para comuns, 25% para fortes e 100% para chefes. O sorteio é independente da espada. Chefes deixam peças raras ou melhores.</p>
       <p>Cada peça recebe de 0 a 4 bônus distintos, conforme a raridade. Bônus iguais de peças diferentes e da espada se somam. Melhorar uma peça aumenta o atributo do conjunto e preserva os bônus sorteados.</p>
       <p>Com 48 peças, novas quedas viram fragmentos automaticamente. Desmonte peças para liberar espaço.</p>
@@ -1677,12 +1686,22 @@ function dismantleGear() {
   $('gearClose').focus();
 }
 
+function paintGearAuto(){
+  const on=swordOptions.autoEquip;
+  $('gearAuto').setAttribute('aria-pressed',String(on));
+  setLabel('gearAuto',on?'Autoequipar ligado':'Autoequipar desligado');
+  setLabel('gearAutoHint',on?
+    'Ao voltar ao combate, Lyra ajusta a espada e as três peças. Desligue para manter escolhas manuais.':
+    'Suas escolhas manuais serão mantidas. Equipar melhores agora faz uma única troca.');
+}
 function buildEquipment() {
+  $('gearAuto').addEventListener('click',()=>toggleSwordOption('autoEquip'));
+  $('gearBest').addEventListener('click',()=>equipLoadout(true));
   updateGearButton();
   $('gearOpen').addEventListener('click',()=>{
     gearConfirming=false;
     $('gearNotice').textContent='';
-    paintEquipment();
+    paintGearAuto();paintEquipment();
     $('gearMenu').showModal();
   });
   $('gearClose').addEventListener('click',()=>$('gearMenu').close());
@@ -2036,14 +2055,22 @@ function validMods(mods,items){
     (items[i]||!tierOf(m))&&Object.entries(m).every(([k,v])=>
       Object.hasOwn(attributes,k)&&whole(v,attributes[k][1],attributes[k][2])));
 }
-function combinedMod(key,mods=swordMods[0]){
-  return (mods[key]||0)+(gearMods[key]||0);
+function combinedMod(key,mods=swordMods[0],extras=gearMods){
+  return (mods[key]||0)+(extras[key]||0);
 }
-function multiplier(key,mods=swordMods[0]){
-  return 1+combinedMod(key,mods)/100;
+function multiplier(key,mods=swordMods[0],extras=gearMods){
+  return 1+combinedMod(key,mods,extras)/100;
+}
+function hitDamage(base,mods,extras,factors){
+  return Math.round(base*factors[0]*(1+((mods.power||0)+(extras.power||0))/100));
+}
+function expectedDps(base,mods,extras,factors,rate){
+  const speed=1+((mods.haste||0)+(extras.haste||0))/100;
+  const critical=1+((mods.crit||0)+(extras.crit||0))/100;
+  return hitDamage(base,mods,extras,factors)*rate*speed*critical;
 }
 function swordDps(rank,mods){
-  return bladeDamage(0,rank,1,mods)*2*bonus(5)*multiplier('haste',mods)*multiplier('crit',mods);
+  return expectedDps(baseDamage(0,rank),mods,gearMods,equipmentBoosts,2*bonus(5));
 }
 function compareWeapons(a,am,b,bm){
   return swordDps(a,am)-swordDps(b,bm)||tierOf(am)-tierOf(bm);
@@ -2261,7 +2288,7 @@ function restoreGame() {
 }
 
 function start(seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
-  swordClock=0;
+  swordClock=0;lastLoadoutKey='';
   ranks=Array(skillNames.length).fill(0);
   remainder=Array(skillNames.length).fill(0);
   points=1;
@@ -2521,6 +2548,90 @@ function equipBest(manual=false){
   }else if(manual){paintItems();unlockNotice('A melhor espada já está equipada.');}
 }
 
+// Considera até 16 × 16 × 16 combinações para uma mochila de 48 peças.
+// A escolha da espada continua baseada no DPS com os bônus de cada combinação.
+function bestLoadout(){
+  const choices=gearKinds.map((_,slot)=>{
+    const pool=equipment.items.filter(p=>p.slot===slot);
+    return pool.length?pool:[null];
+  });
+  // Só as três propriedades ofensivas afetam o DPS. Evite avaliar espadas
+  // equivalentes repetidamente e calcule a base de cada uma uma única vez.
+  const unique=new Map(),rate=2*bonus(5);
+  for(let i=0;i<inventory.length;i++){
+    if(!inventory[i])continue;
+    const mods=swordMods[i],tier=tierOf(mods);
+    const key=[inventory[i],mods.power,mods.haste,mods.crit].join('/');
+    const old=unique.get(key);
+    if(!old||tier>old.tier)unique.set(key,{i,mods,tier,base:baseDamage(0,inventory[i])});
+  }
+  const swords=Array.from(unique.values()).sort((a,b)=>a.i-b.i);
+  const evaluate=expectedDps;
+  let best=null;
+  for(const helmet of choices[0])for(const armor of choices[1])for(const shoes of choices[2]){
+    const pieces=[helmet,armor,shoes];
+    const factors=gearFactors(pieces),extras=gearBonuses(pieces);
+    let sword=0,dps=-1,rarity=-1;
+    for(const candidate of swords){
+      const value=evaluate(candidate.base,candidate.mods,extras,factors,rate);
+      if(value>dps||value===dps&&candidate.tier>rarity){
+        sword=candidate.i;dps=value;rarity=candidate.tier;
+      }
+    }
+    const mods=swordMods[sword];
+    const guard=combinedMod('guard',mods,extras)/100;
+    const speed=multiplier('stride',mods,extras);
+    const coins=factors[1]*multiplier('coins',mods,extras);
+    const xp=factors[2]*multiplier('learning',mods,extras);
+    // Pontuação multiplicativa. O peso de defesa usa vida efetiva, não PV atuais.
+    const score=dps*Math.pow(1/(1-guard),.65)*Math.pow(speed,.35)*
+      Math.pow(xp,.25)*Math.pow(coins,.20);
+    const changes=pieces.reduce((n,p,i)=>n+Number((p?.id??null)!==equipment.equipped[i]),0);
+    if(!best||score>best.score||score===best.score&&changes<best.changes){
+      best={score,changes,sword,equipped:pieces.map(p=>p?.id??null)};
+    }
+  }
+  return best;
+}
+let lastLoadoutKey='';
+function loadoutKey(){
+  return JSON.stringify([equipment.items,equipment.equipped,inventory,swordMods,slotLevels,
+    ranks[0],ranks[5],chronicleBoosts[0]]);
+}
+function equipLoadout(manual=false){
+  if(pressedReset||saveReadOnly||(!manual&&(selected!==-1||$('gearMenu').open)))return;
+  if(!manual&&lastLoadoutKey===loadoutKey())return;
+  const {equipped,sword,changes}=bestLoadout();
+  if(!changes&&!sword){
+    lastLoadoutKey=loadoutKey();
+    if(manual)$('gearNotice').textContent='Lyra já está usando a melhor combinação.';
+    return;
+  }
+  const previous=equipment.equipped;
+  const names=gearKinds.filter((_,i)=>equipped[i]!==previous[i]);
+  if(sword){exchange(0,sword);names.unshift('Espada');}
+  equipment.equipped=equipped;
+  if(!saveGame()){
+    equipment.equipped=previous;
+    if(sword)exchange(0,sword);
+    stopSwordAutomation();
+    $('gearNotice').textContent='Não foi possível salvar. A troca foi desfeita.';
+    return;
+  }
+  if(manual)selected=-1;
+  refreshArmedSlots();
+  refreshEquipmentBoosts();
+  lastLoadoutKey=loadoutKey();
+  const message='Lyra equipou · '+names.join(' · ');
+  record(message);
+  if(manual){
+    gearConfirming=false;
+    $('gearNotice').textContent=message;
+    paintEquipment();
+  }
+  paintItems();updateHUD();
+}
+
 function compareSword(){
   $('swordDetail').hidden=selected<0;
   if(selected<0)return;
@@ -2543,7 +2654,7 @@ function automationStatus(){
   else if(swordOptions.autoEquip&&selected!==-1)reasons.push('Autoequipar aguarda o fim da seleção');
 
   setLabel('summaryAuto',running?running+(running===1?' ativa':' ativas')+(reasons.length?' · em espera':''):'Desligada');
-  setLabel('autoReason',reasons.join(' · ')||'Autoequipar prioriza o DPS médio e usa a raridade para desempatar.');
+  setLabel('autoReason',reasons.join(' · ')||'Autoequipar avalia a espada e as três peças. Prioriza DPS e defesa e considera movimento, XP, ouro e conjuntos.');
 }
 function outlineEnemy(mob){
   const target=auto&&focusEnemy===mob;
@@ -2585,6 +2696,7 @@ function switchTab(index) {
 const swordOptions={collapsed:false,autoEquip:true};
 let swordClock=0;
 function paintSwordOptions(){
+  paintGearAuto();
   $('bagBody').hidden=swordOptions.collapsed;
   $('bagToggle').setAttribute('aria-expanded',String(!swordOptions.collapsed));
   $('bagAction').textContent=swordOptions.collapsed?'Expandir ▾':'Recolher ▴';
@@ -2595,7 +2707,7 @@ function paintSwordOptions(){
 function toggleSwordOption(key){
   swordOptions[key]=!swordOptions[key];
   if(key==='collapsed')selected=-1;
-  else swordClock=0;
+  else {swordClock=0;lastLoadoutKey='';}
   if(!saveGame()){
     swordOptions[key]=!swordOptions[key];
     unlockNotice('Não foi possível salvar a preferência.');
@@ -2604,13 +2716,13 @@ function toggleSwordOption(key){
 }
 
 function runSwordAutomation(dt){
-  if(!swordOptions.autoEquip||selected!==-1||paused||
+  if(!swordOptions.autoEquip||selected!==-1||paused||$('gearMenu').open||
      pressedReset||saveReadOnly||offlineHidden)return;
   swordClock+=dt;
   if(swordClock<1)return;
   swordClock=0;
 
-  equipBest();
+  equipLoadout();
 }
 function stopSwordAutomation(){
   swordOptions.autoEquip=false;
@@ -5850,9 +5962,11 @@ function burst(actor,color,count) {
   }
 }
 
-function bladeDamage(slot,rank=inventory[slot],factor=1,mods=swordMods[slot]) {
-  if(!rank)return 0;
-  return Math.round(12*factor*multiplier('power',mods)*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
+function baseDamage(slot,rank){
+  return rank?12*bonus(0)*chronicleBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100):0;
+}
+function bladeDamage(slot,rank=inventory[slot],factor=1,mods=swordMods[slot]){
+  return hitDamage(baseDamage(slot,rank)*factor,mods,gearMods,equipmentBoosts);
 }
 
 // A direção fica travada da preparação ao fim do corte.
