@@ -97,7 +97,11 @@ No [Jardim das Memórias Petrificadas](JARDIM.md), conduza as investidas dos cer
 
 ### Andar 500 · Arquivista das Asas Negras
 
-No [Arquivo dos Nomes Apagados](ARQUIVO.md), as espadas podem cortar a tinta fresca dos corvos. Na Câmara do Décimo Nome, interromper a Rasura Real revela uma frase aos poucos. A Dama da Palavra entrega uma pena dourada e autoriza a passagem após a terceira fala. O gerador geral retorna no andar 501.
+No [Arquivo dos Nomes Apagados](ARQUIVO.md), as espadas podem cortar a tinta fresca dos corvos. Na Câmara do Décimo Nome, interromper a Rasura Real revela uma frase aos poucos. A Dama da Palavra entrega uma pena dourada e autoriza a passagem após a terceira fala. A pena revela o nome do navio no marco 501.
+
+### Marco 550 · Faroleiro das Almas
+
+No [Mar Suspenso dos Náufragos](MAR.md), as lâminas acendem lanternas para atrair as águas-vivas. No Farol Invertido, a mesma ação desvia o Facho das Almas e expõe o núcleo do chefe. Depois da purificação e da conversa com o Senhor das Marés, o portal leva ao gerador geral no marco 551.
 
 ## Onde alterar
 
@@ -114,9 +118,10 @@ No [Arquivo dos Nomes Apagados](ARQUIVO.md), as espadas podem cortar a tinta fre
 | Morcegos | `paintAbyss`, `batCalls`, `stepEcho`, `dodgeEcho`, `echoMagic`, `drawHarmony` | `batSheet`, `caveArt`, `echoQueen`, `echoPoses`, `echoFx`, `harmonySheet` |
 | Cervos | `ivoryMap`, `paintGarden`, `deerRush`, `breakIvory`, `stepStag`, `stagSpell`, `drawMemory` | `deerSheet`, `gardenArt`, `stagKing`, `stagPoses`, `stagFx`, `memorySheet` |
 | Corvos | `paintArchive`, `crowScripts`, `advanceInk`, `followInk`, `stepArchive`, `dodgeArchive`, `archiveFloor`, `drawWord` | `crowSheet`, `archivist`, `libraryArt`, `inkPoses`, `inkFx`, `wordSheet` |
+| Águas-vivas | `paintSea`, `turnTide`, `beacon`, `seaRisk`, `keeperPhase`, `tideRebirth` | `seaSheet`, `keeperPoses`, `keeperMagic`, `tideReturn` |
 
 ## Persistência e testes
 
 A versão 16 fortalece os monstros da versão 15, que introduziu as recompensas por faixa nos territórios da versão 14. A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 200 territórios, recompensas, pontos de retorno, entrada livre e 5.010 mapas do gerador geral, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei Escorpião, da Imperatriz, do Soberano, da Loba, do Basilisco, da Rainha dos Ecos, do Rei dos Galhos Brancos e da Arquivista a 30 e 60 atualizações por segundo. Para inspeção visual, use `npm run demo -- laminas-desafio.html` e compare **Entrada**, **Perto da câmara** e **Chefe** em cada capítulo. Confira a [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 220 territórios, recompensas, pontos de retorno, entrada livre e 5.010 mapas do gerador geral, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei Escorpião, da Imperatriz, do Soberano, da Loba, do Basilisco, da Rainha dos Ecos, do Rei dos Galhos Brancos e da Arquivista a 30 e 60 atualizações por segundo. O teste do Farol verifica a passagem do Arquivo ao cais, o desvio do facho, os quatro golpes, os 12 quadros, a retomada e a saída no 551. Para inspeção visual, use `npm run demo -- laminas-desafio.html` e compare **Entrada**, **Perto da câmara** e **Chefe** em cada capítulo. Confira a [validação manual](PLANEJAMENTO.md).

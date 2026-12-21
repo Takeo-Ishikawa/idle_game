@@ -2,7 +2,7 @@
   "name": "laminas-do-labirinto",
   "private": true,
   "scripts": {
-    "test": "node tests/progressao.cjs && node tests/dungeons.cjs && node tests/camera.cjs && node tests/campanha.cjs && node tests/territorios.cjs && node tests/economia.cjs",
+    "test": "node tests/progressao.cjs && node tests/dungeons.cjs && node tests/camera.cjs && node tests/campanha.cjs && node tests/territorios.cjs && node tests/economia.cjs && node tests/mar.cjs",
     "demo": "node tools/demo.cjs"
   },
   "devDependencies": {

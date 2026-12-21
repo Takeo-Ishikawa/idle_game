@@ -39,7 +39,7 @@ Com metade da vida, a Arquivista abre as asas, limpa os traços e começa pela R
 
 ![A queda, o livro e o renascimento da Dama da Palavra](renascimento-arquivista.webp)
 
-A máscara cai, as asas viram tinta e uma pena dourada surge aos 2,02 s. As páginas formam a silhueta aos 2,37 s. A Dama oferece a pena aos 4,49 s. O diálogo começa após 4,8 s e a derrota de todos os guardas. A terceira fala libera o portal para o andar 501. A continuação está em [Planejamento](PLANEJAMENTO.md).
+A máscara cai, as asas viram tinta e uma pena dourada surge aos 2,02 s. As páginas formam a silhueta aos 2,37 s. A Dama oferece a pena aos 4,49 s. O diálogo começa após 4,8 s e a derrota de todos os guardas. A terceira fala libera o portal para o andar 501. O portal conduz ao [Mar Suspenso dos Náufragos](MAR.md).
 
 ## Arquivos e validação
 

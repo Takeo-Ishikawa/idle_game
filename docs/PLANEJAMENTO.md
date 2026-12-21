@@ -1,6 +1,6 @@
 # Planejamento de Lâminas do Labirinto
 
-A campanha temática alcança o andar 500. Veja o [Arquivo](ARQUIVO.md). O andar 501 retoma o gerador geral.
+A campanha temática alcança o marco 550. Veja o [Mar Suspenso](MAR.md). O andar 551 retoma o gerador geral.
 
 ## O que já está jogável
 
@@ -8,50 +8,38 @@ A campanha temática alcança o andar 500. Veja o [Arquivo](ARQUIVO.md). O andar
 | --- | --- |
 | Base do RPG | Heróis e fragmentos, espadas orbitais, forja, inventário, fusão, melhorias por posição, automação e habilidades. |
 | Progressão permanente | Pets, dungeons, artefatos, renascimento do jogador, Cidade, equipamentos, missões, títulos, marcos, trevos, gerente, companheiros e ganhos offline. |
-| Exploração | Dez mapas contínuos por semente, seis faixas de perigo, marcos de retorno, modo Auto, câmera 2×, minimapa, panorâmica com névoa e profundidade dos personagens. |
+| Exploração | Onze mapas contínuos por semente, seis faixas de perigo, marcos de retorno, modo Auto, câmera 2×, minimapa, panorâmica com névoa e profundidade dos personagens. |
 | Combate | PV, Vida máxima, retorno após derrota, ataques individuais, fúria, esquiva automática, efeitos de veneno e teia. |
-| Capítulos | Seis formas comuns e um soberano por família. Dez câmaras com quatro golpes por chefe e desfechos com purificação, diálogo e autorização do portal. |
+| Capítulos | Seis formas comuns e um soberano por família. Onze câmaras com quatro golpes por chefe e desfechos com purificação, diálogo e autorização do portal. |
 | Território 10 | Corvos de Tinta, Tinta Viva, quatro ataques da Arquivista, renascimento da Dama da Palavra e portal do 501. |
+| Território 11 | Águas-vivas de Âmbar, lanternas, Faroleiro das Almas, purificação em 12 quadros e passagem para o 551. |
 
-A [última entrega](TERRITORIOS.md) ajustou vida, dano, XP e ouro nos dez territórios. Falta medir uma campanha completa sem o equipamento do seletor, comparando exploração livre e Auto em aparelhos de entrada.
+Veja as [curvas de vida, dano, XP e ouro](TERRITORIOS.md). Falta medir uma campanha completa sem o equipamento do seletor, comparando exploração livre e Auto em aparelhos de entrada.
 
 As regras de cada encontro e os arquivos usados estão em [Campanha](CAMPANHA.md). Consulte o [README](../README.md) para economia, desbloqueios e comandos.
 
-## Direção definida para a continuação
+## Proposta para o território 12 · A Cidade das Casas Errantes
 
-As faixas 501–549 indicam regiões planejadas de um único mapa com câmara no marco 550. Até a implementação, o jogo usa o gerador geral nessa parte.
+**Em avaliação.** A campanha jogável continua com o gerador geral no marco 551. O Eclipse permanece reservado para uma etapa posterior.
 
-- A busca pelos irmãos continua após o Arquivo. A Dama da Palavra sabe que um dos irmãos pediu para ser esquecido.
-- O conceito do **Eclipse** fica reservado para uma fase mais avançada. A magia Fenda do eclipse da Dama Abissal já faz parte do primeiro encontro.
-- Manter famílias coerentes com os ambientes, ataques que possam ser reconhecidos pela postura e chefes com identidades próprias. A apresentação das formas purificadas deve refletir que o restante do labirinto continua em perigo.
-- Manter os baús desativados por enquanto. A passagem depende do combate e, nas câmaras, da conclusão da conversa.
+O Senhor das Marés advertiu o herói de que algo nas profundezas ouve nomes pronunciados. Na cidade submersa, as famílias retiraram as placas das portas e entregaram suas casas aos **Ermitões de Basalto**. As ruas ficaram vazias. Ao longe, janelas acesas caminham pelo fundo do mar.
 
-## Próximas etapas propostas
+A lanterna do Faroleiro permite ler o que foi gravado sob cada concha. Na última casa, a pena do *Regresso* revela a letra do irmão desaparecido. A identidade da criatura que escuta os nomes continua em aberto.
 
-1. **Validar em celular e computador.** Jogar os dez finais em modo manual e Auto. Registrar duração, mortes, dano recebido e equipamento usado antes de ajustar números. Observar se o combate continua legível com oito espadas.
-2. **Definir a família do andar 501.** Avaliar a proposta das Águas-vivas de Âmbar descrita abaixo.
-3. **Fazer um primeiro encontro jogável.** Criar o piso, uma criatura comum e uma mecânica que peça uma decisão diferente de desviar dos poços, romper a teia ou sair do rastro do Rei. Verificar tamanho, sombra, colisão e leitura a 2× antes de produzir o restante dos sprites.
-4. **Expandir o capítulo após aprovar o conceito.** Distribuir evoluções, calibrar a cadência, implementar a câmara e os padrões de ataque, depois produzir as animações de fúria, derrota e purificação. Escrever o diálogo e testar a transição e a retomada do salvamento.
-
-## Proposta para os andares 501–550 · Mar Suspenso dos Náufragos
-
-**Em avaliação.** A família proposta é a das Águas-vivas de Âmbar. O jogo ainda usa mapas gerais a partir do 501.
-
-A pena dourada toca a popa de um navio encalhado e revela seu nome, *Regresso*. A água paira acima dos mastros. O herói caminha pelo leito seco enquanto as sombras das criaturas denunciam onde elas vão descer.
-
-| Andares | Ambiente | Criatura e comportamento propostos |
+| Marcos | Região | Criaturas e comportamento |
 | --- | --- | --- |
-| 501–508 | Cais da Maré Inversa | Gota de Âmbar desce sobre a própria sombra. |
-| 509–516 | Cais da Maré Inversa | Sino de Sal emite uma descarga ao tocar o chão. |
-| 517–524 | Cemitério de Naus | Véu de Correnteza desvia o herói com jatos laterais. |
-| 525–532 | Cemitério de Naus | Caravela de Cobre conecta duas âncoras com tentáculos elétricos. |
-| 533–540 | Recife das Lanternas | Sentinela do Recife procura o último farol aceso. |
-| 541–549 | Recife das Lanternas | Medusa da Maré Alta protege o grupo até descarregar a cúpula. |
-| 550 | Farol Invertido | Faroleiro das Almas, purificado como Senhor das Marés. |
+| 551–566 | Rua das Janelas Acesas | O Ermitão de Telha se recolhe sob o telhado. O Porteiro de Cobre protege a frente com uma porta de bronze. |
+| 567–582 | Praça das Fontes Secas | O Carregador de Varandas avança de lado. O Demolidor de Arcos investe em linha reta e abandona a concha por alguns segundos. |
+| 583–599 | Bairro das Torres Andantes | O Vigia da Torre protege os menores. O Bastião Errante transporta uma casa inteira e deixa uma cobertura ao recuar. |
+| 600 | Paço das Cem Portas | A Rainha das Casas Errantes carrega o palácio nas costas. A purificação revela a Senhora do Abrigo. |
 
-**Primeiro protótipo.** Testar duas lanternas no cais. Uma espada em órbita acende a lanterna ao passar por ela. O cardume segue a última luz e desce perto dela por alguns segundos. O jogador escolhe entre atrair o grupo para atacar ou abrir uma passagem. Manter uma descida periódica para quem ainda não aprendeu a usar a luz. Testar com uma e oito lâminas, toque e Auto. Um pulso e a sombra no piso devem antecipar a descarga.
+### Primeira mecânica a testar
 
-**Câmara do marco 550.** O Faroleiro tem torso humano e um manto translúcido de tentáculos. A cada volta do facho, uma das três lanternas pode desviar a luz e expor o núcleo de âmbar. Após a purificação, ele reconhece o *Regresso*. O irmão pediu que apagassem seu nome porque algo no fundo do mar consegue seguir qualquer pessoa cujo nome seja pronunciado.
+As casas abandonadas servem de cobertura. O herói pode se esconder atrás de uma concha para interceptar a investida de outro ermitão. O impacto quebra a proteção do atacante e expõe seu ponto fraco. Na câmara, a Rainha varre o paço com as pinças. Cada casa aguenta um golpe. O jogador escolhe quando gastar a cobertura ou esquivar para preservá-la.
+
+1. Prototipar dois ermitões e uma concha numa praça pequena. Manter livre a rota até a câmara e permitir uma vitória por dano direto.
+2. Testar se a direção da investida e a durabilidade da casa ficam legíveis em zoom 2× com oito espadas. Conferir se o Auto encontra abrigo sem ficar preso.
+3. Depois de avaliar o protótipo, desenvolver as seis formas, o palácio, os ataques, a purificação e o diálogo.
 
 ## Pendências sem data definida
 
@@ -63,4 +51,4 @@ O áudio próprio do Abismo segue pendente. A Loja continua reservada. Melhorias
 - [ ] Usar o mapa por toque, pinça e mouse. Confirmar que a névoa não revela inimigos distantes e que a câmera volta ao herói ao fechar.
 - [ ] Passar atrás dos chefes e depois à frente. Conferir as patas, sombras e o ponto de apoio das formas purificadas.
 - [ ] Vencer com e sem guardas vivos, aguardar o diálogo e concluir a última fala. Reabrir a partida durante a animação, durante a conversa e após abrir o portal.
-- [ ] Conferir 50 → 51, 100 → 101, 150 → 151, 200 → 201, 250 → 251, 300 → 301, 350 → 351, 400 → 401, 450 → 451 e 500 → 501 em tela pequena. Medir o tempo de abertura e o uso de memória dos atlas em aparelho de entrada.
+- [ ] Conferir 50 → 51, 100 → 101, 150 → 151, 200 → 201, 250 → 251, 300 → 301, 350 → 351, 400 → 401, 450 → 451, 500 → 501 e 550 → 551 em tela pequena. Medir o tempo de abertura e o uso de memória dos atlas em aparelho de entrada.
