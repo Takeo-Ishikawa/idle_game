@@ -130,4 +130,64 @@ level=50;enterFloor();const boss=world.enemies.find(m=>m.king);
 boss.hp=0;rewardKill(boss);assert(inventory[2]>3);
 const drops=missionState.drops;rewardKill(boss);assert.equal(missionState.drops,drops);
 `);
+run(`
+start(31);slotLevels[0]=1;
+for(const [i,roll] of [.1,.56,.83,.96,.999].entries()){
+  const mods=rollWeapon({},()=>roll);
+  assert.equal(tierOf(mods),i);
+  assert(validMods([mods],[1]));
+}
+for(const odds of tierOdds)assert.equal(odds.reduce((a,b)=>a+b,0),100);
+assert.equal(tierOf(rollWeapon({king:true},()=>0)),2);
+assert.equal(tierOf(rollWeapon({brute:true},()=>.98)),4);
+assert(!validMods([{power:25}],[1]));
+assert(!validMods([{other:5}],[1]));
+assert(!validMods([{guard:8}],[0]));
+assert(!validMods([{coins:10,learning:10,stride:7,power:10,guard:5}],[1]));
+inventory[1]=1;
+swordMods[1]={haste:10,power:20,guard:10,crit:15};
+protectedItems[1]=true;
+assert.equal(bestSword(),1);assert.equal(bladeDamage(0),12);
+equipBest(true);assert(protectedItems[0]);assert.equal(bladeDamage(0),14);
+assert(Math.abs(swordDps(1,swordMods[0])-14*2*1.10*1.15)<.001);
+player.grace=0;hurtHero(20,'teste');assert.equal(player.hp,82);
+inventory[2]=1;swordMods[2]={learning:25,coins:20,stride:10};
+chooseItem(2);assert.equal($('comparison').children.length,9);
+chooseItem(0);assert.equal(dropAmount(100,1),120);assert.equal(dropAmount(100,2),125);
+const previous=forgeRank();ranks[3]++;adjustSwords(previous);
+assert.equal(inventory[0],2);assert.equal(swordMods[0].stride,10);
+assert.equal(swordMods[2].guard,10);
+assert(saveGame());
+`)
+run(`
+assert.equal(swordMods[0].learning,25);assert.equal(swordMods[2].crit,15);
+assert.equal(tierOf(swordMods[2]),4);assert(protectedItems[2]);
+equipBest(true);assert.equal(swordMods[0].crit,15);
+chooseItem(2);sellSword();assert.equal(inventory[2],0);assert.equal(tierOf(swordMods[2]),0);
+const oldRandom=Math.random;
+Math.random=()=>.999;
+dropSword({king:true,x:100,y:100});
+Math.random=oldRandom;
+assert.equal(tierOf(swordMods[2]),4);assert.equal(lootEffects.at(-1).tier,4);
+assert(saveGame());
+`)
+const legacy=JSON.parse(store.get(key));
+legacy.version=15;delete legacy.swordMods;
+store.set(key,JSON.stringify(legacy));
+run(`
+assert(swordMods.every(m=>tierOf(m)===0));
+assert.equal(inventory[0],2);assert(protectedItems[0]);assert(saveGame());
+`)
+run(`
+start(19);world.cells.fill(1);
+const target={x:player.x+15,y:player.y,hp:400,max:400,hit:0};
+world.enemies=[target];
+swordMods[0]={crit:10,haste:15};
+const damage=bladeDamage(0),random=Math.random;
+Math.random=()=>.01;
+for(let i=0;i<6;i++)stepSword(.03);
+Math.random=random;
+assert.equal(target.hp,400-2*damage);
+assert(player.swing.phase>.40);
+`)
 console.log('Lyra OK')

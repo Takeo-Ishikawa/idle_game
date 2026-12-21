@@ -21,3 +21,19 @@ A migração da versão 13 para 14 equipa a melhor espada em uso, reserva 31 esp
 Lyra começa com uma espada simples. O primeiro abate da campanha garante uma arma. Depois disso, monstros comuns têm 10% de chance de deixar uma espada, fortes têm 25% e chefes têm 100%. Criaturas invocadas e masmorras de recursos ficam fora dessa distribuição. O nível acompanha a vida base do andar e a habilidade de forja.
 
 A coleta é automática. Em uma partida nova, Autoequipar começa ligado. Na mochila cheia, a espada mais fraca entre a recém-encontrada e as disponíveis é vendida por ouro. A arma empunhada, a selecionada e as protegidas ficam de fora. A versão 15 preserva o progresso e os resgates das antigas missões de fusão nas missões de coleta.
+
+## Raridade das espadas
+
+A raridade é sorteada depois que o monstro deixa uma espada. As probabilidades abaixo se aplicam apenas às armas que caíram.
+
+| Raridade | Atributos extras | Comum | Forte | Chefe |
+| --- | ---: | ---: | ---: | ---: |
+| Comum | 0 | 55% | 25% | 0% |
+| Incomum | 1 | 27% | 35% | 0% |
+| Rara | 2 | 13% | 25% | 60% |
+| Épica | 3 | 4% | 12% | 30% |
+| Lendária | 4 | 1% | 3% | 10% |
+
+Os atributos não se repetem na mesma arma. Os intervalos são dano de 6 a 22%, velocidade de ataque de 5 a 18%, chance de crítico de 4 a 16%, redução de dano de 4 a 16%, movimento de 4 a 14%, ouro de 10 a 35% e XP de 8 a 25%. Um crítico dobra o dano.
+
+O DPS médio considera golpes contínuos, velocidade de ataque e críticos. A raridade desempata a seleção automática e a venda por falta de espaço. Proteja armas com bônus de utilidade para evitar a venda automática. A versão 16 mantém o nível e a proteção das armas antigas e as classifica como comuns.

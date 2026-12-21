@@ -527,7 +527,18 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
 .lootHint{display:grid;gap:4px;padding:10px 12px;margin:8px 0;background:#152b2b;border:1px solid #395550;border-radius:9px;color:#b8eee0;font-size:13px}
 .lootHint strong{font:600 17px Georgia;color:#ffdf9d}
 .lootHint small{font-size:12px;color:#c2d0cc;line-height:1.4}
-#bag .item.upgrade{border-color:#91debd;box-shadow:inset 0 0 9px #84efb535}
+#bag .item.upgrade{box-shadow:inset 0 0 10px #84efb54a}
+#expedition #slots .pos{display:block;font-size:13px}
+.rarityMark{position:absolute;top:2px;left:3px;font:bold 11px system-ui;text-shadow:0 1px 3px #000}
+#equippedMods{font-size:12px;line-height:1.45;text-align:center;color:#bdebd4;padding:5px 0}
+#comparison{display:grid;gap:5px}
+.modRow{display:flex;justify-content:space-between;color:#d8e4e2;gap:6px}
+.modRow[data-delta=up] b{color:#98edbe}
+.modRow[data-delta=down] b{color:#ffa78e}
+#tierGuide summary{padding:6px 0;color:#f4ce88;cursor:pointer}
+#tierGuide div{display:grid;grid-template-columns:1.55fr repeat(4,1fr);font-size:12px;text-align:right;padding:4px 0}
+#tierGuide div>:first-child{text-align:left}
+#tierGuide p{margin:5px 0 10px;line-height:1.4}
 #best{color:#122621;background:#a4ebca}
 </style></head>
 <body>
@@ -581,12 +592,17 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
       <div id="swordPanel">
         <div class="grouphead slotHeading"><h2>Espada de Lyra</h2><span id="count"></span><button type="button" id="upgradeSlots" aria-haspopup="dialog">Treinar</button></div>
         <div class="cells equipped" id="slots" role="group" aria-label="Espada empunhada"></div>
+        <div id="equippedMods"></div>
         <div id="swordDetail" hidden>
           <div id="comparison" role="status"></div><div class="actions"><button id="equipOne">Equipar</button><button id="sellSword">Vender</button><button id="protect">Proteger</button><button id="clearItem" aria-label="Cancelar seleção">✕</button></div>
         </div>
         <div class="lootHint"><strong>Armas do labirinto</strong>
           <span>Comuns 10% · Fortes 25% · Chefes 100%</span>
-          <small>Primeiro abate garantido. Coleta automática. Com a mochila cheia, a espada mais fraca entre a nova e as disponíveis vira ouro. Proteja as que quiser guardar.</small></div>
+          <small>Primeiro abate garantido. Coleta automática. Com a mochila cheia, a espada mais fraca entre a nova e as disponíveis vira ouro. Proteja as que quiser guardar.</small>
+          <details id="tierGuide"><summary>Raridades e atributos</summary>
+            <p>Chances após a queda de uma espada. Cada bônus é sorteado uma vez. Um crítico dobra o dano do golpe.</p>
+            <div><b>Raridade</b><b>Bônus</b><b>Normal</b><b>Forte</b><b>Chefe</b></div>
+          </details></div>
         <div class="bagActions"><button id="best">Equipar a melhor</button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
         <details id="automation"><summary>Automação <span id="summaryAuto"></span></summary>
         <div class="swordOptions"><button id="autoFight">Combate</button><button id="autoEquip">Autoequipar</button>
@@ -1002,7 +1018,7 @@ const reach=()=>SWORD_REACH+ranks[4]*.4;
 
 // Carry hundredths so small drops receive the displayed percentage over time.
 function dropAmount(base,i) {
-  const hundredths=base*(100+5*ranks[i])*(equipmentBoosts[i]??1)*chronicleBoosts[i]+remainder[i];
+  const hundredths=base*(100+5*ranks[i])*(equipmentBoosts[i]??1)*chronicleBoosts[i]*multiplier(i===1?'coins':'learning')+remainder[i];
   remainder[i] = hundredths%100;
   return Math.floor(hundredths/100);
 }
@@ -1912,7 +1928,100 @@ function buildLuck() {
 }
 
 const saveKey = savePrefix+'.save';
-const saveVersion = 15;
+// Cada arma tem um conjunto de bônus distintos. A quantidade define a raridade.
+const tiers=[
+  {name:'Comum',color:'#ced9de'},
+  {name:'Incomum',color:'#72e4a1'},
+  {name:'Rara',color:'#76c5ff'},
+  {name:'Épica',color:'#d3a2ff'},
+  {name:'Lendária',color:'#ffd16b'}
+];
+const tierOdds=[[55,27,13,4,1],[25,35,25,12,3],[0,0,60,30,10]];
+const attributes={
+  power:['Dano',6,22],haste:['Velocidade de ataque',5,18],
+  crit:['Chance de crítico',4,16],guard:['Redução de dano',4,16],
+  stride:['Movimento',4,14],coins:['Ouro',10,35],learning:['XP',8,25]
+};
+let swordMods=[];
+function tierOf(mods){return Object.keys(mods).length}
+function rollWeapon(mob,rng=Math.random){
+  const weights=tierOdds[mob.king?2:mob.brute?1:0];
+  let roll=rng()*100;
+  const tier=weights.findIndex(weight=>(roll-=weight)<0);
+  const pool=Object.keys(attributes),mods={};
+  for(let i=0;i<tier;i++){
+    const [key]=pool.splice(Math.floor(rng()*pool.length),1);
+    const [,min,max]=attributes[key];
+    mods[key]=min+Math.floor(rng()*(max-min+1));
+  }
+  return mods;
+}
+function validMods(mods,items){
+  return Array.isArray(mods)&&mods.length===items.length&&mods.every((m,i)=>
+    m&&typeof m==='object'&&!Array.isArray(m)&&tierOf(m)<tiers.length&&
+    (items[i]||!tierOf(m))&&Object.entries(m).every(([k,v])=>
+      Object.hasOwn(attributes,k)&&whole(v,attributes[k][1],attributes[k][2])));
+}
+function multiplier(key,mods=swordMods[0]){
+  return 1+(mods[key]||0)/100;
+}
+function swordDps(rank,mods){
+  return bladeDamage(0,rank,1,mods)*2*bonus(5)*multiplier('haste',mods)*multiplier('crit',mods);
+}
+function compareWeapons(a,am,b,bm){
+  return swordDps(a,am)-swordDps(b,bm)||tierOf(am)-tierOf(bm);
+}
+function stronger(i,j){
+  return inventory[i]&&compareWeapons(inventory[i],swordMods[i],inventory[j],swordMods[j])>0;
+}
+function bestSword(){
+  let best=0;
+  for(let i=1;i<inventory.length;i++)if(stronger(i,best))best=i;
+  return best;
+}
+function describeMods(mods){
+  return Object.entries(mods).map(([key,value])=>attributes[key][0]+' +'+value+'%').join(' · ')||'Sem atributos extras';
+}
+function showSwordStats(i){
+  const rank=inventory[i],mods=swordMods[i],tier=tiers[tierOf(mods)];
+  const heading=document.createElement('strong');
+  heading.textContent=tier.name+' · Nível '+rank+(protectedItems[i]?' ◆':'');
+  heading.style.color=tier.color;
+  const damage=document.createElement('div');
+  const dps=swordDps(rank,mods),before=swordDps(inventory[0],swordMods[0]);
+  damage.textContent='Dano por golpe '+short(bladeDamage(0,rank,1,mods))+' · DPS médio '+
+    (i?short(before)+' → ':'')+short(dps);
+  const rows=[heading,damage];
+  for(const [key,[label]] of Object.entries(attributes)){
+    const a=swordMods[0][key]||0,b=mods[key]||0;
+    if(!a&&!b)continue;
+    const row=document.createElement('div');
+    row.className='modRow';
+    row.dataset.delta=b>a?'up':b<a?'down':'same';
+    const value=document.createElement('b');
+    value.textContent=(i&&a!==b?a+'% → ':'')+b+'%';
+    row.append(label,value);rows.push(row);
+  }
+  if(rows.length===2){
+    const empty=document.createElement('small');empty.textContent='Sem atributos extras';rows.push(empty);
+  }
+  $('comparison').replaceChildren(...rows);
+}
+function buildTierGuide(){
+  const guide=$('tierGuide');
+  for(const [i,tier] of tiers.entries()){
+    const row=document.createElement('div');
+    const name=document.createElement('strong');
+    name.textContent=tier.name;name.style.color=tier.color;
+    row.append(name);
+    for(const text of [i,...tierOdds.map(odds=>odds[i]+'%')]){
+      const cell=document.createElement('span');cell.textContent=String(text);row.append(cell);
+    }
+    guide.append(row);
+  }
+}
+
+const saveVersion = 16;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -1928,7 +2037,7 @@ function saveGame() {
     const checkpoint=offlineHidden?offlineState.lastSeenAt:Math.max(offlineState.lastSeenAt,Date.now());
     const data=JSON.stringify({
       version:saveVersion, visit, equipment, chronicle, luck, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, progress, raidBook,
-      rootSeed, level, inventory, slotLevels, swordOptions, protectedItems, preferences, missionState, gold, kills, ranks, remainder, points,
+      rootSeed, level, inventory, swordMods, slotLevels, swordOptions, protectedItems, preferences, missionState, gold, kills, ranks, remainder, points,
       xp, heroLevel, batch
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
     if (data!==lastSave) {
@@ -2031,6 +2140,10 @@ function restoreGame() {
       !series(savedRaids.levels,raidTypes.length,n=>whole(n,1)) || !natural(savedRaids.gems) ||
       !whole(savedRaids.next,0,raidTypes.length-1)) return false;
 
+  if(data.version>=16&&!validMods(data.swordMods,data.inventory)){
+    saveReadOnly=true;return false;
+  }
+  swordMods=data.version>=16?data.swordMods:data.inventory.map(()=>({}));
   for(const key of Object.keys(swordOptions))swordOptions[key]=data.swordOptions?.[key]===true;
   protectedItems=data.inventory.map((v,i)=>!!v&&data.protectedItems?.[i]===true);
 
@@ -2085,6 +2198,7 @@ function start(seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
   protectedItems=Array(MAX_BLADES+BAG_SIZE).fill(false);
   elapsed=roomTime=0;samples=[];lastReport=-1;
   inventory = Array(MAX_BLADES+BAG_SIZE).fill(0);
+  swordMods=inventory.map(()=>({}));
   inventory[0] = forgeRank();
   progress.foundSword=false;
   noteSword(forgeRank());
@@ -2225,7 +2339,7 @@ function badge(id,value,label){
 }
 function paintBadges(){
 
-  const better=inventory.some(rank=>rank>inventory[0]);
+  const better=bestSword()!==0;
   badge('tab0',better?'↑':'',better?'Arsenal, espada melhor disponível':'Arsenal');
   const canTrain=ranks.some((rank,i)=>rank<skillLimit&&points>=skillCost(i,rank,1));
   badge('goGrowth',canTrain?String(points):'',canTrain?'Evolução, '+points+' pontos disponíveis':'Evolução');
@@ -2310,20 +2424,21 @@ function totalPower(){
   return armedSlots.reduce((total,i)=>total+bladeDamage(i),0);
 }
 function exchange(i,j){
+  [swordMods[i],swordMods[j]]=[swordMods[j],swordMods[i]];
   [inventory[i],inventory[j]]=[inventory[j],inventory[i]];
   [protectedItems[i],protectedItems[j]]=[protectedItems[j],protectedItems[i]];
 }
 function equipBest(manual=false){
   if(pressedReset||saveReadOnly||(!manual&&selected!==-1))return;
-  const old=inventory.slice(),locks=protectedItems.slice(),power=totalPower();
-  const best=inventory.indexOf(Math.max(...inventory));
+  const power=swordDps(inventory[0],swordMods[0]);
+  const best=bestSword();
   if(best>0)exchange(0,best);
   if(manual)selected=-1;
-  if(inventory.some((v,i)=>old[i]!==v)){
+  if(best>0){
     refreshArmedSlots();
     if(!saveGame()){
-      inventory=old;protectedItems=locks;refreshArmedSlots();stopSwordAutomation();
-    }else record('Espada equipada · dano '+short(power)+' → '+short(totalPower()));
+      exchange(0,best);refreshArmedSlots();stopSwordAutomation();
+    }else record('Espada equipada · DPS médio '+short(power)+' → '+short(swordDps(inventory[0],swordMods[0])));
     paintItems();updateHUD();
   }else if(manual){paintItems();unlockNotice('A melhor espada já está equipada.');}
 }
@@ -2332,11 +2447,7 @@ function compareSword(){
   $('swordDetail').hidden=selected<0;
   if(selected<0)return;
   const rank=inventory[selected],stored=selected>=MAX_BLADES;
-  const slot=0;
-  const power=bladeDamage(slot,rank),current=bladeDamage(slot);
-  const change=current?' ('+(power>current?'+':'')+fmt((power/current-1)*100)+'%)':'';
-  setLabel('comparison','Espada nv. '+rank+' · dano '+(stored?short(current)+' → '+short(power)+change:short(power))+
-    (protectedItems[selected]?' · protegida':''));
+  showSwordStats(selected);
   $('equipOne').hidden=$('sellSword').hidden=!stored;
   $('sellSword').disabled=protectedItems[selected]||pressedReset||saveReadOnly;
   setLabel('sellSword','Vender · '+resale(rank)+' ouro');
@@ -2354,7 +2465,7 @@ function automationStatus(){
   else if(swordOptions.autoEquip&&selected!==-1)reasons.push('Autoequipar aguarda o fim da seleção');
 
   setLabel('summaryAuto',running?running+(running===1?' ativa':' ativas')+(reasons.length?' · em espera':''):'Desligada');
-  setLabel('autoReason',reasons.join(' · ')||'Autoequipar troca a espada em uso pela mais forte da mochila.');
+  setLabel('autoReason',reasons.join(' · ')||'Autoequipar prioriza o DPS médio e usa a raridade para desempatar.');
 }
 function outlineEnemy(mob){
   const target=auto&&focusEnemy===mob;
@@ -2434,22 +2545,30 @@ function paintItems() {
   itemButtons.forEach((button,i) => {
     const rank = inventory[i], equipped = i < MAX_BLADES;
     const number = equipped ? i+1 : i-MAX_BLADES+1;
-    button.dataset.tier=rank?String(Math.min(4,Math.floor((rank-1)/5))):'';
+    button.dataset.tier=rank?String(tierOf(swordMods[i])):'';
+    const tier=tiers[tierOf(swordMods[i])];
+    button.title=rank?tier.name+' · Nv. '+rank+' · '+describeMods(swordMods[i]):'';
     button.dataset.protected=protectedItems[i]?'yes':'no';
-    button.className='item'+(rank?' has':'')+(rank>inventory[0]?' upgrade':'');
+    button.className='item'+(rank?' has':'')+(stronger(i,0)?' upgrade':'');
     button.setAttribute('aria-pressed',String(i===selected));
-    button.setAttribute('aria-label',(equipped?'Espada em uso ':'Inventário ')+number+(equipped?', domínio de nível '+slotLevels[i]:'')+(rank?', espada de nível '+rank+(protectedItems[i]?', protegida':''):', vazio'));
+    button.setAttribute('aria-label',(equipped?'Espada em uso ':'Inventário ')+number+(equipped?', domínio de nível '+slotLevels[i]:'')+(rank?', '+button.title+(protectedItems[i]?', protegida':''):', vazio'));
     button.replaceChildren();
     if (equipped) {
       const numberLabel = document.createElement('span');
       numberLabel.className = 'pos';
-      numberLabel.textContent = 'Lyra';
+      numberLabel.textContent=tier.name;numberLabel.style.color=tier.color;
       const levelLabel = document.createElement('span');
       levelLabel.className = 'slotLevel';
       levelLabel.textContent = 'D'+slotLevels[i];
       button.append(numberLabel,levelLabel);
     }
     if (rank) {
+      if(!equipped){
+        const mark=document.createElement('span');
+        mark.className='rarityMark';mark.style.color=tier.color;
+        mark.textContent=tier.name[0]+(stronger(i,0)?' ↑':'');
+        button.append(mark);
+      }
       const icon = document.createElement('span');
       const [x,y] = swordFrame(rank);
       icon.className = 'sword-icon';
@@ -2468,6 +2587,7 @@ function paintItems() {
   });
   $('itemHelp').textContent = rankSelected ? 'Nv. '+rankSelected+' · Toque de novo para cancelar.' : instructions;
   $('count').textContent = 'Dano '+short(totalPower());
+  setLabel('equippedMods',describeMods(swordMods[0]));
   $('stored').textContent = inventory.slice(MAX_BLADES).filter(Boolean).length+' / '+BAG_SIZE;
   compareSword();
   if(world&&gold!==undefined){automationStatus();paintBadges();}
@@ -2482,13 +2602,13 @@ function chooseItem(index) {
     if(selected===0&&!inventory[index]){
       unlockNotice('Escolha outra espada para substituir a atual.');return;
     }
-    const old=inventory.slice(),locks=protectedItems.slice();
+    const from=selected;
     exchange(index,selected);
 
     selected = -1;
     refreshArmedSlots();
     if(!saveGame()){
-      inventory=old;protectedItems=locks;
+      exchange(index,from);
       refreshArmedSlots();unlockNotice('Alteração desfeita por falha ao salvar.');
     }
   }
@@ -2541,6 +2661,7 @@ function buildSlotUpgrades() {
 }
 
 function buildArsenal() {
+  buildTierGuide();
   buildSlotUpgrades();
   $('bagToggle').addEventListener('click',()=>toggleSwordOption('collapsed'));
   $('autoEquip').addEventListener('click',()=>toggleSwordOption('autoEquip'));
@@ -2672,9 +2793,10 @@ function resale(rank){return 3+2*Math.max(1,rank-ranks[3]);}
 function sellSword(){
   if(selected<1||!inventory[selected]||protectedItems[selected]||pressedReset||saveReadOnly)return;
   const rank=inventory[selected],price=resale(rank);
+  const mods=swordMods[selected];swordMods[selected]={};
   gold+=price;inventory[selected]=0;
   if(!saveGame()){
-    inventory[selected]=rank;gold-=price;
+    inventory[selected]=rank;swordMods[selected]=mods;gold-=price;
     unlockNotice('Não foi possível salvar a venda.');return;
   }
   selected=-1;
@@ -2688,26 +2810,29 @@ function dropSword(mob){
   const rank=lootRank(mob,Math.random())+(lucky?5:0);
   progress.foundSword=true;
   missionState.drops++;
-  const better=rank>Math.max(...inventory);
+  const mods=rollWeapon(mob),tier=tierOf(mods),best=bestSword();
+  const better=compareWeapons(rank,mods,inventory[best],swordMods[best])>0;
   let slot=inventory.indexOf(0,MAX_BLADES);
   let sold=0;
   if(slot<0){
     // Nunca trocar a arma equipada, protegida ou em inspeção.
     for(let i=MAX_BLADES;i<inventory.length;i++){
-      if(i!==selected&&!protectedItems[i]&&inventory[i]<(slot<0?rank:inventory[slot]))slot=i;
+      if(i===selected||protectedItems[i])continue;
+      const weaker=slot<0?compareWeapons(rank,mods,inventory[i],swordMods[i])>0:stronger(slot,i);
+      if(weaker)slot=i;
     }
     sold=resale(slot<0?rank:inventory[slot]);
     gold+=sold;sample().coins+=sold;
   }
   if(slot>=0){
-    inventory[slot]=rank;protectedItems[slot]=false;
+    inventory[slot]=rank;swordMods[slot]=mods;protectedItems[slot]=false;
     noteSword(rank);
   }
-  const name=(lucky?'Espada da sorte':'Espada')+' nv. '+rank;
+  const name=(lucky?'Sorte · ':'')+tiers[tier].name+' nv. '+rank;
   const message=name+(slot<0?' vendida':sold?' guardada · outra vendida':' na mochila')+(sold?' · +'+sold+' ouro':'');
   record(message);
   if(better&&!mob.king)unlockNotice(message);
-  lootEffects.push({x:mob.x,y:mob.y,at:timer,rank,sold,stored:slot>=0});
+  lootEffects.push({x:mob.x,y:mob.y,at:timer,rank,tier,sold,stored:slot>=0});
   paintItems();
 }
 function drawLoot(){
@@ -2719,13 +2844,14 @@ function drawLoot(){
     const x=drop.x+(player.x-drop.x)*pull;
     const y=drop.y+(player.y-drop.y)*pull-12-(preferences.lessFx?0:14*Math.sin(t*Math.PI));
     ctx.globalAlpha=Math.min(1,(1-t)*5);
-    glow(x,y,21,'#ffcb6599');
+    const tier=tiers[drop.tier];
+    glow(x,y,21,tier.color+'99');
     if(swordAtlas.naturalWidth){
       const [sx,sy]=swordFrame(drop.rank);
       ctx.drawImage(swordAtlas,sx,sy,32,32,Math.round(x)-12,Math.round(y)-12,24,24);
     }
-    const text=drop.stored?'Nv. '+drop.rank:'+'+drop.sold+' ouro';
-    ctx.strokeStyle='#19101a';ctx.fillStyle='#ffeaa6';
+    const text=drop.stored?tier.name+' '+drop.rank:'+'+drop.sold+' ouro';
+    ctx.strokeStyle='#19101a';ctx.fillStyle=tier.color;
     ctx.strokeText(text,x,y-14);ctx.fillText(text,x,y-14);
   }
   ctx.restore();
@@ -2768,7 +2894,7 @@ function syncLife(){
 function hurtHero(damage,source){
   syncLife();
   if(!player.hp||player.grace>0)return;
-  const loss=Math.min(player.hp,Math.round(damage));
+  const loss=Math.min(player.hp,Math.round(damage*(1-(swordMods[0].guard||0)/100)));
   player.hp-=loss;
   const combined=player.flash>.57;
   player.loss=combined?player.loss+loss:loss;
@@ -2991,7 +3117,7 @@ function followInk(dt,pace){
  if(l.age<l.wet&&armedSlots.length&&(l.royal||l.wet-l.age>.4)){
    if(d<=reach()+3&&inkTarget())return true;
    const p={x:(l.a.x+l.b.x)/2,y:(l.a.y+l.b.y)/2};
-   if(d>reach()&&clearSight(player,p)){approach(player,p,125*bonus(6)*pace,dt,9);return true}
+   if(d>reach()&&clearSight(player,p)){approach(player,p,125*bonus(6)*multiplier('stride')*pace,dt,9);return true}
  }
  if(d>22||l.hit)return false;
  let best=0,safe;
@@ -2999,7 +3125,7 @@ function followInk(dt,pace){
    const a=k*Math.PI/6,p=inkRay(player,a,44),v=beamDistance(p,l.a,l.b);
    if(v>best){safe=p;best=v}
  }
- if(safe)approach(player,safe,135*bonus(6)*pace,dt,9);
+ if(safe)approach(player,safe,135*bonus(6)*multiplier('stride')*pace,dt,9);
  return !!safe
 }
 function crowScripts(dt){
@@ -5642,9 +5768,9 @@ function burst(actor,color,count) {
   }
 }
 
-function bladeDamage(slot,rank=inventory[slot],factor=1) {
+function bladeDamage(slot,rank=inventory[slot],factor=1,mods=swordMods[slot]) {
   if(!rank)return 0;
-  return Math.round(12*factor*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
+  return Math.round(12*factor*multiplier('power',mods)*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
 }
 
 // A direção fica travada da preparação ao fim do corte.
@@ -5690,7 +5816,7 @@ function stepSword(dt){
   }
   player.direction=swing.dir;
   const previous=swing.phase;
-  swing.phase+=dt*bonus(5)/(.5*(ritual?.powder||player.pollen?2:1));
+  swing.phase+=dt*bonus(5)*multiplier('haste')/(.5*(ritual?.powder||player.pollen?2:1));
   // Um único impacto por animação, mesmo com variações na taxa de quadros.
   if(previous>=.36||swing.phase<.36)return;
   const ux=Math.cos(swing.a),uy=Math.sin(swing.a);
@@ -5698,12 +5824,13 @@ function stepSword(dt){
     if(!inReach(mob))continue;
     const forward=(mob.x-player.x)*ux+(mob.y-player.y)*uy;
     if(forward<distance(player,mob)*.42)continue;
-    const damage=Math.round(bladeDamage(0)*(world.ivory&&mob.dazed>0?1.6:1)*
+    const critical=!!swordMods[0].crit&&Math.random()*100<swordMods[0].crit;
+    const damage=Math.round(bladeDamage(0)*(critical?2:1)*(world.ivory&&mob.dazed>0?1.6:1)*
       (world.forge&&mob.newt===2&&mob.strikeIn>.4 ? .8 : 1));
     sample().damage+=Math.min(mob.hp,damage);
     mob.hp=Math.max(0,mob.hp-damage);
     mob.hit=.13;
-    burst(mob,'#ffda81',5);
+    burst(mob,critical?'#ff8659':'#ffda81',critical?12:5);
     if(!mob.hp)rewardKill(mob);
   }
   return swing;
@@ -6292,14 +6419,14 @@ function update(dt) {
   }else if(!dx&&!dy&&auto&&world.archive&&world.ink.length&&followInk(dt,pace)){
     path=[];
   }else if(!dx&&!dy&&evade(ritual?.cast)){
-    approach(player,ritual.cast.safe,135*bonus(6)*pace,dt,9);
+    approach(player,ritual.cast.safe,135*bonus(6)*multiplier('stride')*pace,dt,9);
   }else if(auto&&!dx&&!dy&&inventory[0]&&meleeTarget()){
     path=[];
   }else if (dx || dy) {
     if (auto) {turnAuto(false);savePending=true;}
     path = [];
 
-    const step = 135*bonus(6)*pace*dt/Math.hypot(dx,dy);
+    const step = 135*bonus(6)*multiplier('stride')*pace*dt/Math.hypot(dx,dy);
     walk(player,dx*step,dy*step,9);
   } else {
     if (auto && !path.length && !(world.throne && !world.passageGranted && world.enemies.every(m=>m.hp<=0))) {
@@ -6309,7 +6436,7 @@ function update(dt) {
     // Não gastar um quadro parado no centro exato ao iniciar uma rota.
     if(path.length>1 && distance(player,path[0])<.01)path.shift();
     if (path.length) {
-      approach(player,path[0],(auto?118:135)*bonus(6)*pace,dt,9);
+      approach(player,path[0],(auto?118:135)*bonus(6)*multiplier('stride')*pace,dt,9);
       if (distance(player,path[0]) < .8) path.shift();
     }
   }
