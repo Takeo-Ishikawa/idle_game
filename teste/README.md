@@ -37,3 +37,11 @@ A raridade é sorteada depois que o monstro deixa uma espada. As probabilidades 
 Os atributos não se repetem na mesma arma. Os intervalos são dano de 6 a 22%, velocidade de ataque de 5 a 18%, chance de crítico de 4 a 16%, redução de dano de 4 a 16%, movimento de 4 a 14%, ouro de 10 a 35% e XP de 8 a 25%. Um crítico dobra o dano.
 
 O DPS médio considera golpes contínuos, velocidade de ataque e críticos. A raridade desempata a seleção automática e a venda por falta de espaço. Proteja armas com bônus de utilidade para evitar a venda automática. A versão 16 mantém o nível e a proteção das armas antigas e as classifica como comuns.
+
+## Capacetes, armaduras e calçados
+
+Os equipamentos e a espada têm sorteios independentes desde o primeiro andar. O primeiro abate elegível de uma expedição garante ambos. Depois, a chance de uma peça é de 10% por monstro comum, 25% por forte e 100% por chefe. Criaturas invocadas e masmorras de recursos ficam de fora. Cada peça tem a mesma chance de ocupar um dos três espaços, começa no nível 1 e recebe um nível extra a cada 20 andares, até o nível 100.
+
+O equipamento usa a mesma tabela de raridades das espadas. Atributos iguais se somam entre as três peças e a espada, antes dos multiplicadores de conjunto. Equipar é manual. A melhoria por fragmentos aumenta o bônus da peça sem sortear os atributos novamente. Com 48 peças guardadas, novas peças viram fragmentos. O inventário inclui as equipadas.
+
+A versão 17 conserva os itens antigos, seus níveis, raridades, conjuntos, fragmentos e espaços equipados. O sorteio de atributos das peças anteriores é estável por identificador.

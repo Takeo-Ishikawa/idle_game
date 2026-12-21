@@ -101,15 +101,22 @@ main{grid-template-areas:"board rail" "arsenal rail";row-gap:12px}
 #gearMenu{width:min(560px,95vw)}
 .bagActions,.gearActions{flex-wrap:wrap}.gearActions{display:flex;gap:6px;align-items:center}
 .gearActions button,#gearInventory button,#gearSlots button{font-size:12px}
-#gearBalances,#gearSet,#gearNotice,#gearLock,#gearDescription,#gearConfirmation{color:var(--muted);font-size:13px;margin:7px 0}
+#gearBalances,#gearSet,#gearNotice,#gearDescription,#gearConfirmation{color:var(--muted);font-size:13px;margin:7px 0}
 #gearNotice:not(:empty),#gearSet{color:var(--mint)}
 #gearSlots,#gearInventory{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px;margin:7px 0}
 #gearSlots button,#gearInventory button{text-align:left;min-width:0;overflow-wrap:anywhere}
 #gearSlots small,#gearInventory small{display:block;margin-top:3px}
 #gearInventory button[aria-pressed="true"]{border-color:var(--gold);background:#332b22}
-#gearInventory button[data-rarity="1"] small{color:#a6d9fa}
-#gearInventory button[data-rarity="2"] small{color:#d4b3ff}
-#gearInventory button[data-rarity="3"] small{color:#ffdc90}
+#gearInventory button,#gearSlots button{border-left:3px solid var(--tone,#4d6367);white-space:normal}
+#gearInventory small,#gearSlots small{color:var(--tone,#bccdcc)}
+.gearIcon{float:left;width:32px;height:32px;margin:0 6px 2px 0;image-rendering:pixelated}
+#gearDescription,#gearBonuses,#gearMods,#gearRules{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#gearMods{color:#c1edd8}
+#gearRules{color:#bdcfcb}
+#gearChanges{font-size:13px;margin:6px 0 11px;line-height:1.5}
+#gearChanges b{white-space:nowrap}
+#gearSpace{font:600 13px system-ui;color:#efd79f}
+#gearDetails{scroll-margin-top:10px}
 #gearDetails{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
 #gearContent h3,#gearDetails h3{font-size:15px;margin:7px 0}
 #gearConfirm{color:#ffd8d1;border-color:#a9635d}
@@ -596,11 +603,11 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
         <div id="swordDetail" hidden>
           <div id="comparison" role="status"></div><div class="actions"><button id="equipOne">Equipar</button><button id="sellSword">Vender</button><button id="protect">Proteger</button><button id="clearItem" aria-label="Cancelar seleção">✕</button></div>
         </div>
-        <div class="lootHint"><strong>Armas do labirinto</strong>
+        <div class="lootHint"><strong>Saques do labirinto</strong>
           <span>Comuns 10% · Fortes 25% · Chefes 100%</span>
-          <small>Primeiro abate garantido. Coleta automática. Com a mochila cheia, a espada mais fraca entre a nova e as disponíveis vira ouro. Proteja as que quiser guardar.</small>
+          <small>Espadas e equipamentos caem separadamente. Com a mochila de espadas cheia, a mais fraca entre a nova e as disponíveis vira ouro. Proteja as que quiser guardar.</small>
           <details id="tierGuide"><summary>Raridades e atributos</summary>
-            <p>Chances após a queda de uma espada. Cada bônus é sorteado uma vez. Um crítico dobra o dano do golpe.</p>
+            <p>Chances para cada espada, capacete, armadura ou calçado encontrado. Cada bônus é sorteado uma vez. Um crítico dobra o dano do golpe.</p>
             <div><b>Raridade</b><b>Bônus</b><b>Normal</b><b>Forte</b><b>Chefe</b></div>
           </details></div>
         <div class="bagActions"><button id="best">Equipar a melhor</button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
@@ -706,19 +713,26 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
 </dialog>
 <dialog id="gearMenu" aria-labelledby="gearTitle">
   <div class="missionHeader"><h2 id="gearTitle">Equipamentos</h2><button type="button" id="gearClose" autofocus>Voltar</button></div>
-  <p id="gearLock"></p>
-  <div id="gearContent" hidden>
+
+  <div id="gearContent">
     <p id="gearBalances"></p>
     <div id="gearSlots" role="group" aria-label="Peças equipadas"></div>
     <p id="gearSet"></p>
-    <div class="gearActions"><button type="button" id="gearSummon">Invocar peça</button><span id="gearSpace"></span></div>
+    <p id="gearBonuses"></p>
+    <details id="gearRules"><summary>Como encontrar equipamentos</summary>
+      <p>Primeiro abate garantido. Depois, a chance por monstro é de 10% para comuns, 25% para fortes e 100% para chefes. O sorteio é independente da espada. Chefes deixam peças raras ou melhores.</p>
+      <p>Cada peça recebe de 0 a 4 bônus distintos, conforme a raridade. Bônus iguais de peças diferentes e da espada se somam. Melhorar uma peça aumenta o atributo do conjunto e preserva os bônus sorteados.</p>
+      <p>Com 48 peças, novas quedas viram fragmentos automaticamente. Desmonte peças para liberar espaço.</p>
+    </details>
     <p id="gearNotice" role="status"></p>
-    <h3>Inventário de equipamentos</h3>
-    <p id="gearEmpty" class="skillHint">Invoque uma peça para começar.</p>
+    <h3>Inventário <span id="gearSpace"></span></h3>
+    <p id="gearEmpty" class="skillHint">Derrote um monstro no labirinto para obter sua primeira peça.</p>
     <div id="gearInventory" role="group" aria-label="Inventário de equipamentos"></div>
     <section id="gearDetails" hidden aria-labelledby="gearItemTitle">
       <h3 id="gearItemTitle"></h3>
       <p id="gearDescription"></p>
+      <p id="gearMods"></p>
+      <div id="gearChanges"></div>
       <div class="gearActions">
         <button type="button" id="gearEquip"></button>
         <button type="button" id="gearUpgrade"></button>
@@ -1428,36 +1442,33 @@ const gearSets = [
   {name:'Erudito',stat:'XP',bonus:25}
 ];
 const gearRarities = [
-  {name:'Comum',boost:4,shards:8,threshold:60},
-  {name:'Rara',boost:8,shards:16,threshold:88},
-  {name:'Épica',boost:14,shards:32,threshold:98},
-  {name:'Lendária',boost:22,shards:64,threshold:100}
+  {boost:4,shards:8},{boost:6,shards:12},{boost:8,shards:16},
+  {boost:14,shards:32},{boost:22,shards:64}
 ];
-const gearUnlockFloor = 10;
-const gearGemCost = 10;
+let gearMods={};
 const gearLevelLimit = 100;
 const gearCapacity = 48;
-let equipment = {items:[],equipped:[null,null,null],nextId:1,shards:0,free:gearKinds.length};
+let equipment = {items:[],equipped:[null,null,null],nextId:1,shards:0};
 let equipmentBoosts = [1,1,1];
 let gearSelection = null, gearConfirming = false;
 
 function validEquipment(state) {
   if (!state || !whole(state.nextId,1) || !natural(state.shards) ||
-      !whole(state.free,0,gearKinds.length) || !Array.isArray(state.items) ||
+      !Array.isArray(state.items) ||
       state.items.length>gearCapacity) return false;
   const ids=new Map();
   for (const item of state.items) {
     if (!item || !whole(item.id,1,state.nextId-1) || ids.has(item.id) ||
         !whole(item.slot,0,gearKinds.length-1) || !whole(item.set,0,gearSets.length-1) ||
-        !whole(item.rarity,0,gearRarities.length-1) || !whole(item.level,1,gearLevelLimit)) return false;
+        !whole(item.rarity,0,gearRarities.length-1) ||
+        !validMods([item.mods],[1]) || tierOf(item.mods)!==item.rarity || !whole(item.level,1,gearLevelLimit)) return false;
     ids.set(item.id,item.slot);
   }
   return series(state.equipped,gearKinds.length,(id,slot)=>id===null||ids.get(id)===slot);
 }
 
 const gearById = id => equipment.items.find(item=>item.id===id);
-const gearUnlocked = () => progress.highest>=gearUnlockFloor;
-const gearCanChange = () => $('gearMenu').open && gearUnlocked();
+const gearCanChange = () => $('gearMenu').open;
 const gearPieceBoost = item => gearRarities[item.rarity].boost+2*(item.level-1);
 const gearUpgradeCost = item => item.level*10;
 const gearSalvageValue = item => gearRarities[item.rarity].shards+5*(item.level-1)*item.level;
@@ -1465,7 +1476,10 @@ const completeGearSet = pieces =>
   pieces.every(item=>item && item.set===pieces[0]?.set)?gearSets[pieces[0].set]:null;
 
 function refreshEquipmentBoosts() {
-  equipmentBoosts=gearFactors(equipment.equipped.map(gearById));
+  const pieces=equipment.equipped.map(gearById);
+  equipmentBoosts=gearFactors(pieces);
+  gearMods=gearBonuses(pieces);
+  updateGearButton();
 }
 function gearFactors(pieces){
   const fullSet=completeGearSet(pieces);
@@ -1475,20 +1489,18 @@ function gearFactors(pieces){
   });
 }
 
-function saveEquipment(next,gemCost,message) {
+function saveEquipment(next,message) {
   const previous=equipment;
-  const previousGems=raidBook.gems;
   equipment=next;
-  raidBook.gems-=gemCost;
   if (!saveGame()) {
     equipment=previous;
-    raidBook.gems=previousGems;
     $('gearNotice').textContent=saveReadOnly?
       'Há um salvamento mais recente. Recarregue a página para continuar.':
       'O navegador não conseguiu salvar. Tente novamente.';
     return false;
   }
   refreshEquipmentBoosts();
+  paintItems();updateHUD();
   $('gearNotice').textContent=message;
   return true;
 }
@@ -1500,6 +1512,15 @@ function gearButton(item,title,subtitle) {
   button.type='button';
   name.textContent=title;
   detail.textContent=subtitle;
+  if(item){
+    const icon=document.createElement('canvas');
+    icon.className='gearIcon';icon.width=icon.height=36;
+    const tint=tiers[item.rarity].color;
+    button.style.cssText='--tone:'+tint;
+    drawGearIcon(icon.getContext('2d'),item.slot,tint,0,0,36);
+    button.title=describeMods(item.mods);
+    button.append(icon);
+  }
   button.append(name,detail);
   if (item) button.addEventListener('click',()=>{
     gearSelection=item.id;
@@ -1512,27 +1533,21 @@ function gearButton(item,title,subtitle) {
 }
 
 function paintEquipment() {
-  const unlocked=gearUnlocked();
-  $('gearLock').hidden=unlocked;
-  $('gearLock').textContent='Disponível no andar '+gearUnlockFloor+' · recorde '+progress.highest;
-  $('gearContent').hidden=!unlocked;
-  if (!unlocked) return;
   const pieces=equipment.equipped.map(gearById);
   const fullSet=completeGearSet(pieces);
   $('gearSlots').replaceChildren(...pieces.map((item,index)=>gearButton(item,gearKinds[index],
-    item?gearSets[item.set].name+' · Nv. '+item.level:'Vazio')));
+    item?gearSets[item.set].name+' · '+tiers[item.rarity].name+' · Nv. '+item.level:'Vazio')));
   $('gearSet').textContent=fullSet?'Conjunto '+fullSet.name+' ativo · +'+(fullSet.bonus)+'% '+fullSet.stat:
     'Equipe três peças do mesmo conjunto para ativar o bônus.';
-  $('gearBalances').textContent=raidBook.gems.toLocaleString('pt-BR')+' gemas · '+
-    equipment.shards.toLocaleString('pt-BR')+' fragmentos';
-  $('gearSpace').textContent=equipment.items.length+' / '+gearCapacity;
-  $('gearSummon').textContent=equipment.free?'Invocar grátis · '+equipment.free:'Invocar · '+gearGemCost+' gemas';
-  $('gearSummon').disabled=equipment.items.length>=gearCapacity || (!equipment.free && raidBook.gems<gearGemCost);
+  $('gearBalances').textContent=equipment.shards.toLocaleString('pt-BR')+' fragmentos';
+  $('gearBonuses').textContent='Bônus extras das peças em uso · '+describeMods(gearMods);
+  $('gearSpace').textContent=equipment.items.length+' / '+gearCapacity+
+    (equipment.items.length>=gearCapacity?' · Novas peças viram fragmentos':'');
   $('gearEmpty').hidden=equipment.items.length!==0;
-  $('gearInventory').replaceChildren(...equipment.items.map(item=>{
+  $('gearInventory').replaceChildren(...equipment.items.slice().reverse().map(item=>{
     const equipped=equipment.equipped[item.slot]===item.id;
     const button=gearButton(item,gearKinds[item.slot]+' · '+gearSets[item.set].name,
-      gearRarities[item.rarity].name+' · Nv. '+item.level+(equipped?' · Em uso':''));
+      tiers[item.rarity].name+' · Nv. '+item.level+(equipped?' · Em uso':''));
     button.setAttribute('data-rarity',String(item.rarity));
     button.setAttribute('aria-pressed',String(item.id===gearSelection));
     return button;
@@ -1543,15 +1558,27 @@ function paintEquipment() {
   if (!item) return;
   const set=gearSets[item.set];
   $('gearItemTitle').textContent=gearKinds[item.slot]+' · '+set.name;
-  $('gearDescription').textContent=gearRarities[item.rarity].name+' · Nv. '+item.level+
+  $('gearDescription').textContent=tiers[item.rarity].name+' · Nv. '+item.level+
     ' · +'+gearPieceBoost(item)+'% '+set.stat+' · Conjunto completo +'+(set.bonus)+'% '+set.stat;
+  $('gearMods').textContent=describeMods(item.mods);
+  $('gearItemTitle').style.color=tiers[item.rarity].color;
   const preview=pieces.slice();
   preview[item.slot]=pieces[item.slot]===item?null:item;
-  const changes=gearFactors(preview).flatMap((value,i)=>{
-    const delta=(value/equipmentBoosts[i]-1)*100;
-    return Math.abs(delta)<.001?[]:[gearSets[i].stat+' '+(delta>0?'+':'')+fmt(delta)+'%'];
-  });
-  $('gearDescription').textContent+=' · Ao '+(preview[item.slot]?'equipar':'remover')+': '+(changes.join(', ')||'sem alteração nos atributos');
+  const after=gearBonuses(preview),nextFactors=gearFactors(preview);
+  const comparison=$('gearChanges');
+  comparison.replaceChildren(preview[item.slot]?'Ao equipar':'Ao remover');
+  const keys=['power','coins','learning'];
+  for(const [key,[label]] of Object.entries(attributes)){
+    const idx=keys.indexOf(key);
+    const total=(mods,factors)=>((1+((swordMods[0][key]||0)+(mods[key]||0))/100)*(factors[idx]??1)-1)*100;
+    const a=total(gearMods,equipmentBoosts),b=total(after,nextFactors);
+    if(Math.abs(b-a)<.001)continue;
+    const row=document.createElement('div'),value=document.createElement('b');
+    row.className='modRow';row.dataset.delta=b>a?'up':'down';
+    value.textContent=fmt(a)+'% → '+fmt(b)+'%';
+    row.append(label,value);comparison.append(row);
+  }
+  if(comparison.children.length===0)comparison.append(' · sem alteração nos atributos');
   $('gearEquip').textContent=equipment.equipped[item.slot]===item.id?'Desequipar':'Equipar';
   const maxed=item.level===gearLevelLimit;
   $('gearUpgrade').textContent=maxed?'Nível máximo':'Melhorar · '+gearUpgradeCost(item)+' fragmentos';
@@ -1559,19 +1586,62 @@ function paintEquipment() {
   $('gearSalvage').textContent='Destruir esta peça e receber '+gearSalvageValue(item)+' fragmentos?';
 }
 
-function summonEquipment() {
-  const cost=equipment.free?0:gearGemCost;
-  if (!gearCanChange() || equipment.items.length>=gearCapacity || raidBook.gems<cost) return;
-  const slot=equipment.free?gearKinds.length-equipment.free:Math.floor(Math.random()*gearKinds.length);
-  const set=Math.floor(Math.random()*gearSets.length);
-  const roll=Math.random()*100;
-  const rarity=gearRarities.findIndex(tier=>roll<tier.threshold);
-  const item={id:equipment.nextId,slot,set,rarity,level:1};
-  const next={...equipment,items:[...equipment.items,item],nextId:item.id+1,free:Math.max(0,equipment.free-1)};
-  if (!saveEquipment(next,cost,'Peça obtida · '+gearRarities[rarity].name+'.')) return;
-  gearSelection=item.id;
-  gearConfirming=false;
-  paintEquipment();
+// Soma os atributos extras sem alterar os multiplicadores dos conjuntos.
+function gearBonuses(pieces){
+  const total={};
+  for(const item of pieces)if(item){
+    for(const [key,value] of Object.entries(item.mods))total[key]=(total[key]||0)+value;
+  }
+  return total;
+}
+function migrateEquipment(state){
+  if(!Array.isArray(state?.items))return;
+  for(const item of state.items){
+    if(!item||!whole(item.rarity,0,3)||!whole(item.id,1))continue;
+    // As quatro raridades anteriores não incluíam Incomum.
+    item.rarity=[0,2,3,4][item.rarity];
+    item.mods=rollAttributes(item.rarity,randomGenerator(item.id^0x32af1));
+  }
+  delete state.free;
+}
+const gearPixels=[
+ ['....oooo....','..ooaabbaao.','..oahhbbbao.','.oahhabbbbao','.oaaabbbbcbo','.oyyyyyyyyyo','.oboooyooobo','.obo.oyo.obo','.oco.oyo.oco','.oo..ooo..oo'],
+ ['.ooo....ooo.','oahao..oahao','ohhbaooabhho','oaabbyybbaao','ooabbhybbboo','..oabyybbo..','..oaabbbco..','..obbbbbco..','..oyyyyyyo..','..oabbcbbo..','...oooooo...'],
+ ['..oooooo....','..oyyyyo....','..oabbbo....','..ohabbo....','..oabbbo....','..oayyyoo...','..obbbbaao..','..obbaaahao.','..ocbbbbcco.','..ooooooooo.']
+];
+function drawGearIcon(c,slot,tint,x,y,size){
+  const colors={o:'#100f1a',a:'#acbfd4',b:'#6b8098',c:'#38435c',y:tint,h:'#f3f4f5'};
+  const step=size/12;
+  gearPixels[slot].forEach((row,j)=>{
+    for(let i=0;i<row.length;i++){
+      if(row[i]==='.')continue;
+      c.fillStyle=colors[row[i]];c.fillRect(x+i*step,y+j*step,step,step);
+    }
+  });
+}
+function dropEquipment(mob,rng=Math.random){
+  const chance=dropChance(mob,Boolean(progress.foundGear));
+  if(!chance||rng()>=chance)return;
+  const slot=Math.floor(rng()*gearKinds.length),set=Math.floor(rng()*gearSets.length);
+  const mods=rollLootMods(mob,rng),rarity=tierOf(mods);
+  const item={id:equipment.nextId++,slot,set,mods,rarity,level:Math.min(gearLevelLimit,1+Math.floor((level-1)/20))};
+  progress.foundGear=true;
+  const stored=equipment.items.length<gearCapacity;
+  const shards=stored?0:gearSalvageValue(item);
+  if(stored)equipment.items.push(item);
+  else equipment.shards+=shards;
+  const label=gearKinds[slot]+' · '+tiers[rarity].name+' · Nv. '+item.level;
+  const message=stored?label+' · '+gearSets[set].name:label+' · mochila cheia, +'+shards+' fragmentos';
+  record(message);
+  if(!mob.king&&(!stored||rarity>=3))unlockNotice(message);
+  lootEffects.push({x:mob.x,y:mob.y,at:timer,rank:item.level,tier:rarity,slot,shards,stored});
+  savePending=true;
+  updateGearButton();
+  return item;
+}
+function updateGearButton(){
+  const count=equipment.items.length;
+  setLabel('gearOpen',count===gearCapacity?'Mochila cheia':('Equipamentos · '+count));
 }
 
 function equipGear() {
@@ -1579,7 +1649,7 @@ function equipGear() {
   if (!gearCanChange() || !item) return;
   const equipped=[...equipment.equipped];
   equipped[item.slot]=equipped[item.slot]===item.id?null:item.id;
-  if (!saveEquipment({...equipment,equipped},0,equipped[item.slot]?'Peça equipada.':'Peça removida.')) return;
+  if (!saveEquipment({...equipment,equipped},equipped[item.slot]?'Peça equipada.':'Peça removida.')) return;
   gearConfirming=false;
   paintEquipment();
 }
@@ -1589,7 +1659,7 @@ function upgradeGear() {
   if (!gearCanChange() || !item || item.level>=gearLevelLimit || equipment.shards<gearUpgradeCost(item)) return;
   const items=equipment.items.map(piece=>piece===item?{...piece,level:piece.level+1}:piece);
   const next={...equipment,items,shards:equipment.shards-gearUpgradeCost(item)};
-  if (!saveEquipment(next,0,'Peça melhorada para o nível '+(item.level+1)+'.')) return;
+  if (!saveEquipment(next,'Peça melhorada para o nível '+(item.level+1)+'.')) return;
   gearConfirming=false;
   paintEquipment();
 }
@@ -1600,14 +1670,15 @@ function dismantleGear() {
   const value=gearSalvageValue(item);
   const next={...equipment,items:equipment.items.filter(piece=>piece!==item),
     equipped:equipment.equipped.map(id=>id===item.id?null:id),shards:equipment.shards+value};
-  if (!saveEquipment(next,0,'Peça desmontada · +'+value+' fragmentos.')) return;
+  if (!saveEquipment(next,'Peça desmontada · +'+value+' fragmentos.')) return;
   gearSelection=null;
   gearConfirming=false;
   paintEquipment();
-  $('gearSummon').focus();
+  $('gearClose').focus();
 }
 
 function buildEquipment() {
+  updateGearButton();
   $('gearOpen').addEventListener('click',()=>{
     gearConfirming=false;
     $('gearNotice').textContent='';
@@ -1615,7 +1686,7 @@ function buildEquipment() {
     $('gearMenu').showModal();
   });
   $('gearClose').addEventListener('click',()=>$('gearMenu').close());
-  $('gearSummon').addEventListener('click',summonEquipment);
+
   $('gearEquip').addEventListener('click',equipGear);
   $('gearUpgrade').addEventListener('click',upgradeGear);
   $('gearAskDismantle').addEventListener('click',()=>{
@@ -1944,10 +2015,13 @@ const attributes={
 };
 let swordMods=[];
 function tierOf(mods){return Object.keys(mods).length}
-function rollWeapon(mob,rng=Math.random){
+function rollLootMods(mob,rng=Math.random){
   const weights=tierOdds[mob.king?2:mob.brute?1:0];
   let roll=rng()*100;
   const tier=weights.findIndex(weight=>(roll-=weight)<0);
+  return rollAttributes(tier,rng);
+}
+function rollAttributes(tier,rng){
   const pool=Object.keys(attributes),mods={};
   for(let i=0;i<tier;i++){
     const [key]=pool.splice(Math.floor(rng()*pool.length),1);
@@ -1962,8 +2036,11 @@ function validMods(mods,items){
     (items[i]||!tierOf(m))&&Object.entries(m).every(([k,v])=>
       Object.hasOwn(attributes,k)&&whole(v,attributes[k][1],attributes[k][2])));
 }
+function combinedMod(key,mods=swordMods[0]){
+  return (mods[key]||0)+(gearMods[key]||0);
+}
 function multiplier(key,mods=swordMods[0]){
-  return 1+(mods[key]||0)/100;
+  return 1+combinedMod(key,mods)/100;
 }
 function swordDps(rank,mods){
   return bladeDamage(0,rank,1,mods)*2*bonus(5)*multiplier('haste',mods)*multiplier('crit',mods);
@@ -2021,7 +2098,7 @@ function buildTierGuide(){
   }
 }
 
-const saveVersion = 16;
+const saveVersion = 17;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -2115,6 +2192,7 @@ function restoreGame() {
     data.gold+=data.slotLevels.reduce((sum,n)=>sum+spent(n),0)-spent(mastery);
     data.slotLevels=[mastery];
   }
+  if(data.version<17)migrateEquipment(data.equipment);
   const scene=readScene(data.scene);
   const origin=data.raid===null?null:readScene(data.raid?.origin);
   const savedRaids=data.raidBook;
@@ -2200,7 +2278,7 @@ function start(seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
   inventory = Array(MAX_BLADES+BAG_SIZE).fill(0);
   swordMods=inventory.map(()=>({}));
   inventory[0] = forgeRank();
-  progress.foundSword=false;
+  progress.foundSword=progress.foundGear=false;
   noteSword(forgeRank());
   refreshArmedSlots();
   switchTab(0);
@@ -2777,9 +2855,9 @@ function updateHUD() {
 
 // O prêmio é creditado junto com o abate. A animação não guarda itens pendentes.
 let lootEffects=[];
-function dropChance(mob){
+function dropChance(mob,found=progress.foundSword){
   if(raid||mob.summoned)return 0;
-  if(mob.king||!progress.foundSword)return 1;
+  if(mob.king||!found)return 1;
   return mob.brute ? .25:.10;
 }
 function lootRank(mob,roll){
@@ -2810,7 +2888,7 @@ function dropSword(mob){
   const rank=lootRank(mob,Math.random())+(lucky?5:0);
   progress.foundSword=true;
   missionState.drops++;
-  const mods=rollWeapon(mob),tier=tierOf(mods),best=bestSword();
+  const mods=rollLootMods(mob),tier=tierOf(mods),best=bestSword();
   const better=compareWeapons(rank,mods,inventory[best],swordMods[best])>0;
   let slot=inventory.indexOf(0,MAX_BLADES);
   let sold=0;
@@ -2832,7 +2910,10 @@ function dropSword(mob){
   const message=name+(slot<0?' vendida':sold?' guardada · outra vendida':' na mochila')+(sold?' · +'+sold+' ouro':'');
   record(message);
   if(better&&!mob.king)unlockNotice(message);
-  lootEffects.push({x:mob.x,y:mob.y,at:timer,rank,tier,sold,stored:slot>=0});
+  const other=lootEffects.at(-1);
+  const paired=other?.at===timer&&other.x===mob.x&&other.y===mob.y&&other.slot!==undefined;
+  if(paired)other.offset=32;
+  lootEffects.push({x:mob.x,y:mob.y,at:timer,rank,tier,sold,stored:slot>=0,offset:paired?-32:0});
   paintItems();
 }
 function drawLoot(){
@@ -2841,16 +2922,17 @@ function drawLoot(){
   for(const drop of lootEffects){
     const t=(timer-drop.at)/1.25;
     const pull=preferences.lessFx?0:Math.max(0,(t-.6)/.4)**2;
-    const x=drop.x+(player.x-drop.x)*pull;
-    const y=drop.y+(player.y-drop.y)*pull-12-(preferences.lessFx?0:14*Math.sin(t*Math.PI));
+    const x=drop.x+(player.x-drop.x)*pull+(drop.offset||0)*(1-pull);
+    const y=drop.y+(player.y-drop.y)*pull-12-(drop.offset>0?10:0)-(preferences.lessFx?0:14*Math.sin(t*Math.PI));
     ctx.globalAlpha=Math.min(1,(1-t)*5);
     const tier=tiers[drop.tier];
     glow(x,y,21,tier.color+'99');
-    if(swordAtlas.naturalWidth){
+    if(drop.slot!==undefined)drawGearIcon(ctx,drop.slot,tier.color,Math.round(x)-12,Math.round(y)-11,24);
+    else if(swordAtlas.naturalWidth){
       const [sx,sy]=swordFrame(drop.rank);
       ctx.drawImage(swordAtlas,sx,sy,32,32,Math.round(x)-12,Math.round(y)-12,24,24);
     }
-    const text=drop.stored?tier.name+' '+drop.rank:'+'+drop.sold+' ouro';
+    const text=drop.stored?tier.name+' '+drop.rank:drop.shards?'+'+drop.shards+' frag.':'+'+drop.sold+' ouro';
     ctx.strokeStyle='#19101a';ctx.fillStyle=tier.color;
     ctx.strokeText(text,x,y-14);ctx.fillText(text,x,y-14);
   }
@@ -2894,7 +2976,7 @@ function syncLife(){
 function hurtHero(damage,source){
   syncLife();
   if(!player.hp||player.grace>0)return;
-  const loss=Math.min(player.hp,Math.round(damage*(1-(swordMods[0].guard||0)/100)));
+  const loss=Math.min(player.hp,Math.round(damage*(1-combinedMod('guard')/100)));
   player.hp-=loss;
   const combined=player.flash>.57;
   player.loss=combined?player.loss+loss:loss;
@@ -5824,7 +5906,8 @@ function stepSword(dt){
     if(!inReach(mob))continue;
     const forward=(mob.x-player.x)*ux+(mob.y-player.y)*uy;
     if(forward<distance(player,mob)*.42)continue;
-    const critical=!!swordMods[0].crit&&Math.random()*100<swordMods[0].crit;
+    const critChance=combinedMod('crit');
+    const critical=critChance>0&&Math.random()*100<critChance;
     const damage=Math.round(bladeDamage(0)*(critical?2:1)*(world.ivory&&mob.dazed>0?1.6:1)*
       (world.forge&&mob.newt===2&&mob.strikeIn>.4 ? .8 : 1));
     sample().damage+=Math.min(mob.hp,damage);
@@ -5863,6 +5946,7 @@ function rewardKill(mob) {
   gainXP(mob.brute?12:8);
   burst(mob,'#ffd081',9);
   record('Monstro derrotado · +'+reward+' ouro.');
+  dropEquipment(mob);
   dropSword(mob);
   if(mob.lucky && world.luckyType!==undefined)grantLuckyReward(luckyInvaders[world.luckyType],'Invasor da sorte');
 }

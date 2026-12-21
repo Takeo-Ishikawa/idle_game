@@ -99,7 +99,7 @@ const found=missionState.drops;
 const first=world.enemies[0];first.hp=0;
 rewardKill(first);
 assert.equal(inventory[1],2);assert.equal(missionState.drops,found+1);
-assert.equal(lootEffects.length,1);render();
+assert.equal(lootEffects.length,2);render();
 assert.equal(dropChance({}),.1);assert.equal(dropChance({brute:true}),.25);
 assert.equal(dropChance({king:true}),1);assert.equal(dropChance({summoned:true}),0);
 swordOptions.autoEquip=true;runSwordAutomation(1);
@@ -133,13 +133,13 @@ const drops=missionState.drops;rewardKill(boss);assert.equal(missionState.drops,
 run(`
 start(31);slotLevels[0]=1;
 for(const [i,roll] of [.1,.56,.83,.96,.999].entries()){
-  const mods=rollWeapon({},()=>roll);
+  const mods=rollLootMods({},()=>roll);
   assert.equal(tierOf(mods),i);
   assert(validMods([mods],[1]));
 }
 for(const odds of tierOdds)assert.equal(odds.reduce((a,b)=>a+b,0),100);
-assert.equal(tierOf(rollWeapon({king:true},()=>0)),2);
-assert.equal(tierOf(rollWeapon({brute:true},()=>.98)),4);
+assert.equal(tierOf(rollLootMods({king:true},()=>0)),2);
+assert.equal(tierOf(rollLootMods({brute:true},()=>.98)),4);
 assert(!validMods([{power:25}],[1]));
 assert(!validMods([{other:5}],[1]));
 assert(!validMods([{guard:8}],[0]));
@@ -190,4 +190,72 @@ Math.random=random;
 assert.equal(target.hp,400-2*damage);
 assert(player.swing.phase>.40);
 `)
+const previousGame=JSON.parse(store.get(key));
+previousGame.version=16;
+previousGame.equipment={items:[0,1,2,3].map((rarity,i)=>({
+  slot:i%3,id:i+1,set:0,rarity,level:3
+})),equipped:[4,2,3],nextId:5,free:0,shards:51};
+store.set(key,JSON.stringify(previousGame));
+run(`
+assert.equal(equipment.items.map(i=>i.rarity).join(','),'0,2,3,4');
+assert.equal(equipment.equipped.join(','),'4,2,3');
+assert.equal(equipment.shards,51);assert.equal(gearById(4).level,3);
+assert(validEquipment(equipment));assert(!('free' in equipment));
+assert.equal(tierOf(gearById(4).mods),4);
+assert(saveGame());
+`);
+const migrated=JSON.parse(store.get(key)).equipment;
+run(`
+assert.equal(JSON.stringify(equipment),'${JSON.stringify(migrated)}');
+equipment={items:[],equipped:[null,null,null],shards:100,nextId:1};
+refreshEquipmentBoosts();start(42);
+const gemCount=raidBook.gems;
+const mob={x:player.x+24,y:player.y};
+assert(!dropEquipment({...mob,summoned:true},()=>0));
+assert.equal(dropEquipment(mob,()=>.99).rarity,4);
+assert(!dropEquipment(mob,()=>.1));
+assert(!dropEquipment({...mob,brute:true},()=>.25));
+raidBook.keys[0]=1;enterRaid(0);assert(raid);assert(!dropEquipment({...mob,king:true},()=>0));finishRaid(false);
+for(const [slot,roll] of [.01,.5,.99].entries()){
+  const draws=[0,roll,0,.98];
+  const piece=dropEquipment({...mob,king:true},()=>draws.shift()??0);
+  assert.equal(piece.slot,slot);
+  assert.equal(piece.rarity,4);
+  assert.equal(tierOf(piece.mods),4);
+  assert.equal(piece.mods.power,6);
+}
+assert.equal(raidBook.gems,gemCount);
+$('gearOpen').listeners.click();
+assert.equal($('gearInventory').children.length,4);
+for(const id of [2,3,4]){
+  gearSelection=id;paintEquipment();equipGear();
+}
+assert.equal(gearMods.power,18);assert.equal(gearMods.guard,12);
+assert.equal(gearMods.crit,12);assert.equal(gearMods.haste,15);
+assert.equal(completeGearSet(equipment.equipped.map(gearById)).name,'Vigia');
+swordMods[0]={power:10,guard:12};
+assert.equal(combinedMod('power'),28);
+assert.equal(combinedMod('guard'),24);
+assert.equal(bladeDamage(0),Math.round(12*1.28*1.66*1.2));
+player.grace=0;hurtHero(50,'teste');assert.equal(player.hp,62);
+const before=JSON.stringify(gearById(4).mods);
+upgradeGear();assert.equal(gearById(4).level,2);
+assert.equal(JSON.stringify(gearById(4).mods),before);
+equipGear();assert.equal(gearMods.power,12);
+equipGear();assert.equal(gearMods.power,18);
+assert.equal(raidBook.gems,gemCount);assert(saveGame());
+`);
+run(`
+assert.equal(gearMods.crit,12);
+assert.equal(gearById(4).level,2);
+$('gearOpen').listeners.click();gearSelection=4;gearConfirming=true;dismantleGear();
+assert.equal(gearMods.crit,8);assert.equal(equipment.equipped[2],null);
+$('gearClose').listeners.click();
+for(let i=equipment.items.length;i<gearCapacity;i++)dropEquipment({king:true,x:90,y:90},()=>0);
+const snapshot=JSON.stringify(equipment.items),shards=equipment.shards;
+const spare=dropEquipment({king:true,x:90,y:90},()=>.95);
+assert.equal(equipment.shards,shards+gearSalvageValue(spare));
+assert.equal(JSON.stringify(equipment.items),snapshot);
+assert(validEquipment(equipment));assert(saveGame());
+`);
 console.log('Lyra OK')
