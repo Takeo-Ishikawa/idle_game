@@ -564,7 +564,7 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
       <progress id="journey" max="50" aria-label="Progresso no território"></progress>
       <span id="nextBoss"></span><div style="grid-area:1/2/3/3"><button id="visitOpen">Acampamento</button> <button id="reportOpen" aria-haspopup="dialog">Expedição</button></div>
     </div>
-    <div class="toolbar"><div class="map-title" id="floor">Andar 01</div><div class="toolbar-right"><button type="button" id="missions" aria-haspopup="dialog">Missões</button><button id="dungeons">Masmorras</button><button id="auto" aria-pressed="false">Auto</button><button id="pause" aria-pressed="false">Pausar</button></div></div>
+    <div class="toolbar"><div class="map-title" id="floor">Prof. 01</div><div class="toolbar-right"><button type="button" id="missions" aria-haspopup="dialog">Missões</button><button id="dungeons">Masmorras</button><button id="auto" aria-pressed="false">Auto</button><button id="pause" aria-pressed="false">Pausar</button></div></div>
     <div id="lifeRow"><span aria-hidden="true">♥</span><strong id="heroPV"></strong><progress id="heroLife" aria-label="Vida de Lyra" max="100" value="100"></progress><span id="heroCombatStatus"></span></div>
     <div class="pulse"><span id="liveXP"></span><strong id="liveDps"></strong><button id="returnBattle" hidden>Ver combate</button></div>
     <div class="encounterHealth">
@@ -652,7 +652,7 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
     </section>
     <section class="card">
       <h2>Expedição</h2>
-      <div class="stat"><span>Maior andar</span><strong id="personalBest"></strong></div>
+      <div class="stat"><span>Profundidade máxima</span><strong id="personalBest"></strong></div>
       <div class="stat"><span>Ouro</span><strong class="gold" id="gold">12</strong></div>
       <div class="stat"><span>Monstros derrotados</span><strong id="kills">0</strong></div>
       <div class="objective" id="goal"></div>
@@ -680,7 +680,7 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
 <dialog id="atlas" aria-labelledby="atlasTitle">
   <div class="atlasHead"><div><h2 id="atlasTitle"></h2><small id="atlasStats"></small></div><button id="atlasClose" autofocus>Voltar ✕</button></div>
   <canvas id="atlasView" aria-label="Mapa explorado. Arraste para mover e use dois dedos para ampliar."></canvas>
-  <div class="mapKey"><span><b style="color:#55dfff">●</b> Você</span><span><b style="color:#ff6a69">●</b> Monstro</span><span id="exitKey"><b style="color:#ffce60">◆</b> Saída</span></div>
+  <div class="mapKey"><span><b style="color:#55dfff">●</b> Você</span><span><b style="color:#ff6a69">●</b> Monstro</span><span id="exitKey"><b style="color:#ffce60">◆</b> <span id="exitName">Câmara</span></span><span id="returnKey"><b style="color:#71eca7">◆</b> Retorno</span></div>
   <div class="mapTools"><button class="step" id="mapMinus" aria-label="Diminuir zoom">−</button><button id="mapFit">Mapa inteiro</button><button id="mapMe">Localizar</button><button class="step" id="mapPlus" aria-label="Aumentar zoom">+</button></div>
   <small id="atlasHint">Arraste para explorar · Use dois dedos para ampliar</small>
 </dialog>
@@ -827,13 +827,14 @@ function neighbors(id,cols=COLS,rows=ROWS) {
   return [x > 0 ? id-1 : -1,x < cols-1 ? id+1 : -1,y > 0 ? id-cols : -1,y < rows-1 ? id+cols : -1].filter(next => next >= 0);
 }
 
-function flood(cells, start, cols=COLS) {
+function flood(cells, start, cols=COLS, radius=Infinity) {
   const rows=cells.length/cols;
   const depths = new Int16Array(cells.length).fill(-1);
   const prev = new Int16Array(cells.length).fill(-1);
   const queue = [start];
   depths[start] = 0;
   for (let i = 0; i < queue.length; i++) {
+    if(depths[queue[i]]>=radius)break;
     for (const next of neighbors(queue[i],cols,rows)) {
       if (!cells[next] || depths[next] >= 0) continue;
       prev[next] = queue[i];
@@ -845,20 +846,6 @@ function flood(cells, start, cols=COLS) {
 }
 
 // Progressão da campanha. A sala de dungeon usa a própria tabela.
-function mazePlan(seed,floor){
-  if(floor<10)return {cols:BASE_COLS,rows:BASE_ROWS,count:10,challenge:false};
-  // Sorteios independentes da escavação. Crescimento mais lento nos andares altos.
-  const roll=randomGenerator(seed ^ 0x761d429b);
-  const growth=Math.min(MAX_GROWTH,1+Math.floor(2*Math.log2(floor/10)));
-  const challenge=floor%50===0;
-  const vary=()=>Math.floor(roll()*3)-1;
-  const extra=challenge?CHALLENGE_EXTRA:0;
-  const cols=BASE_COLS+2*Math.max(1,growth+vary())+extra;
-  const rows=BASE_ROWS+2*Math.max(1,growth+vary())+extra;
-  const normal=12+Math.round(4*Math.log2(floor/10))+Math.round(growth*1.5);
-  const count=Math.round(normal*(.90+roll()*.20)*(challenge?1.7:1));
-  return {cols,rows,count,challenge};
-}
 function stageHealth(n,special,reduction=0){
   const exponent=Math.max(1,n-reduction);
   const hp=30+(special?10:20)*n*Math.pow(1.014,exponent);
@@ -869,65 +856,118 @@ const stageReduction=()=>997*chronicle.title+165.619*(chronicle.hpMarks??0);
 function showHP(value){
   return value<1e6?value.toLocaleString('pt-BR'):value.toExponential(2).replace('.',',').replace('e+','e');
 }
-function generate(seed, floor) {
-  if(floor===50||floor===100||floor===150||floor===200||floor===250||floor===300||floor===350||floor===400||floor===500)return throneRoom(floor);
-  if(floor===450)return ivoryMap(throneRoom(floor),floor);
-  const {cols:COLS,rows:ROWS,count,challenge}=mazePlan(seed,floor);
-  const START=1+COLS;
-  const rand = randomGenerator(seed);
-  const cells = new Uint8Array(COLS * ROWS);
-  const stack = [START];
-  cells[START] = 1;
-  while (stack.length) {
-    const id = stack.at(-1);
-    const x = id % COLS, y = Math.floor(id/COLS);
-    const choices = [[2,0],[-2,0],[0,2],[0,-2]].map(([dx,dy]) => [x+dx,y+dy]).filter(([nx,ny]) =>
-      nx > 0 && nx < COLS-1 && ny > 0 && ny < ROWS-1 && !cells[nx+ny*COLS]);
-    if (!choices.length) { stack.pop(); continue; }
-    const [nx,ny] = choices[Math.floor(rand()*choices.length)];
-    const next = nx + ny*COLS;
-    cells[(next + id)/2] = cells[next] = 1;
-    stack.push(next);
+const LAB_COLS=79, LAB_ROWS=83;
+const routes=new WeakMap();
+function chamberRoute(map){
+  if(!routes.has(map))routes.set(map,flood(map.cells,map.gate,map.cols));
+  return routes.get(map);
+}
+function depthAt(map,id){
+  const left=chamberRoute(map).depths[id];
+  return map.base+Math.min(48,Math.max(0,Math.floor(49*(map.length-left)/map.length)));
+}
+function chamberLayout(end){
+  const arena=throneRoom(Math.min(end,500));
+  if(end===450)ivoryMap(arena,end);
+  if(end>500)for(const m of arena.enemies)m.hp=m.max=stageHealth(end,false,stageReduction())*(m.king?6:1);
+  return arena;
+}
+function generate(seed,floor){
+  const base=floor-(floor-1)%50,end=base+49;
+  const cols=LAB_COLS,rows=LAB_ROWS,cells=new Uint8Array(cols*rows);
+  const rand=randomGenerator(seed),gate=9+11*cols;
+  // O retângulo noroeste fica reservado para a câmara. Só há uma porta ao sul.
+  const stack=[gate+2*cols];
+  cells[stack[0]]=1;
+  while(stack.length){
+    const id=stack.at(-1),x=id%cols,y=Math.floor(id/cols);
+    const options=[];
+    for(const [a,b] of [[x+2,y],[x-2,y],[x,y+2],[x,y-2]]){
+      if(a>0&&a<cols-1&&b>0&&b<rows-1&&(a>=19||b>=13)&&!cells[b*cols+a])options.push(b*cols+a);
+    }
+    if(!options.length){stack.pop();continue}
+    const next=options[Math.floor(rand()*options.length)];
+    cells[next]=cells[(id+next)/2]=1;stack.push(next);
   }
-  // Small chambers and alternate connections cut across the original maze.
-  const rooms = [[1,1]];
-  const roomCount=floor<10?4:Math.round(cells.length/(challenge?120:68));
-  for(let i=0;i<roomCount;i++)rooms.push([2+Math.floor(rand()*(COLS-5)),1+Math.floor(rand()*(ROWS-4))]);
-  for (const [x,y] of rooms) {
-    for (let row=y; row<y+3; row++) for (let col=x; col<x+3; col++) cells[col+row*COLS] = 1;
+  // Poucas conexões extras para permitir atalhos sem encurtar demais a expedição.
+  for(let y=1;y<rows-1;y++)for(let x=1;x<cols-1;x++){
+    const id=x+y*cols;
+    if((x<19&&y<=12)||cells[id]||rand()>.018)continue;
+    if(cells[id-1]&&cells[id+1]||cells[id-cols]&&cells[id+cols])cells[id]=1;
   }
-  for (let y=1; y<ROWS-1; y++) for (let x=1; x<COLS-1; x++) {
-    const id = y*COLS+x;
-    if (!cells[id] && (cells[id-1] && cells[id+1] || cells[id-COLS] && cells[id+COLS]) && rand() < (challenge ? .022 : .075)) cells[id] = 1;
+  const arena=chamberLayout(end);
+  arena.cells.forEach((v,i)=>cells[i%19+Math.floor(i/19)*cols]=v);
+  cells[gate+cols]=1;
+  const map={giant:true,base,end,gate,cols,rows,cells,exit:gate,objects:[],enemies:[],challenge:false};
+  const {prev,depths,queue}=chamberRoute(map);
+  const start=queue.at(-1);
+  map.length=depths[start];
+  map.entry=start;map.checkpoint=base;
+  // Converte o antigo andar salvo em uma posição no caminho principal.
+  while(depthAt(map,map.entry)<Math.min(end-1,floor))map.entry=prev[map.entry];
+  map.checkpoint=Math.min(end-1,floor);
+  if(floor===end){activateChamber(map,arena);return map}
+  const occupied=new Set();
+  function spawn(id){
+    const depth=depthAt(map,id),fraction=(depth-base)/48;
+    const brute=rand()<.06+.34*fraction;
+    const max=Math.round(stageHealth(depth,false,stageReduction())*(brute?1.25:1));
+    map.enemies.push({id,depth,...tileCenter(id,cols),hp:max,max,brute,hit:0,value:brute?11:7,monsterType:1+Math.floor(rand()*26)});
+    occupied.add(id);
+    for(const next of neighbors(id,cols,rows))occupied.add(next);
   }
-  const {depths,queue,prev} = flood(cells,START,COLS);
-  const exit = queue.at(-1);
-  const free = queue.filter(id => depths[id] >= 4 && id !== exit);
-  for (let i=free.length-1; i>0; i--) {
-    const j = Math.floor(rand()*(i+1));
-    [free[i],free[j]] = [free[j],free[i]];
+  let gap=5;
+  for(let id=start;depths[id]>3;id=prev[id]){
+    if(--gap>0)continue;
+    spawn(id);gap=4+Math.floor(rand()*4)+Math.floor(5*depths[id]/map.length);
   }
-  // Preserva as posições e os sorteios de inimigos das sementes anteriores.
-  free.splice(0,5);
-  for(let i=0;i<5;i++)rand();
-
-  const reduction=stageReduction();
-  const appearance=randomGenerator(seed ^ 0x53af4621);
-  const enemies = free.slice(0,count).map((id,i) => {
-    const brute = i % 4 === 3;
-    // Nos múltiplos de 50, os tipos 27 a 35 usam a segunda fórmula.
-    // O sorteio de aparência comum não altera a sequência da geração procedural.
-    const monsterType=floor%100===0 ? 27+Math.floor(appearance()*9)
-      : floor%50===0 ? 1+Math.floor(rand()*35) : 1+Math.floor(appearance()*26);
-    const special=monsterType>26;
-    const max = stageHealth(floor,special,reduction);
-    return {id,monsterType,...tileCenter(id,COLS),hp:max,max,brute,hit:0,value:brute?11:7};
-  });
-  const map={cols:COLS,rows:ROWS,challenge,cells,exit,objects:[],enemies};
-  setSlimes(map,floor);
+  for(const id of queue){
+    if(id<13*cols&&id%cols<19||depths[id]<4||depths[id]>map.length-6||occupied.has(id))continue;
+    if(rand()<.024+.05*(1-depths[id]/map.length))spawn(id);
+  }
+  setSlimes(map,base);
+  const kind=['slime','slime','scorpion','moth','newt','wolf','viper','bat','deer','crow'][(base-1)/50];
+  if(kind)for(const m of map.enemies){
+    m[kind]=Math.min(5,Math.floor((m.depth-base)/8));
+    if(m.scorpion===3)m.hp=m.max=Math.round(m.max*1.18);
+  }
+  if(map.braziers)map.braziers=map.braziers.filter(p=>p.id>=13*cols||p.id%cols>=19);
+  if(map.statues)map.statues=map.statues.filter(id=>id>=13*cols||id%cols>=19);
   return map;
 }
-
+function activateChamber(map,arena=chamberLayout(map.end)){
+  const {cols,rows,cells}=map;
+  const project=i=>i%19+Math.floor(i/19)*cols;
+  for(const m of arena.enemies)m.id=project(m.id);
+  if(arena.statues)arena.statues=arena.statues.map(project);
+  cells[map.gate+cols]=0;
+  for(const key of ['luckyType','cinders','prints','call','warm','marble','rubble','statues','braziers'])delete map[key];
+  Object.assign(map,arena,{cols,rows,cells,entry:map.gate,exit:project(arena.exit),checkpoint:map.end});
+  routes.delete(map);
+}
+function trackDepth(id){
+  if(!world.giant||world.throne)return;
+  if(id===world.gate&&player.y<=12*TILE-9){
+    activateChamber(world);
+    level=world.end;progress.highest=Math.max(level,progress.highest);
+    path=[];sparks=[];lootEffects=[];focusEnemy=null;
+    Object.assign(player,{hp:maxLife(),grace:1,swing:null,silk:0,toxin:0,pollen:0});
+    paintMap();record('Câmara do guardião · A passagem se fechou.');
+    savePending=true;return;
+  }
+  level=depthAt(world,id);
+  progress.highest=Math.max(progress.highest,level);
+  if(level>=world.checkpoint+5){
+    world.entry=id;world.checkpoint=level;player.hp=maxLife();
+    grantPassageReward('Marco de profundidade '+level);
+    savePending=true;
+  }
+}
+function grantPassageReward(label){
+  const keyType=raidBook.next;raidBook.keys[keyType]++;raidBook.next=(keyType+1)%raidTypes.length;
+  record(label+' · Chave de '+raidTypes[keyType]+'.');
+  if(rollLuck(2))grantLuckyReward(luckyDrops[Math.floor(Math.random()*luckyDrops.length)],'Achado da sorte');
+}
 function throneRoom(floor=50){
   const cols=19,rows=13,cells=new Uint8Array(cols*rows);
   const at=(x,y)=>x+cols*y;
@@ -1213,7 +1253,9 @@ function finishRaid(win){
   if(win)raidBook.levels[i]++;
   ({world,player,visited,mapSeed,auto,paused}=origin);
   useGrid(world);
-  lootEffects=[];raid=null;walkTime=0;path=[];sparks=[];flowCell=-1;paintMap();
+  lootEffects=[];raid=null;walkTime=0;path=[];sparks=[];flowCell=-1;
+  if(!world.giant&&!world.throne)prepareFloor();
+  paintMap();
   record((win?'Masmorra concluída':'Retorno da masmorra')+' · '+killed+' abates · '+earned+' '+raidLoot[i]+'.');
   hudCache='';updateHUD();
   saveGame();
@@ -1233,12 +1275,12 @@ function raidReward(){
 const missions = [
   {id:'abates-25',metric:'kills',goal:25,title:'Derrote 25 monstros',currency:'gems',amount:10},
   {id:'armas-3',metric:'drops',goal:3,title:'Encontre 3 espadas no labirinto',currency:'gems',amount:10},
-  {id:'andar-5',metric:'floor',goal:5,title:'Alcance o andar 5',currency:'gems',amount:20},
+  {id:'andar-5',metric:'floor',goal:5,title:'Alcance a profundidade 5',currency:'gems',amount:20},
   {id:'dungeons-1',metric:'raids',goal:1,title:'Conclua 1 masmorra',currency:'gems',amount:15},
 
   {id:'abates-150',metric:'kills',goal:150,title:'Derrote 150 monstros',currency:'gems',amount:30},
   {id:'armas-15',metric:'drops',goal:15,title:'Encontre 15 espadas no labirinto',currency:'gems',amount:25},
-  {id:'andar-15',metric:'floor',goal:15,title:'Alcance o andar 15',currency:'gems',amount:40},
+  {id:'andar-15',metric:'floor',goal:15,title:'Alcance a profundidade 15',currency:'gems',amount:40},
   {id:'dungeons-10',metric:'raids',goal:10,title:'Conclua 10 masmorras',currency:'gems',amount:50},
 
 ];
@@ -1633,7 +1675,7 @@ function dropEquipment(mob,rng=Math.random){
   if(!chance||rng()>=chance)return;
   const slot=Math.floor(rng()*gearKinds.length),set=Math.floor(rng()*gearSets.length);
   const mods=rollLootMods(mob,rng),rarity=tierOf(mods);
-  const item={id:equipment.nextId++,slot,set,mods,rarity,level:Math.min(gearLevelLimit,1+Math.floor((level-1)/20))};
+  const item={id:equipment.nextId++,slot,set,mods,rarity,level:Math.min(gearLevelLimit,1+Math.floor(((mob.depth??level)-1)/20))};
   progress.foundGear=true;
   const stored=equipment.items.length<gearCapacity;
   const shards=stored?0:gearSalvageValue(item);
@@ -1723,7 +1765,7 @@ function buildEquipment() {
 }
 
 const milestoneTracks = [
-  {name:'Maior andar',stat:0,boost:8,goals:[5,15,35],gems:[10,20,35]},
+  {name:'Profundidade máxima',stat:0,boost:8,goals:[5,15,35],gems:[10,20,35]},
   {name:'Recorde de nível de Lyra',stat:2,boost:12,goals:[5,15,35],gems:[10,20,35]},
   {name:'Masmorras concluídas',stat:2,boost:8,goals:[1,5,15],gems:[10,20,35]},
   {name:'Melhor espada desbloqueada',stat:1,boost:8,goals:[3,8,16],gems:[10,20,35]}
@@ -1779,7 +1821,7 @@ function paintChronicle() {
   $('titleClaim').hidden=!next;
   $('titleClaim').disabled=!titleReady(next);
   if (next) {
-    $('titleFloorLabel').textContent='Maior andar · '+progress.highest+' / '+next.floor;
+    $('titleFloorLabel').textContent='Profundidade máxima · '+progress.highest+' / '+next.floor;
     $('titleFloorBar').max=next.floor;
     $('titleFloorBar').value=Math.min(progress.highest,next.floor);
     $('titleSwordLabel').textContent='Melhor espada · Nv. '+chronicle.sword+' / '+next.sword;
@@ -1791,8 +1833,8 @@ function paintChronicle() {
     'Desbloqueie marcos e títulos para ativar bônus permanentes.';
   const nextMark=((chronicle.hpMarks??0)+1)*1000;
   $('claimHp').disabled=progress.highest<nextMark;
-  $('claimHp').textContent='Resgatar redução de vida · Andar '+nextMark;
-  $('hpBonus').textContent='Redução da vida nos novos andares · '+chronicle.title+' título(s) e '+(chronicle.hpMarks??0)+' marco(s) de 1.000 andares. O expoente mínimo é 1.';
+  $('claimHp').textContent='Resgatar redução de vida · Prof. '+nextMark;
+  $('hpBonus').textContent='Redução da vida nos novos labirintos · '+chronicle.title+' título(s) e '+(chronicle.hpMarks??0)+' marco(s) de 1.000 níveis. O expoente mínimo é 1.';
   const records=milestoneRecords();
   milestoneRows.forEach(({name,bar,detail,button},i)=>{
     const track=milestoneTracks[i], tier=chronicle.milestones[i], goal=track.goals[tier];
@@ -1844,7 +1886,7 @@ function buildChronicle() {
   $('claimHp').addEventListener('click',()=>{
     const hpMarks=(chronicle.hpMarks??0)+1;
     if(!$('chronicleMenu').open || progress.highest<hpMarks*1000)return;
-    saveChronicle({...chronicle,hpMarks},0,'Redução de vida ativada para os próximos andares.');
+    saveChronicle({...chronicle,hpMarks},0,'Redução de vida ativada para os próximos labirintos.');
   });
   milestoneTracks.forEach((track,index)=>{
     const row=document.createElement('li');
@@ -1878,9 +1920,9 @@ function unlockNotice(text){
 
 const luckFirstFloor=15, luckFloorStep=5;
 const luckEffects=[
-  {name:'Incursão da sorte',detail:'Ao entrar pelo portal, até 5 monstros do novo andar viram invasores e dão recompensas extras.',rate:3,limit:4},
+  {name:'Incursão da sorte',detail:'Ao entrar pelo portal, até 5 monstros do novo labirinto viram invasores e dão recompensas extras.',rate:3,limit:4},
   {name:'Espada da sorte',detail:'Uma espada deixada por um monstro pode vir com 5 níveis extras.',rate:5,limit:50},
-  {name:'Achado da sorte',detail:'Ao concluir um andar, pode render pontos de habilidade ou gemas.',rate:4,limit:1}
+  {name:'Achado da sorte',detail:'Ao alcançar um marco ou cruzar o portal, pode render pontos de habilidade ou gemas.',rate:4,limit:1}
 ];
 const luckyInvaders=[
   {name:'ouro',resource:'gold',amount:10},{name:'XP',resource:'xp',amount:8},
@@ -1949,7 +1991,7 @@ function paintLuckButton() {
 function paintLuck() {
   const total=cloversEarned(progress.highest), invested=cloversInvested(), available=total-invested;
   $('luckBalance').textContent=available+' para distribuir · '+total+' obtidos';
-  $('luckProgress').textContent='Maior andar '+progress.highest+' · próximo trevo no andar '+(luckFirstFloor+total*luckFloorStep)+'.';
+  $('luckProgress').textContent='Profundidade máxima '+progress.highest+' · próximo trevo na profundidade '+(luckFirstFloor+total*luckFloorStep)+'.';
   luckRows.forEach(({name,description,counter,button},i)=>{
     const effect=luckEffects[i], left=effect.limit-luck.used[i];
     name.textContent=effect.name+' · Nv. '+luck.ranks[i];
@@ -2125,7 +2167,7 @@ function buildTierGuide(){
   }
 }
 
-const saveVersion = 17;
+const saveVersion = 18;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -2165,7 +2207,7 @@ function readScene(scene) {
   // Saves até a versão 11 só tinham mapas de 19 × 13.
   const {cols=BASE_COLS,rows=BASE_ROWS}=map??{};
   const limit=2*(MAX_GROWTH+1)+CHALLENGE_EXTRA;
-  if(!whole(cols,BASE_COLS,BASE_COLS+limit)||!whole(rows,BASE_ROWS,BASE_ROWS+limit)||
+  if(!whole(cols,BASE_COLS,map?.giant?LAB_COLS:BASE_COLS+limit)||!whole(rows,BASE_ROWS,map?.giant?LAB_ROWS:BASE_ROWS+limit)||
      cols%2===0||rows%2===0)return null;
   const tileId=id=>whole(id,0,cols*rows-1);
   const position=p=>p && Number.isFinite(p.x) && Number.isFinite(p.y) &&
@@ -2174,6 +2216,10 @@ function readScene(scene) {
       !series(scene.visited,cols*rows,bit) || !mapId(scene.mapSeed) ||
       !flag(scene.auto) || !flag(scene.paused) ||
       (map.luckyType!==undefined && !whole(map.luckyType,0,luckyInvaders.length-1))) return null;
+  if(map.giant&&(
+    cols!==LAB_COLS||rows!==LAB_ROWS||!whole(map.base,1)||map.end!==map.base+49||
+    map.gate!==9+11*cols||!map.cells[map.gate]||!tileId(map.entry)||!map.cells[map.entry]||
+    !whole(map.length,1,cols*rows)||!whole(map.checkpoint,map.base,map.end)))return null;
   const {player:hero,path}=scene;
   if (!position(hero) ||
       ![-1,1].includes(hero.dx) || !map.cells[Math.floor(hero.x/TILE)+Math.floor(hero.y/TILE)*cols] ||
@@ -2259,7 +2305,7 @@ function restoreGame() {
   ({world,player,visited,mapSeed,auto,path,paused}=scene);
   useGrid(world);
   raid=origin?{...data.raid,origin}:null;
-  setSlimes(raid?origin.world:world,level);
+
   if (data.version>=2) slotLevels=data.slotLevels;
   missionState=data.version>=3?data.missionState:{kills:data.kills,drops:0,claimed:[]};
   if (data.version>=4) offlineState=data.offlineState;
@@ -2279,9 +2325,10 @@ function restoreGame() {
 
   $('reset').textContent='Nova expedição';
   switchTab(0);
+  if(!raid&&!world.giant&&!world.throne)prepareFloor();
   paintMap();
   $('overlay').hidden=true;
-  record(raid?'Masmorra retomada · '+raidTypes[raid.i]+'.':'Expedição retomada no andar '+level+'.');
+  record(raid?'Masmorra retomada · '+raidTypes[raid.i]+'.':'Expedição retomada na profundidade '+level+'.');
   updateHUD();
   if(data.visit&&Number.isFinite(data.visit.x)&&Number.isFinite(data.visit.y)&&passable(0,data.visit.x,data.visit.y))placeVisit(0,data.visit.x,data.visit.y);
   return data.version;
@@ -2335,7 +2382,7 @@ function enterFloor(throughPortal=false) {
 }
 
 function prepareFloor(throughPortal=false) {
-  mapSeed = (rootSeed + Math.imul(level-1,0x9E3779B9)) >>> 0;
+  mapSeed = (rootSeed + Math.imul(level-1-(level-1)%50,0x9E3779B9)) >>> 0;
   world = generate(mapSeed,level);
   useGrid(world);
   if(throughPortal && world.enemies.length && rollLuck(0))addLuckyInvaders();
@@ -2346,7 +2393,7 @@ function prepareFloor(throughPortal=false) {
 function showFloorEntry() {
   paintMap();
   $('overlay').hidden = true;
-  record('Entrada do andar '+level+' encontrada.');
+  record('Entrada na profundidade '+level+' encontrada.');
   if(world.archive)record(level===451?'A semente germina na lombada de um livro. Um corvo arranca a primeira letra da décima linha.':'Arquivo dos Nomes Apagados · Corte a tinta azul com as espadas antes que seque.');
   if(world.ivory)record(world.throne?'Clareira da Mesa Vazia · Conduza o Rei até as estátuas.':'Jardim das Memórias Petrificadas · Desvie diante das estátuas para abrir atalhos.');
   if(world.echo)record(level===351?'“Lyra, volte!” A voz da Dama da Aurora vem debaixo da ponte…':'Abismo das Vozes Roubadas · Observe o retorno das ondas.');
@@ -2419,7 +2466,7 @@ function paintReport(){
   setLabel('metricsHint','Janela de '+Math.min(60,lastReport)+' s · sessão atual');
   const lines=[['Dano por segundo',short(dps)],['Ouro/min',short(rates.coins*60/time)],
     ['XP/min',short(rates.exp*60/time)],['Abates/min',fmt(rates.defeated*60/time)],
-    ['Tempo no andar',Math.floor(roomTime/60)+'m '+Math.floor(roomTime%60)+'s'],
+    ['Tempo no labirinto',Math.floor(roomTime/60)+'m '+Math.floor(roomTime%60)+'s'],
     ['Dano por golpe',short(totalPower())]];
   $('metrics').replaceChildren(...lines.map(([label,value])=>{
     const row=document.createElement('div'),name=document.createElement('span'),num=document.createElement('strong');
@@ -2451,20 +2498,20 @@ function paintBadges(){
 
 }
 function expeditionHUD(){
-  const block=Math.floor((level-1)/50),region=territories[block],end=(block+1)*50;
+  const block=Math.floor((level-1)/50),region=territories[block];
   setLabel('regionName',raid?'Masmorra de '+raidTypes[raid.i]:region?.[0]||'Labirinto infinito');
   setLabel('recordFloor','Recorde · '+progress.highest);
   setLabel('personalBest',String(progress.highest));
   $('journey').hidden=!raid&&!region;
   $('journey').max=raid?raidTarget[raid.i]:50;
   $('journey').value=raid?raid.killed:level-block*50;
-  setLabel('nextBoss',raid?$('goal').textContent:region?(end===level?'Guardião · ':end-level+(end-level===1?' andar até ':' andares até '))+region[1]:'Andar '+level+' · Expedição livre');
+  setLabel('nextBoss',raid?$('goal').textContent:(world.throne?'Guardião · ':Math.round((level-1)%50/49*100)+'% · ')+(region?.[1]||'Guardião do infinito'));
   setLabel('gemBalance','♦ '+short(raidBook.gems));
   setLabel('liveXP','Nv. '+heroLevel+' · '+short(xp)+' / '+short(xpNeeded())+' XP');
   setLabel('adventureGoal',$('goal').textContent);
   setLabel('raidLink',raid?'Sair da masmorra':'Masmorras');
   setLabel('battleHelp',player.down>0?'Lyra derrotada · retorno automático':speaking()?'Fale com o guardião para liberar o portal.':
-    paused?'Jogo pausado':auto?'Combate automático · '+(portalOpen()?'Indo ao portal':'Buscando alvos'):
+    paused?'Jogo pausado':auto?'Combate automático · '+(portalOpen()?'Indo ao portal':world.giant&&!world.throne?'Rumo à câmara':'Buscando alvos'):
     'Toque no chão ou use WASD e setas para andar. Lyra ataca ao se aproximar dos monstros.');
 
   automationStatus();
@@ -2926,7 +2973,7 @@ function updateHUD() {
   paintLuckButton();
 
   paintSkills();
-  $('floor').textContent = 'Andar '+String(level).padStart(2,'0');
+  $('floor').textContent = 'Prof. '+String(level).padStart(2,'0');
   $('dungeons').textContent=raid?'Sair':'Masmorras';
   $('dungeons').disabled=pressedReset;
   if(raid)$('floor').textContent=raidTypes[raid.i]+' · Nv. '+raidBook.levels[raid.i];
@@ -2944,8 +2991,8 @@ function updateHUD() {
   }
   $('gold').textContent = gold;
   $('kills').textContent = kills;
-  $('seedLabel').textContent = 'Semente do andar '+mapSeed.toString(16).toUpperCase().padStart(8,'0');
-  const objective=world.throne&&!alive&&!world.passageGranted?(speech?(world.archive?'Ouça a Dama da Palavra':world.ivory?'Ouça o Senhor da Memória':world.echo?'Ouça a Dama da Harmonia':world.glass?'Ouça o Senhor dos Espelhos':world.forge?'Ouça o Senhor das Chamas':world.sand?'Ouça o Senhor da Terra':'Ouça a Dama'):'Aguarde o renascimento'):portalOpen()?'Portal aberto · Atravesse para avançar':'Monstros restantes · '+alive+' / '+world.enemies.length;
+  $('seedLabel').textContent = 'Semente do labirinto '+mapSeed.toString(16).toUpperCase().padStart(8,'0');
+  const objective=world.giant&&!world.throne?'Chegue à câmara · ◆ dourado no mapa':world.throne&&!alive&&!world.passageGranted?(speech?(world.archive?'Ouça a Dama da Palavra':world.ivory?'Ouça o Senhor da Memória':world.echo?'Ouça a Dama da Harmonia':world.glass?'Ouça o Senhor dos Espelhos':world.forge?'Ouça o Senhor das Chamas':world.sand?'Ouça o Senhor da Terra':'Ouça a Dama'):'Aguarde o renascimento'):portalOpen()?'Portal aberto · Atravesse para avançar':'Monstros restantes · '+alive+' / '+world.enemies.length;
   $('enemyHealthLabel').textContent=world.challenge?'Desafio · '+objective:objective;
   $('enemyHealthLabel').style.color=world.challenge?'#ffbd73':'';
   $('goal').textContent=objective;
@@ -2974,7 +3021,7 @@ function dropChance(mob,found=progress.foundSword){
 }
 function lootRank(mob,roll){
   // O dano cresce 2,15 vezes por nível. Acompanhar a curva de vida do andar.
-  const base=Math.floor(Math.log(stageHealth(level,false)/50)/Math.log(2.15));
+  const base=Math.floor(Math.log(stageHealth(mob.depth??level,false)/50)/Math.log(2.15));
   const improved=!progress.foundSword||roll<(mob.brute ? .35 : .12);
   const quality=mob.king ? 2 : improved ? 1 : 0;
   return forgeRank()+Math.max(0,base)+quality;
@@ -3101,7 +3148,7 @@ function hurtHero(damage,source){
   }
 }
 function contactDamage(mob){
-  const floor=raid?raidBook.levels[raid.i]:level;
+  const floor=raid?raidBook.levels[raid.i]:(mob.depth??level);
   const base=!raid&&floor<=3?3:Math.min(65,4+Math.floor(Math.sqrt(floor)*.72+floor*.18));
   return Math.round(base*(mob.king?1.4:world.forge&&mob.newt>=4?1.3:world.wind&&mob.moth===4?1.32:world.sand&&mob.scorpion===1?1.24:mob.brute?1.25:mob.summoned ? .8 : 1));
 }
@@ -3168,6 +3215,7 @@ function stepLife(dt){
     const memory=visited;
     placeParty(world.entry??(raid?world.exit:START));
     visited=memory;player.grace=2;
+    if(world.giant)level=world.checkpoint;
     for(const m of world.enemies)if(m.hp>0){
       Object.assign(m,center(m.id));m.air=false;m.lift=0;m.hit=0;delete m.strikeIn;
     }
@@ -3590,7 +3638,7 @@ function archiveFloor(view){
  if(world.throne&&world.fragments){
    ctx.font='italic bold 16px Georgia';ctx.fillStyle='#ffdf8d';ctx.textAlign='center';
    for(const dir of [-1,1]){
-     const x=COLS*TILE/2+dir*157,y=ROWS*TILE/2-14;
+     const x=19*TILE/2+dir*157,y=13*TILE/2-14;
      ctx.strokeStyle='#231321';ctx.lineWidth=4;ctx.strokeText(recoveredText(),x,y);ctx.fillText(recoveredText(),x,y)
    }
  }
@@ -3678,6 +3726,7 @@ function ivoryMap(map,floor){
  return map
 }
 function gardenChange(){
+ routes.delete(world);
  path=[];flowCell=-1;paintMap();savePending=true
 }
 function clearMarble(){
@@ -3745,7 +3794,7 @@ function plantMarble(o){
  if([player,...world.enemies].some(m=>Math.abs(m.x-o.x)<36&&Math.abs(m.y-o.y)<36))return;
  world.cells[id]=0;
  const depths=flood(world.cells,world.entry).depths;
- if(world.cells.some((v,i)=>v&&depths[i]<0)){world.cells[id]=1;return}
+ if(world.cells.some((v,i)=>v&&(!world.throne||i%COLS<19&&i<13*COLS)&&depths[i]<0)){world.cells[id]=1;return}
  world.marble.push(id)
 }
 function stepStag(q,dt){
@@ -5102,7 +5151,7 @@ function forgePose(c){
  }
 }
 const newts=new Image(),lord=new Image(),kiln=new Image();
-kiln.onload=()=>{if(world?.forge)paintFoundry(floorArt.getContext('2d'))};
+kiln.onload=()=>{if(world?.forge)paintMap()};
 newts.src='../assets/campanha/salamanders.webp';
 lord.src='../assets/campanha/sovereign.webp';
 kiln.src='../assets/campanha/foundry.webp';
@@ -5870,8 +5919,8 @@ const forestLines=[
 ];
 const waterLines=[
   'Lyra, reconheço a tua força. Tua lâmina rompeu a maldição que me prendia ao abismo.',
-  'Minhas irmãs e meus irmãos ainda estão presos nos andares abaixo. Por favor, salva-os como me salvaste.',
-  'Eu te concedo passagem. Que as águas te guiem pelos próximos andares do labirinto.'
+  'Minhas irmãs e meus irmãos ainda estão presos nos labirintos seguintes. Por favor, salva-os como me salvaste.',
+  'Eu te concedo passagem. Que as águas te guiem pelos próximos labirintos do labirinto.'
 ];
 function speaking(){
   return !!(world.throne&&!world.passageGranted&&world.audience);
@@ -5908,7 +5957,7 @@ function audienceStep(dt){
 }
 
 function portalOpen(){
-  return !raid && (!world.throne||world.passageGranted===true) && world.enemies.every(mob=>mob.hp<=0);
+  return !raid && world.throne && world.passageGranted===true && world.enemies.every(mob=>mob.hp<=0);
 }
 
 function clearSight(a,b) {
@@ -5935,7 +5984,7 @@ function approach(actor,target,speed,dt,size) {
 }
 
 function reveal() {
-  if(world.throne){visited.fill(1);return;}
+  if(world.throne){for(let y=0;y<13;y++)visited.fill(1,y*COLS,y*COLS+19);return;}
   const id = cellAt(player.x,player.y);
   const px = id % COLS, py = Math.floor(id/COLS);
   for (let y=Math.max(0,py-2); y<=Math.min(ROWS-1,py+2); y++) {
@@ -6429,7 +6478,7 @@ function prepareCast(b,q){
    const used=new Set(world.enemies.filter(m=>m.hp>0).map(m=>cellAt(m.x,m.y)));
    for(const row of rows){
      let id=nests.map(([x,y])=>x+y*COLS).find(i=>!used.has(i)&&distance(center(i),player)>59);
-     if(id===undefined)id=world.cells.findIndex((v,i)=>v&&!used.has(i)&&distance(center(i),player)>60&&i!==world.exit);
+     if(id===undefined)id=world.cells.findIndex((v,i)=>v&&i%COLS<19&&i<13*COLS&&!used.has(i)&&distance(center(i),player)>60&&i!==world.exit);
      if(id<0)break;
      used.add(id);zones.push({...center(id),id,row,r:22});
    }
@@ -6628,8 +6677,14 @@ function update(dt) {
     walk(player,dx*step,dy*step,9);
   } else {
     if (auto && !path.length && !(world.throne && !world.passageGranted && world.enemies.every(m=>m.hp<=0))) {
-      const paths = flood(world.cells,from);
-      path = movePath(chooseAuto(from,paths),paths,from);
+      if(world.giant&&!world.throne){
+        const next=chamberRoute(world).prev[from];
+        path=[center(from)];
+        if(next>=0)path.push(center(next));
+      }else{
+        const paths=flood(world.cells,from);
+        path=movePath(chooseAuto(from,paths),paths,from);
+      }
     }
     // Não gastar um quadro parado no centro exato ao iniciar uma rota.
     if(path.length>1 && distance(player,path[0])<.01)path.shift();
@@ -6641,9 +6696,10 @@ function update(dt) {
 
   trackWalk(player.x-oldX,player.y-oldY,dt);
   const current = cellAt(player.x,player.y);
-  if (current !== flowCell) {
+  if (current !== flowCell || (world.giant&&!world.throne&&current===world.gate)) {
+    trackDepth(current);
     flowCell = current;
-    flow = flood(world.cells,current);
+    flow = flood(world.cells,current,COLS,world.giant&&!world.throne?7:Infinity);
     reveal();
   }
 
@@ -6683,10 +6739,7 @@ function update(dt) {
   if(raid && raid.killed===raidTarget[raid.i]){finishRaid(true);return;}
   if (portalOpen() && distance(player,center(world.exit)) < 17) {
 
-    const keyType=raidBook.next;raidBook.keys[keyType]++;raidBook.next=(keyType+1)%raidTypes.length;
-
-    record('Portal atravessado · Chave de '+raidTypes[keyType]+'.');
-    if(rollLuck(2))grantLuckyReward(luckyDrops[Math.floor(Math.random()*luckyDrops.length)],'Achado da sorte');
+    grantPassageReward('Portal atravessado');
     level++;
     enterFloor(true);
   }
@@ -6694,7 +6747,7 @@ function update(dt) {
   if(savePending)saveGame();
 }
 
-// Decoração fixa desenhada uma vez por andar, separada da colisão.
+// Decoração fixa desenhada uma vez por mapa, separada da colisão.
 const denProps=new Image();
 denProps.onload=()=>{if(world?.slimeDen)paintMap()};
 denProps.src='../assets/campanha/denProps.webp';
@@ -6989,7 +7042,7 @@ function silkWeb(c,r,color){
 }
 function paintDen(c){
  const rng=randomGenerator(mapSeed^0x289311),n=k=>Math.floor(rng()*k),one=a=>a[n(a.length)];
- const tier=world.throne?3:level>=33?2:level>=17?1:0;
+ const tier=world.throne?3:0;
  const W=COLS*48,H=ROWS*48,walk=world.cells;
  denLights=[];
  const rect=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
@@ -7007,12 +7060,35 @@ function paintDen(c){
   for(let k=0;k<7;k++)rect(x+3+n(w-8),y+2+n(h-5),1+n(4),1+n(2),k%2?'#dfe5af0d':'#0c181817');
  }
  c.save();rect(0,0,W,H,'#303d38');
- const tones=[[67,88,74],[73,83,78],[83,79,67],[75,75,78]][tier];
- for(let y=0;y<H;y+=16){
-  for(let x=-n(20);x<W;){
-   const w=16+n(21),v=n(13)-6;
-   stone(x,y,w-1,15,'rgb('+tones.map(t=>t+v).join(',')+')',1);x+=w;
+ const tones=[[67,88,74],[73,83,78],[83,79,67],[75,75,78]];
+ const stoneColors=['#252d31','#20282e','#2b3234','#222932','#34393a'];
+ const terrain=c;
+ function sampleTile(band,face){
+  const tile=document.createElement('canvas');
+  tile.width=tile.height=48;c=tile.getContext('2d');
+  if(face===0){
+   rect(0,0,48,48,'#303d38');
+   for(let y=0;y<48;y+=16)for(let x=-n(20);x<48;){
+    const w=16+n(21),v=n(13)-6;
+    stone(x,y,w-1,15,'rgb('+tones[band].map(t=>t+v).join(',')+')',1);x+=w;
+   }
+  }else{
+   rect(0,0,48,48,'#11161c');
+   const h=face===2?35:48;
+   for(let j=0;j<2;j++){
+    const sep=16+n(17),v=Math.floor(h*j/2);
+    stone(0,v,sep-1,Math.floor(h/2)-2,one(stoneColors),4);
+    stone(sep,v,47-sep,Math.floor(h/2)-2,one(stoneColors),4);
+   }
   }
+  c=terrain;return tile;
+ }
+ const tiles=(band,face)=>Array.from({length:8},()=>sampleTile(band,face));
+ const floors=tones.map((_,i)=>tiles(i,0)),walls=[tiles(0,1),tiles(0,2)];
+ for(let id=0;id<walk.length;id++){
+  const {x,y}=center(id);
+  const band=walk[id]?(world.throne?tier:Math.min(2,Math.floor((depthAt(world,id)-world.base)/16))):0;
+  c.drawImage(one(walk[id]?floors[band]:walls[walk[id+COLS]?1:0]),x-24,y-24);
  }
  for(let id=0;id<walk.length;id++){
   if(!walk[id])continue;
@@ -7033,13 +7109,11 @@ function paintDen(c){
    let g=c.createLinearGradient(0,-24,0,k===0?-8:-15);g.addColorStop(0,'#060c11cf');g.addColorStop(1,'#060c1100');rect(-24,-24,48,16,g);c.restore()
   }
  }
- const stoneColors=['#252d31','#20282e','#2b3234','#222932','#34393a'];
  const props=[];
  const queen=world.enemies.find(m=>m.king);
  for(let id=0;id<walk.length;id++){
   if(walk[id])continue;
   const {x,y}=center(id),l=x-24,t=y-24,front=walk[id+COLS];
-  rect(l,t,48,48,'#11161c');
   if(front){
    for(let i=0;i<48;i+=8){
     rect(l+i,t+32,7,14,one(['#26262a','#1c2024','#242528']));
@@ -7047,11 +7121,6 @@ function paintDen(c){
    }
   }
   const h=front?35:48;
-  for(let j=0;j<2;j++){
-   const sep=16+n(17),v=t+Math.floor(h*j/2);
-   stone(l,v,sep-1,Math.floor(h/2)-2,one(stoneColors),4);
-   stone(l+sep,v,47-sep,Math.floor(h/2)-2,one(stoneColors),4)
-  }
   if(front){
    for(let u=l;u<l+48;u+=3){
     if(n(6)<tier)continue;
@@ -7131,10 +7200,25 @@ function denDust(view){
  }
  ctx.restore()
 }
-function paintMap() {
-  if(floorArt.width!==COLS*TILE)floorArt.width=COLS*TILE;
-  if(floorArt.height!==ROWS*TILE)floorArt.height=ROWS*TILE;
-  const c = floorArt.getContext('2d');
+function paintMap(){
+  if(!world.giant||!world.throne)return paintTerrain(world.giant ? .5 : 1);
+  // Os cenários dos guardiões usam uma moldura de 19 × 13. A colisão continua no mapa completo.
+  const full=world;
+  const project=i=>i%full.cols+Math.floor(i/full.cols)*19;
+  try{
+    const cells=new Uint8Array(19*13);
+    for(let y=0;y<13;y++)cells.set(full.cells.subarray(y*full.cols,y*full.cols+19),y*19);
+    world={...full,cells,cols:19,rows:13,entry:project(full.entry),exit:project(full.exit),statues:full.statues?.map(project)};
+    useGrid(world);
+    paintTerrain(1);
+  }finally{world=full;useGrid(world)}
+}
+function paintTerrain(scale){
+  const w=COLS*TILE*scale,h=ROWS*TILE*scale;
+  if(floorArt.width!==w)floorArt.width=w;
+  if(floorArt.height!==h)floorArt.height=h;
+  const c=floorArt.getContext('2d');
+  c.setTransform(scale,0,0,scale,0,0);
   if(world.archive)return paintArchive(c);
  if(world.ivory)return paintGarden(c);
  if(world.echo)return paintAbyss(c);
@@ -7147,7 +7231,7 @@ function paintMap() {
   if(world.slimeDen)return paintDen(c);
   const rng = randomGenerator(mapSeed ^ 0x591cd13);
   c.fillStyle = '#0b1114';
-  c.fillRect(0,0,floorArt.width,floorArt.height);
+  c.fillRect(0,0,COLS*TILE,ROWS*TILE);
   for (let id=0; id<world.cells.length; id++) {
     const p = center(id), x=p.x-TILE/2, y=p.y-TILE/2;
     if (world.cells[id]) {
@@ -7206,6 +7290,12 @@ function glow(x,y,r,color) {
 
 function portalArt() {
   const {x,y}=center(world.exit);
+  if(world.giant&&!world.throne){
+    glow(x,y,42,'#ffc061ad');
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);
+    ctx.strokeStyle='#ffdc84';ctx.lineWidth=2;ctx.strokeRect(-6,-6,12,12);ctx.restore();
+    return;
+  }
   const isOpen=portalOpen();
   if(world.archive){
     ctx.save();ctx.imageSmoothingEnabled=true;
@@ -7589,8 +7679,8 @@ function cameraView(){
    }
  }
  const width=canvas.width/zoom,height=canvas.height/zoom;
- const x=Math.max(0,Math.min(cx-width/2,COLS*TILE-width));
- const y=Math.max(0,Math.min(cy-height/2,ROWS*TILE-height));
+ const x=Math.max(0,Math.min(cx-width/2,(world.throne?19:COLS)*TILE-width));
+ const y=Math.max(0,Math.min(cy-height/2,(world.throne?13:ROWS)*TILE-height));
  return {x,y,width,height,zoom};
 }
 function inView(p,v,pad=0){
@@ -7603,10 +7693,10 @@ function canSeeExit(v){
   const exit=center(world.exit);
   return !raid && nearby(exit,v) && clearSight(player,exit);
 }
-// Os dois mapas compartilham a memória de exploração salva em cada andar.
+// Os dois mapas compartilham a memória de exploração salva em cada labirinto.
 function mapMarkers(){
   const enemies=world.enemies.filter(m=>m.hp>0 && visited[cellAt(m.x,m.y)]);
-  const exit=!raid && visited[world.exit]?center(world.exit):null;
+  const exit=!raid && (world.giant||visited[world.exit])?center(world.exit):null;
   return {enemies,exit};
 }
 const atlasCamera={x:0,y:0,zoom:1};
@@ -7655,6 +7745,18 @@ function drawChart(surface,mini){
     c.lineWidth=unit*1.4;c.strokeStyle='#091620';c.fillStyle=color;c.fill();c.stroke();
   }
   for(const mob of enemies)marker(mob,mob.king?'#ff914e':'#ff6a69',mob.king?radius*1.65:radius);
+  if(world.giant&&!world.throne){
+    marker(center(world.entry),'#71eca7',radius*1.4,true);
+    if(mini){
+      const route=chamberRoute(world);
+      let id=cellAt(player.x,player.y);
+      for(let step=0;step<3;step++){
+        id=route.prev[id];
+        if(id<0||!visited[id])break;
+        marker(center(id),'#ffce60',radius*.45,true);
+      }
+    }
+  }
   if(exit)marker(exit,'#ffce60',radius*1.8,true);
   if(exit && distance(exit,player)<TILE*.7)marker(exit,'#ffce60',radius*2.6,true);
   marker(player,'#e6fcff',radius*1.6);
@@ -7699,11 +7801,13 @@ function zoomAtlas(factor,x=0,y=0){
 $('miniMap').addEventListener('click',()=>{
   if(pressedReset || $('atlas').open)return;
   keys.clear();
-  $('atlasTitle').textContent=raid?'Masmorra · '+raidTypes[raid.i]:'Mapa · Andar '+level;
+  $('atlasTitle').textContent=raid?'Masmorra · '+raidTypes[raid.i]:'Mapa · Prof. '+level;
   const explored=world.cells.reduce((n,t,i)=>n+t*visited[i],0);
   const total=world.cells.reduce((a,b)=>a+b,0);
   $('atlasStats').textContent=Math.floor(100*explored/total)+'% explorado · Jogo pausado';
   $('exitKey').hidden=!!raid;
+  $('exitName').textContent=world.throne?'Portal':'Câmara';
+  $('returnKey').hidden=!!raid||!!world.throne;
   $('atlas').showModal();
   fitAtlas();
 });
@@ -7773,8 +7877,10 @@ function render() {
   ctx.scale(view.zoom,view.zoom);
   ctx.translate(-view.x,-view.y);
   ctx.imageSmoothingEnabled=false;
-  ctx.drawImage(floorArt,0,0);if(world.slimeDen&&!preferences.lessFx)denDust(view);
-  for (let id=0; id<visited.length; id++) {
+  ctx.drawImage(floorArt,0,0,(world.throne?19:COLS)*TILE,(world.throne?13:ROWS)*TILE);if(world.slimeDen&&!preferences.lessFx)denDust(view);
+  for(let row=Math.floor(view.y/TILE);row<Math.ceil((view.y+view.height)/TILE);row++)
+  for(let col=Math.floor(view.x/TILE);col<Math.ceil((view.x+view.width)/TILE);col++){
+    const id=col+row*COLS;
     if (visited[id] || !inView(center(id),view,TILE/2)) continue;
     const p=center(id);
     ctx.fillStyle='#090f1244';
@@ -7884,7 +7990,7 @@ $('reset').addEventListener('click',() => {
   pressedReset=true;
   pauseBeforeReset=paused;
   paused=true;
-  openOverlay('Nova expedição?','Você começará no primeiro andar com seu equipamento inicial e um novo labirinto.','Continuar expedição',() => {
+  openOverlay('Nova expedição?','Você começará na entrada com seu equipamento inicial e um novo labirinto.','Continuar expedição',() => {
     pressedReset=false;
     paused=pauseBeforeReset;
     $('reset').textContent='Nova expedição';
@@ -7946,7 +8052,7 @@ function placeVisit(room,x,y){
  if(!$('camp').open)$('camp').showModal();
  $('placeName').textContent='Acampamento de Lyra';
  $('visitInfo').textContent=campHint;
- $('visitBack').textContent='Seguir para o andar '+level;
+ $('visitBack').textContent='Retomar na profundidade '+level;
  drawVisit();
 }
 function goHome(){

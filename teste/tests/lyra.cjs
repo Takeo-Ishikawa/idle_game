@@ -25,9 +25,19 @@ assert.equal(localStorage.getItem('laminas.save'),'original')
 run(`
 assert.equal(level,500);
 level=1;enterFloor();auto=false;
-for(const m of world.enemies){m.hp=0;rewardKill(m)}
+const originalMap=world,tiles=world.cells;
+assert(!portalOpen());assert(world.enemies.length>100);
+assert(world.enemies.every(m=>m.depth===depthAt(world,m.id)));
+assert(world.enemies.some(m=>m.depth>=45));
+assert(world.enemies.some(m=>m.depth<=5));
+assert(world.enemies.every(m=>chamberRoute(world).depths[m.id]>0));
 Object.assign(player,center(world.exit));update(.03);
-assert.equal(level,2);
+assert.equal(level,50);assert(world.throne);assert.equal(world,originalMap);assert.equal(world.cells,tiles);
+assert(!portalOpen());assert(world.enemies.some(m=>m.king));
+for(const m of world.enemies){m.hp=0;rewardKill(m)}
+world.passageGranted=true;assert(portalOpen());
+Object.assign(player,center(world.exit));update(.03);
+assert.equal(level,51);
 assert.equal(raidBook.keys[0],1);
 missionState.drops=3;$('missionMenu').showModal();collectMission(missions[1]);
 assert.equal(raidBook.gems,10);$('missionMenu').close();
@@ -39,7 +49,7 @@ paintRaids();paintLuck();paintChronicle();paintEquipment();
 assert(saveGame());
 `)
 run(`
-assert.equal(level,2);assert.equal(raidBook.gems,12);
+assert.equal(level,51);assert.equal(raidBook.gems,12);
 assert.equal(skillNames.length,8);
 const data=JSON.parse(localStorage.getItem(saveKey))
 for(const key of ['town','pet','retinue','relics','bars','heroSkin','ownedHeroes','heroShards','heroUpgrades'])assert(!(key in data));
@@ -89,7 +99,7 @@ world.ink=[{a:{x:260,y:225},b:{x:260,y:270},age:.2,wet:1}];
 for(let i=0;i<9;i++)advanceInk(.03,stepSword(.03));
 assert.equal(world.ink.length,0);
 start(15);auto=true;
-for(let i=0;i<6000&&level===1;i++)update(.03);
+for(let i=0;i<6000&&(!kills||level===1);i++)update(.03);
 assert(level>1);assert(kills>0);
 `)
 run(`
@@ -313,5 +323,51 @@ const write=localStorage.setItem;localStorage.setItem=()=>{throw Error('falha de
 runSwordAutomation(1);localStorage.setItem=write;
 assert.deepEqual(inventory,before);assert.equal(equipment.equipped.join(','),equippedBefore);
 assert(!swordOptions.autoEquip);
+`)
+// Uma expedição completa com arma de teste, sem saltar salas ou mover a personagem.
+store.clear();
+run(`
+leaveVisit();start(31);
+const initialKeys=raidBook.keys.reduce((a,b)=>a+b);
+const first=world,route=chamberRoute(world),seed=mapSeed;
+assert.deepEqual(generate(seed,1).cells,world.cells);
+assert.equal(route.queue.length,world.cells.reduce((a,b)=>a+b,0));
+assert(world.length>100);
+assert.equal(depthAt(world,world.entry),1);
+const early=world.enemies[0],late=world.enemies.find(m=>m.depth>=46);
+assert(early.max<late.max);assert(contactDamage(early)<contactDamage(late));
+inventory[0]=35;refreshArmedSlots();auto=true;
+for(let t=0;t<3000&&level<12;t++)update(.04);
+assert.equal(world,first);assert.equal(mapSeed,seed);assert.equal(level,12);
+assert.equal(world.checkpoint,11);assert.equal(raidBook.keys.reduce((a,b)=>a+b),initialKeys+2);
+player.grace=0;hurtHero(maxLife()*2,'teste');
+for(let i=0;i<100&&!visit;i++)update(.04);
+assert(visit);assert.equal(level,11);assert.equal(cellAt(player.x,player.y),world.entry);
+assert(saveGame());
+`)
+run(`
+assert(visit);assert.equal(world.checkpoint,11);leaveVisit();
+const original=world,entrance=world.entry;
+assert(visited[entrance]);assert(world.enemies.some(m=>m.hp<=0));
+for(let t=0;t<10000&&!world.throne;t++)update(.04);
+assert.equal(world,original);assert.equal(level,50);assert(world.throne);assert(visited[entrance]);
+assert.equal(world.cells[world.gate+world.cols],0);
+assert(saveGame());
+`)
+run(`
+assert(world.throne);assert.equal(level,50);
+for(let t=0;t<4000&&level===50;t++)update(.04);
+assert.equal(level,51);assert.equal(world.base,51);assert(world.forest);
+const old=JSON.parse(localStorage.getItem(saveKey));
+old.version=17;old.level=24;old.progress.highest=24;
+const previous=throneRoom(50);
+old.scene.world={cols:19,rows:13,cells:Array.from(previous.cells),exit:previous.exit,objects:[],enemies:[]};
+old.scene.player={...tileCenter(previous.entry,19),dx:1,hp:100};
+old.scene.visited=Array(19*13).fill(0);
+localStorage.setItem(saveKey,JSON.stringify(old));
+`)
+run(`
+assert.equal(level,24);assert(world.giant);assert.equal(world.checkpoint,24);
+assert.equal(depthAt(world,cellAt(player.x,player.y)),24);assert.equal(inventory[0],35);
 `)
 console.log('Lyra OK')

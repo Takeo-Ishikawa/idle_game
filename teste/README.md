@@ -8,9 +8,19 @@ O teste usa apenas `laminas.lyra.teste.v1.save` no armazenamento local. A campan
 
 Com as dependências do projeto instaladas, execute `node teste/tests/lyra.cjs` na raiz para validar a campanha paralela.
 
+## Labirinto contínuo
+
+Cada território tem um labirinto de 79 × 83 casas. A câmara do guardião ocupa o canto noroeste. O losango dourado indica a entrada da câmara e os pontos dourados no minimapa mostram os próximos passos já visíveis. Você pode explorar desvios ou ir direto ao guardião. Ao entrar, a porta se fecha e Lyra recupera a vida. Derrote os inimigos da câmara e conclua o diálogo para abrir o portal do próximo território.
+
+A profundidade usa o menor caminho pelos corredores até a câmara. As primeiras 49 faixas determinam a vida, o dano, as variantes dos monstros e o nível do saque de acordo com o local em que cada monstro aparece. A população fica mais densa e a chance de monstros fortes aumenta perto do guardião. A câmara ocupa a última faixa de cada território.
+
+A cada cinco níveis conquistados desde o último marco, Lyra recupera a vida, recebe uma chave e registra um novo ponto de retorno, marcado em verde no mapa. Recuar e avançar novamente não duplica a recompensa. A derrota leva ao acampamento e a próxima partida continua do marco, com o mapa explorado e os abates preservados.
+
+Ao carregar partidas antigas, o andar vira a profundidade inicial no novo mapa. Combates já iniciados na antiga câmara continuam até a saída pelo portal. As masmorras opcionais continuam separadas da expedição.
+
 ## Combate corpo a corpo
 
-Lyra empunha uma espada. Aproxime-se de um inimigo para atacar ou ligue o modo automático para persegui-lo. O corte atinge alvos à frente, respeita paredes e interrompe as linhas de tinta. O atributo de velocidade reduz o tempo entre cortes.
+Lyra empunha uma espada. Aproxime-se de um inimigo para atacar ou ligue o modo automático para lutar no caminho da câmara. O corte atinge alvos à frente, respeita paredes e interrompe as linhas de tinta. O atributo de velocidade reduz o tempo entre cortes.
 
 A folha `ataques.webp` usa quatro colunas de 224 px (guarda, preparação, corte e recuperação) e quatro linhas (sul, oeste, leste e norte). A âncora dos pés fica em (112, 177).
 
@@ -40,7 +50,7 @@ O DPS médio considera golpes contínuos, velocidade de ataque e críticos. A ra
 
 ## Capacetes, armaduras e calçados
 
-Os equipamentos e a espada têm sorteios independentes desde o primeiro andar. O primeiro abate elegível de uma expedição garante ambos. Depois, a chance de uma peça é de 10% por monstro comum, 25% por forte e 100% por chefe. Criaturas invocadas e masmorras de recursos ficam de fora. Cada peça tem a mesma chance de ocupar um dos três espaços, começa no nível 1 e recebe um nível extra a cada 20 andares, até o nível 100.
+Os equipamentos e a espada têm sorteios independentes desde a entrada do labirinto. O primeiro abate elegível de uma expedição garante ambos. Depois, a chance de uma peça é de 10% por monstro comum, 25% por forte e 100% por chefe. Criaturas invocadas e masmorras de recursos ficam de fora. Cada peça tem a mesma chance de ocupar um dos três espaços, começa no nível 1 e recebe um nível extra a cada 20 andares, até o nível 100.
 
 O equipamento usa a mesma tabela de raridades das espadas. Atributos iguais se somam entre as três peças e a espada, antes dos multiplicadores de conjunto. O botão Autoequipar controla as três peças e a espada. A melhoria por fragmentos aumenta o bônus da peça sem sortear os atributos novamente. Com 48 peças guardadas, novas peças viram fragmentos. O inventário inclui as equipadas.
 
