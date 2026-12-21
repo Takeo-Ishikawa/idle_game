@@ -1,6 +1,6 @@
 # Catedral dos Ventos Perdidos
 
-O capítulo começa depois do portal do Senhor da Terra, no 150. Para entrar diretamente na câmara da Imperatriz, abra o [modo de teste](http://localhost:8000/?teste=1) com o servidor local em execução, selecione o andar 200 e toque em **Gerar mapa**. O botão reinicia a expedição de teste. O progresso da campanha usa `laminas.save` e o de teste usa `teste-slimes.save`.
+O capítulo começa depois do portal do Senhor da Terra, no 150. Para entrar diretamente na câmara da Imperatriz, abra o [modo de teste](http://localhost:8000/?teste=1) com o servidor local em execução, selecione **4 · Chefe** e toque em **Gerar mapa**. O botão reinicia a expedição de teste. O progresso da campanha usa `laminas.save` e o de teste usa `teste-territorios.save`.
 
 | Andar | Local | Estágio dominante | Comportamento |
 |---|---|---|---|
@@ -12,7 +12,7 @@ O capítulo começa depois do portal do Senhor da Terra, no 150. Para entrar dir
 | 191–199 | Santuário dos Céus Mortos | Arauto do Silêncio | Pó e golpes mais frequentes |
 | 200 | Catedral do Último Suspiro | Imperatriz das Mariposas | Oito guardas e duas fases |
 
-O voo respeita as paredes do labirinto. Uma em cada quatro criaturas dos corredores mantém a forma do estágio anterior. O cenário usa piso de pedra, vitrais azuis, penas, correntes de luz e abismos. A área navegável acompanha o contorno iluminado do piso.
+O voo respeita as paredes do labirinto. A faixa de perigo define a forma encontrada nos corredores. O cenário usa piso de pedra, vitrais azuis, penas, correntes de luz e abismos. A área navegável acompanha o contorno iluminado do piso.
 
 ## Como vencer a Imperatriz
 

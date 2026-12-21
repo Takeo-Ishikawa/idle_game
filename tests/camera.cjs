@@ -6,14 +6,14 @@ assert.equal(cameraView().zoom,2);
 canvas.getBoundingClientRect=()=>({left:11,top:33,width:360,height:246});
 for(let i=0;i<3;i++){
   const v=cameraView();
-  assert.equal(v.x,0);assert.equal(v.y,0);assert.ok(!canSeeExit(v));
-  const tile=center(START+1);
-  canvas.listeners.pointerdown({button:0,clientX:11+tile.x*360/v.width,clientY:33+tile.y*246/v.height});
+  assert.ok(inView(player,v));assert.ok(!canSeeExit(v));
+  const tile=center(neighbors(world.entry).find(i=>world.cells[i]));
+  canvas.listeners.pointerdown({button:0,clientX:11+(tile.x-v.x)*360/v.width,clientY:33+(tile.y-v.y)*246/v.height});
   assert.equal(path.at(-1).x,tile.x);assert.equal(path.at(-1).y,tile.y);
   const old=player;
   for(let id=0;id<world.cells.length;id++)if(world.cells[id]){
     player={...center(id),dx:1};const view=cameraView();
-    assert.ok(inView(player,view));assert.ok(view.x>=0&&view.y>=0&&view.x+view.width<=912.001&&view.y+view.height<=624.001);
+    assert.ok(inView(player,view));assert.ok(view.x>=0&&view.y>=0&&view.x+view.width<=COLS*TILE+.001&&view.y+view.height<=ROWS*TILE+.001);
     if(distance(player,center(world.exit))>TILE*4.25)assert.ok(!canSeeExit(view));
   }
   player={...center(world.exit),dx:1};assert.ok(canSeeExit(cameraView()));render();
@@ -47,6 +47,7 @@ vm.runInContext(`
       assert.ok(poses.size>=3,id+' has only '+poses.size);
     }
   }
+  for(let y=1;y<=3;y++)for(let x=1;x<=3;x++)world.cells[y*COLS+x]=1;
   for(const x of [-1,0,1])for(const y of [-1,0,1]){
     Object.assign(player,center(2+2*COLS));keys.clear();
     if(x)keys.add(x<0?'a':'d');if(y)keys.add(y<0?'w':'s');
@@ -57,19 +58,19 @@ vm.runInContext(`
   keys.add('a');keys.add('s');update(.02);
   assert.equal(walkX,0);assert.equal(walkY,1);
   keys.clear();start(42);
-  let v=cameraView(),target=center(START+COLS);
+  Object.assign(player,center(START));world.cells[START+COLS]=1;let v=cameraView(),target=center(START+COLS);
   canvas.listeners.pointerdown({button:0,clientX:(target.x-v.x)*v.zoom,clientY:(target.y-v.y)*v.zoom});
   update(.02);assert.equal(walkY,1);assert.equal(walkX,0);
   for(let i=0;i<36;i++)update(.02);
   assert.equal(walkTime,0);
-  turnAuto(true);
+  start(42);turnAuto(true);
   let observed=new Set();
-  for(let i=0;i<3000 && level===1;i++){
+  for(let i=0;i<3000 && level<18;i++){
     update(1/60);
     if(walkTime>0)observed.add(walkX+','+walkY);
   }
   for(const d of ['0,-1','0,1','-1,0','1,0'])assert.ok(observed.has(d),d);
-  assert.equal(level,2);
+  assert(level>1);
   raidBook.keys[0]=1;enterRaid(0);update(.03);render();finishRaid(false);
   assert.equal(walkTime,0);
   console.log('OK 49 heroes x 6 new directions, keys, walls, touch, auto, dungeon');

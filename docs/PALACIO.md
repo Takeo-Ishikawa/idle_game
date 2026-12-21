@@ -2,13 +2,13 @@
 
 A Dama da Aurora descreveu um rosto conhecido sem reflexo. No Palácio, observe a água sob cada inimigo. Apenas o corpo real cria ondas.
 
-No [modo de teste](http://localhost:8000/?teste=1), escolha **301** para explorar ou **350** para enfrentar o Basilisco. Toque em **Gerar mapa**. Veja no [README](../README.md) como iniciar o servidor e usar o salvamento separado.
+No [modo de teste](http://localhost:8000/?teste=1), escolha **7 · Entrada** para explorar ou **7 · Chefe** para enfrentar o Basilisco. Toque em **Gerar mapa**. Veja no [README](../README.md) como iniciar o servidor e usar o salvamento separado.
 
 ![Áreas do Palácio e câmara do Basilisco](palacio.webp)
 
 ## Serpentes de Vidro
 
-Um em cada quatro inimigos mantém o estágio anterior a partir do segundo estágio.
+A faixa de perigo define a forma encontrada nos corredores.
 
 | Andares | Área | Forma dominante | Como reconhecer |
 | --- | --- | --- | --- |

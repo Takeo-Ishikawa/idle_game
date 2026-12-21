@@ -1,8 +1,8 @@
 # Lâminas do Labirinto
 
-RPG idle de exploração com espadas orbitais. Nos primeiros 500 andares, o herói atravessa dez territórios e liberta dez guardiões da mesma família. A campanha continua com labirintos procedurais depois do Arquivo dos Nomes Apagados.
+RPG idle de exploração com espadas orbitais. Os primeiros 500 andares agora são marcos em dez labirintos contínuos de 81 × 61 células. O herói explora os corredores e liberta dez guardiões da mesma família. A campanha continua com labirintos procedurais depois do Arquivo dos Nomes Apagados.
 
-| Andares | Território | Guardião | Forma purificada |
+| Marcos | Território | Guardião | Forma purificada |
 | --- | --- | --- | --- |
 | 1–50 | Labirinto dos Slimes | Dama Abissal | Dama das Águas |
 | 51–100 | Floresta Sepultada | Matriarca das Teias | Dama das Florestas |
@@ -23,20 +23,20 @@ RPG idle de exploração com espadas orbitais. Nos primeiros 500 andares, o her�
 
 Abra `index.html` mantendo a pasta `assets` ao lado. Para usar sempre a mesma origem de salvamento, execute `python -m http.server 8000` na raiz e abra [a campanha](http://localhost:8000/).
 
-Para testar a Arquivista das Asas Negras diretamente, abra [o seletor de mapas](http://localhost:8000/?teste=1), escolha **Andar 500**, clique em **Gerar mapa** e ative **Auto** ou jogue manualmente. Gerar um mapa reinicia a expedição de teste e fornece nível e espadas de demonstração. A campanha usa `laminas.save` e os testes usam `teste-slimes.save`. Se trocar de navegador, porta ou aparelho, o progresso local não é transferido.
+Para testar a Arquivista das Asas Negras diretamente, abra [o seletor de mapas](http://localhost:8000/?teste=1), escolha **10 · Chefe**, clique em **Gerar mapa** e ative **Auto** ou jogue manualmente. Gerar um mapa reinicia a expedição de teste e fornece nível e espadas de demonstração. A campanha usa `laminas.save` e os testes usam `teste-territorios.save`. Se trocar de navegador, porta ou aparelho, o progresso local não é transferido.
 
-Com Node.js, execute `npm run demo -- laminas-palavra.html` para produzir `laminas-palavra.html`. Esse arquivo incorpora as imagens e abre no modo de teste sem servidor. Para publicar mudanças no jogo, edite a fonte e os recursos separados.
+Com Node.js, execute `npm run demo -- laminas-desafio.html` para produzir `laminas-desafio.html`. Esse arquivo incorpora as imagens e abre no modo de teste sem servidor. Para publicar mudanças no jogo, edite a fonte e os recursos separados.
 
 ## Estado atual
 
-- Os baús estão temporariamente desativados, inclusive em andares salvos. Derrote todos os monstros para abrir a saída dos andares comuns. Nas dez câmaras, termine também o diálogo com o guardião. Use WASD, setas ou toque. Auto procura o inimigo mais próximo pelo caminho livre e depois segue ao portal.
+- Use WASD, setas ou toque. Procure o arco dourado. Basta alcançá-lo para entrar na câmara. Auto segue a rota até o arco e pode parar para atacar. Dentro da câmara, derrote o chefe e os demais inimigos e conclua o diálogo para liberar o portal. Os baús continuam desativados.
 - Fora das dez famílias temáticas, os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
 - A câmera segue o herói com zoom fixo de 2× em labirintos e câmaras de chefes. As dungeons de recursos mostram a sala inteira. Abra o minimapa para mover a visão panorâmica, ampliar e identificar herói, inimigos e saída nas áreas reveladas.
 - Interface para celular com navegação fixa e atalhos no Menu superior.
 - O maior andar alcançado libera o Pet no 3, a invocação e o aprimoramento de heróis no 7 e a Cidade no 15. As liberações permanecem após renascer ou iniciar outra expedição. Maçãs e rubis acumulam desde o início. Antes do andar 3, o pet não acompanha o personagem nem concede bônus.
 - Em Heróis, invoque 1 por 10 rubis ou 5 por 45. Cada sorteio entrega de 1 a 10 fragmentos de um dos 49 personagens, com chances iguais e repetições. Ao juntar 50 do mesmo herói, ele é liberado automaticamente e o excedente fica disponível. Toque no retrato para gastar 50 fragmentos por aprimoramento e ganhar 10% de dano por nível adicional enquanto o herói estiver ativo. Cada novo herói soma 5% ao bônus de dano da coleção. A coleção persiste no renascimento. O primeiro personagem é gratuito e partidas antigas também mantêm o personagem ativo, os rubis e os bônus anteriores. Os desbloqueios anteriores permanecem disponíveis.
 - Toque no retrato na aba Heróis ou em Menu → Personagens para ver a caminhada e usar um herói desbloqueado. A escolha fica em `heroSkin` e a coleção em `ownedHeroes`. Todos ficam de frente ao parar, independentemente da direção anterior. A Maga Astral ocupa a posição 49. A caminhada acompanha oito direções. A Maga usa 21 quadros de 160 × 160 e aparece 50% maior, mantendo a colisão e o alcance das espadas.
-- O herói começa com 100 PV, ganha 5 por nível adicional e 10 por ponto em Vida máxima. Os inimigos atacam em ritmos próprios. Ao cair, o herói retorna à entrada em três segundos. A barra dos inimigos soma os PV restantes.
+- O herói começa com 100 PV, ganha 5 por nível adicional e 10 por ponto em Vida máxima. Os inimigos atacam em ritmos próprios. Ao cair, o herói retorna em três segundos ao último marco de perigo alcançado ou à entrada da câmara. A barra dos inimigos soma os PV restantes.
 - Oito slots orbitais e 24 espaços no inventário. Selecione origem e destino para equipar, trocar ou fundir duas espadas iguais no inventário. Cada posição orbital tem seu próprio nível de melhoria.
 - A forja ajusta todas as espadas equipadas e guardadas pela variação do nível de geração. Fusões, bônus de sorte e melhorias de posição são preservados. Redistribuir pontos remove das espadas a parte concedida pela habilidade. Partidas anteriores mantêm os níveis salvos até a próxima mudança de forja.
 - Nove skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate.
@@ -91,13 +91,8 @@ Com Node.js 22 ou superior, execute `npm install` e `npm test`. Para mudanças d
 
 ## Progressão dos labirintos
 
-Nos andares 1 a 9 há 10 monstros. A partir do 10, `mazePlan` varia dimensões e quantidade conforme andar e semente. Os múltiplos de 50 recebem mapas ampliados, exceto 50, 100, 150, 200, 250, 300, 350, 400, 450 e 500, que têm câmaras próprias, oito guardas e um chefe com seis vezes a vida comum. A partir do 501, os tipos especiais seguem a regra de múltiplos de 50 e 100.
+A distância pelo caminho até a câmara define seis faixas de perigo. Avançar pelos 49 marcos libera os mesmos recursos dos antigos andares. Voltar a uma área mais fácil mantém o progresso. O 50º marco de cada território corresponde à câmara.
 
-Para o andar n, o expoente e equivale a n menos as reduções, com mínimo de 1.
+Veja [Territórios e dificuldade](docs/TERRITORIOS.md) para consultar vida, dano, recompensas e resultados do Auto. O [guia da campanha](docs/CAMPANHA.md) descreve os dez encontros. A partir do 501, o gerador geral volta a criar andares independentes com saída após a eliminação dos inimigos.
 
-- Vida comum = round(30 + 20 × n × 1,014^e)
-- Vida especial = 2 × round(30 + 10 × n × 1,014^e)
-
-Títulos, marcos resgatados a cada mil andares, bênçãos dos elfos, escudo e companheiros podem reduzir o expoente. No nível 2.000 do pet, escolha entre dano e redução de vida para o próximo andar. Invasores da sorte mantêm o acréscimo de 30%. Dungeons seguem sua própria tabela.
-
-A versão 13 de `laminas.save` migra mapas antigos e inclui Vida máxima na nona posição. Um mapa anterior sem câmara em 50, 100, 150, 200, 250, 300, 350, 400, 450 ou 500 é substituído pela arena correspondente. Veja as regras de migração e a verificação antes de publicar em [Campanha](docs/CAMPANHA.md).
+O salvamento da campanha usa a versão 16. Ao retomar uma expedição antiga, termine o mapa em andamento para entrar na nova geração. Nas partidas com territórios já existentes, a migração preserva abates e a fração de vida restante dos inimigos.

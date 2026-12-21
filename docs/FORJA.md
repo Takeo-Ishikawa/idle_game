@@ -4,7 +4,7 @@ Primeira versão jogável dos andares 201 a 250 de Lâminas do Labirinto.
 
 ## Como testar
 
-Com o servidor local do [README](../README.md), abra o [seletor de mapas](http://localhost:8000/?teste=1). Use **Gerar mapa** no 201 para começar o capítulo ou no 250 para enfrentar o chefe. No modo Auto, o herói procura cobertura durante o sopro. O teste usa um salvamento separado.
+Com o servidor local do [README](../README.md), abra o [seletor de mapas](http://localhost:8000/?teste=1). Use **Gerar mapa** em **5 · Entrada** para começar o capítulo ou em **5 · Chefe** para enfrentar o chefe. No modo Auto, o herói procura cobertura durante o sopro. O teste usa um salvamento separado.
 
 ## Bestiário
 

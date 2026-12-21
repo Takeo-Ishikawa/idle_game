@@ -73,10 +73,10 @@ async function check(){
     assert.equal(earthCycle.naturalWidth,1152);assert.equal(earthCycle.naturalHeight,864);
     assert.equal(maxLife(),100);assert.equal(maxLife(2),120);
     player.grace=0;
-    for(const m of world.enemies.slice(0,2))Object.assign(m,{x:player.x,y:player.y,strikeIn:.01});
-    stepContact(.02);assert.equal(player.hp,94);
-    stepContact(.1);assert.equal(player.hp,94);
-    world.enemies[0].hp=0;rewardKill(world.enemies[0]);assert.equal(player.hp,94);
+    for(const m of world.enemies.slice(0,2))Object.assign(m,{x:player.x,y:player.y,strikeIn:.01,depth:1,zone:0,brute:false});
+    stepContact(.02);assert.equal(player.hp,90);
+    stepContact(.1);assert.equal(player.hp,90);
+    world.enemies[0].hp=0;rewardKill(world.enemies[0]);assert.equal(player.hp,90);
     for(let floor=1;floor<=501;floor++)for(let seed=1;seed<=10;seed++){
       const w=generate(seed,floor);
       const depths=flood(w.cells,w.entry??(w.cols+1),w.cols).depths;
@@ -208,7 +208,7 @@ async function check(){
   class UnloadedImage { naturalWidth=0; naturalHeight=0; complete=false }
   const openLogicGame=(saved,clock,search)=>openGame(saved,clock,search,UnloadedImage);
   run(`
-    start(41);level=500;enterFloor();Object.assign(player,center(world.enemies.find(m=>m.king).id));
+    start(41);heroLevel=100;level=500;enterFloor();Object.assign(player,center(world.enemies.find(m=>m.king).id));
     player.grace=0;
     for(const count of [1,8]){
       armedSlots=Array.from({length:count},(_,i)=>i);
@@ -222,11 +222,11 @@ async function check(){
     }
     const hp=player.hp;
     const line=drawStroke(player,0);advanceInk(line.wet+.01,[]);
-    assert.equal(player.hp,hp-24);angle=0;advanceInk(.2,[bladeAt(0)]);
-    assert.equal(world.ink.length,1);assert.equal(player.hp,hp-24);
+    assert.equal(player.hp,hp-74);angle=0;advanceInk(.2,[bladeAt(0)]);
+    assert.equal(world.ink.length,1);assert.equal(player.hp,hp-74);
     advanceInk(1,[]);assert.equal(world.ink.length,0);
     drawStroke({x:player.x+85,y:player.y},Math.PI/2,true);
-    advanceInk(2.25,[]);assert.equal(player.hp,hp-98);
+    advanceInk(2.25,[]);assert.equal(player.hp,hp-303);
   `,openLogicGame(new Map()));
   const grove=new Map();
   run(`
@@ -255,7 +255,7 @@ async function check(){
   const before=store.get('laminas.save');
   const demo=openLogicGame(store,undefined,'?teste=1');
   run(`
-    assert.equal(saveKey,'teste-slimes.save');assert(!$('mapTools').hidden);
+    assert.equal(saveKey,'teste-territorios.save');assert(!$('mapTools').hidden);
     $('demoFloor').value='150';$('demoGo').listeners.click();
     assert.equal(level,150);assert(world.sand&&world.throne);
     const king=world.enemies.find(m=>m.king);king.hp=0;rewardKill(king);
@@ -300,7 +300,7 @@ async function check(){
     assert.equal(wordFrame(king.deathTime),11);assert(!portalOpen());
     king.deathTime=4.8;assert(!audienceStep(.01));assert(!portalOpen());
   `,openLogicGame(inkSave,undefined,'?teste=1'));
-  const old=JSON.parse(run("start(13);heroLevel=12;gold=789;saveGame();localStorage.getItem(saveKey)",legacy));
+  const old=JSON.parse(run("start(13);world=generate(13,1);useGrid(world);placeParty(START);heroLevel=12;gold=789;saveGame();localStorage.getItem(saveKey)",legacy));
   old.version=11;old.ranks.pop();old.remainder.pop();delete old.scene.player.hp;
   delete old.scene.world.rows;delete old.scene.world.cols;
   for(const key of ['lineage','abyssal','slimeDen'])delete old.scene.world[key];
@@ -313,7 +313,7 @@ async function check(){
       $('demoFloor').value='150';$('demoGo').listeners.click();
       const king=world.enemies.find(m=>m.king);
       turnAuto(true);
-      for(let f=0;f<fps*180&&level===150;f++)update(1/fps);
+      for(let f=0;f<fps*360&&level===150;f++)update(1/fps);
       assert(king.furious);assert.equal(level,151);
     `,duel);
   }
@@ -324,7 +324,7 @@ async function check(){
       $('demoFloor').value='200';$('demoGo').listeners.click();
       const king=world.enemies.find(m=>m.king), moves=new Set();
       turnAuto(true);
-      for(let f=0;f<fps*180&&level===200;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      for(let f=0;f<fps*360&&level===200;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
       assert.equal(moves.size,4);
       assert(king.furious);assert.equal(level,201);
     `,duel);
@@ -336,7 +336,7 @@ async function check(){
       $('demoFloor').value='250';$('demoGo').listeners.click();
       const king=world.enemies.find(m=>m.king), moves=new Set();
       turnAuto(true);
-      for(let f=0;f<fps*180&&level===250;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      for(let f=0;f<fps*360&&level===250;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
       assert.equal(moves.size,4);
       assert(king.furious);assert.equal(level,251);
     `,duel);
@@ -348,7 +348,7 @@ async function check(){
       $('demoFloor').value='300';$('demoGo').listeners.click();
       const king=world.enemies.find(m=>m.king), moves=new Set();
       turnAuto(true);
-      for(let f=0;f<fps*180&&level===300;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      for(let f=0;f<fps*360&&level===300;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
       assert.equal(moves.size,4);
       assert(king.furious);assert.equal(level,301);
     `,duel);
@@ -360,7 +360,7 @@ async function check(){
       $('demoFloor').value='350';$('demoGo').listeners.click();
       const king=world.enemies.find(m=>m.king), moves=new Set();
       turnAuto(true);
-      for(let f=0;f<fps*180&&level===350;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      for(let f=0;f<fps*360&&level===350;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
       assert.equal(moves.size,4);
       assert(king.furious);assert.equal(level,351);
     `,duel);
@@ -372,7 +372,7 @@ async function check(){
       $('demoFloor').value='400';$('demoGo').listeners.click();
       const king=world.enemies.find(m=>m.king), moves=new Set();
       turnAuto(true);
-      for(let f=0;f<fps*180&&level===400;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      for(let f=0;f<fps*360&&level===400;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
       assert.equal(moves.size,4);
       assert(king.furious);assert.equal(level,401);
     `,duel);
@@ -384,7 +384,7 @@ async function check(){
       $('demoFloor').value='450';$('demoGo').listeners.click();
       const king=world.enemies.find(m=>m.king), moves=new Set();
       turnAuto(true);
-      for(let f=0;f<fps*180&&level===450;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      for(let f=0;f<fps*360&&level===450;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
       assert.equal(moves.size,4);
       assert(king.furious);assert.equal(level,451);
     `,duel);
@@ -396,7 +396,7 @@ async function check(){
       $('demoFloor').value='500';$('demoGo').listeners.click();
       const king=world.enemies.find(m=>m.king), moves=new Set();
       turnAuto(true);
-      for(let f=0;f<fps*180&&level===500;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
+      for(let f=0;f<fps*360&&level===500;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
       assert.equal(moves.size,4);
       assert(king.furious);assert.equal(level,501);
     `,duel);

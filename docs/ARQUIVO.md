@@ -6,7 +6,7 @@ A semente entregue no [Jardim](JARDIM.md) germina na lombada de um livro. Um cor
 
 ## Como testar
 
-Siga o [README](../README.md) e abra o [seletor de mapas](http://localhost:8000/?teste=1). Escolha o andar e toque em **Gerar mapa**. Isso reinicia a expedição de teste. O seletor fornece nível 350 e quatro espadas de grau 17 nos corredores ou 16 na câmara. A entrada pelo portal preserva o equipamento da campanha.
+Siga o [README](../README.md) e abra o [seletor de mapas](http://localhost:8000/?teste=1). Selecione **10 · Entrada** ou **10 · Chefe** e toque em **Gerar mapa**. Isso reinicia a expedição de teste. O seletor fornece nível 350 e quatro espadas de grau 17 nos corredores ou 16 na câmara. A entrada pelo portal preserva o equipamento da campanha.
 
 | Andares | Região | Nova forma | Comportamento |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Vale dos Uivos Silenciosos
 
-O capítulo começa no andar 251, após a [Forja](FORJA.md). Com o servidor local do [README](../README.md), abra o [seletor de mapas](http://localhost:8000/?teste=1), escolha 251 para entrar no bosque ou 300 para enfrentar a Loba e toque em **Gerar mapa**. Isso reinicia a expedição de teste, que tem salvamento próprio.
+O capítulo começa no andar 251, após a [Forja](FORJA.md). Com o servidor local do [README](../README.md), abra o [seletor de mapas](http://localhost:8000/?teste=1), escolha **6 · Entrada** para entrar no bosque ou **6 · Chefe** para enfrentar a Loba e toque em **Gerar mapa**. Isso reinicia a expedição de teste, que tem salvamento próprio.
 
 ## O rastro na neve
 

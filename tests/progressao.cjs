@@ -122,7 +122,7 @@ $('refund').listeners.click();$('refund').listeners.click();
 assert.equal(points,before+sumSpent);assert.equal(bars,1);assert.ok(ranks.every(v=>v===0));
 batchButtons[2].button.listeners.click();assert.equal(skillCost(0),550);upgrade(0);assert.equal(ranks[0],100);
 upgrade(0);assert.equal(ranks[0],100);
-start(8);turnAuto(true);for(let i=0;i<18000 && level===1;i++)update(1/60);
+start(8);turnAuto(true);for(let i=0;i<18000 && (!kills||level===1);i++)update(1/60);
 assert.ok(kills>0 && heroLevel>1 && level>1 && bars>=3);
 start(7);level=petFloor;enterFloor();
 navigate(2);assert.equal($('petPanel').hidden,false);assert.equal($('future').hidden,true);
@@ -153,7 +153,7 @@ Math.random=()=>0;feed();assert.equal(pet.failures,0);assert.equal(pet.level,26)
 Math.random=originalRandom;
 assert.deepEqual(JSON.parse(localStorage.getItem(saveKey)).pet,pet);
 start(2);assert.equal(pet.level,26);
-world.enemies=[{id:START,...center(START),hp:1,max:1,hit:0,brute:false,value:7}];
+world.enemies=[{id:START,...center(world.entry),hp:1,max:1,hit:0,brute:false,value:7}];
 inventory.fill(0,0,MAX_BLADES);refreshArmedSlots();buddy.cooldown=0;
 const prevKills=kills,prevApples=pet.apples;
 update(.03);update(.03);assert.equal(kills,prevKills+1);assert.equal(pet.apples,prevApples+2);assert.equal(xp,8);

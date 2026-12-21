@@ -1,6 +1,6 @@
 # Jardim das Memórias Petrificadas · andares 401–450
 
-Depois de libertar a Dama da Harmonia, o herói encontra vestígios da última reunião dos guardiões. Para explorar, abra o [seletor de mapas](http://localhost:8000/?teste=1), escolha **401** e toque em **Gerar mapa**. Para enfrentar o Rei diretamente, escolha **450**. Veja no [README](../README.md) como iniciar o servidor local.
+Depois de libertar a Dama da Harmonia, o herói encontra vestígios da última reunião dos guardiões. Para explorar, abra o [seletor de mapas](http://localhost:8000/?teste=1), escolha **9 · Entrada** e toque em **Gerar mapa**. Para enfrentar o Rei diretamente, escolha **9 · Chefe**. Veja no [README](../README.md) como iniciar o servidor local.
 
 ![Pomares, alamedas, bosque e clareira](jardim.webp)
 
@@ -15,7 +15,7 @@ Depois de libertar a Dama da Harmonia, o herói encontra vestígios da última r
 | 433–440 | Bosque das Horas Imóveis | Cervo de Ouro Partido | 0,96 s |
 | 441–449 | Bosque das Horas Imóveis | Sentinela da Última Primavera | 0,73 s |
 
-A partir do segundo estágio, um em cada quatro inimigos mantém a forma anterior. Para abrir um atalho, alinhe o herói entre um cervo e uma estátua com barra coral. Quando o círculo dourado marcar a estátua, saia da faixa. O impacto deixa o cervo atordoado por **2,25 s** e aumenta em **60%** o dano das espadas contra ele nesse intervalo.
+A faixa de perigo define a forma encontrada nos corredores. Para abrir um atalho, alinhe o herói entre um cervo e uma estátua com barra coral. Quando o círculo dourado marcar a estátua, saia da faixa. O impacto deixa o cervo atordoado por **2,25 s** e aumenta em **60%** o dano das espadas contra ele nesse intervalo.
 
 O jogo recalcula a rota e mantém o atalho ao salvar. Todas as saídas são alcançáveis mesmo com as estátuas intactas.
 

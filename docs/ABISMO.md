@@ -2,13 +2,13 @@
 
 O Senhor dos Espelhos avisou que uma voz familiar poderia mentir. Logo na primeira ponte, a voz da Dama da Aurora pede que o herói volte. A mensagem aparece no registro da expedição.
 
-Abra o [modo de teste](http://localhost:8000/?teste=1) conforme o [README](../README.md). Escolha **351** para explorar ou **400** para lutar contra a Rainha. Toque em **Gerar mapa**. O teste usa um salvamento separado.
+Abra o [modo de teste](http://localhost:8000/?teste=1) conforme o [README](../README.md). Escolha **8 · Entrada** para explorar ou **8 · Chefe** para lutar contra a Rainha. Toque em **Gerar mapa**. O teste usa um salvamento separado.
 
 ![Pontes, grutas, garganta e Rainha suspensa no anfiteatro](abismo.webp)
 
 ## Morcegos do Eco
 
-A partir do segundo estágio, um em cada quatro inimigos conserva a forma anterior.
+A faixa de perigo define a forma encontrada nos corredores.
 
 | Andares | Região | Forma dominante | Como reagir |
 | --- | --- | --- | --- |

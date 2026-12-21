@@ -8,14 +8,18 @@ A campanha temática alcança o andar 500. Veja o [Arquivo](ARQUIVO.md). O andar
 | --- | --- |
 | Base do RPG | Heróis e fragmentos, espadas orbitais, forja, inventário, fusão, melhorias por posição, automação e habilidades. |
 | Progressão permanente | Pets, dungeons, artefatos, renascimento do jogador, Cidade, equipamentos, missões, títulos, marcos, trevos, gerente, companheiros e ganhos offline. |
-| Exploração | Mapas por semente, escala variável, modo Auto, câmera 2×, minimapa, panorâmica com névoa e profundidade dos personagens. |
+| Exploração | Dez mapas contínuos por semente, seis faixas de perigo, marcos de retorno, modo Auto, câmera 2×, minimapa, panorâmica com névoa e profundidade dos personagens. |
 | Combate | PV, Vida máxima, retorno após derrota, ataques individuais, fúria, esquiva automática, efeitos de veneno e teia. |
 | Capítulos | Seis formas comuns e um soberano por família. Dez câmaras com quatro golpes por chefe e desfechos com purificação, diálogo e autorização do portal. |
-| Última entrega | Corvos de Tinta, Tinta Viva, quatro ataques da Arquivista, renascimento da Dama da Palavra e portal do 501. |
+| Território 10 | Corvos de Tinta, Tinta Viva, quatro ataques da Arquivista, renascimento da Dama da Palavra e portal do 501. |
+
+A [última entrega](TERRITORIOS.md) ajustou vida, dano, XP e ouro nos dez territórios. Falta medir uma campanha completa sem o equipamento do seletor, comparando exploração livre e Auto em aparelhos de entrada.
 
 As regras de cada encontro e os arquivos usados estão em [Campanha](CAMPANHA.md). Consulte o [README](../README.md) para economia, desbloqueios e comandos.
 
 ## Direção definida para a continuação
+
+As faixas 501–549 indicam regiões planejadas de um único mapa com câmara no marco 550. Até a implementação, o jogo usa o gerador geral nessa parte.
 
 - A busca pelos irmãos continua após o Arquivo. A Dama da Palavra sabe que um dos irmãos pediu para ser esquecido.
 - O conceito do **Eclipse** fica reservado para uma fase mais avançada. A magia Fenda do eclipse da Dama Abissal já faz parte do primeiro encontro.
@@ -47,7 +51,7 @@ A pena dourada toca a popa de um navio encalhado e revela seu nome, *Regresso*. 
 
 **Primeiro protótipo.** Testar duas lanternas no cais. Uma espada em órbita acende a lanterna ao passar por ela. O cardume segue a última luz e desce perto dela por alguns segundos. O jogador escolhe entre atrair o grupo para atacar ou abrir uma passagem. Manter uma descida periódica para quem ainda não aprendeu a usar a luz. Testar com uma e oito lâminas, toque e Auto. Um pulso e a sombra no piso devem antecipar a descarga.
 
-**Andar 550.** O Faroleiro tem torso humano e um manto translúcido de tentáculos. A cada volta do facho, uma das três lanternas pode desviar a luz e expor o núcleo de âmbar. Após a purificação, ele reconhece o *Regresso*. O irmão pediu que apagassem seu nome porque algo no fundo do mar consegue seguir qualquer pessoa cujo nome seja pronunciado.
+**Câmara do marco 550.** O Faroleiro tem torso humano e um manto translúcido de tentáculos. A cada volta do facho, uma das três lanternas pode desviar a luz e expor o núcleo de âmbar. Após a purificação, ele reconhece o *Regresso*. O irmão pediu que apagassem seu nome porque algo no fundo do mar consegue seguir qualquer pessoa cujo nome seja pronunciado.
 
 ## Pendências sem data definida
 
