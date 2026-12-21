@@ -222,6 +222,8 @@ summary{cursor:pointer;list-style:none;padding:9px 6px;font-size:12px;color:#cde
 .mapKey{font-size:12px;justify-content:space-evenly;flex-wrap:wrap}
 .mapKey b{font-size:16px}.mapTools button{flex:1}.mapTools .step{max-width:46px;font-size:19px!important}
 #atlasHint{text-align:center}
+#mapReveal{color:#ffdc96;border:1px dashed #987945}
+#mapReveal[aria-pressed="true"]{background:#493b24;border-style:solid}
 @media(max-height:460px){#atlas{gap:5px;padding:6px 10px}#atlasHint{display:none}#atlas button{min-height:32px;padding:3px 7px}}
 #denTitle{background:linear-gradient(90deg,#111819,#30332a,#111819);border-bottom:1px solid #907044;color:#efcf8c;font:600 14px Georgia;text-align:center;letter-spacing:.6px;padding:5px}
 #arenaBar:not([hidden]){display:flex;align-items:center;gap:10px;padding:4px 8px;background:linear-gradient(90deg,#181c1b,#303025,#181c1b);color:#efcf8c;border-bottom:1px solid #88683b}
@@ -681,7 +683,8 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
   <div class="atlasHead"><div><h2 id="atlasTitle"></h2><small id="atlasStats"></small></div><button id="atlasClose" autofocus>Voltar ✕</button></div>
   <canvas id="atlasView" aria-label="Mapa explorado. Arraste para mover e use dois dedos para ampliar."></canvas>
   <div class="mapKey"><span><b style="color:#55dfff">●</b> Você</span><span><b style="color:#ff6a69">●</b> Monstro</span><span id="exitKey"><b style="color:#ffce60">◆</b> <span id="exitName">Câmara</span></span><span id="returnKey"><b style="color:#71eca7">◆</b> Retorno</span></div>
-  <div class="mapTools"><button class="step" id="mapMinus" aria-label="Diminuir zoom">−</button><button id="mapFit">Mapa inteiro</button><button id="mapMe">Localizar</button><button class="step" id="mapPlus" aria-label="Aumentar zoom">+</button></div>
+  <div class="mapTools"><button class="step" id="mapMinus" aria-label="Diminuir zoom">−</button><button id="mapFit">Ajustar zoom</button><button id="mapMe">Localizar</button><button class="step" id="mapPlus" aria-label="Aumentar zoom">+</button></div>
+  <button type="button" id="mapReveal" aria-pressed="false">Revelar mapa · Teste</button>
   <small id="atlasHint">Arraste para explorar · Use dois dedos para ampliar</small>
 </dialog>
 
@@ -7694,9 +7697,12 @@ function canSeeExit(v){
   return !raid && nearby(exit,v) && clearSight(player,exit);
 }
 // Os dois mapas compartilham a memória de exploração salva em cada labirinto.
+// Ferramenta temporária de teste. Não altera a exploração nem entra no save.
+let revealMap=false;
+const chartVisible=id=>revealMap||visited[id];
 function mapMarkers(){
-  const enemies=world.enemies.filter(m=>m.hp>0 && visited[cellAt(m.x,m.y)]);
-  const exit=!raid && (world.giant||visited[world.exit])?center(world.exit):null;
+  const enemies=world.enemies.filter(m=>m.hp>0 && chartVisible(cellAt(m.x,m.y)));
+  const exit=!raid && (world.giant||chartVisible(world.exit))?center(world.exit):null;
   return {enemies,exit};
 }
 const atlasCamera={x:0,y:0,zoom:1};
@@ -7730,7 +7736,7 @@ function drawChart(surface,mini){
   for(let y=Math.max(0,Math.floor(-top/scale));y<Math.min(ROWS,(h-top)/scale);y++){
     for(let x=Math.max(0,Math.floor(-left/scale));x<Math.min(COLS,(w-left)/scale);x++){
       const id=y*COLS+x;
-      if(!visited[id])continue;
+      if(!chartVisible(id))continue;
       c.fillStyle=world.archive?(world.cells[id]?'#d9b779':'#111632'):world.ivory?(world.cells[id]?'#e6d6ac':world.statues.includes(id)?'#fa9a88':'#213e2b'):world.echo?(world.cells[id]?'#d99869':'#1c101f'):world.glass?(world.cells[id]?'#95d5b5':'#241a37'):world.ice?(world.cells[id]?'#a7cedc':'#12283f'):world.forge?(world.cells[id]?'#d99767':'#411b18'):world.wind?(world.cells[id]?'#93b4dc':'#101931'):world.sand?(world.cells[id]?'#bc9266':'#382226'):world.forest?(world.cells[id]?'#927d70':'#0b272a'):world.slimeDen?(world.cells[id]?'#87906a':'#292c30'):world.cells[id]?'#65998b':'#293c44';
       c.fillRect(left+x*scale,top+y*scale,scale+.4,scale+.4);
     }
@@ -7752,7 +7758,7 @@ function drawChart(surface,mini){
       let id=cellAt(player.x,player.y);
       for(let step=0;step<3;step++){
         id=route.prev[id];
-        if(id<0||!visited[id])break;
+        if(id<0||!chartVisible(id))break;
         marker(center(id),'#ffce60',radius*.45,true);
       }
     }
@@ -7805,6 +7811,7 @@ $('miniMap').addEventListener('click',()=>{
   const explored=world.cells.reduce((n,t,i)=>n+t*visited[i],0);
   const total=world.cells.reduce((a,b)=>a+b,0);
   $('atlasStats').textContent=Math.floor(100*explored/total)+'% explorado · Jogo pausado';
+  $('mapReveal').hidden=!!raid;
   $('exitKey').hidden=!!raid;
   $('exitName').textContent=world.throne?'Portal':'Câmara';
   $('returnKey').hidden=!!raid||!!world.throne;
@@ -7813,6 +7820,14 @@ $('miniMap').addEventListener('click',()=>{
 });
 $('atlasClose').addEventListener('click',()=>$('atlas').close());
 $('atlas').addEventListener('close',()=>{fingers.clear();keys.clear()});
+$('mapReveal').addEventListener('click',()=>{
+  revealMap=!revealMap;
+  $('mapReveal').setAttribute('aria-pressed',String(revealMap));
+  $('mapReveal').textContent=revealMap?'Voltar à visão normal':'Revelar mapa · Teste';
+  miniWorld=null;
+  if(revealMap)fitAtlas();
+  else paintAtlas();
+});
 $('mapFit').addEventListener('click',fitAtlas);
 $('mapMe').addEventListener('click',()=>positionMap(player.x/TILE,player.y/TILE,Math.max(2,atlasCamera.zoom)));
 $('mapPlus').addEventListener('click',()=>zoomAtlas(1.5));
