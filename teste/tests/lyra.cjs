@@ -29,7 +29,7 @@ for(const m of world.enemies){m.hp=0;rewardKill(m)}
 Object.assign(player,center(world.exit));update(.03);
 assert.equal(level,2);
 assert.equal(raidBook.keys[0],1);
-missionState.merges=3;$('missionMenu').showModal();collectMission(missions[1]);
+missionState.drops=3;$('missionMenu').showModal();collectMission(missions[1]);
 assert.equal(raidBook.gems,10);$('missionMenu').close();
 switchTab(1);points=5;skillRows[7].button.listeners.click();assert.equal(ranks[7],1);
 $('refund').listeners.click();$('refund').listeners.click();assert.equal(points,5);
@@ -49,6 +49,7 @@ assert(!('buddy' in data.scene))
 const key='laminas.lyra.teste.v1.save';
 const old=JSON.parse(store.get(key));
 old.version=13;
+old.missionState={kills:20,merges:3,claimed:["fusoes-3"]};
 old.slotLevels=[1,2,3,1,1,1,1,1];
 old.gold=100;
 old.inventory=Array(32).fill(1);
@@ -57,6 +58,7 @@ old.inventory[18]=6;
 old.protectedItems=old.inventory.map((_,i)=>i===5);
 store.set(key,JSON.stringify(old));
 run(`
+assert.equal(missionState.drops,3);assert(missionState.claimed.includes('armas-3'));
 assert.equal(gold,140);assert.equal(slotLevels[0],3);
 assert.equal(inventory[0],4);assert.equal(inventory.filter(Boolean).length,32);
 assert(protectedItems[0]);assert.equal(armedSlots.length,1);
@@ -90,4 +92,42 @@ start(15);auto=true;
 for(let i=0;i<6000&&level===1;i++)update(.03);
 assert(level>1);assert(kills>0);
 `)
+run(`
+start(91);
+assert.deepEqual(inventory.filter(Boolean),[1]);
+const found=missionState.drops;
+const first=world.enemies[0];first.hp=0;
+rewardKill(first);
+assert.equal(inventory[1],2);assert.equal(missionState.drops,found+1);
+assert.equal(lootEffects.length,1);render();
+assert.equal(dropChance({}),.1);assert.equal(dropChance({brute:true}),.25);
+assert.equal(dropChance({king:true}),1);assert.equal(dropChance({summoned:true}),0);
+swordOptions.autoEquip=true;runSwordAutomation(1);
+assert.equal(inventory[0],2);
+assert(saveGame());
+`);
+run(`
+assert(progress.foundSword);assert.equal(inventory[0],2);
+assert.equal(lootEffects.length,0);
+const data=JSON.parse(localStorage.getItem(saveKey));
+assert(!('purchases' in data));assert(!('autoMerge' in data.swordOptions));
+assert(!('autoBuy' in data.swordOptions));assert(!('merges' in data.missionState));
+enterRaid(0);assert.equal(dropChance({king:true}),0);finishRaid(false);
+inventory.fill(1,1);protectedItems.fill(false);protectedItems[1]=true;
+selected=2;
+const cash=gold;
+dropSword({king:true,x:100,y:200});
+assert.equal(gold,cash+resale(1));assert.equal(inventory[0],2);
+assert.equal(inventory[1],1);assert.equal(inventory[2],1);assert.equal(inventory[3],3);
+protectedItems.fill(true);
+const full=inventory.slice();
+dropSword({king:true,x:100,y:200});assert.deepEqual(inventory,full);
+sellSword();assert.deepEqual(inventory,full);
+protectedItems[2]=false;sellSword();assert.equal(inventory[2],0);
+selected=-1;chooseItem(4);chooseItem(5);
+assert.equal(inventory[4],1);assert.equal(inventory[5],1);
+level=50;enterFloor();const boss=world.enemies.find(m=>m.king);
+boss.hp=0;rewardKill(boss);assert(inventory[2]>3);
+const drops=missionState.drops;rewardKill(boss);assert.equal(missionState.drops,drops);
+`);
 console.log('Lyra OK')

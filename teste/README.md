@@ -15,3 +15,9 @@ Lyra empunha uma espada. Aproxime-se de um inimigo para atacar ou ligue o modo a
 A folha `ataques.webp` usa quatro colunas de 224 px (guarda, preparação, corte e recuperação) e quatro linhas (sul, oeste, leste e norte). A âncora dos pés fica em (112, 177).
 
 A migração da versão 13 para 14 equipa a melhor espada em uso, reserva 31 espaços para as demais, preserva as proteções e mantém o maior nível de treino. O ouro investido nas outras posições volta para a carteira.
+
+## Armas dos monstros
+
+Lyra começa com uma espada simples. O primeiro abate da campanha garante uma arma. Depois disso, monstros comuns têm 10% de chance de deixar uma espada, fortes têm 25% e chefes têm 100%. Criaturas invocadas e masmorras de recursos ficam fora dessa distribuição. O nível acompanha a vida base do andar e a habilidade de forja.
+
+A coleta é automática. Em uma partida nova, Autoequipar começa ligado. Na mochila cheia, a espada mais fraca entre a recém-encontrada e as disponíveis é vendida por ouro. A arma empunhada, a selecionada e as protegidas ficam de fora. A versão 15 preserva o progresso e os resgates das antigas missões de fusão nas missões de coleta.
