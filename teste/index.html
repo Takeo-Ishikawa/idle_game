@@ -522,6 +522,12 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
 #captain{background:url(lyra.webp) 0 0/600% 400%;image-rendering:pixelated}
 #campView{display:block;max-width:105dvh;margin:auto}
 #subNav{display:none!important}
+#expedition #slots{display:flex;justify-content:center;padding:4px 10px}
+#expedition #slots .item{width:100%;height:56px}
+#expedition #slots .pos{font:600 14px Georgia;top:9px;left:12px;color:#ffe0a7}
+#expedition #slots .slotLevel{left:12px;bottom:5px;top:auto}
+#expedition #slots .rank{font-size:14px;right:12px;top:16px;bottom:auto}
+#slots .rank:before{content:'Nv. '}
 </style></head>
 <body>
 <div class="shell">
@@ -560,7 +566,7 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
       <div class="overlay" id="overlay" hidden><section><h2 id="overlayTitle"></h2><p id="overlayText"></p><button id="overlayButton" class="primary"></button></section></div>
     </div>
 
-    <div id="battleHelp">Toque no chão ou use WASD e setas para andar. As espadas atacam sozinhas.</div>
+    <div id="battleHelp">Toque no chão ou use WASD e setas para andar. Lyra ataca ao se aproximar dos monstros.</div>
   </section>
   <section class="arsenal" aria-label="Equipamento e recursos">
     <div id="subNav" hidden>
@@ -572,12 +578,12 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
       </div>
       <div id="resourcePanel">
       <div id="swordPanel">
-        <div class="grouphead slotHeading"><h2>Espadas em órbita</h2><span id="count"></span><button type="button" id="upgradeSlots" aria-haspopup="dialog">Melhorar posições</button></div>
-        <div class="cells equipped" id="slots" role="group" aria-label="Oito posições de equipamento"></div>
+        <div class="grouphead slotHeading"><h2>Espada de Lyra</h2><span id="count"></span><button type="button" id="upgradeSlots" aria-haspopup="dialog">Treinar</button></div>
+        <div class="cells equipped" id="slots" role="group" aria-label="Espada empunhada"></div>
         <div id="swordDetail" hidden>
           <div id="comparison" role="status"></div><div class="actions"><button id="equipOne">Equipar</button><button id="fuseOne">Fundir</button><button id="protect">Proteger</button><button id="clearItem" aria-label="Cancelar seleção">✕</button></div>
         </div>
-        <div class="actions" id="amounts"><button id="qty1">×1</button><button id="qty10">×10</button><button id="qty24">Máx.</button><button id="best">Equipar melhores</button></div>
+        <div class="actions" id="amounts"><button id="qty1">×1</button><button id="qty10">×10</button><button id="qty24">Máx.</button><button id="best">Equipar a melhor</button></div>
         <div class="bagActions"><button id="buy"></button><button type="button" id="gearOpen" aria-haspopup="dialog">Equipamentos</button></div>
         <details id="automation"><summary>Automação <span id="summaryAuto"></span></summary>
         <div class="swordOptions"><button id="autoFight">Combate</button><button id="autoEquip">Autoequipar</button>
@@ -599,7 +605,7 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
         <div class="grouphead"><h2>Habilidades passivas</h2><strong id="points"></strong></div>
         <div class="skillSummary"><span id="xpValue"></span></div>
         <progress id="xpMeter" aria-label="Experiência para o próximo nível"></progress>
-        <p class="skillHint">Derrote monstros para ganhar XP. Cada nível concede um ponto de habilidade. A forja melhora todas as espadas equipadas e guardadas.</p>
+        <p class="skillHint">Derrote monstros para ganhar XP. Cada nível concede um ponto de habilidade. A forja melhora a espada em uso e as da mochila.</p>
         <div class="bulkRow"><span>Níveis por melhoria</span><div id="batchGroup"></div></div>
         <div id="skillList"></div>
         <div class="refundRow"><span id="refundHint"></span><button id="refund">Redistribuir pontos</button><button id="cancelRefund" hidden>Cancelar</button></div>
@@ -728,8 +734,8 @@ body.quiet *,body.quiet *::after{animation:none!important;transition:none!import
   <ul id="missionList"></ul>
 </dialog>
 <dialog id="slotMenu" aria-labelledby="slotTitle" aria-describedby="slotHint">
-  <h2 id="slotTitle">Posições orbitais</h2>
-  <p id="slotHint" class="skillHint">O bônus aumenta o dano da espada equipada nessa posição.</p>
+  <h2 id="slotTitle">Domínio da espada</h2>
+  <p id="slotHint" class="skillHint">O treino aumenta o dano de qualquer espada que Lyra empunhar.</p>
   <p id="slotWallet" aria-live="polite"></p>
   <div id="slotList"></div>
   <button type="button" id="slotClose" autofocus>Voltar</button>
@@ -750,7 +756,7 @@ function useGrid(map){
   ROWS=map.rows;
   START=1+COLS;
 }
-const ORBIT = 28, MAX_BLADES = 8;
+const SWORD_REACH = 32, MAX_BLADES = 1;
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const $ = id => document.getElementById(id);
@@ -960,7 +966,7 @@ function setSlimes(map,floor){
 }
 
 let world, player, visited, rootSeed, mapSeed, level, armedSlots, gold, kills, purchases, paused, auto, path, pressedReset;
-let angle = 0, timer = 0, frame = 0, flowCell = -1, flow, log = [], sparks = [], hudCache = '';
+let timer = 0, frame = 0, flowCell = -1, flow, log = [], sparks = [], hudCache = '';
 let floorArt = document.createElement('canvas');
 floorArt.width = canvas.width;
 floorArt.height = canvas.height;
@@ -991,7 +997,7 @@ function adjustSwords(previous){
 }
 
 const bonus=i=>1+ranks[i]*(i<=2 ? .05 : .01);
-const reach=()=>ORBIT+ranks[4]*.4;
+const reach=()=>SWORD_REACH+ranks[4]*.4;
 
 // Carry hundredths so small drops receive the displayed percentage over time.
 function dropAmount(base,i) {
@@ -1027,7 +1033,7 @@ function skillCost(i,from=ranks[i],count=batch) {
 function effectLabel(i,lv) {
   if(i===7)return maxLife(lv)+' PV';
   if (i===3) return 'Forja nv. '+(forgeRank()-ranks[3]+lv);
-  if (i===4) return (ORBIT+lv*.4).toLocaleString('pt-BR',{maximumFractionDigits:1})+' px';
+  if (i===4) return (SWORD_REACH+lv*.4).toLocaleString('pt-BR',{maximumFractionDigits:1})+' px';
   return '+'+lv*([0,1,2].includes(i)?5:1)+'%';
 }
 
@@ -1619,7 +1625,7 @@ const chronicleTitles = [
   {name:'Guardião do Portal',floor:12,sword:6,stat:1,boost:10,gems:25},
   {name:'Sentinela Rúnica',floor:25,sword:10,stat:2,boost:10,gems:35},
   {name:'Campeão do Labirinto',floor:50,sword:16,stat:0,boost:15,gems:50},
-  {name:'Mestre da Órbita',floor:80,sword:24,stat:1,boost:15,gems:65},
+  {name:'Mestra da Espada',floor:80,sword:24,stat:1,boost:15,gems:65},
   {name:'Lenda das Lâminas',floor:125,sword:32,stat:2,boost:15,gems:80}
 ];
 const chronicleStats=['dano','ouro','XP'];
@@ -1904,7 +1910,7 @@ function buildLuck() {
 }
 
 const saveKey = savePrefix+'.save';
-const saveVersion = 13;
+const saveVersion = 14;
 let lastSave = null, saveReadOnly = false, savePending = false, pauseBeforeReset = false;
 
 function saveGame() {
@@ -1921,7 +1927,7 @@ function saveGame() {
     const data=JSON.stringify({
       version:saveVersion, visit, equipment, chronicle, luck, offlineState:{...offlineState,lastSeenAt:checkpoint}, scene, raid, progress, raidBook,
       rootSeed, level, inventory, slotLevels, swordOptions, protectedItems, reserveGold, preferences, missionState, gold, kills, purchases, ranks, remainder, points,
-      xp, heroLevel, batch, angle
+      xp, heroLevel, batch
     }, (_,value)=>value instanceof Uint8Array?Array.from(value):value);
     if (data!==lastSave) {
       localStorage.setItem(saveKey,data);
@@ -1979,6 +1985,19 @@ function restoreGame() {
     return false;
   }
 
+  // A mochila agora inclui os sete espaços antes usados para equipar armas.
+  if(data.version===13&&series(data.inventory,32,natural)&&
+      series(data.slotLevels,8,n=>whole(n,1,slotLimit))&&natural(data.gold)){
+    const weapons=data.inventory, equipped=weapons.slice(0,8);
+    const best=weapons.indexOf(Math.max(...equipped)||Math.max(...weapons));
+    for(const items of [weapons,data.protectedItems]){
+      if(Array.isArray(items))[items[0],items[best]]=[items[best],items[0]];
+    }
+    const mastery=Math.max(...data.slotLevels);
+    const spent=n=>20*n*(n-1);
+    data.gold+=data.slotLevels.reduce((sum,n)=>sum+spent(n),0)-spent(mastery);
+    data.slotLevels=[mastery];
+  }
   const scene=readScene(data.scene);
   const origin=data.raid===null?null:readScene(data.raid?.origin);
   const savedRaids=data.raidBook;
@@ -1997,7 +2016,7 @@ function restoreGame() {
 
       !series(data.ranks,skillNames.length,n=>whole(n,0,skillLimit)) ||
       !series(data.remainder,skillNames.length,n=>Number.isFinite(n)&&n>=0&&n<100) ||
-      ![1,10,100].includes(data.batch) || !Number.isFinite(data.angle) ||
+      ![1,10,100].includes(data.batch) ||
 
       !natural(data.progress?.highest) ||
       !savedRaids || !series(savedRaids.keys,raidTypes.length,natural) ||
@@ -2009,7 +2028,7 @@ function restoreGame() {
   reserveGold=natural(data.reserveGold)?data.reserveGold:0;
   for(const key of Object.keys(preferences))if(typeof data.preferences?.[key]==='boolean')preferences[key]=data.preferences[key];
 
-  ({rootSeed,level,inventory,gold,kills,purchases,ranks,remainder,points,xp,heroLevel,batch,angle,
+  ({rootSeed,level,inventory,gold,kills,purchases,ranks,remainder,points,xp,heroLevel,batch,
     progress,raidBook}=data);
   ({world,player,visited,mapSeed,auto,path,paused}=scene);
   useGrid(world);
@@ -2110,7 +2129,7 @@ function showFloorEntry() {
 }
 
 function cost(number=purchases) { return Math.max(1,Math.ceil((18+number*4))); }
-const BAG_SIZE = 24;
+const BAG_SIZE = 31;
 const slotLimit = 100;
 const slotBonus = level => (level-1)*10;
 const slotCost = level => level*40;
@@ -2123,7 +2142,7 @@ function refreshArmedSlots() {
 const tabTitles={0:'Arsenal',1:'Habilidades',5:'Mais'};
 let inventory, selected = -1, activeTab = 0;
 const itemButtons = [];
-const instructions = 'Toque em duas espadas iguais para fundir. P indica a posição aprimorada. ◆ protege da fusão.';
+const instructions = 'Toque em duas espadas iguais para fundir. D indica o domínio da espada. ◆ protege da fusão.';
 
 // Painel de expedição. Os contadores são locais à sessão, sem alterar o saldo.
 const territories=[
@@ -2173,7 +2192,7 @@ function paintReport(){
   const lines=[['Dano por segundo',short(dps)],['Ouro/min',short(rates.coins*60/time)],
     ['XP/min',short(rates.exp*60/time)],['Abates/min',fmt(rates.defeated*60/time)],
     ['Tempo no andar',Math.floor(roomTime/60)+'m '+Math.floor(roomTime%60)+'s'],
-    ['Dano das espadas',short(totalPower())]];
+    ['Dano por golpe',short(totalPower())]];
   $('metrics').replaceChildren(...lines.map(([label,value])=>{
     const row=document.createElement('div'),name=document.createElement('span'),num=document.createElement('strong');
     row.className='stat';name.textContent=label;num.textContent=value;row.append(name,num);return row;
@@ -2217,7 +2236,7 @@ function expeditionHUD(){
   setLabel('raidLink',raid?'Sair da masmorra':'Masmorras');
   setLabel('battleHelp',player.down>0?'Lyra derrotada · retorno automático':speaking()?'Fale com o guardião para liberar o portal.':
     paused?'Jogo pausado':auto?'Combate automático · '+(portalOpen()?'Indo ao portal':'Buscando alvos'):
-    'Toque no chão ou use WASD e setas para andar. As espadas atacam sozinhas.');
+    'Toque no chão ou use WASD e setas para andar. Lyra ataca ao se aproximar dos monstros.');
 
   paintPurchase();
   automationStatus();
@@ -2266,7 +2285,7 @@ function setupInterface(){
   });
   click('autoFight',()=>$('auto').click());
   click('best',()=>equipBest(true));
-  click('equipOne',()=>{if(selected>=MAX_BLADES)chooseItem(bestDestination(inventory[selected]));});
+  click('equipOne',()=>{if(selected>=MAX_BLADES)chooseItem(0);});
   click('fuseOne',()=>{const other=matchSelected();if(other>=0)chooseItem(other);});
   click('clearItem',()=>{selected=-1;paintItems();});
   click('protect',()=>{
@@ -2288,14 +2307,6 @@ function setupInterface(){
 function totalPower(){
   return armedSlots.reduce((total,i)=>total+bladeDamage(i),0);
 }
-function bestDestination(rank){
-  let best=0,delta=-Infinity;
-  for(let i=0;i<MAX_BLADES;i++){
-    const gain=bladeDamage(i,rank)-bladeDamage(i);
-    if(gain>delta){best=i;delta=gain;}
-  }
-  return best;
-}
 function exchange(i,j){
   [inventory[i],inventory[j]]=[inventory[j],inventory[i]];
   [protectedItems[i],protectedItems[j]]=[protectedItems[j],protectedItems[i]];
@@ -2303,23 +2314,16 @@ function exchange(i,j){
 function equipBest(manual=false){
   if(pressedReset||saveReadOnly||(!manual&&selected!==-1))return;
   const old=inventory.slice(),locks=protectedItems.slice(),power=totalPower();
-  // Priorizar as posições mais aprimoradas e manter empates estáveis.
-  const order=slotLevels.map((_,i)=>i).sort((a,b)=>slotLevels[b]-slotLevels[a]);
-  const fixed=new Set();
-  for(const slot of order){
-    let best=slot;
-    for(let i=0;i<inventory.length;i++)if(!fixed.has(i)&&inventory[i]>inventory[best])best=i;
-    if(best!==slot)exchange(slot,best);
-    fixed.add(slot);
-  }
+  const best=inventory.indexOf(Math.max(...inventory));
+  if(best>0)exchange(0,best);
   if(manual)selected=-1;
   if(inventory.some((v,i)=>old[i]!==v)){
     refreshArmedSlots();
     if(!saveGame()){
       inventory=old;protectedItems=locks;refreshArmedSlots();stopSwordAutomation();
-    }else record('Espadas equipadas · dano '+short(power)+' → '+short(totalPower()));
+    }else record('Espada equipada · dano '+short(power)+' → '+short(totalPower()));
     paintItems();updateHUD();
-  }else if(manual){paintItems();unlockNotice('As melhores espadas já estão equipadas.');}
+  }else if(manual){paintItems();unlockNotice('A melhor espada já está equipada.');}
 }
 function matchSelected(){
   if(selected<MAX_BLADES||protectedItems[selected])return -1;
@@ -2329,10 +2333,10 @@ function compareSword(){
   $('swordDetail').hidden=selected<0;
   if(selected<0)return;
   const rank=inventory[selected],stored=selected>=MAX_BLADES;
-  const slot=stored?bestDestination(rank):selected;
+  const slot=0;
   const power=bladeDamage(slot,rank),current=bladeDamage(slot);
   const change=current?' ('+(power>current?'+':'')+fmt((power/current-1)*100)+'%)':'';
-  setLabel('comparison','Espada nv. '+rank+' · posição '+(slot+1)+' · dano '+(stored?short(current)+' → '+short(power)+change:short(power))+
+  setLabel('comparison','Espada nv. '+rank+' · dano '+(stored?short(current)+' → '+short(power)+change:short(power))+
     (stored?' · fusão para nv. '+(rank+1):'')+(protectedItems[selected]?' · protegida':''));
   $('equipOne').hidden=$('fuseOne').hidden=!stored;
   $('fuseOne').disabled=matchSelected()<0;
@@ -2491,15 +2495,15 @@ function paintItems() {
     button.dataset.protected=protectedItems[i]?'yes':'no';
     button.className = 'item' + (rank?' has':'') + (i!==selected && !equipped && selected>=MAX_BLADES && rank && !protectedItems[i] && !protectedItems[selected] && rank===rankSelected?' can-fuse':'');
     button.setAttribute('aria-pressed',String(i===selected));
-    button.setAttribute('aria-label',(equipped?'Órbita ':'Inventário ')+number+(equipped?', posição de nível '+slotLevels[i]:'')+(rank?', espada de nível '+rank+(protectedItems[i]?', protegida':''):', vazio'));
+    button.setAttribute('aria-label',(equipped?'Espada em uso ':'Inventário ')+number+(equipped?', domínio de nível '+slotLevels[i]:'')+(rank?', espada de nível '+rank+(protectedItems[i]?', protegida':''):', vazio'));
     button.replaceChildren();
     if (equipped) {
       const numberLabel = document.createElement('span');
       numberLabel.className = 'pos';
-      numberLabel.textContent = number;
+      numberLabel.textContent = 'Lyra';
       const levelLabel = document.createElement('span');
       levelLabel.className = 'slotLevel';
-      levelLabel.textContent = 'P'+slotLevels[i];
+      levelLabel.textContent = 'D'+slotLevels[i];
       button.append(numberLabel,levelLabel);
     }
     if (rank) {
@@ -2520,7 +2524,7 @@ function paintItems() {
     }
   });
   $('itemHelp').textContent = rankSelected ? 'Nv. '+rankSelected+' · Toque no destino ou repita para cancelar.' : instructions;
-  $('count').textContent = armedSlots.length+' / '+MAX_BLADES;
+  $('count').textContent = 'Dano '+short(totalPower());
   $('stored').textContent = inventory.slice(MAX_BLADES).filter(Boolean).length+' / '+BAG_SIZE;
   compareSword();
   if(world&&gold!==undefined){automationStatus();paintBadges();}
@@ -2532,6 +2536,9 @@ function chooseItem(index) {
   if (selected === -1 || selected === index) {
     selected = selected === index || !inventory[index] ? -1 : index;
   } else {
+    if(selected===0&&!inventory[index]){
+      unlockNotice('Escolha outra espada para substituir a atual.');return;
+    }
     const rank = inventory[selected];
     const old=inventory.slice(),locks=protectedItems.slice(),merges=missionState.merges,best=chronicle.sword;
     if (selected>=MAX_BLADES && index>=MAX_BLADES && rank===inventory[index]) {
@@ -2557,7 +2564,7 @@ function paintSlotUpgrades() {
     const level=slotLevels[slot];
     const cost=slotCost(level);
     const maxed=level===slotLimit;
-    title.textContent='Posição '+(slot+1)+' · Nv. '+level;
+    title.textContent='Domínio · Nv. '+level;
     detail.textContent='Dano +'+slotBonus(level)+'%'+(maxed?'':' → +'+slotBonus(level+1)+'%');
     button.textContent=maxed?'Nível máximo':'Melhorar · '+cost.toLocaleString('pt-BR')+' ouro';
     button.disabled=maxed || gold<cost;
@@ -2956,22 +2963,20 @@ function drawStroke(p,a,royal=false){
  const line={a:inkRay(p,a,len),b:inkRay(p,a+Math.PI,len),age:0,wet:royal?2.24:1.69,royal};
  world.ink.push(line);return line
 }
-function bladeCuts(line,points){
- if(line.age>=line.wet)return false;
- for(const p of points){
-   const dx=Math.cos(p.a),dy=Math.sin(p.a);
-   for(let r=ORBIT;r<=reach()+5;r+=6){
-     const d=Math.min(r,reach()),u={x:player.x+dx*d,y:player.y+dy*d};
-     if(!clearSight(player,u))break;
-     if(beamDistance(u,line.a,line.b)<9)return true
-   }
- }
- return false
+function bladeCuts(line,impact){
+  if(!impact||line.age>=line.wet)return false;
+  const dx=Math.cos(impact.a),dy=Math.sin(impact.a);
+  for(let r=0;r<reach()+6;r+=6){
+    const d=Math.min(r,reach()),u={x:player.x+dx*d,y:player.y+dy*d};
+    if(!clearSight(player,u))break;
+    if(beamDistance(u,line.a,line.b)<9)return true;
+  }
+  return false;
 }
-function advanceInk(dt,points){
+function advanceInk(dt,impact){
  for(const line of world.ink){
    const before=line.age;line.age+=dt;
-   if(line.age>.12&&bladeCuts(line,points)){
+   if(line.age>.12&&bladeCuts(line,impact)){
      line.cut=true;
      if(line.royal&&world.ritual?.cast?.kind==='erase'){
        world.ritual.cast.cut=true;world.ritual.cast.brokenAt=line.age;
@@ -2994,7 +2999,7 @@ function followInk(dt,pace){
  if(!l)return false;
  const d=beamDistance(player,l.a,l.b);
  if(l.age<l.wet&&armedSlots.length&&(l.royal||l.wet-l.age>.4)){
-   if(d<=reach()+3&&Math.max(distance(player,l.a),distance(player,l.b))>=ORBIT-4)return true;
+   if(d<=reach()+3&&inkTarget())return true;
    const p={x:(l.a.x+l.b.x)/2,y:(l.a.y+l.b.y)/2};
    if(d>reach()&&clearSight(player,p)){approach(player,p,125*bonus(6)*pace,dt,9);return true}
  }
@@ -5652,9 +5657,66 @@ function bladeDamage(slot,rank=inventory[slot],factor=1) {
   return Math.round(12*factor*bonus(0)*equipmentBoosts[0]*chronicleBoosts[0]*Math.pow(2.15,rank-1)*(1+slotBonus(slotLevels[slot])/100));
 }
 
-function bladeAt(index,offset=0) {
-  const a = angle + index/armedSlots.length*Math.PI*2 + offset;
-  return {x:player.x+Math.cos(a)*reach(),y:player.y+Math.sin(a)*reach(),a};
+// A direção fica travada da preparação ao fim do corte.
+function inReach(m){
+  return m.hp>0 && !m.air && distance(player,m)<=reach()+(m.king?22:m.brute?5:0) && clearSight(player,m);
+}
+function meleeTarget(){
+  let nearest=null;
+  for(const m of world.enemies){
+    if(inReach(m)&&(!nearest||distance(player,m)<distance(player,nearest)))nearest=m;
+  }
+  return nearest;
+}
+function inkTarget(){
+  if(!world.archive)return null;
+  let target=null;
+  for(const line of world.ink){
+    if(line.age>=line.wet||line.cut)continue;
+    const {a,b}=line,x=b.x-a.x,y=b.y-a.y;
+    const t=Math.max(0,Math.min(1,((player.x-a.x)*x+(player.y-a.y)*y)/(x*x+y*y||1)));
+    const p={x:a.x+t*x,y:a.y+t*y};
+    if(distance(player,p)<=reach()+3&&clearSight(player,p)){
+      if(line.royal)return p;
+      target=p;
+    }
+  }
+  return target;
+}
+function stepSword(dt){
+  const ritual=world.ritual;
+  if(!inventory[0]||player.hp<=0||ritual?.seal||ritual?.stone>0){
+    player.swing=null;
+    return;
+  }
+  let swing=player.swing;
+  if(!swing||swing.phase>=1){
+    const target=inkTarget()||meleeTarget();
+    if(!target){player.swing=null;return;}
+    const dx=target.x-player.x,dy=target.y-player.y;
+    const dir=dx||dy?direction(dx,dy):player.direction||0;
+    const a=dx||dy?Math.atan2(dy,dx):[Math.PI/2,Math.PI,0,-Math.PI/2][dir];
+    swing=player.swing={phase:0,dir,a};
+  }
+  player.direction=swing.dir;
+  const previous=swing.phase;
+  swing.phase+=dt*bonus(5)/(.5*(ritual?.powder||player.pollen?2:1));
+  // Um único impacto por animação, mesmo com variações na taxa de quadros.
+  if(previous>=.36||swing.phase<.36)return;
+  const ux=Math.cos(swing.a),uy=Math.sin(swing.a);
+  for(const mob of world.enemies){
+    if(!inReach(mob))continue;
+    const forward=(mob.x-player.x)*ux+(mob.y-player.y)*uy;
+    if(forward<distance(player,mob)*.42)continue;
+    const damage=Math.round(bladeDamage(0)*(world.ivory&&mob.dazed>0?1.6:1)*
+      (world.forge&&mob.newt===2&&mob.strikeIn>.4 ? .8 : 1));
+    sample().damage+=Math.min(mob.hp,damage);
+    mob.hp=Math.max(0,mob.hp-damage);
+    mob.hit=.13;
+    burst(mob,'#ffda81',5);
+    if(!mob.hp)rewardKill(mob);
+  }
+  return swing;
 }
 
 function rewardKill(mob) {
@@ -6087,7 +6149,7 @@ function releaseCast(b,q){
      const a=distance(q,player)<1?Math.PI/2:Math.atan2(player.y-q.y,player.x-q.x);
      b.push={x:Math.cos(a),y:Math.sin(a),left:.23};path=[];
    }
-   b.note={text:({mire:'Lentidão',rift:'Espadas seladas',tide:'Repulsão'})[c.kind],left:1.2};
+   b.note={text:({mire:'Lentidão',rift:'Espada selada',tide:'Repulsão'})[c.kind],left:1.2};
  }else b.note={text:'Esquiva!',left:.8};
  b.flash={...c,left:q.furious ? .58:.44};b.cast=null;b.rest=q.furious?1.85:1.95;
 }
@@ -6169,7 +6231,7 @@ function spellHUD(){
    return;
  }
  const msg=world.enemies.some(m=>m.king&&m.hp>0&&m.furyLeft>0)?(world.sand?'A terra desperta…':world.forest?'O ninho desperta…':'A coroa se rompe…'):c&&world.sand?desertMoves[c.kind].slice(0,2).join(' · '):c&&world.forest?huntHint(c):c?spells[c.kind].join(' · ')+' · '+c.left.toFixed(1).replace('.',',')+' s':
- b?.note?.text|| (b?.slow?'Lentidão':b?.seal?'Espadas seladas':'');
+ b?.note?.text|| (b?.slow?'Lentidão':b?.seal?'Espada selada':'');
  if(el.textContent!==msg)el.textContent=msg;
 }
 function spellFrame(b){
@@ -6225,7 +6287,6 @@ function update(dt) {
   if(player.hp<=0){updateHUD();return;}
   const ritual=world.throne?world.ritual:null;
   const pace=ritual?.slow||player.silk>0 ? .52 : 1;
-  angle = (angle+dt*5.8*bonus(5)*((ritual?.powder||player.pollen) ? .48 : 1))%(Math.PI*2);
   const left = keys.has('a') || keys.has('arrowleft'), right = keys.has('d') || keys.has('arrowright');
   const up = keys.has('w') || keys.has('arrowup'), down = keys.has('s') || keys.has('arrowdown');
   const dx = Number(right)-Number(left), dy = Number(down)-Number(up);
@@ -6240,6 +6301,8 @@ function update(dt) {
     path=[];
   }else if(!dx&&!dy&&evade(ritual?.cast)){
     approach(player,ritual.cast.safe,135*bonus(6)*pace,dt,9);
+  }else if(auto&&!dx&&!dy&&inventory[0]&&meleeTarget()){
+    path=[];
   }else if (dx || dy) {
     if (auto) {turnAuto(false);savePending=true;}
     path = [];
@@ -6270,8 +6333,6 @@ function update(dt) {
   // Registra a saída quando ela aparece na câmera, mesmo antes de pisar nela.
   if(!raid && !visited[world.exit] && canSeeExit(cameraView()))visited[world.exit]=1;
 
-  const points = ritual?.seal?[]:armedSlots.map((_,i) => bladeAt(i));
-  if(world.archive)advanceInk(dt,points);
   for (const mob of world.enemies) {
     if (mob.hp <= 0||mob.air) continue;
     mob.hit = Math.max(0,mob.hit-dt);
@@ -6290,26 +6351,9 @@ function update(dt) {
         if(world.archive){if(!mob.script)approach(mob,mob.swoop>0?mob.aim:target,mob.swoop>0?172:[53,76,44,65,42,69][mob.crow],dt,8)}else if(world.ivory){if(!mob.rush&&!mob.dazed)approach(mob,target,[58,67,44,63,53,72][mob.deer],dt,8)}else if(world.echo)approach(mob,mob.swoop>0?mob.aim:target,mob.swoop>0?190:mob.call?0:[53,78,49,56,82,62][mob.bat],dt,8);else if(world.glass)approach(mob,mob.dash>0&&mob.lunge?mob.lunge:target,mob.dash>0?168:mob.spell&&[1,3,4].includes(mob.viper)?0:[54,64,55,48,43,71][mob.viper],dt,8);else if(world.ice)packMove(mob,target,visible,dt);else approach(mob,target,speed,dt,mob.brute?10:8);
       }
     }
-    const bossRadius=world.throne&&mob.king?54:0;
-    if (mob.hit === 0 && distance(mob,player)<reach()+(bossRadius||24) && clearSight(mob,player)) {
-      const blade = points.findIndex(p => {
-        const ux=Math.cos(p.a), uy=Math.sin(p.a);
-        const along=(mob.x-player.x)*ux+(mob.y-player.y)*uy;
-        // O centro do monstro pode coincidir com o jogador durante o deslocamento.
-        const inner=distance(mob,player)<=9?ORBIT-9:ORBIT;
-        const radius=Math.min(reach(),Math.max(inner,along));
-        return Math.hypot(mob.x-player.x-ux*radius,mob.y-player.y-uy*radius) < (bossRadius||(mob.brute?23:20));
-      });
-      if (blade >= 0) {
-        const beforeHit=mob.hp;
-        mob.hp -= Math.round(bladeDamage(armedSlots[blade])*(world.ivory&&mob.dazed>0?1.6:1)*(world.forge&&mob.newt===2&&mob.strikeIn>.4 ? .8 : 1));
-        sample().damage+=beforeHit-Math.max(0,mob.hp);
-        mob.hit = .23/bonus(5)*((ritual?.powder||player.pollen)?2:1);
-        burst(mob,'#b0f9df',5);
-        if (mob.hp <= 0) rewardKill(mob);
-      }
-    }
   }
+  const impact=stepSword(dt);
+  if(world.archive)advanceInk(dt,impact);
   stepContact(dt);
   if(player.hp<=0){updateHUD();return;}
   sparks = sparks.filter(s => s.left > 0);
@@ -7187,27 +7231,20 @@ function drawLyra(c,actor,time,size,dx=0,dy=0){
   const frame=hurt?5:time?[2,3,4,0][Math.floor(time*8)%4]:Number(performance.now()%3400<145);
   c.drawImage(lyraSheet,frame*128,(actor.direction||0)*128,128,128,-size/2,-size/2,size,size);
 }
+const attackSheet=new Image();
+attackSheet.src='ataques.webp';
 function heroArt(){
-  ctx.save();ctx.translate(player.x,player.y-6);
+  ctx.save();
+  ctx.translate(Math.round(player.x),Math.round(player.y)-6);
   ellipse(0,20,13,4,'#081214ab');
-  drawLyra(ctx,player,walkTime,44);ctx.restore();
-
-  if(!world.ritual?.seal)armedSlots.forEach((slot,i) => {
-    const rank=inventory[slot];
-    const {x,y,a}=bladeAt(i);
-    ctx.lineWidth=2.3;
-    ctx.strokeStyle=rank===1?'#a3f0d36d':'#ffce776d';
-    ctx.beginPath();ctx.arc(player.x,player.y,reach(),a-.51,a-.06);ctx.stroke();
-    ctx.save();ctx.translate(x,y);ctx.rotate(a+3*Math.PI/4);
-    glow(0,0,16,rank===1?'#90ffd957':'#ffd88e79');
-    if (swordAtlas.complete && swordAtlas.naturalWidth) {
-      const [sx,sy] = swordFrame(rank);
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(swordAtlas,sx,sy,32,32,-13,-13,26,26);
-    }
-    ctx.restore();
-  });
-
+  const swing=player.swing;
+  const hurt=player.down>0||player.flash>.55;
+  if(attackSheet.naturalWidth&&inventory[0]&&(!hurt||swing&&player.hp>0)&&(swing||!walkTime)){
+    const phase=swing?.phase??0;
+    const column=phase<.1?0:phase<.36?1:phase<.64?2:3;
+    ctx.drawImage(attackSheet,column*224,(swing?.dir??player.direction??0)*224,224,224,-36,-36,72,72);
+  }else drawLyra(ctx,player,walkTime,44);
+  ctx.restore();
 }
 
 function cameraView(){

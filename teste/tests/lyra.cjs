@@ -45,4 +45,49 @@ const data=JSON.parse(localStorage.getItem(saveKey))
 for(const key of ['town','pet','retinue','relics','bars','heroSkin','ownedHeroes','heroShards','heroUpgrades'])assert(!(key in data));
 assert(!('buddy' in data.scene))
 `)
+// Simula uma partida da versão anterior com mochila cheia e melhorias distribuídas.
+const key='laminas.lyra.teste.v1.save';
+const old=JSON.parse(store.get(key));
+old.version=13;
+old.slotLevels=[1,2,3,1,1,1,1,1];
+old.gold=100;
+old.inventory=Array(32).fill(1);
+old.inventory[5]=4;
+old.inventory[18]=6;
+old.protectedItems=old.inventory.map((_,i)=>i===5);
+store.set(key,JSON.stringify(old));
+run(`
+assert.equal(gold,140);assert.equal(slotLevels[0],3);
+assert.equal(inventory[0],4);assert.equal(inventory.filter(Boolean).length,32);
+assert(protectedItems[0]);assert.equal(armedSlots.length,1);
+chooseItem(18);$('equipOne').listeners.click();assert.equal(inventory[0],6);
+assert(protectedItems[18]);saveGame();
+`);
+run(`
+assert.equal(gold,140);assert.equal(inventory[0],6);
+start(123);world.cells.fill(1);
+player.x=240;player.y=240;
+for(const [dir,[dx,dy]] of [[0,1],[-1,0],[1,0],[0,-1]].entries()){
+  player.swing=null;
+  const mob=(d)=>({x:240+d*dx,y:240+d*dy,hp:100,max:100,hit:0});
+  const front=mob(24),back=mob(-27),far=mob(60);
+  world.enemies=[front,back,far];
+  for(let i=0;i<5;i++)stepSword(.03);
+  assert.equal(player.swing.dir,dir);assert.equal(front.hp,100);
+  for(let i=0;i<11;i++)stepSword(.03);
+  assert.equal(front.hp,100-totalPower());
+  assert.equal(back.hp,100);assert.equal(far.hp,100);
+}
+player.swing=null;world.enemies=[{x:300,y:240,hp:100}];
+ranks[4]=100;world.cells[cellAt(270,240)]=0;
+stepSword(.03);assert(!player.swing);
+world.cells.fill(1);world.ritual={seal:1};stepSword(.03);assert(!player.swing);
+world.ritual=null;world.enemies=[];world.archive=true;
+world.ink=[{a:{x:260,y:225},b:{x:260,y:270},age:.2,wet:1}];
+for(let i=0;i<9;i++)advanceInk(.03,stepSword(.03));
+assert.equal(world.ink.length,0);
+start(15);auto=true;
+for(let i=0;i<6000&&level===1;i++)update(.03);
+assert(level>1);assert(kills>0);
+`)
 console.log('Lyra OK')
