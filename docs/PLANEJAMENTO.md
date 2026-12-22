@@ -1,6 +1,6 @@
 # Planejamento de Lâminas do Labirinto
 
-A campanha temática alcança o marco 750. Veja a [Estepe dos Trovões Acorrentados](ESTEPE.md). O andar 751 retoma o gerador geral.
+A campanha temática alcança o marco 800. Veja o [Manguezal dos Sinos Submersos](MANGUE.md). O marco 801 retoma o gerador geral.
 
 ## O que já está jogável
 
@@ -17,27 +17,29 @@ A campanha temática alcança o marco 750. Veja a [Estepe dos Trovões Acorrenta
 | Território 13 | Vermes de Porcelana, vibrações na areia, tambores, quatro golpes do Leviatã e renascimento do Senhor dos Caminhos. |
 | Território 14 | Louva-a-Deus de Jade, reflexos que antecipam golpes, quatro ataques da Imperatriz e renascimento da Senhora das Colheitas. |
 | Território 15 | Bisões da Tempestade, investidas, três para-raios, quatro ataques do Patriarca e renascimento do Senhor das Chuvas em 12 quadros. |
+| Território 16 | Marés, atalhos, Rãs de Âmbar, quatro ataques da Rainha, sino e renascimento da Senhora das Nascentes. |
+| Movimento | 96 formas comuns com três poses por criatura. A distância percorrida determina o ritmo. |
 
 Veja as [curvas de vida, dano, XP e ouro](TERRITORIOS.md). Falta medir uma campanha completa sem o equipamento do seletor, comparando exploração livre e Auto em aparelhos de entrada.
 
 As regras de cada encontro e os arquivos usados estão em [Campanha](CAMPANHA.md). Consulte o [README](../README.md) para economia, desbloqueios e comandos.
 
-## Proposta para o território 16 · Manguezal dos Sinos Submersos
+## Proposta para o território 17 · Minas da Bússola Partida
 
-Conceito em avaliação. A versão atual usa o gerador geral a partir do marco 751. O Eclipse fica reservado para mais adiante.
+Ideia em avaliação para os marcos 801–850. O Eclipse continua reservado para mais adiante.
 
-A primeira chuva da Estepe chega a um manguezal onde os sinos de um povoado afundado ainda tocam sob a água. As Rãs de Âmbar guardam a nascente. Seus sacos vocais translúcidos se iluminam antes dos saltos.
+A água devolvida pela Senhora das Nascentes desce por uma fenda e faz girar as rodas de uma mina abandonada. Sob os trilhos, os Tatus de Magnetita despertam. A limalha sobe do chão e desenha a trajetória de cada ataque antes que a carapaça comece a rolar.
 
-| Marcos | Região | Criaturas propostas |
+| Marcos | Região | Criaturas |
 | --- | --- | --- |
-| 751–766 | Berçário das Lanternas | Girino de Âmbar e Rã-Lanterna |
-| 767–782 | Passarelas Afogadas | Saltadora de Lodo e Cantora das Raízes |
-| 783–799 | Campanário Inundado | Guarda do Brejo e Colosso do Coro |
-| 800 | Praça do Sino Mudo | Rainha da Garganta de Âmbar, purificada como Senhora das Nascentes |
+| 801–816 | Galerias da Ferrugem | Filhote de Ferro e Escavador de Trilhos |
+| 817–832 | Poços de Pedra-Ímã | Rola-Rocha e Tatu de Polaridade |
+| 833–849 | Fundição Invertida | Guardião de Aço e Colosso de Magnetita |
+| 850 | Câmara do Norte Perdido | Rei da Couraça Magnética |
 
-Prototipar uma alternância entre cheia e vazante. A água baixa revela atalhos de lama. Na cheia, raízes altas mantêm uma rota segura. A entrada da câmara permanece livre. Testar a navegação do Auto quando um atalho fecha e sinalizar a mudança pelo nível da água nos pilares.
+O herói pode atrair um tatu até uma barreira rachada e sair da frente para abrir um atalho. O caminho principal até a câmara permanece livre. O Auto deve conseguir concluir a travessia sem usar atalhos.
 
-Na praça, a Rainha inspira e puxa o herói pela água. As raízes permitem resistir à corrente. Depois do canto, o sino central emerge por alguns segundos. Um golpe das espadas faz o sino tocar e interrompe o coro que protege a Rainha. Garantir pistas visuais para jogar sem som.
+Na arena, o Rei atrai sucata para reconstruir sua armadura. O herói pode conduzir a investida até uma coluna de polaridade oposta. A colisão solta as placas e expõe o núcleo às espadas orbitais. As colunas usam símbolos distintos além da cor. Na purificação, o metal forma uma bússola nas mãos do **Senhor do Norte**.
 
 ## Pendências sem data definida
 
@@ -49,4 +51,4 @@ O áudio próprio do Abismo segue pendente. A Loja continua reservada. Melhorias
 - [ ] Usar o mapa por toque, pinça e mouse. Confirmar que a névoa não revela inimigos distantes e que a câmera volta ao herói ao fechar.
 - [ ] Passar atrás dos chefes e depois à frente. Conferir as patas, sombras e o ponto de apoio das formas purificadas.
 - [ ] Vencer com e sem guardas vivos, aguardar o diálogo e concluir a última fala. Reabrir a partida durante a animação, durante a conversa e após abrir o portal.
-- [ ] Conferir 50 → 51, 100 → 101, 150 → 151, 200 → 201, 250 → 251, 300 → 301, 350 → 351, 400 → 401, 450 → 451, 500 → 501, 550 → 551, 600 → 601, 650 → 651, 700 → 701 e 750 → 751 em tela pequena. Medir o tempo de abertura e o uso de memória dos atlas em aparelho de entrada.
+- [ ] Conferir 50 → 51, 100 → 101, 150 → 151, 200 → 201, 250 → 251, 300 → 301, 350 → 351, 400 → 401, 450 → 451, 500 → 501, 550 → 551, 600 → 601, 650 → 651, 700 → 701, 750 → 751 e 800 → 801 em tela pequena. Medir o tempo de abertura e o uso de memória dos atlas em aparelho de entrada.

@@ -41,7 +41,7 @@ for(let n=0;n<81;n++)update(1/30);
 assert(!speaking()&&!portalOpen());
 assert.equal(rainFrame(q.deathTime),11);update(.04);
 assert(speaking());advanceAudience();advanceAudience();assert(!portalOpen());advanceAudience();assert(portalOpen());
-Object.assign(player,center(world.exit));update(0);assert(level===751&&!world.steppe);
+Object.assign(player,center(world.exit));update(0);assert(level===751&&world.marsh&&!world.steppe);
 console.log('OK Estepe, seis formas, recarga, sobrecarga, esquiva, fúria, diálogo e saída para o 751.')
 `)
 check(`
