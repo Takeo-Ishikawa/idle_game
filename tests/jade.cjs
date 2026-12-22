@@ -45,6 +45,6 @@ assert.equal(q.deathTime,2.16);assert.equal(harvestFrame(q.deathTime),5);
 for(let j=0;j<78;j++)update(1/30);
 assert(!speaking()&&!portalOpen());update(.05);assert.equal(harvestFrame(q.deathTime),11);
 assert(speaking());advanceAudience();advanceAudience();assert(!portalOpen());advanceAudience();assert(portalOpen());
-Object.assign(player,center(world.exit));update(0);assert(level===701&&!world.jade);
+Object.assign(player,center(world.exit));update(0);assert(level===701&&world.steppe&&!world.jade);
 console.log('OK Arrozais, emboscada, recarga, quatro ataques, esquiva, fúria, diálogo e saída para o 701.')
 `)

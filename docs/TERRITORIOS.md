@@ -4,7 +4,7 @@
 
 Abra [o seletor de teste](http://localhost:8000/?teste=1) com o servidor do [README](../README.md). Selecione **1 · Entrada**, pressione **Gerar mapa** e use as setas, WASD, toque ou Auto. O seletor oferece uma partida equipada para a demonstração. Gerar mapa reinicia o teste. A gravação de teste usa teste-territorios.save.
 
-Os quatorze capítulos têm um mapa de 81 × 61 blocos cada. A área jogável varia conforme a semente. A saída das antigas fases desapareceu. Procure o arco dourado da câmara, indicado por um losango quando descoberto. É possível passar pelos inimigos. Ao entrar, a luta fica restrita à arena e o mapa ampliado mantém o trecho explorado. O portal para o próximo capítulo exige o chefe, os oito guardas e eventuais invocações e o fim da conversa. O conteúdo geral após o 700 mantém a geração anterior.
+Os quinze capítulos têm um mapa de 81 × 61 blocos cada. A área jogável varia conforme a semente. A saída das antigas fases desapareceu. Procure o arco dourado da câmara, indicado por um losango quando descoberto. É possível passar pelos inimigos. Ao entrar, a luta fica restrita à arena e o mapa ampliado mantém o trecho explorado. O portal para o próximo capítulo exige o chefe, os oito guardas e eventuais invocações e o fim da conversa. O conteúdo geral após o 700 mantém a geração anterior.
 
 ## Perigo e progresso
 
@@ -36,12 +36,14 @@ Cada território após o primeiro soma 66% do ouro e 190% da XP da tabela inicia
 
 ## Dificuldade da campanha
 
-Os quatorze territórios têm multiplicadores fixos sobre a versão de equilíbrio. A função `corridorHP` interpola os ajustes por capítulo sobre `stageHealth` e adiciona 15% para elites. A vida de monstros comuns e elites cresce em 2,20 / 2,36 / 2,52 / 2,68 / 2,84 / 3,00 vezes conforme a faixa. Guardas recebem 2,4 vezes a vida anterior. Chefes têm o dobro de vida. A resistência das invocações deriva da vida do chefe. A Dama tem 24.408 PV sem reduções.
+Os quinze territórios têm multiplicadores fixos sobre a versão de equilíbrio. A função `corridorHP` interpola os ajustes por capítulo sobre `stageHealth` e adiciona 15% para elites. A vida de monstros comuns e elites cresce em 2,20 / 2,36 / 2,52 / 2,68 / 2,84 / 3,00 vezes conforme a faixa. Guardas recebem 2,4 vezes a vida anterior. Chefes têm o dobro de vida. A resistência das invocações deriva da vida do chefe. A Dama tem 24.408 PV sem reduções.
 
-O dano recebido nos corredores é multiplicado por 1,8. Nas câmaras o fator começa em 2,2 e sobe 0,1 por capítulo até 3,5. Inclui contato, veneno e magias. O primeiro golpe de contato exige 30% do período de ataque nos corredores e 35% nas câmaras, antes 45%. O intervalo entre golpes continua específico de cada criatura.
+O dano recebido nos corredores é multiplicado por 1,8. Nas câmaras o fator começa em 2,2 e sobe 0,1 por capítulo até 3,6. Inclui contato, veneno e magias. O primeiro golpe de contato exige 30% do período de ataque nos corredores e 35% nas câmaras, antes 45%. O intervalo entre golpes continua específico de cada criatura.
 
 O herói mantém o progresso de combate e retorna após três segundos. É possível vencer sem morrer. A entrada da câmara continua livre. Ouro, XP, habilidades e dungeons de recursos mantêm as regras anteriores.
 
 ## Resultados do Auto
 
 Simulações a 30 atualizações por segundo. Em dez mapas com três espadas iniciais, compra e fusão de espadas, Forja e Vida, todas as travessias terminaram após 3 a 10 derrotas, com média de 4. A rotina de teste reorganiza o inventário de forma idealizada. Sem investimento, nenhuma das três tentativas fechou o primeiro território no limite de dez derrotas. Com os equipamentos do seletor, os dez primeiros capítulos foram testados separadamente em três sementes cada. Todos terminaram com 2 a 11 derrotas. No [Mar Suspenso](MAR.md), três simulações independentes com nível 385 e quatro espadas de grau 18 terminaram com quatro derrotas cada. Os resultados não medem o desempenho de jogadores humanos nem uma campanha contínua.
+
+Na [Estepe](ESTEPE.md), o Auto completou as sementes 1 a 5 com 1, 2, 2, 1 e 2 derrotas, respectivamente. Os percursos do marco 701 ao 751 levaram de 143 a 193 segundos simulados com o equipamento do seletor, a 30 atualizações por segundo.

@@ -40,7 +40,7 @@ Os atlas de [gestos](../assets/campanha/jade-gestos.webp) e [efeitos](../assets/
 
 ![As foices se desfazem e a Senhora das Colheitas renasce em um lótus](colheitas.webp)
 
-As foices se partem em lascas e pétalas. Aos 1,90 s, um lótus emerge da água. Ele se abre aos 2,38 s e o arroz volta a brotar. A Senhora das Colheitas recolhe as espigas e se ergue aos 4,34 s. A conversa começa após os 4,8 s da animação e a derrota dos oito guardas. A terceira fala libera o portal para o marco 701, onde o gerador geral retoma a campanha.
+As foices se partem em lascas e pétalas. Aos 1,90 s, um lótus emerge da água. Ele se abre aos 2,38 s e o arroz volta a brotar. A Senhora das Colheitas recolhe as espigas e se ergue aos 4,34 s. A conversa começa após os 4,8 s da animação e a derrota dos oito guardas. A terceira fala libera o portal para o marco 701, na [Estepe dos Trovões Acorrentados](ESTEPE.md).
 
 O [atlas da transformação](../assets/campanha/retorno-jade.webp) tem 12 quadros de 384 × 384 px em três colunas. A âncora fica em (192, 374). A função `harvestFrame` usa `deathTime` para retomar a cena após uma recarga. Os recortes das [criaturas](../assets/campanha/jade.webp) e do [cenário](../assets/campanha/arrozais.webp) ficam em `jadeCuts` e `riceCuts`.
 

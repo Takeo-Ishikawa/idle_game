@@ -113,7 +113,11 @@ Os mosaicos abafam os passos e os tambores atraem os vermes. No Poço do Primeir
 
 ### Marco 700 · Imperatriz das Foices de Jade
 
-Observe os reflexos na água para antecipar os golpes. No Santuário da Lua Partida, esquivar do último corte abre a guarda da Imperatriz por 1,34 s. A Senhora das Colheitas entrega sementes ao herói na despedida. O portal leva ao gerador geral no marco 701.
+Observe os reflexos na água para antecipar os golpes. No Santuário da Lua Partida, esquivar do último corte abre a guarda da Imperatriz por 1,34 s. A Senhora das Colheitas entrega sementes ao herói na despedida. O portal leva à Estepe no marco 701.
+
+### Marco 750 · Patriarca dos Chifres de Cobre
+
+No Altar da Primeira Chuva, fique entre o Patriarca e o para-raios azul. Saia de lado quando ele abaixar os chifres. Ao acertar a torre, ele recebe dano dobrado por três segundos. Após a derrota dos guardas e a transformação, ouça o Senhor das Chuvas para seguir ao marco 751. Veja os [golpes e a transformação](ESTEPE.md).
 
 ## Onde alterar
 
@@ -134,9 +138,10 @@ Observe os reflexos na água para antecipar os golpes. No Santuário da Lua Part
 | Ermitões | `cityFloor`, `march`, `palaceQueen`, `palacePhase`, `refugeFrame` | `houses`, `hermits`, `queenGestures`, `queenEffects`, `refugeAtlas` |
 | Vermes | `duneFloor`, `vibration`, `leviathan`, `leviathanFrame`, `drawRoadReturn` | `wormArt`, `ruins`, `leviathanPoses`, `leviathanEffects`, `roadAtlas` |
 | Louva-a-Deus de Jade | `riceFloor`, `riceAmbush`, `empressJade`, `jadeFrame`, `harvestFrame` | `jadeSheet`, `riceSheet`, `jadeGestures`, `jadeEffects`, `harvestAtlas` |
+| Bisões da Tempestade | `steppeFloor`, `stampede`, `patriarch`, `copperFrame`, `rainFrame` | `bisonAtlas`, `steppeAtlas`, `copperPoses`, `copperEffects`, `rainAtlas` |
 
 ## Persistência e testes
 
 A versão 16 fortalece os monstros da versão 15, que introduziu as recompensas por faixa nos territórios da versão 14. A versão 13 adiciona a nona habilidade e os PV. `readScene` assume 19 × 13 para partidas antigas sem dimensões. `restoreGame` recupera também o mapa de origem em uma dungeon. Em andares de chefe antigos sem câmara, a retomada começa na entrada da nova arena. Não altere o prefixo do salvamento entre builds. Na demonstração, Gerar mapa reinicia só a expedição de teste.
 
-Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 280 mapas dos 14 territórios, recompensas, pontos de retorno, entrada livre e 5.010 mapas do gerador geral, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei Escorpião, da Imperatriz, do Soberano, da Loba, do Basilisco, da Rainha dos Ecos, do Rei dos Galhos Brancos e da Arquivista a 30 e 60 atualizações por segundo. O teste do Farol verifica a passagem do Arquivo ao cais, o desvio do facho, os quatro golpes, os 12 quadros, a retomada e a saída no 551. O teste da Cidade cobre a durabilidade dos abrigos, os quatro ataques, a fúria, a transformação e o portal no 601. O teste do Deserto verifica os dois pisos, a distração por tambores, os ataques em fúria, a recarga durante a purificação e a saída para o 651. O teste dos Arrozais verifica os reflexos, a esquiva, a fúria, os 12 quadros da transformação, a retomada e a saída para o 701. Para inspeção visual, use `npm run demo -- laminas-desafio.html` e compare **Entrada**, **Perto da câmara** e **Chefe** em cada capítulo. Confira a [validação manual](PLANEJAMENTO.md).
+Execute `npm install` e `npm test` na raiz. As simulações usam Node, Canvas e uma interface simplificada. Elas cobrem progressão, dungeons, câmera, migrações, 300 mapas dos 15 territórios, recompensas, pontos de retorno, entrada livre e 5.010 mapas do gerador geral, cadência de dano, purificações, isolamento da demonstração, retomada durante a transformação e lutas automáticas do Rei Escorpião, da Imperatriz, do Soberano, da Loba, do Basilisco, da Rainha dos Ecos, do Rei dos Galhos Brancos e da Arquivista a 30 e 60 atualizações por segundo. O teste do Farol verifica a passagem do Arquivo ao cais, o desvio do facho, os quatro golpes, os 12 quadros, a retomada e a saída no 551. O teste da Cidade cobre a durabilidade dos abrigos, os quatro ataques, a fúria, a transformação e o portal no 601. O teste do Deserto verifica os dois pisos, a distração por tambores, os ataques em fúria, a recarga durante a purificação e a saída para o 651. O teste dos Arrozais verifica os reflexos, a esquiva, a fúria, os 12 quadros da transformação, a retomada e a saída para o 701. O teste da Estepe cobre a sobrecarga, os golpes em fúria, a recarga durante o renascimento e a saída no 751. Para inspeção visual, use `npm run demo -- laminas-desafio.html` e compare **Entrada**, **Perto da câmara** e **Chefe** em cada capítulo. Confira a [validação manual](PLANEJAMENTO.md).
