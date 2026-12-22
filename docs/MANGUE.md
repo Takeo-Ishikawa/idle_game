@@ -34,7 +34,7 @@ A Saltadora marca o destino do salto. A Cantora e o Colosso marcam áreas de dan
 - **Salto da Soberana** — deixe o círculo antes da aterrissagem. Durante o salto, as espadas não atingem a Rainha.
 - **Coro dos Submersos** — a Rainha chama até dois espíritos de guardas derrotados. A vazante da arena é ligada ao coro. Acerte o sino com uma espada em até 4,2 s para interromper a descarga e aumentar o dano recebido pela Rainha em 85% por 3,2 s.
 
-Na metade da vida, a Rainha reduz o tempo de preparação dos ataques. Depois da vitória e da derrota dos guardas, termine a conversa com a Senhora das Nascentes para seguir ao marco 801.
+Na metade da vida, a Rainha reduz o tempo de preparação dos ataques. Depois da vitória e da derrota dos guardas, termine a conversa com a Senhora das Nascentes para seguir às [Minas da Bússola Partida](MINAS.md) no marco 801.
 
 ## Recursos e validação
 
