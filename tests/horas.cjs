@@ -43,7 +43,7 @@ q.deathTime=4.8;assert(!audienceStep(0));
 for(const m of world.enemies)m.hp=0;
 audienceStep(0);assert(speaking());assert.equal($('audienceName').textContent,'Senhor das Horas');
 advanceAudience();advanceAudience();assert(!portalOpen());advanceAudience();assert(portalOpen());
-Object.assign(player,center(world.exit));update(0);assert.equal(level,951);assert(!world.clock);
+Object.assign(player,center(world.exit));update(0);assert.equal(level,951);assert(!world.clock&&world.festival);
 console.log('OK Cidade, seis ciclos, reversão, pêndulo, quatro ataques, fúria, recarga e saída 951.')
 `)
 check(`

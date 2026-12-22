@@ -1,6 +1,6 @@
 # Planejamento de Lâminas do Labirinto
 
-A campanha temática chega ao marco 950 na [Cidade das Horas Suspensas](HORAS.md). O gerador geral continua a partir do 951.
+A campanha temática chega ao marco 1000 no [Festival das Lanternas Afogadas](FESTIVAL.md). O gerador geral continua a partir do 1001.
 
 ## O que já está jogável
 
@@ -8,9 +8,9 @@ A campanha temática chega ao marco 950 na [Cidade das Horas Suspensas](HORAS.md
 | --- | --- |
 | Base do RPG | Heróis e fragmentos, espadas orbitais, forja, inventário, fusão, melhorias por posição, automação e habilidades. |
 | Progressão permanente | Pets, dungeons, artefatos, renascimento do jogador, Cidade, equipamentos, missões, títulos, marcos, trevos, gerente, companheiros e ganhos offline. |
-| Exploração | Dezenove mapas contínuos por semente, seis faixas de perigo, marcos de retorno, modo Auto, câmera 2×, minimapa, panorâmica com névoa e profundidade dos personagens. |
+| Exploração | Vinte mapas contínuos por semente, seis faixas de perigo, marcos de retorno, modo Auto, câmera 2×, minimapa, panorâmica com névoa e profundidade dos personagens. |
 | Combate | PV, Vida máxima, retorno após derrota, ataques individuais, fúria, esquiva automática, efeitos de veneno e teia. |
-| Capítulos | Seis formas comuns e um soberano por família. Dezenove câmaras com quatro golpes por chefe e desfechos com purificação, diálogo e autorização do portal. |
+| Capítulos | Seis formas comuns e um soberano por família. Vinte câmaras com quatro golpes por chefe e desfechos com purificação, diálogo e autorização do portal. |
 | Território 10 | Corvos de Tinta, Tinta Viva, quatro ataques da Arquivista, renascimento da Dama da Palavra e portal do 501. |
 | Território 11 | Águas-vivas de Âmbar, lanternas, Faroleiro das Almas, purificação em 12 quadros e passagem para o 551. |
 | Território 12 | Ermitões de Basalto, coberturas destrutíveis, Rainha das Casas Errantes, renascimento da Senhora do Abrigo em 12 quadros e saída para o 601. |
@@ -21,28 +21,18 @@ A campanha temática chega ao marco 950 na [Cidade das Horas Suspensas](HORAS.md
 | Território 17 | Tatus de Magnetita, barricadas, quatro golpes do Rei da Couraça Magnética, 12 quadros de purificação e diálogo com o Senhor do Norte. |
 | Território 18 | Corujas de Prata, telescópios, quatro ataques da Rainha dos Mil Olhos, renascimento da Senhora das Constelações em 12 quadros e passagem ao 901. |
 | Território 19 | Escaravelhos do Tempo, esferas reversíveis, quatro golpes do Rei, 12 poses de combate, oito efeitos e renascimento do Senhor das Horas em 12 quadros. |
-| Movimento | 114 formas comuns com três poses por criatura. A distância percorrida determina o ritmo. |
+| Território 20 | Raposas de Fogo-Fátuo, passarelas, altares, quatro golpes da Imperatriz e renascimento da Senhora das Travessias. |
+| Movimento | 120 formas comuns com três poses por criatura. A distância percorrida determina o ritmo. |
 
 Veja as [curvas de vida, dano, XP e ouro](TERRITORIOS.md). Falta medir uma campanha completa sem o equipamento do seletor, comparando exploração livre e Auto em aparelhos de entrada.
 
 As regras de cada encontro e os arquivos usados estão em [Campanha](CAMPANHA.md). Consulte o [README](../README.md) para economia, desbloqueios e comandos.
 
-## Proposta para o território 20 · Festival das Lanternas Afogadas
+## Próxima etapa · Bestiário
 
-Conceito em avaliação para os marcos 951–1000. O Eclipse continua reservado para mais adiante.
+Desenvolver em versão de teste uma coleção dos monstros enfrentados. Registrar descobertas e abates, mostrar a arte da criatura e informações para a próxima luta. Validar a persistência em partidas antigas, a navegação no celular e o sigilo das fichas ainda bloqueadas.
 
-A chuva libertada pelo Senhor das Horas desce pelos canais até um vale onde a procissão dos mortos perdeu o caminho. Sob as pontes vermelhas, lanternas de papel ainda ardem debaixo d’água. As Raposas de Fogo-Fátuo carregam essas chamas na ponta das caudas.
-
-| Marcos | Região | Criaturas |
-| --- | --- | --- |
-| 951–966 | Cais das Velas à Deriva | Filhote de Brasa e Raposa dos Pavios |
-| 967–982 | Mercado das Máscaras Vazias | Ladra de Chamas e Dançarina de Três Caudas |
-| 983–999 | Escadaria da Procissão | Caçadora de Seis Caudas e Guardiã das Máscaras |
-| 1000 | Santuário da Última Lanterna | Imperatriz das Nove Caudas |
-
-As raposas roubam a luz dos altares para fortalecer os ataques. Ao derrotar uma delas, o herói leva a chama até o próximo altar. Acendê-lo revela uma passarela entre dois corredores. O caminho comum permanece aberto. O Auto deve aproveitar os atalhos sem exigir que o jogador acenda todos os altares.
-
-Na arena, três altares cercam a Imperatriz. Cada chama devolvida liberta três caudas e enfraquece um ataque. A luta pode terminar pela força das espadas. Na purificação, a **Senhora das Travessias** conduz as lanternas até a superfície e abre o caminho para o marco 1001.
+O Eclipse continua reservado para mais adiante.
 
 ## Pendências sem data definida
 
@@ -54,4 +44,4 @@ O áudio próprio do Abismo segue pendente. A Loja continua reservada. Melhorias
 - [ ] Usar o mapa por toque, pinça e mouse. Confirmar que a névoa não revela inimigos distantes e que a câmera volta ao herói ao fechar.
 - [ ] Passar atrás dos chefes e depois à frente. Conferir as patas, sombras e o ponto de apoio das formas purificadas.
 - [ ] Vencer com e sem guardas vivos, aguardar o diálogo e concluir a última fala. Reabrir a partida durante a animação, durante a conversa e após abrir o portal.
-- [ ] Conferir 50 → 51, 100 → 101, 150 → 151, 200 → 201, 250 → 251, 300 → 301, 350 → 351, 400 → 401, 450 → 451, 500 → 501, 550 → 551, 600 → 601, 650 → 651, 700 → 701, 750 → 751, 800 → 801, 850 → 851, 900 → 901 e 950 → 951 em tela pequena. Medir o tempo de abertura e o uso de memória dos atlas em aparelho de entrada.
+- [ ] Conferir 50 → 51, 100 → 101, 150 → 151, 200 → 201, 250 → 251, 300 → 301, 350 → 351, 400 → 401, 450 → 451, 500 → 501, 550 → 551, 600 → 601, 650 → 651, 700 → 701, 750 → 751, 800 → 801, 850 → 851, 900 → 901, 950 → 951 e 1000 → 1001 em tela pequena. Medir o tempo de abertura e o uso de memória dos atlas em aparelho de entrada.

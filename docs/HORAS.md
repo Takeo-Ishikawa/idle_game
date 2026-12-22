@@ -18,7 +18,7 @@ No mapa de 81 × 61 células, a Larva ataca por contato. Os demais escaravelhos 
 - **Retrocesso** lança seis esferas. Alinhe o Rei, o pêndulo dourado e o herói para que o retorno acerte o pêndulo e abra a guarda por 3,2 s.
 - **Décima Terceira Badalada** percorre as doze horas e termina na posição inicial do herói.
 
-Ao chegar à metade da vida, o Rei acelera os ataques e lança nove esferas. A derrota revela o Senhor das Horas em 12 quadros. Elimine os guardas e conclua o diálogo para liberar o 951.
+Ao chegar à metade da vida, o Rei acelera os ataques e lança nove esferas. A derrota revela o Senhor das Horas em 12 quadros. Elimine os guardas e conclua o diálogo para liberar o 951, no [Festival das Lanternas Afogadas](FESTIVAL.md).
 
 ## Arte e validação
 

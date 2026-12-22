@@ -926,7 +926,7 @@ vm.runInContext(`
   start(178);
   for(const [floor,count,base] of [[1,10,50],[2,10,71],[7,10,184],[10,null,260],
     [11,null,286],[15,null,400],[20,null,558],[50,9,2034],[100,9,stageHealth(100,false)],
-    [200,9,stageHealth(200,false)],[500,9,stageHealth(500,false)],[1000,null,21826544950]]){
+    [200,9,stageHealth(200,false)],[500,9,stageHealth(500,false)],[1000,9,stageHealth(1000,false)],[1100,null,stageHealth(1100,true)]]){
     const values=new Set();
     for(let seed=0;seed<40;seed++){
       const w=generate(seed,floor);
@@ -1077,7 +1077,7 @@ const monsterStore=new Map();
 vm.runInContext(`
   start(42);
   assert(world.giant&&world.enemies.every(m=>m.slime===m.zone));
-  level=951;enterFloor();assert.ok(world.enemies.every(m=>m.monsterType>=1 && m.monsterType<=26));
+  level=1001;enterFloor();assert.ok(world.enemies.every(m=>m.monsterType>=1 && m.monsterType<=26));
   const original=world.enemies.map(monsterAppearance).join();
   for(let i=0;i<5;i++){
     raidBook.keys[i]=1;
@@ -1090,7 +1090,7 @@ vm.runInContext(`
   assert.ok(world.ice && world.throne && world.enemies.some(m=>m.king));
   level=400;enterFloor();assert(world.echo&&world.throne);
   level=500;enterFloor();assert(world.archive&&world.throne);
-  level=1000;enterFloor();
+  level=1100;enterFloor();
   assert.ok(world.enemies.every(m=>m.monsterType>=27 && m.monsterType<=35));
   level=350;enterFloor();assert(world.glass&&world.throne);
   level=450;enterFloor();assert(world.ivory&&world.throne);
