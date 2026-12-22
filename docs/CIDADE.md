@@ -31,7 +31,7 @@ Com metade da vida, a Rainha interrompe o golpe atual. Após 1,3 s de fúria, a 
 
 Nos primeiros 0,96 s, as torres cedem. Aos 1,82 s, a porta de cobre se abre. A Senhora surge entre os escombros e acende a lanterna. A forma final aparece aos 4,33 s. O jogo salva o tempo da cena em `deathTime`.
 
-A conversa começa após 4,8 s e a derrota dos guardas. A Senhora mostra ao herói a última inscrição do nome do irmão e lhe entrega a chave de casa na despedida. A terceira fala libera o portal para o marco 601, onde o gerador geral retoma a campanha.
+A conversa começa após 4,8 s e a derrota dos guardas. A Senhora mostra ao herói a última inscrição do nome do irmão e lhe entrega a chave de casa na despedida. A terceira fala libera o portal para o marco 601, na entrada do [Deserto dos Passos Ocultos](DESERTO.md).
 
 ## Recursos e testes
 

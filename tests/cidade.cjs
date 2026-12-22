@@ -55,6 +55,6 @@ assert(!speaking()&&!portalOpen());
 update(.04);assert.equal(refugeFrame(q.deathTime),11);
 assert(speaking()&&!portalOpen());
 advanceAudience();advanceAudience();assert(!portalOpen());advanceAudience();assert(portalOpen());
-Object.assign(player,center(world.exit));update(0);assert(level===601&&!world.city);
+Object.assign(player,center(world.exit));update(0);assert(level===601&&world.dunes&&!world.city);
 console.log('OK Cidade, seis formas, cobertura, recarga, quatro ataques, fúria e saída 601.');
 `);
