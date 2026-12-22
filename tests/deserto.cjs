@@ -44,6 +44,6 @@ assert.equal(q.deathTime,2.1);assert.equal(roadFrame(q.deathTime),5);
 for(let j=0;j<80;j++)update(1/30);
 assert(!speaking()&&!portalOpen());update(.04);assert.equal(roadFrame(q.deathTime),11);
 assert(speaking());advanceAudience();advanceAudience();assert(!portalOpen());advanceAudience();assert(portalOpen());
-Object.assign(player,center(world.exit));update(0);assert(level===651&&!world.dunes);
+Object.assign(player,center(world.exit));update(0);assert(level===651&&world.jade&&!world.dunes);
 console.log('OK Deserto, seis formas, vibração, tambor, recarga, quatro ataques, fúria, diálogo e saída 651.')
 `)

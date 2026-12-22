@@ -42,7 +42,7 @@ Ao chegar a 50% dos PV, o Leviatã entra em fúria e reduz em 20% a preparação
 
 A porcelana se rompe e a coroa desaparece entre os cacos. Aos 1,91 s, uma luz atravessa os fragmentos. Aos 2,36 s, a silhueta do guardião surge de joelhos. Ele recupera o cajado e assume a postura final aos 4,34 s.
 
-O [atlas da transformação](../assets/campanha/retorno-leviata.webp) contém 12 quadros de 384 × 384 px em três colunas. A âncora de chão fica em (192, 374). A função `roadFrame` usa o tempo salvo em `deathTime`. A conversa aguarda os 4,8 s da animação e a derrota dos oito guardas. A terceira fala libera o portal para o marco 651, onde o gerador geral retoma a campanha.
+O [atlas da transformação](../assets/campanha/retorno-leviata.webp) contém 12 quadros de 384 × 384 px em três colunas. A âncora de chão fica em (192, 374). A função `roadFrame` usa o tempo salvo em `deathTime`. A conversa aguarda os 4,8 s da animação e a derrota dos oito guardas. A terceira fala libera o portal para o marco 651, na entrada dos [Arrozais da Lua Partida](JADE.md).
 
 ## Validação
 

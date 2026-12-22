@@ -3,7 +3,7 @@ const store=new Map();
 const session=()=>open(store,undefined,'?teste=1',class{naturalWidth=0});
 vm.runInContext(`
 const gates=new Set();
-for(let chapter=0;chapter<13;chapter++)for(let seed=1;seed<=20;seed++){
+for(let chapter=0;chapter<14;chapter++)for(let seed=1;seed<=20;seed++){
  const n=chapter*50+1,m=expedition(seed,n),f=flood(m.cells,m.exit,m.cols);
  assert.equal(m.cols*m.rows,4941);
  assert.equal(f.queue.length,m.cells.reduce((a,b)=>a+b));
@@ -59,5 +59,5 @@ audienceStep(.1);assert(!portalOpen());advanceAudience();advanceAudience();asser
 assert(portalOpen());Object.assign(player,center(world.exit));update(0);
 assert.equal(level,51);assert(world.giant&&world.forest);
 assert.equal(localDepth(),1);
-console.log('OK 260 territórios, 49 marcos, seis zonas, entrada livre, recarga, portal e transição para a floresta.')
+console.log('OK 280 territórios, 49 marcos, seis zonas, entrada livre, recarga, portal e transição para a floresta.')
 `,session());
