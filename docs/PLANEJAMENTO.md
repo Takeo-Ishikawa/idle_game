@@ -1,6 +1,6 @@
 # Planejamento de Lâminas do Labirinto
 
-A campanha temática chega ao marco 850 nas [Minas da Bússola Partida](MINAS.md). O gerador geral continua a partir do 851.
+A campanha temática chega ao marco 900 no [Observatório do Céu Invertido](OBSERVATORIO.md). O gerador geral continua a partir do 901.
 
 ## O que já está jogável
 
@@ -8,9 +8,9 @@ A campanha temática chega ao marco 850 nas [Minas da Bússola Partida](MINAS.md
 | --- | --- |
 | Base do RPG | Heróis e fragmentos, espadas orbitais, forja, inventário, fusão, melhorias por posição, automação e habilidades. |
 | Progressão permanente | Pets, dungeons, artefatos, renascimento do jogador, Cidade, equipamentos, missões, títulos, marcos, trevos, gerente, companheiros e ganhos offline. |
-| Exploração | Quinze mapas contínuos por semente, seis faixas de perigo, marcos de retorno, modo Auto, câmera 2×, minimapa, panorâmica com névoa e profundidade dos personagens. |
+| Exploração | Dezoito mapas contínuos por semente, seis faixas de perigo, marcos de retorno, modo Auto, câmera 2×, minimapa, panorâmica com névoa e profundidade dos personagens. |
 | Combate | PV, Vida máxima, retorno após derrota, ataques individuais, fúria, esquiva automática, efeitos de veneno e teia. |
-| Capítulos | Seis formas comuns e um soberano por família. Quinze câmaras com quatro golpes por chefe e desfechos com purificação, diálogo e autorização do portal. |
+| Capítulos | Seis formas comuns e um soberano por família. Dezoito câmaras com quatro golpes por chefe e desfechos com purificação, diálogo e autorização do portal. |
 | Território 10 | Corvos de Tinta, Tinta Viva, quatro ataques da Arquivista, renascimento da Dama da Palavra e portal do 501. |
 | Território 11 | Águas-vivas de Âmbar, lanternas, Faroleiro das Almas, purificação em 12 quadros e passagem para o 551. |
 | Território 12 | Ermitões de Basalto, coberturas destrutíveis, Rainha das Casas Errantes, renascimento da Senhora do Abrigo em 12 quadros e saída para o 601. |
@@ -19,28 +19,29 @@ A campanha temática chega ao marco 850 nas [Minas da Bússola Partida](MINAS.md
 | Território 15 | Bisões da Tempestade, investidas, três para-raios, quatro ataques do Patriarca e renascimento do Senhor das Chuvas em 12 quadros. |
 | Território 16 | Marés, atalhos, Rãs de Âmbar, quatro ataques da Rainha, sino e renascimento da Senhora das Nascentes. |
 | Território 17 | Tatus de Magnetita, barricadas, quatro golpes do Rei da Couraça Magnética, 12 quadros de purificação e diálogo com o Senhor do Norte. |
-| Movimento | 102 formas comuns com três poses por criatura. A distância percorrida determina o ritmo. |
+| Território 18 | Corujas de Prata, telescópios, quatro ataques da Rainha dos Mil Olhos, renascimento da Senhora das Constelações em 12 quadros e passagem ao 901. |
+| Movimento | 108 formas comuns com três poses por criatura. A distância percorrida determina o ritmo. |
 
 Veja as [curvas de vida, dano, XP e ouro](TERRITORIOS.md). Falta medir uma campanha completa sem o equipamento do seletor, comparando exploração livre e Auto em aparelhos de entrada.
 
 As regras de cada encontro e os arquivos usados estão em [Campanha](CAMPANHA.md). Consulte o [README](../README.md) para economia, desbloqueios e comandos.
 
-## Proposta para o território 18 · Observatório do Céu Invertido
+## Proposta para o território 19 · Cidade das Horas Suspensas
 
-Conceito em avaliação para os marcos 851–900. O Eclipse fica reservado para mais adiante.
+Conceito em avaliação para os marcos 901–950. O Eclipse fica reservado para mais adiante.
 
-Ao deixar as Minas, a agulha da bússola aponta para baixo. Sob as passarelas de vidro do observatório há um céu estrelado. As Corujas de Prata vigiam o caminho entre telescópios de latão, cúpulas rachadas e mapas de constelações desenhados no mármore azul.
+A estrela indicada pela Senhora das Constelações parece imóvel sobre uma cidade de bronze. Ao chegar, o herói encontra chuva parada no ar, fitas de procissão suspensas ao vento e uma torre que marca o mesmo segundo há séculos. Escaravelhos do Tempo empurram esferas de vidro cheias de minutos roubados.
 
 | Marcos | Região | Criaturas |
 | --- | --- | --- |
-| 851–866 | Terraços do Crepúsculo | Filhote de Prata e Sentinela do Ocaso |
-| 867–882 | Galerias dos Astrolábios | Caçadora de Cometas e Vigia de Bronze |
-| 883–899 | Cúpula das Estrelas Caídas | Oráculo de Plumas e Guardiã do Zênite |
-| 900 | Câmara do Firmamento | Rainha dos Mil Olhos |
+| 901–916 | Praça da Chuva Imóvel | Larva de Latão e Rolador de Segundos |
+| 917–932 | Oficinas dos Ponteiros | Escaravelho de Corda e Sentinela do Pêndulo |
+| 933–949 | Aquedutos da Ampulheta | Devorador de Minutos e Guardião da Última Hora |
+| 950 | Torre da Hora Morta | Rei dos Instantes Perdidos |
 
-As corujas giram a cabeça antes de fixar uma presa. Durante a mira, o piso mostra um cone pontilhado. Quando o contorno se fecha, a coruja mergulha na última posição marcada. O herói pode sair de lado ou interromper a mira atrás de um telescópio. A sombra sobre o vidro antecipa a aproximação da ave.
+As esferas deixam um rastro de areia dourada. Antes da segunda badalada, setas no chão avisam que elas percorrerão o mesmo caminho de volta. O jogador pode atrair um escaravelho para a trajetória e quebrar sua couraça. O Auto deve antecipar o retorno e evitar o trajeto marcado.
 
-Na câmara, a Rainha projeta cópias entre as constelações. Só a verdadeira aparece refletida no céu sob o vidro. A bússola acompanha a verdadeira também, para que o jogador possa identificar o alvo sem depender apenas do reflexo. Ao libertá-la, as penas de prata voltam ao céu como estrelas e a **Senhora das Constelações** revela o próximo caminho.
+Na torre, o Rei tenta manter a cidade presa no instante anterior à catástrofe. Faça uma esfera atingir o pêndulo para abrir a guarda dele. Quando o **Senhor das Horas** for libertado, a chuva finalmente tocará o chão.
 
 ## Pendências sem data definida
 
@@ -52,4 +53,4 @@ O áudio próprio do Abismo segue pendente. A Loja continua reservada. Melhorias
 - [ ] Usar o mapa por toque, pinça e mouse. Confirmar que a névoa não revela inimigos distantes e que a câmera volta ao herói ao fechar.
 - [ ] Passar atrás dos chefes e depois à frente. Conferir as patas, sombras e o ponto de apoio das formas purificadas.
 - [ ] Vencer com e sem guardas vivos, aguardar o diálogo e concluir a última fala. Reabrir a partida durante a animação, durante a conversa e após abrir o portal.
-- [ ] Conferir 50 → 51, 100 → 101, 150 → 151, 200 → 201, 250 → 251, 300 → 301, 350 → 351, 400 → 401, 450 → 451, 500 → 501, 550 → 551, 600 → 601, 650 → 651, 700 → 701, 750 → 751, 800 → 801 e 850 → 851 em tela pequena. Medir o tempo de abertura e o uso de memória dos atlas em aparelho de entrada.
+- [ ] Conferir 50 → 51, 100 → 101, 150 → 151, 200 → 201, 250 → 251, 300 → 301, 350 → 351, 400 → 401, 450 → 451, 500 → 501, 550 → 551, 600 → 601, 650 → 651, 700 → 701, 750 → 751, 800 → 801, 850 → 851 e 900 → 901 em tela pequena. Medir o tempo de abertura e o uso de memória dos atlas em aparelho de entrada.

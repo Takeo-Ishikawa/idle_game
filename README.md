@@ -1,6 +1,6 @@
 # Lâminas do Labirinto
 
-RPG idle de exploração com espadas orbitais. Os primeiros 850 andares são marcos em dezessete labirintos contínuos de 81 × 61 células. O herói explora os corredores e liberta dezessete guardiões da mesma família. A campanha continua com labirintos procedurais depois das Minas da Bússola Partida.
+RPG idle de exploração com espadas orbitais. Os primeiros 900 andares são marcos em dezoito labirintos contínuos de 81 × 61 células. O herói explora os corredores e liberta dezoito guardiões da mesma família. A campanha continua com labirintos procedurais depois do Observatório do Céu Invertido.
 
 | Marcos | Território | Guardião | Forma purificada |
 | --- | --- | --- | --- |
@@ -21,18 +21,19 @@ RPG idle de exploração com espadas orbitais. Os primeiros 850 andares são mar
 | 701–750 | [Estepe dos Trovões Acorrentados](docs/ESTEPE.md) | Patriarca dos Chifres de Cobre | Senhor das Chuvas |
 | 751–800 | [Manguezal dos Sinos Submersos](docs/MANGUE.md) | Rainha da Garganta de Âmbar | Senhora das Nascentes |
 | 801–850 | [Minas da Bússola Partida](docs/MINAS.md) | Rei da Couraça Magnética | Senhor do Norte |
+| 851–900 | [Observatório do Céu Invertido](docs/OBSERVATORIO.md) | Rainha dos Mil Olhos | Senhora das Constelações |
 
 [Campanha, combate e animações](docs/CAMPANHA.md) · [Planejamento e pendências](docs/PLANEJAMENTO.md) · [Quadros do Rei](arte/rei-escorpiao)
 
-![A couraça do Rei se fragmenta e o Senhor do Norte recupera a bússola](assets/campanha/retorno-norte.webp)
+![A Rainha dos Mil Olhos renasce como Senhora das Constelações](assets/campanha/constelacoes.webp)
 
-As 102 formas comuns dos 17 territórios têm três poses de movimento cada. Veja os [ciclos dos territórios 1 a 15](docs/MOVIMENTOS.md), os [saltos das Rãs de Âmbar](docs/MANGUE.md#movimento-dos-seis-monstros) e as [investidas dos Tatus de Magnetita](docs/MINAS.md). Para gerar uma versão portátil com o seletor de territórios, use `node tools/demo-movimentos.cjs laminas-movimentos.html`.
+As 108 formas comuns dos 18 territórios têm três poses de movimento cada. Veja os [ciclos dos territórios 1 a 15](docs/MOVIMENTOS.md), os [saltos das Rãs de Âmbar](docs/MANGUE.md#movimento-dos-seis-monstros), as [investidas dos Tatus de Magnetita](docs/MINAS.md) e os [voos das Corujas de Prata](docs/OBSERVATORIO.md). Para gerar uma versão portátil com o seletor de territórios, use `node tools/demo-movimentos.cjs laminas-movimentos.html`.
 
 ## Como jogar e testar
 
 Abra `index.html` mantendo a pasta `assets` ao lado. Para usar sempre a mesma origem de salvamento, execute `python -m http.server 8000` na raiz e abra [a campanha](http://localhost:8000/).
 
-Para testar o Rei da Couraça Magnética diretamente, abra [o seletor de mapas](http://localhost:8000/?teste=1), escolha **17 · Chefe**, clique em **Gerar mapa** e ative **Auto** ou jogue manualmente. Gerar um mapa reinicia a expedição de teste e fornece nível e espadas de demonstração. A campanha usa `laminas.save` e os testes usam `teste-territorios.save`. Se trocar de navegador, porta ou aparelho, o progresso local não é transferido.
+Para testar a Rainha dos Mil Olhos diretamente, abra [o seletor de mapas](http://localhost:8000/?teste=1), escolha **18 · Chefe**, clique em **Gerar mapa** e ative **Auto** ou jogue manualmente. Gerar um mapa reinicia a expedição de teste e fornece nível e espadas de demonstração. A campanha usa `laminas.save` e os testes usam `teste-territorios.save`. Se trocar de navegador, porta ou aparelho, o progresso local não é transferido.
 
 Com Node.js, execute `npm run demo -- laminas-desafio.html` para produzir `laminas-desafio.html`. Esse arquivo incorpora as imagens e abre no modo de teste sem servidor. Para publicar mudanças no jogo, edite a fonte e os recursos separados.
 
@@ -41,7 +42,7 @@ Para abrir diretamente a câmara da Imperatriz na primeira execução, gere a ve
 ## Estado atual
 
 - Use WASD, setas ou toque. Procure o arco dourado. Basta alcançá-lo para entrar na câmara. Auto segue a rota até o arco e pode parar para atacar. Dentro da câmara, derrote o chefe e os demais inimigos e conclua o diálogo para liberar o portal. Os baús continuam desativados.
-- Fora das dezessete famílias temáticas, os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
+- Fora das dezoito famílias temáticas, os monstros usam 40 animações de quatro quadros a 6 fps e uma animação de derrota de nove quadros a 14 fps. Os tipos 1 a 26 são comuns, 27 a 35 são especiais e 36 a 40 identificam as dungeons e incursões de sorte. A aparência fica no campo opcional `monsterType` de cada inimigo.
 - A câmera segue o herói com zoom fixo de 2× em labirintos e câmaras de chefes. As dungeons de recursos mostram a sala inteira. Abra o minimapa para mover a visão panorâmica, ampliar e identificar herói, inimigos e saída nas áreas reveladas.
 - Interface para celular com navegação fixa e atalhos no Menu superior.
 - O maior andar alcançado libera o Pet no 3, a invocação e o aprimoramento de heróis no 7 e a Cidade no 15. As liberações permanecem após renascer ou iniciar outra expedição. Maçãs e rubis acumulam desde o início. Antes do andar 3, o pet não acompanha o personagem nem concede bônus.
@@ -104,6 +105,6 @@ Com Node.js 22 ou superior, execute `npm install` e `npm test`. Para mudanças d
 
 A distância pelo caminho até a câmara define seis faixas de perigo. Avançar pelos 49 marcos libera os mesmos recursos dos antigos andares. Voltar a uma área mais fácil mantém o progresso. O 50º marco de cada território corresponde à câmara.
 
-Veja [Territórios e dificuldade](docs/TERRITORIOS.md) para consultar vida, dano, recompensas e resultados do Auto. O [guia da campanha](docs/CAMPANHA.md) descreve os dezessete encontros. A partir do 851, o gerador geral volta a criar andares independentes com saída após a eliminação dos inimigos.
+Veja [Territórios e dificuldade](docs/TERRITORIOS.md) para consultar vida, dano, recompensas e resultados do Auto. O [guia da campanha](docs/CAMPANHA.md) descreve os dezoito encontros. A partir do 901, o gerador geral volta a criar andares independentes com saída após a eliminação dos inimigos.
 
 O salvamento da campanha usa a versão 16. Ao retomar uma expedição antiga, termine o mapa em andamento para entrar na nova geração. Nas partidas com territórios já existentes, a migração preserva abates e a fração de vida restante dos inimigos.

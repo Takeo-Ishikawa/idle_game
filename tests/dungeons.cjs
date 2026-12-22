@@ -1077,7 +1077,7 @@ const monsterStore=new Map();
 vm.runInContext(`
   start(42);
   assert(world.giant&&world.enemies.every(m=>m.slime===m.zone));
-  level=851;enterFloor();assert.ok(world.enemies.every(m=>m.monsterType>=1 && m.monsterType<=26));
+  level=901;enterFloor();assert.ok(world.enemies.every(m=>m.monsterType>=1 && m.monsterType<=26));
   const original=world.enemies.map(monsterAppearance).join();
   for(let i=0;i<5;i++){
     raidBook.keys[i]=1;
@@ -1090,7 +1090,7 @@ vm.runInContext(`
   assert.ok(world.ice && world.throne && world.enemies.some(m=>m.king));
   level=400;enterFloor();assert(world.echo&&world.throne);
   level=500;enterFloor();assert(world.archive&&world.throne);
-  level=900;enterFloor();
+  level=1000;enterFloor();
   assert.ok(world.enemies.every(m=>m.monsterType>=27 && m.monsterType<=35));
   level=350;enterFloor();assert(world.glass&&world.throne);
   level=450;enterFloor();assert(world.ivory&&world.throne);

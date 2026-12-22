@@ -4,7 +4,7 @@
 
 Abra [o seletor de teste](http://localhost:8000/?teste=1) com o servidor do [README](../README.md). Selecione **1 · Entrada**, pressione **Gerar mapa** e use as setas, WASD, toque ou Auto. O seletor oferece uma partida equipada para a demonstração. Gerar mapa reinicia o teste. A gravação de teste usa teste-territorios.save.
 
-Os dezessete capítulos têm um mapa de 81 × 61 blocos cada. A área jogável varia conforme a semente. A saída das antigas fases desapareceu. Procure o arco dourado da câmara, indicado por um losango quando descoberto. É possível passar pelos inimigos. Ao entrar, a luta fica restrita à arena e o mapa ampliado mantém o trecho explorado. O portal para o próximo capítulo exige o chefe, os oito guardas e eventuais invocações e o fim da conversa. O conteúdo geral após o 850 mantém a geração anterior.
+Os dezoito capítulos têm um mapa de 81 × 61 blocos cada. A área jogável varia conforme a semente. A saída das antigas fases desapareceu. Procure o arco dourado da câmara, indicado por um losango quando descoberto. É possível passar pelos inimigos. Ao entrar, a luta fica restrita à arena e o mapa ampliado mantém o trecho explorado. O portal para o próximo capítulo exige o chefe, os oito guardas e eventuais invocações e o fim da conversa. O conteúdo geral após o 900 mantém a geração anterior.
 
 ## Perigo e progresso
 
@@ -36,7 +36,7 @@ Cada território após o primeiro soma 66% do ouro e 190% da XP da tabela inicia
 
 ## Dificuldade da campanha
 
-Os dezessete territórios têm multiplicadores fixos sobre a versão de equilíbrio. A função `corridorHP` interpola os ajustes por capítulo sobre `stageHealth` e adiciona 15% para elites. A vida de monstros comuns e elites cresce em 2,20 / 2,36 / 2,52 / 2,68 / 2,84 / 3,00 vezes conforme a faixa. Guardas recebem 2,4 vezes a vida anterior. Chefes têm o dobro de vida. A resistência das invocações deriva da vida do chefe. A Dama tem 24.408 PV sem reduções.
+Os dezoito territórios têm multiplicadores fixos sobre a versão de equilíbrio. A função `corridorHP` interpola os ajustes por capítulo sobre `stageHealth` e adiciona 15% para elites. A vida de monstros comuns e elites cresce em 2,20 / 2,36 / 2,52 / 2,68 / 2,84 / 3,00 vezes conforme a faixa. Guardas recebem 2,4 vezes a vida anterior. Chefes têm o dobro de vida. A resistência das invocações deriva da vida do chefe. A Dama tem 24.408 PV sem reduções.
 
 O dano recebido nos corredores é multiplicado por 1,8. Nas câmaras o fator começa em 2,2 e sobe 0,1 por capítulo até 3,6. Inclui contato, veneno e magias. O primeiro golpe de contato exige 30% do período de ataque nos corredores e 35% nas câmaras, antes 45%. O intervalo entre golpes continua específico de cada criatura.
 
@@ -51,3 +51,5 @@ Na [Estepe](ESTEPE.md), o Auto completou as sementes 1 a 5 com 1, 2, 2, 1 e 2 de
 No [Manguezal](MANGUE.md), as sementes 1 a 5 chegaram ao marco 801 com 2, 3, 2, 1 e 2 derrotas. Os percursos levaram de 146 a 187 segundos simulados a 30 atualizações por segundo. Para reproduzir com o equipamento do seletor, execute `node tools/auto-mangue.cjs`.
 
 Nas [Minas](MINAS.md), o Auto passou do marco 801 ao 851 com 2, 1, 1, 2 e 2 derrotas nas sementes 1 a 5. Os percursos levaram entre 125 e 213 segundos simulados a 30 atualizações por segundo. Para reproduzir com o herói de nível 595 e quatro espadas de grau 24, execute `node tools/auto-minas.cjs`. A abertura de atalhos pelas investidas é opcional.
+
+No [Observatório](OBSERVATORIO.md), o Auto chegou do marco 851 ao 901 com 2, 1, 2, 2 e 1 derrotas nas sementes 1 a 5. Os percursos levaram de 154 a 225 segundos simulados a 30 atualizações por segundo. Execute `node tools/auto-ceu.cjs` para repetir com nível 630 e quatro espadas de grau 25.
