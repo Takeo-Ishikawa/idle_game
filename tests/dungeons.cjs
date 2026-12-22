@@ -1077,7 +1077,7 @@ const monsterStore=new Map();
 vm.runInContext(`
   start(42);
   assert(world.giant&&world.enemies.every(m=>m.slime===m.zone));
-  level=901;enterFloor();assert.ok(world.enemies.every(m=>m.monsterType>=1 && m.monsterType<=26));
+  level=951;enterFloor();assert.ok(world.enemies.every(m=>m.monsterType>=1 && m.monsterType<=26));
   const original=world.enemies.map(monsterAppearance).join();
   for(let i=0;i<5;i++){
     raidBook.keys[i]=1;
@@ -1094,8 +1094,8 @@ vm.runInContext(`
   assert.ok(world.enemies.every(m=>m.monsterType>=27 && m.monsterType<=35));
   level=350;enterFloor();assert(world.glass&&world.throne);
   level=450;enterFloor();assert(world.ivory&&world.throne);
-  level=950;enterFloor();
-  assert.ok(world.enemies.every(m=>m.max===stageHealth(950,m.monsterType>26,stageReduction(false))));
+  level=1050;enterFloor();
+  assert.ok(world.enemies.every(m=>m.max===stageHealth(1050,m.monsterType>26,stageReduction(false))));
   addLuckyInvaders();
   assert.ok(world.enemies.slice(0,5).every(m=>m.monsterType===36+world.luckyType));
   const mob=world.enemies[6];
@@ -1111,7 +1111,7 @@ assert.equal(vm.runInContext('monsterAppearance(world.enemies[0])',openGame(mons
 for(const mob of monsterSave.scene.world.enemies)delete mob.monsterType;
 monsterStore.set('laminas.save',JSON.stringify(monsterSave));
 vm.runInContext(`
-  assert.equal(level,950);
+  assert.equal(level,1050);
   assert.ok(world.enemies.every(m=>whole(monsterAppearance(m),1,40)));
   render();
 `,openGame(monsterStore));

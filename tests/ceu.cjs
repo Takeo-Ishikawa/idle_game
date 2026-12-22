@@ -44,7 +44,7 @@ assert.equal(world.enemies.find(e=>e.king).deathTime,2.5);
 for(let n=0;n<72;n++)update(1/30);
 assert(speaking());assert.equal($('audienceName').textContent,'Senhora das Constelações');
 advanceAudience();advanceAudience();assert(!portalOpen());advanceAudience();assert(portalOpen());
-Object.assign(player,center(world.exit));update(0);assert.equal(level,901);assert(!world.sky);
+Object.assign(player,center(world.exit));update(0);assert.equal(level,901);assert(!world.sky&&world.clock);
 console.log('OK Observatório, seis voos, cobertura, mira, quatro ataques, fúria, recarga, diálogo e portal 901.')
 `)
 check(`

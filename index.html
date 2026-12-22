@@ -311,7 +311,7 @@ main:has(#swordPanel[hidden]) .board:has(.overlay[hidden]){display:none}
 </header>
 <div id="mapTools" hidden style="padding:6px 8px;background:#1b302e;display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;color:#b4e5d1">
   <div><b>Teste de labirintos</b><br><span id="demoGrid"></span></div>
-  <select id="demoFloor" aria-label="Labirinto e região de teste" style="font:inherit;border:1px solid #648f7b;background:#10201d;color:#ffdb9c;padding:8px 3px;border-radius:6px"><option value="1" selected>1 · Entrada</option><option value="17">1 · Região II</option><option value="33">1 · Região III</option><option value="46">1 · Perto da câmara</option><option value="50">1 · Chefe</option><option value="51">2 · Entrada</option><option value="67">2 · Região II</option><option value="83">2 · Região III</option><option value="96">2 · Perto da câmara</option><option value="100">2 · Chefe</option><option value="101">3 · Entrada</option><option value="117">3 · Região II</option><option value="133">3 · Região III</option><option value="146">3 · Perto da câmara</option><option value="150">3 · Chefe</option><option value="151">4 · Entrada</option><option value="167">4 · Região II</option><option value="183">4 · Região III</option><option value="196">4 · Perto da câmara</option><option value="200">4 · Chefe</option><option value="201">5 · Entrada</option><option value="217">5 · Região II</option><option value="233">5 · Região III</option><option value="246">5 · Perto da câmara</option><option value="250">5 · Chefe</option><option value="251">6 · Entrada</option><option value="267">6 · Região II</option><option value="283">6 · Região III</option><option value="296">6 · Perto da câmara</option><option value="300">6 · Chefe</option><option value="301">7 · Entrada</option><option value="317">7 · Região II</option><option value="333">7 · Região III</option><option value="346">7 · Perto da câmara</option><option value="350">7 · Chefe</option><option value="351">8 · Entrada</option><option value="367">8 · Região II</option><option value="383">8 · Região III</option><option value="396">8 · Perto da câmara</option><option value="400">8 · Chefe</option><option value="401">9 · Entrada</option><option value="417">9 · Região II</option><option value="433">9 · Região III</option><option value="446">9 · Perto da câmara</option><option value="450">9 · Chefe</option><option value="451">10 · Entrada</option><option value="467">10 · Região II</option><option value="483">10 · Região III</option><option value="496">10 · Perto da câmara</option><option value="500">10 · Chefe</option><option value="501">11 · Entrada</option><option value="517">11 · Região II</option><option value="533">11 · Região III</option><option value="546">11 · Perto da câmara</option><option value="550">11 · Chefe</option><option value="551">12 · Entrada</option><option value="567">12 · Região II</option><option value="583">12 · Região III</option><option value="596">12 · Perto da câmara</option><option value="600">12 · Chefe</option><option value="601">13 · Entrada</option><option value="617">13 · Região II</option><option value="633">13 · Região III</option><option value="646">13 · Perto da câmara</option><option value="650">13 · Chefe</option><option value="651">14 · Entrada</option><option value="667">14 · Região II</option><option value="683">14 · Região III</option><option value="696">14 · Perto da câmara</option><option value="700">14 · Chefe</option><option value="701">15 · Entrada</option><option value="717">15 · Região II</option><option value="733">15 · Região III</option><option value="746">15 · Perto da câmara</option><option value="750">15 · Chefe</option><option value="751">16 · Entrada</option><option value="767">16 · Região II</option><option value="783">16 · Região III</option><option value="796">16 · Perto da câmara</option><option value="800">16 · Chefe</option><option value="801">17 · Entrada</option><option value="817">17 · Região II</option><option value="833">17 · Região III</option><option value="846">17 · Perto da câmara</option><option value="850">17 · Chefe</option><option value="851">18 · Entrada</option><option value="867">18 · Região II</option><option value="883">18 · Região III</option><option value="896">18 · Perto da câmara</option><option value="900">18 · Chefe</option><option value="901">901 · Continuação</option></select>
+  <select id="demoFloor" aria-label="Labirinto e região de teste" style="font:inherit;border:1px solid #648f7b;background:#10201d;color:#ffdb9c;padding:8px 3px;border-radius:6px"><option value="1" selected>1 · Entrada</option><option value="17">1 · Região II</option><option value="33">1 · Região III</option><option value="46">1 · Perto da câmara</option><option value="50">1 · Chefe</option><option value="51">2 · Entrada</option><option value="67">2 · Região II</option><option value="83">2 · Região III</option><option value="96">2 · Perto da câmara</option><option value="100">2 · Chefe</option><option value="101">3 · Entrada</option><option value="117">3 · Região II</option><option value="133">3 · Região III</option><option value="146">3 · Perto da câmara</option><option value="150">3 · Chefe</option><option value="151">4 · Entrada</option><option value="167">4 · Região II</option><option value="183">4 · Região III</option><option value="196">4 · Perto da câmara</option><option value="200">4 · Chefe</option><option value="201">5 · Entrada</option><option value="217">5 · Região II</option><option value="233">5 · Região III</option><option value="246">5 · Perto da câmara</option><option value="250">5 · Chefe</option><option value="251">6 · Entrada</option><option value="267">6 · Região II</option><option value="283">6 · Região III</option><option value="296">6 · Perto da câmara</option><option value="300">6 · Chefe</option><option value="301">7 · Entrada</option><option value="317">7 · Região II</option><option value="333">7 · Região III</option><option value="346">7 · Perto da câmara</option><option value="350">7 · Chefe</option><option value="351">8 · Entrada</option><option value="367">8 · Região II</option><option value="383">8 · Região III</option><option value="396">8 · Perto da câmara</option><option value="400">8 · Chefe</option><option value="401">9 · Entrada</option><option value="417">9 · Região II</option><option value="433">9 · Região III</option><option value="446">9 · Perto da câmara</option><option value="450">9 · Chefe</option><option value="451">10 · Entrada</option><option value="467">10 · Região II</option><option value="483">10 · Região III</option><option value="496">10 · Perto da câmara</option><option value="500">10 · Chefe</option><option value="501">11 · Entrada</option><option value="517">11 · Região II</option><option value="533">11 · Região III</option><option value="546">11 · Perto da câmara</option><option value="550">11 · Chefe</option><option value="551">12 · Entrada</option><option value="567">12 · Região II</option><option value="583">12 · Região III</option><option value="596">12 · Perto da câmara</option><option value="600">12 · Chefe</option><option value="601">13 · Entrada</option><option value="617">13 · Região II</option><option value="633">13 · Região III</option><option value="646">13 · Perto da câmara</option><option value="650">13 · Chefe</option><option value="651">14 · Entrada</option><option value="667">14 · Região II</option><option value="683">14 · Região III</option><option value="696">14 · Perto da câmara</option><option value="700">14 · Chefe</option><option value="701">15 · Entrada</option><option value="717">15 · Região II</option><option value="733">15 · Região III</option><option value="746">15 · Perto da câmara</option><option value="750">15 · Chefe</option><option value="751">16 · Entrada</option><option value="767">16 · Região II</option><option value="783">16 · Região III</option><option value="796">16 · Perto da câmara</option><option value="800">16 · Chefe</option><option value="801">17 · Entrada</option><option value="817">17 · Região II</option><option value="833">17 · Região III</option><option value="846">17 · Perto da câmara</option><option value="850">17 · Chefe</option><option value="851">18 · Entrada</option><option value="867">18 · Região II</option><option value="883">18 · Região III</option><option value="896">18 · Perto da câmara</option><option value="900">18 · Chefe</option><option value="901">19 · Entrada</option><option value="917">19 · Região II</option><option value="933">19 · Região III</option><option value="946">19 · Perto da câmara</option><option value="950">19 · Chefe</option><option value="951">951 · Continuação</option></select>
   <button id="demoGo" style="font-size:12px;white-space:nowrap;padding:8px;background:#ffda91;color:#281d10">Gerar mapa</button>
 </div>
 <main>
@@ -637,7 +637,7 @@ function showHP(value){
   return value<1e6?value.toLocaleString('pt-BR'):value.toExponential(2).replace('.',',').replace('e+','e');
 }
 // Um território usa 49 marcas de exploração. A arena ocupa um recorte da mesma malha.
-const lands=['Labirinto dos Slimes','Floresta Sepultada','Sepulcro do Sol','Catedral dos Ventos','Forja do Coração','Vale dos Uivos','Palácio das Mil Faces','Abismo das Vozes','Jardim das Memórias','Arquivo dos Nomes','Mar Suspenso dos Náufragos','Cidade das Casas Errantes','Deserto dos Passos Ocultos','Arrozais da Lua Partida','Estepe dos Trovões Acorrentados','Manguezal dos Sinos Submersos','Minas da Bússola Partida','Observatório do Céu Invertido'];
+const lands=['Labirinto dos Slimes','Floresta Sepultada','Sepulcro do Sol','Catedral dos Ventos','Forja do Coração','Vale dos Uivos','Palácio das Mil Faces','Abismo das Vozes','Jardim das Memórias','Arquivo dos Nomes','Mar Suspenso dos Náufragos','Cidade das Casas Errantes','Deserto dos Passos Ocultos','Arrozais da Lua Partida','Estepe dos Trovões Acorrentados','Manguezal dos Sinos Submersos','Minas da Bússola Partida','Observatório do Céu Invertido','Cidade das Horas Suspensas'];
 const biomes=[
  ['Berçário de Musgo','Galerias Fósseis','Abismo de Âmbar'],
  ['Trilha das Teias','Mata Sepultada','Ninho da Matriarca'],
@@ -655,9 +655,10 @@ const biomes=[
  ['Campos de Capim Dourado','Desfiladeiro dos Para-Raios','Planalto das Correntes'],
  ['Berçário das Lanternas','Passarelas Afogadas','Campanário Inundado'],
  ['Galerias da Ferrugem','Poços de Pedra-Ímã','Fundição Invertida'],
- ['Terraços do Crepúsculo','Galerias dos Astrolábios','Cúpula das Estrelas Caídas']
+ ['Terraços do Crepúsculo','Galerias dos Astrolábios','Cúpula das Estrelas Caídas'],
+ ['Praça da Chuva Imóvel','Oficinas dos Ponteiros','Aquedutos da Ampulheta']
 ];
-const species=['slime','slime','scorpion','moth','newt','wolf','viper','bat','deer','crow','jelly','crab','worm','mantis','bison','frog','tatu','owl'];
+const species=['slime','slime','scorpion','moth','newt','wolf','viper','bat','deer','crow','jelly','crab','worm','mantis','bison','frog','tatu','owl','scarab'];
 const dangerColors=['#85cac1','#96cd84','#efcf76','#eda061','#ef7964','#dc72aa'];
 const zoneAt=n=>Math.min(5,Math.floor((n-1)/8));
 const megaCols=81,megaRows=61;
@@ -682,7 +683,7 @@ function hardenMap(map){
 }
 function corridorHP(depth,brute,reduction){
  // Interpolação contínua entre fronteiras. Mantém reduções de títulos, pet e cidade.
- const curve=[.52,.50,.58,.61,.68,.80,.82,.83,.83,.83,.83,.84,.85,.86,.87,.88,.89,.90,.91];
+ const curve=[.52,.50,.58,.61,.68,.80,.82,.83,.83,.83,.83,.84,.85,.86,.87,.88,.89,.90,.91,.92];
  const i=Math.floor(depth/50),u=depth%50/50;
  const scale=curve[i]+(curve[i+1]-curve[i])*u;
  return Math.max(1,Math.round(stageHealth(depth,false,reduction)*scale*(brute?1.15:1)))
@@ -705,7 +706,7 @@ function upgradeTerritory(map){
  }
 }
 function expedition(seed,floor){
- if(floor>900||floor%50===0)return generate(seed,floor);
+ if(floor>950||floor%50===0)return generate(seed,floor);
  const chapter=Math.floor((floor-1)/50),base=chapter*50,boss=base+50;
  const rand=randomGenerator(seed^0x35deaf1),cols=megaCols,rows=megaRows;
  const x0=4+2*Math.floor(rand()*28),y0=4+2*Math.floor(rand()*21);
@@ -880,7 +881,7 @@ function drawTerrain(view){
 }
 
 function generate(seed, floor) {
-  if(floor===50||floor===100||floor===150||floor===200||floor===250||floor===300||floor===350||floor===400||floor===500||floor===550||floor===600||floor===650||floor===700||floor===750||floor===800||floor===850||floor===900)return throneRoom(floor);
+  if(floor===50||floor===100||floor===150||floor===200||floor===250||floor===300||floor===350||floor===400||floor===500||floor===550||floor===600||floor===650||floor===700||floor===750||floor===800||floor===850||floor===900||floor===950)return throneRoom(floor);
   if(floor===450)return ivoryMap(throneRoom(floor),floor);
   const {cols:COLS,rows:ROWS,count,challenge}=mazePlan(seed,floor);
   const START=1+COLS;
@@ -947,13 +948,14 @@ function throneRoom(floor=50){
   const hp=stageHealth(floor,false,stageReduction(petMode));
   const enemies=[[-4,0],[-3,-3],[0,-3],[3,-3],[4,0],[3,3],[0,3],[-3,3],[0,0]].map(([dx,dy],i)=>{
     const id=at(9+dx,6+dy),king=i===8,max=king?hp*12:Math.round(hp*2.4);
-    return {id,...tileCenter(id,cols),hp:max,max,king,brute:king,owl:floor===900?[0,2,1,3,5,4,2,1,5][i]:undefined,tatu:floor===850?[0,2,1,3,5,4,2,1,5][i]:undefined,frog:floor===800?[0,2,1,3,5,4,2,1,5][i]:undefined,bison:floor===750?[0,2,1,3,5,4,2,1,5][i]:undefined,mantis:floor===700?[0,2,1,3,5,4,2,1,5][i]:undefined,worm:floor===650?[0,1,2,3,4,5,2,1,5][i]:undefined,crab:floor===600?[0,1,2,3,4,5,2,0,5][i]:undefined,jelly:floor===550?[0,2,1,3,4,2,1,0,5][i]:undefined,crow:floor===500?[0,2,1,3,4,2,1,0,5][i]:undefined,bat:floor===400?[0,1,2,1,0,1,2,1,5][i]:undefined,viper:floor===350?[0,1,2,1,0,1,2,1,5][i]:undefined,wolf:floor===300?[0,1,2,3,0,1,2,3,5][i]:undefined,newt:floor===250?[0,1,2,1,0,1,2,1,5][i]:undefined,moth:floor===200?[1,2,3,2,1,2,3,2,5][i]:undefined,scorpion:floor===150?[0,1,2,1,0,1,2,1,5][i]:undefined,slime:king?5:0,hit:0,...territoryPrize(floor/50-1,5,false,king?'boss':'guard')};
+    return {id,...tileCenter(id,cols),hp:max,max,king,brute:king,scarab:floor===950?[0,2,1,3,5,4,2,1,5][i]:undefined,owl:floor===900?[0,2,1,3,5,4,2,1,5][i]:undefined,tatu:floor===850?[0,2,1,3,5,4,2,1,5][i]:undefined,frog:floor===800?[0,2,1,3,5,4,2,1,5][i]:undefined,bison:floor===750?[0,2,1,3,5,4,2,1,5][i]:undefined,mantis:floor===700?[0,2,1,3,5,4,2,1,5][i]:undefined,worm:floor===650?[0,1,2,3,4,5,2,1,5][i]:undefined,crab:floor===600?[0,1,2,3,4,5,2,0,5][i]:undefined,jelly:floor===550?[0,2,1,3,4,2,1,0,5][i]:undefined,crow:floor===500?[0,2,1,3,4,2,1,0,5][i]:undefined,bat:floor===400?[0,1,2,1,0,1,2,1,5][i]:undefined,viper:floor===350?[0,1,2,1,0,1,2,1,5][i]:undefined,wolf:floor===300?[0,1,2,3,0,1,2,3,5][i]:undefined,newt:floor===250?[0,1,2,1,0,1,2,1,5][i]:undefined,moth:floor===200?[1,2,3,2,1,2,3,2,5][i]:undefined,scorpion:floor===150?[0,1,2,1,0,1,2,1,5][i]:undefined,slime:king?5:0,hit:0,...territoryPrize(floor/50-1,5,false,king?'boss':'guard')};
   });
-  return {cols,rows,cells,challenge:true,throne:true,slimeDen:true,lineage:floor,abyssal:floor===50,forest:floor===100,sand:floor===150,wind:floor===200,forge:floor===250,ice:floor===300,glass:floor===350,echo:floor===400,sky:floor===900,scopes:floor===900?[{x:335,y:312},{x:577,y:312},{x:456,y:447},{x:456,y:177}]:undefined,mines:floor===850,marsh:floor===800,steppe:floor===750,jade:floor===700,dunes:floor===650,city:floor===600,sea:floor===550,archive:floor===500,ink:floor===500?[]:undefined,
+  return {cols,rows,cells,challenge:true,throne:true,slimeDen:true,lineage:floor,abyssal:floor===50,forest:floor===100,sand:floor===150,wind:floor===200,forge:floor===250,ice:floor===300,glass:floor===350,echo:floor===400,clock:floor===950,sky:floor===900,scopes:floor===900?[{x:335,y:312},{x:577,y:312},{x:456,y:447},{x:456,y:177}]:undefined,mines:floor===850,marsh:floor===800,steppe:floor===750,jade:floor===700,dunes:floor===650,city:floor===600,sea:floor===550,archive:floor===500,ink:floor===500?[]:undefined,
     exit:at(9,1),entry:at(9,11),objects:[],enemies,petMode};
 }
 function setSlimes(map,floor){
   if(map.giant&&map.slimeDen)return;
+  if(floor>=901&&floor<950&&map.giant){map.clock=map.slimeDen=true;map.lineage=950;return}
   if(floor>=851&&floor<900&&map.giant){map.sky=map.slimeDen=true;map.lineage=900;return}
   if(floor>=801&&floor<850&&map.giant){map.mines=map.slimeDen=true;map.lineage=850;return}
   if(floor>=751&&floor<800&&map.giant){map.marsh=map.slimeDen=true;map.lineage=800;return}
@@ -3144,7 +3146,7 @@ function restoreGame() {
   legacyBonuses();
   if(data.version<15)upgradeTerritory(origin?.world??world);
   if(data.version<16)hardenMap(origin?.world??world);
-  if((level===50||level===100||level===150||level===200||level===250||level===300||level===350||level===400||level===450||level===500||level===550||level===600||level===650||level===700||level===750||level===800||level===850||level===900) && !(origin?.world??world).throne){
+  if((level===50||level===100||level===150||level===200||level===250||level===300||level===350||level===400||level===450||level===500||level===550||level===600||level===650||level===700||level===750||level===800||level===850||level===900||level===950) && !(origin?.world??world).throne){
     const room=level===450?ivoryMap(throneRoom(level),level):throneRoom(level),pos=tileCenter(room.entry,room.cols);
     if(origin){
       Object.assign(origin,{world:room,player:{...pos,dx:1},buddy:{...pos,face:1,cooldown:.45,attack:0,moving:false},trail:[{...pos,d:0}],path:[],visited:new Uint8Array(room.cells.length).fill(1)});
@@ -3233,6 +3235,7 @@ function showFloorEntry() {
   paintMap();
   $('overlay').hidden = true;
   record(world.giant?lands[world.chapter]+' · Encontre a câmara. Não é preciso eliminar todos os monstros.':'Entrada do andar '+level+' encontrada.');
+  if(world.clock)record(world.throne?"Torre da Hora Morta · Atraia as esferas até o pêndulo.":"Cidade das Horas Suspensas · As esferas voltam pelo rastro dourado.");
   if(world.sky)record(world.throne?"Câmara do Firmamento · Siga a bússola e o reflexo.":"Observatório do Céu Invertido · Use os telescópios como cobertura.");
   if(world.mines)record(world.throne?"Câmara do Norte Perdido · Atraia o Rei ao polo oposto.":"Minas da Bússola Partida · Atraia os tatus contra as barricadas.");
   if(world.marsh)record(world.throne?"Praça do Sino Mudo · Acerte o sino para silenciar o coro.":"Manguezal dos Sinos Submersos · A vazante revela atalhos.");
@@ -3480,11 +3483,11 @@ function updateHUD() {
   $('audience').hidden=!speech;
   if(speech){
     const page=world.audience.page;
-    $('audienceLine').textContent=(world.sky?skyLines:world.mines?northLines:world.marsh?springLines:world.steppe?rainLines:world.jade?riceLines:world.dunes?roadLines:world.city?refugeLines:world.sea?seaLines:world.archive?archiveLines:world.ivory?ivoryLines:world.echo?echoLines:world.glass?mirrorLines:world.ice?iceLines:world.forge?fireLines:world.wind?windLines:world.sand?earthLines:world.forest?forestLines:waterLines)[page];
+    $('audienceLine').textContent=(world.clock?hourLines:world.sky?skyLines:world.mines?northLines:world.marsh?springLines:world.steppe?rainLines:world.jade?riceLines:world.dunes?roadLines:world.city?refugeLines:world.sea?seaLines:world.archive?archiveLines:world.ivory?ivoryLines:world.echo?echoLines:world.glass?mirrorLines:world.ice?iceLines:world.forge?fireLines:world.wind?windLines:world.sand?earthLines:world.forest?forestLines:waterLines)[page];
     $('audienceNext').textContent=(page+1)+' / 3  ·  '+(auto?'Automático':page===2?'Abrir portal':'Continuar')+'  ▸';
-    $('audienceName').textContent=world.sky?'Senhora das Constelações':world.mines?'Senhor do Norte':world.marsh?'Senhora das Nascentes':world.steppe?'Senhor das Chuvas':world.jade?'Senhora das Colheitas':world.dunes?'Senhor dos Caminhos':world.city?'Senhora do Abrigo':world.sea?'Senhor das Marés':world.archive?'Dama da Palavra':world.ivory?'Senhor da Memória':world.echo?'Dama da Harmonia':world.glass?'Senhor dos Espelhos':world.ice?'Dama da Aurora':world.forge?'Senhor das Chamas':world.wind?'Dama dos Ventos':world.sand?'Senhor da Terra':world.forest?'Dama das Florestas':'Dama das Águas';
+    $('audienceName').textContent=world.clock?'Senhor das Horas':world.sky?'Senhora das Constelações':world.mines?'Senhor do Norte':world.marsh?'Senhora das Nascentes':world.steppe?'Senhor das Chuvas':world.jade?'Senhora das Colheitas':world.dunes?'Senhor dos Caminhos':world.city?'Senhora do Abrigo':world.sea?'Senhor das Marés':world.archive?'Dama da Palavra':world.ivory?'Senhor da Memória':world.echo?'Dama da Harmonia':world.glass?'Senhor dos Espelhos':world.ice?'Dama da Aurora':world.forge?'Senhor das Chamas':world.wind?'Dama dos Ventos':world.sand?'Senhor da Terra':world.forest?'Dama das Florestas':'Dama das Águas';
     const portrait=$('portraitDama').getContext('2d');portrait.clearRect(0,0,96,96);
-    if(world.sky){if(starReturn.naturalWidth)portrait.drawImage(starReturn,...constellationPortrait,0,0,96,96);else if(skyQueen.naturalWidth)portrait.drawImage(skyQueen,156,398,110,110,0,0,96,96)}else if(world.mines){if(northReturn.naturalWidth)portrait.drawImage(northReturn,...northPortrait,0,0,96,96);else if(northSheet.naturalWidth)portrait.drawImage(northSheet,90,332,140,140,0,0,96,96)}else if(world.marsh){if(springAtlas.naturalWidth)portrait.drawImage(springAtlas,948,1232,90,90,0,0,96,96);else if(frogAtlas.naturalWidth)portrait.drawImage(frogAtlas,...springFace,0,0,96,96)}
+    if(world.clock){if(hourReturn.naturalWidth)portrait.drawImage(hourReturn,...hourPortrait,0,0,96,96);else if(hourKing.naturalWidth)portrait.drawImage(hourKing,126,400,132,132,0,0,96,96)}else if(world.sky){if(starReturn.naturalWidth)portrait.drawImage(starReturn,...constellationPortrait,0,0,96,96);else if(skyQueen.naturalWidth)portrait.drawImage(skyQueen,156,398,110,110,0,0,96,96)}else if(world.mines){if(northReturn.naturalWidth)portrait.drawImage(northReturn,...northPortrait,0,0,96,96);else if(northSheet.naturalWidth)portrait.drawImage(northSheet,90,332,140,140,0,0,96,96)}else if(world.marsh){if(springAtlas.naturalWidth)portrait.drawImage(springAtlas,948,1232,90,90,0,0,96,96);else if(frogAtlas.naturalWidth)portrait.drawImage(frogAtlas,...springFace,0,0,96,96)}
     else if(world.steppe){if(rainAtlas.naturalWidth)portrait.drawImage(rainAtlas,950,1238,110,110,0,0,96,96);else if(bisonAtlas.naturalWidth)portrait.drawImage(bisonAtlas,550,734,131,131,0,0,96,96)}
     else if(world.jade){if(harvestAtlas.naturalWidth)portrait.drawImage(harvestAtlas,901,1166,120,120,0,0,96,96);else if(jadeSheet.naturalWidth)portrait.drawImage(jadeSheet,571,661,121,121,0,0,96,96)}
     else if(world.dunes){if(roadAtlas.naturalWidth)portrait.drawImage(roadAtlas,914,1186,114,114,0,0,96,96);else if(wormArt.naturalWidth)portrait.drawImage(wormArt,567,744,120,120,0,0,96,96)}
@@ -3519,7 +3522,7 @@ function updateHUD() {
   if(world.throne){
     spellHUD();
     const t=world.enemies.find(m=>m.king)?.deathTime;
-    const label=world.sky?(t>=4.26?'Senhora das Constelações · Purificada':t>=2.46?'A guardiã se ergue…':t>=1.42?'As estrelas retornam…':t>=0?'Os mil olhos se fecham…':'Câmara do Firmamento'):world.mines?(t>=4.26?'Senhor do Norte · Purificado':t>=2.46?'O guardião se ergue…':t>=1.42?'A bússola se recompõe…':t>=0?'A couraça se rompe…':'Câmara do Norte Perdido'):world.marsh?(t>=4.34?'Senhora das Nascentes · Purificada':t>=2.65?'A guardiã retorna…':t>=1.86?'A nascente floresce…':t>=0?'O âmbar se desfaz…':'Praça do Sino Mudo'):world.steppe?(t>=4.34?'Senhor das Chuvas · Purificado':t>=1.9?'A primeira chuva…':t>=1.09?'As correntes se rompem…':t>=0?'Os chifres se partem…':'Altar da Primeira Chuva'):world.jade?(t>=4.34?'Senhora das Colheitas · Purificada':t>=3.21?'A colheita retorna…':t>=2.38?'O lótus se abre…':t>=1.9?'Um botão de lótus emerge…':t>=0?'As foices se desfazem…':'Santuário da Lua Partida'):world.dunes?(t>=4.34?'Senhor dos Caminhos · Purificado':t>=2.36?'O Senhor dos Caminhos desperta…':t>=1.91?'Uma luz entre os cacos…':t>=0?'A porcelana se rompe…':'Poço do Primeiro Passo'):world.city?(t>=4.33?'Senhora do Abrigo · Purificada':t>=3.14?'A lanterna volta a brilhar…':t>=1.82?'A última porta se abre…':t>=.61?'O palácio desmorona…':t>=0?'A Rainha sucumbe…':'Paço das Cem Portas'):world.sea?(t>=4.26?'Senhor das Marés · Purificado':t>=2.65?'O Senhor das Marés desperta…':t>=1.7?'A lanterna ainda arde…':t>=.99?'O mar desfaz a maldição…':t>=0?'O Faroleiro sucumbe…':'Farol Invertido'):world.archive?(t>=4.49?'Dama da Palavra · Purificada':t>=2.37?'As páginas ganham vida…':t>=1.12?'A tinta retorna ao livro…':t>=0?'A máscara se rompe…':'Câmara do Décimo Nome'):world.ivory?(t>=4.5?'Senhor da Memória · Purificado':t>=2.86?'A semente da memória…':t>=1.18?'O mármore se rompe…':t>=0?'A última primavera…':'Clareira da Mesa Vazia'):world.echo?(t>=4.46?'Dama da Harmonia · Purificada':t>=2.88?'A voz retorna…':t>=1.14?'As asas se desfazem…':t>=0?'O último eco…':'Anfiteatro do Abismo'):world.glass?(t>=4.47?'Senhor dos Espelhos · Purificado':t>=1.85?'O reflexo retorna…':t>=1.12?'O vidro se desfaz…':t>=0?'A máscara se parte…':'Trono do Espelho Partido'):world.ice?(t>=4.49?'Dama da Aurora · Purificada':t>=2.51?'A aurora retorna…':t>=1.16?'O gelo se desfaz…':t>=0?'O último uivo…':'Espelho da Aurora'):world.forge?(t>=4.28?'Senhor das Chamas · Purificado':t>=2.67?'O Senhor das Chamas renasce…':t>=1.77?'O coração desperta…':t>=0?'A última brasa…':'Câmara da Grande Bigorna'):world.wind?(t>=3.86?'Dama dos Ventos · Purificada':t>=2.76?'O casulo se abre…':t>=1.46?'A luz atravessa o casulo…':t>=.84?'As asas se fecham…':t>=0?'A Imperatriz sucumbe…':'Catedral do Último Suspiro'):world.sand?(t>=4.26?'Senhor da Terra · Purificado':t>=2.38?'A pedra se parte…':t>=1.03?'A carapaça se fecha…':t>=0?'O rei sucumbe':'Santuário do Sol'):world.forest?(t>=4.26?'Dama das Florestas · Purificada':t>=2.5?'O casulo se abre…':t>=.96?'A seda envolve a Matriarca…':t>=0?'A Matriarca sucumbe':'Ninho da Matriarca'):t>=3.25?'Dama das Águas · Purificada':t>=1.8?'A Dama renasce':'Trono da Dama Abissal';
+    const label=world.clock?(t>=4.29?'Senhor das Horas · Purificado':t>=3.14?'O tempo volta a correr…':t>=1.44?'A couraça se desfaz…':t>=0?'O relógio se parte…':'Torre da Hora Morta'):world.sky?(t>=4.26?'Senhora das Constelações · Purificada':t>=2.46?'A guardiã se ergue…':t>=1.42?'As estrelas retornam…':t>=0?'Os mil olhos se fecham…':'Câmara do Firmamento'):world.mines?(t>=4.26?'Senhor do Norte · Purificado':t>=2.46?'O guardião se ergue…':t>=1.42?'A bússola se recompõe…':t>=0?'A couraça se rompe…':'Câmara do Norte Perdido'):world.marsh?(t>=4.34?'Senhora das Nascentes · Purificada':t>=2.65?'A guardiã retorna…':t>=1.86?'A nascente floresce…':t>=0?'O âmbar se desfaz…':'Praça do Sino Mudo'):world.steppe?(t>=4.34?'Senhor das Chuvas · Purificado':t>=1.9?'A primeira chuva…':t>=1.09?'As correntes se rompem…':t>=0?'Os chifres se partem…':'Altar da Primeira Chuva'):world.jade?(t>=4.34?'Senhora das Colheitas · Purificada':t>=3.21?'A colheita retorna…':t>=2.38?'O lótus se abre…':t>=1.9?'Um botão de lótus emerge…':t>=0?'As foices se desfazem…':'Santuário da Lua Partida'):world.dunes?(t>=4.34?'Senhor dos Caminhos · Purificado':t>=2.36?'O Senhor dos Caminhos desperta…':t>=1.91?'Uma luz entre os cacos…':t>=0?'A porcelana se rompe…':'Poço do Primeiro Passo'):world.city?(t>=4.33?'Senhora do Abrigo · Purificada':t>=3.14?'A lanterna volta a brilhar…':t>=1.82?'A última porta se abre…':t>=.61?'O palácio desmorona…':t>=0?'A Rainha sucumbe…':'Paço das Cem Portas'):world.sea?(t>=4.26?'Senhor das Marés · Purificado':t>=2.65?'O Senhor das Marés desperta…':t>=1.7?'A lanterna ainda arde…':t>=.99?'O mar desfaz a maldição…':t>=0?'O Faroleiro sucumbe…':'Farol Invertido'):world.archive?(t>=4.49?'Dama da Palavra · Purificada':t>=2.37?'As páginas ganham vida…':t>=1.12?'A tinta retorna ao livro…':t>=0?'A máscara se rompe…':'Câmara do Décimo Nome'):world.ivory?(t>=4.5?'Senhor da Memória · Purificado':t>=2.86?'A semente da memória…':t>=1.18?'O mármore se rompe…':t>=0?'A última primavera…':'Clareira da Mesa Vazia'):world.echo?(t>=4.46?'Dama da Harmonia · Purificada':t>=2.88?'A voz retorna…':t>=1.14?'As asas se desfazem…':t>=0?'O último eco…':'Anfiteatro do Abismo'):world.glass?(t>=4.47?'Senhor dos Espelhos · Purificado':t>=1.85?'O reflexo retorna…':t>=1.12?'O vidro se desfaz…':t>=0?'A máscara se parte…':'Trono do Espelho Partido'):world.ice?(t>=4.49?'Dama da Aurora · Purificada':t>=2.51?'A aurora retorna…':t>=1.16?'O gelo se desfaz…':t>=0?'O último uivo…':'Espelho da Aurora'):world.forge?(t>=4.28?'Senhor das Chamas · Purificado':t>=2.67?'O Senhor das Chamas renasce…':t>=1.77?'O coração desperta…':t>=0?'A última brasa…':'Câmara da Grande Bigorna'):world.wind?(t>=3.86?'Dama dos Ventos · Purificada':t>=2.76?'O casulo se abre…':t>=1.46?'A luz atravessa o casulo…':t>=.84?'As asas se fecham…':t>=0?'A Imperatriz sucumbe…':'Catedral do Último Suspiro'):world.sand?(t>=4.26?'Senhor da Terra · Purificado':t>=2.38?'A pedra se parte…':t>=1.03?'A carapaça se fecha…':t>=0?'O rei sucumbe':'Santuário do Sol'):world.forest?(t>=4.26?'Dama das Florestas · Purificada':t>=2.5?'O casulo se abre…':t>=.96?'A seda envolve a Matriarca…':t>=0?'A Matriarca sucumbe':'Ninho da Matriarca'):t>=3.25?'Dama das Águas · Purificada':t>=1.8?'A Dama renasce':'Trono da Dama Abissal';
     if($('arenaClear').textContent!==label)$('arenaClear').textContent=label;
   }
   let remaining=0,total=0,alive=0;
@@ -3549,7 +3552,7 @@ function updateHUD() {
   $('enemyHealthMeter').value = remaining;
   $('arenaBar').hidden=!world.throne;
   $('denTitle').hidden=!world.slimeDen||!!world.throne;
-  if(world.slimeDen)$('denTitle').textContent=world.sky?'Câmara do Firmamento':world.mines?'Câmara do Norte Perdido':world.marsh?'Praça do Sino Mudo':world.steppe?'Altar da Primeira Chuva':world.jade?'Santuário da Lua Partida':world.dunes?'Poço do Primeiro Passo':world.archive?(world.throne?'Câmara do Décimo Nome':['Galerias de Pergaminho','Salões dos Copistas','Índice Proibido'][archiveBand()]+' · '+crowNames[Math.min(5,Math.floor((level-451)/8))]):world.ivory?(world.throne?'Clareira da Mesa Vazia':['Pomares de Alabastro','Alamedas das Estátuas','Bosque das Horas Imóveis'][gardenBand()]+' · '+deerNames[Math.min(5,Math.floor((level-401)/8))]):world.echo?(world.throne?'Anfiteatro do Abismo':['Pontes de Calcário','Grutas Ressonantes','Garganta do Coro'][echoBand()]+' · '+batNames[Math.min(5,Math.floor((level-351)/8))]):world.glass?(world.throne?'Trono do Espelho Partido':['Átrio das Máscaras','Galerias de Mercúrio','Salões de Obsidiana'][glassBand()]+' · '+glassNames[Math.min(5,Math.floor((level-301)/8))]):world.ice?(world.throne?'Espelho da Aurora':['Bosque de Pinheiros Brancos','Aldeia dos Braseiros Apagados','Lago das Correntes'][snowRegion()]+' · '+packNames[Math.min(5,Math.floor((level-251)/8))]):world.forge?['Galerias de Cinza','Fundição das Correntes','Veias do Coração','Câmara da Grande Bigorna'][forgeBand()]+' · '+fieryNames[Math.min(5,Math.floor((level-201)/8))]:world.wind?windRegions[windRegion()]+' · '+['Larva Espectral','Mariposa Pálida','Mariposa dos Lamentos','Devoradora de Almas','Serafim Profanado','Arauto do Silêncio'][Math.min(5,Math.floor((level-151)/8))]:world.sand?'Sepulcro do Sol · '+['Areias','Pinças de Cobre','Ferrões de Jade','Couraças de Osso','Obsidiana','Guarda Real'][Math.min(5,Math.floor((level-101)/8))]:world.forest?'Floresta Sepultada · '+['Filhotes','Tecelãs','Venenosas','Caçadoras','Couraçadas','Devoradoras'][Math.min(5,Math.floor((level-51)/8))]:world.throne?'♛  Trono da Dama Abissal  ♛':'Labirinto dos Slimes · '+(level<=16?'Berçário de Musgo':level<=32?'Galerias Fósseis':'Abismo de Âmbar');
+  if(world.slimeDen)$('denTitle').textContent=world.clock?'Torre da Hora Morta':world.sky?'Câmara do Firmamento':world.mines?'Câmara do Norte Perdido':world.marsh?'Praça do Sino Mudo':world.steppe?'Altar da Primeira Chuva':world.jade?'Santuário da Lua Partida':world.dunes?'Poço do Primeiro Passo':world.archive?(world.throne?'Câmara do Décimo Nome':['Galerias de Pergaminho','Salões dos Copistas','Índice Proibido'][archiveBand()]+' · '+crowNames[Math.min(5,Math.floor((level-451)/8))]):world.ivory?(world.throne?'Clareira da Mesa Vazia':['Pomares de Alabastro','Alamedas das Estátuas','Bosque das Horas Imóveis'][gardenBand()]+' · '+deerNames[Math.min(5,Math.floor((level-401)/8))]):world.echo?(world.throne?'Anfiteatro do Abismo':['Pontes de Calcário','Grutas Ressonantes','Garganta do Coro'][echoBand()]+' · '+batNames[Math.min(5,Math.floor((level-351)/8))]):world.glass?(world.throne?'Trono do Espelho Partido':['Átrio das Máscaras','Galerias de Mercúrio','Salões de Obsidiana'][glassBand()]+' · '+glassNames[Math.min(5,Math.floor((level-301)/8))]):world.ice?(world.throne?'Espelho da Aurora':['Bosque de Pinheiros Brancos','Aldeia dos Braseiros Apagados','Lago das Correntes'][snowRegion()]+' · '+packNames[Math.min(5,Math.floor((level-251)/8))]):world.forge?['Galerias de Cinza','Fundição das Correntes','Veias do Coração','Câmara da Grande Bigorna'][forgeBand()]+' · '+fieryNames[Math.min(5,Math.floor((level-201)/8))]:world.wind?windRegions[windRegion()]+' · '+['Larva Espectral','Mariposa Pálida','Mariposa dos Lamentos','Devoradora de Almas','Serafim Profanado','Arauto do Silêncio'][Math.min(5,Math.floor((level-151)/8))]:world.sand?'Sepulcro do Sol · '+['Areias','Pinças de Cobre','Ferrões de Jade','Couraças de Osso','Obsidiana','Guarda Real'][Math.min(5,Math.floor((level-101)/8))]:world.forest?'Floresta Sepultada · '+['Filhotes','Tecelãs','Venenosas','Caçadoras','Couraçadas','Devoradoras'][Math.min(5,Math.floor((level-51)/8))]:world.throne?'♛  Trono da Dama Abissal  ♛':'Labirinto dos Slimes · '+(level<=16?'Berçário de Musgo':level<=32?'Galerias Fósseis':'Abismo de Âmbar');
   if(world.giant){
     const title=$('denTitle'),d=localDepth(),z=zoneAt(d);
     title.textContent=(biomes[world.chapter]||windRegions)[Math.floor(z/2)]+' · Perigo '+(z+1)+'/6';
@@ -3558,13 +3561,13 @@ function updateHUD() {
   const king=world.enemies.find(m=>m.king && m.hp>0);
   $('kingHealth').hidden=!king;
   if(king){
-    $('kingName').textContent=(world.sky?'Rainha dos Mil Olhos':world.mines?'Rei da Couraça Magnética':world.marsh?'Rainha da Garganta de Âmbar':world.steppe?'Patriarca dos Chifres de Cobre':world.jade?'Imperatriz das Foices de Jade':world.dunes?'Leviatã de Porcelana':world.city?'Rainha das Casas Errantes':world.sea?'Faroleiro das Almas':world.archive?'Arquivista das Asas Negras':world.ivory?'Rei dos Galhos Brancos':world.echo?'Rainha dos Ecos':world.glass?'Basilisco das Mil Faces':world.ice?'Loba do Inverno':world.forge?'Soberano da Forja':world.wind?'Imperatriz das Mariposas':world.sand?'Rei Escorpião':world.forest?'Matriarca das Teias':'Dama Abissal')+(king.hp<=king.max/2?' · Fúria':'');$('kingHP').setAttribute('aria-label','Vida de '+$('kingName').textContent);
+    $('kingName').textContent=(world.clock?'Rei dos Instantes Perdidos':world.sky?'Rainha dos Mil Olhos':world.mines?'Rei da Couraça Magnética':world.marsh?'Rainha da Garganta de Âmbar':world.steppe?'Patriarca dos Chifres de Cobre':world.jade?'Imperatriz das Foices de Jade':world.dunes?'Leviatã de Porcelana':world.city?'Rainha das Casas Errantes':world.sea?'Faroleiro das Almas':world.archive?'Arquivista das Asas Negras':world.ivory?'Rei dos Galhos Brancos':world.echo?'Rainha dos Ecos':world.glass?'Basilisco das Mil Faces':world.ice?'Loba do Inverno':world.forge?'Soberano da Forja':world.wind?'Imperatriz das Mariposas':world.sand?'Rei Escorpião':world.forest?'Matriarca das Teias':'Dama Abissal')+(king.hp<=king.max/2?' · Fúria':'');$('kingHP').setAttribute('aria-label','Vida de '+$('kingName').textContent);
     $('kingHP').max=king.max;$('kingHP').value=king.hp;
   }
   $('gold').textContent = gold;
   $('kills').textContent = kills;
   $('seedLabel').textContent = 'Semente do andar '+mapSeed.toString(16).toUpperCase().padStart(8,'0');
-  const objective=world.sky&&world.giant?(visited[world.exit]?'Entre na câmara ◆':'Use os telescópios · Marco '+level):world.mines&&world.giant?(visited[world.exit]?'Entre na câmara ◆':'Atalhos abertos · '+world.seams.filter(s=>world.cells[s.id]).length+' · Marco '+level):world.marsh&&world.giant?((world.ebb?'Vazante · ':'Cheia · ')+(visited[world.exit]?'Entre na câmara ◆':'Marco '+level)):world.giant?(visited[world.exit]?'Entre na câmara ◆':'Encontre a câmara · Marco '+level):world.throne&&!alive&&!world.passageGranted?(speech?(world.marsh?'Ouça a Senhora das Nascentes':world.steppe?'Ouça o Senhor das Chuvas':world.jade?'Ouça a Senhora das Colheitas':world.dunes?'Ouça o Senhor dos Caminhos':world.city?'Ouça a Senhora do Abrigo':world.sea?'Ouça o Senhor das Marés':world.archive?'Ouça a Dama da Palavra':world.ivory?'Ouça o Senhor da Memória':world.echo?'Ouça a Dama da Harmonia':world.glass?'Ouça o Senhor dos Espelhos':world.forge?'Ouça o Senhor das Chamas':world.sand?'Ouça o Senhor da Terra':'Ouça a Dama'):'Aguarde o renascimento'):portalOpen()?'Portal aberto · Atravesse para avançar':'Monstros restantes · '+alive+' / '+world.enemies.length;
+  const objective=world.clock&&world.giant?(visited[world.exit]?'Entre na torre ◆':'Desvie da volta · Marco '+level):world.sky&&world.giant?(visited[world.exit]?'Entre na câmara ◆':'Use os telescópios · Marco '+level):world.mines&&world.giant?(visited[world.exit]?'Entre na câmara ◆':'Atalhos abertos · '+world.seams.filter(s=>world.cells[s.id]).length+' · Marco '+level):world.marsh&&world.giant?((world.ebb?'Vazante · ':'Cheia · ')+(visited[world.exit]?'Entre na câmara ◆':'Marco '+level)):world.giant?(visited[world.exit]?'Entre na câmara ◆':'Encontre a câmara · Marco '+level):world.throne&&!alive&&!world.passageGranted?(speech?(world.marsh?'Ouça a Senhora das Nascentes':world.steppe?'Ouça o Senhor das Chuvas':world.jade?'Ouça a Senhora das Colheitas':world.dunes?'Ouça o Senhor dos Caminhos':world.city?'Ouça a Senhora do Abrigo':world.sea?'Ouça o Senhor das Marés':world.archive?'Ouça a Dama da Palavra':world.ivory?'Ouça o Senhor da Memória':world.echo?'Ouça a Dama da Harmonia':world.glass?'Ouça o Senhor dos Espelhos':world.forge?'Ouça o Senhor das Chamas':world.sand?'Ouça o Senhor da Terra':'Ouça a Dama'):'Aguarde o renascimento'):portalOpen()?'Portal aberto · Atravesse para avançar':'Monstros restantes · '+alive+' / '+world.enemies.length;
   $('enemyHealthLabel').textContent=world.challenge?'Desafio · '+objective:objective;
   $('enemyHealthLabel').style.color=world.challenge?'#ffbd73':'';
   $('goal').textContent=objective;
@@ -3666,6 +3669,7 @@ function contactDamage(mob){
 }
 function attackPeriod(m){
   if(m.king)return m.hp<=m.max/2?1.9:2;
+  if(world.clock)return [1.32,1.64,1.23,1.8,1.67,1.94][m.scarab];
   if(world.sky)return [1.43,1.55,1.29,1.78,1.87,1.98][m.owl];
   if(world.mines)return [1.45,1.55,1.75,1.62,1.95,2.1][m.tatu];
   if(world.marsh)return [1.52,1.72,1.48,1.95,1.85,2.1][m.frog];
@@ -3706,7 +3710,7 @@ function stepContact(dt){
         if(m.slime===1)player.silk=1.6;
         if(m.slime===2&&!player.toxin)player.toxin=3;
       }
-      hurtHero(contactDamage(m),world.sky?(m.king?'Rainha':owlNames[m.owl]):world.mines?(m.king?'Rei':oreNames[m.tatu]):world.marsh?(m.king?'Rainha':frogNames[m.frog]):world.steppe?(m.king?'Patriarca':bisonNames[m.bison]):world.jade?(m.king?'Imperatriz':jadeNames[m.mantis]):world.dunes?(m.king?'Leviatã':wormNames[m.worm]):world.city?(m.king?'Rainha':crabNames[m.crab]):world.sea?(m.king?'Faroleiro':seaNames[m.jelly]):world.archive?(m.king?'Arquivista':crowNames[m.crow]):world.ivory?(m.king?'Rei dos Galhos Brancos':deerNames[m.deer]):world.echo?(m.king?'Rainha dos Ecos':batNames[m.bat]):world.glass?(m.king?'Basilisco':glassNames[m.viper]):world.ice?(m.king?'Loba do Inverno':packNames[m.wolf]):world.forge?(m.king?'Soberano':fieryNames[m.newt]):world.wind?(m.king?'Imperatriz':'Mariposa'):world.sand?(m.king?'Rei Escorpião':m.scorpion===1?'Pinçada':'Ferrão'):world.forest?(m.king?'Matriarca':m.slime===1?'Teia':'Mordida'):m.king?'Dama Abissal':m.brute?'Golpe pesado':'Contato');
+      hurtHero(contactDamage(m),world.clock?(m.king?'Rei':hourNames[m.scarab]):world.sky?(m.king?'Rainha':owlNames[m.owl]):world.mines?(m.king?'Rei':oreNames[m.tatu]):world.marsh?(m.king?'Rainha':frogNames[m.frog]):world.steppe?(m.king?'Patriarca':bisonNames[m.bison]):world.jade?(m.king?'Imperatriz':jadeNames[m.mantis]):world.dunes?(m.king?'Leviatã':wormNames[m.worm]):world.city?(m.king?'Rainha':crabNames[m.crab]):world.sea?(m.king?'Faroleiro':seaNames[m.jelly]):world.archive?(m.king?'Arquivista':crowNames[m.crow]):world.ivory?(m.king?'Rei dos Galhos Brancos':deerNames[m.deer]):world.echo?(m.king?'Rainha dos Ecos':batNames[m.bat]):world.glass?(m.king?'Basilisco':glassNames[m.viper]):world.ice?(m.king?'Loba do Inverno':packNames[m.wolf]):world.forge?(m.king?'Soberano':fieryNames[m.newt]):world.wind?(m.king?'Imperatriz':'Mariposa'):world.sand?(m.king?'Rei Escorpião':m.scorpion===1?'Pinçada':'Ferrão'):world.forest?(m.king?'Matriarca':m.slime===1?'Teia':'Mordida'):m.king?'Dama Abissal':m.brute?'Golpe pesado':'Contato');
       if(player.hp<=0)break;
     }
     player.wind=Math.max(player.wind,1-m.strikeIn/windup);
@@ -3727,6 +3731,7 @@ function stepLife(dt){
   if(player.hp>0)return false;
   player.down=(player.down??3)-dt;
   if(player.down<=0){
+    if(world.clock){world.orbs=[];for(const m of world.enemies){m.wind=0;m.cool=1.2}}
     if(world.sky)for(const m of world.enemies){m.watch=null;m.cool=1.2;m.dazzled=0}
     if(world.mines)for(const m of world.enemies){m.roll=null;m.cool=1.4;m.stun=0}
     if(world.marsh)for(const m of world.enemies){frogTracks.delete(m);m.frogMove=null;m.frogWait=1.4}
@@ -3899,6 +3904,356 @@ function keeperFloor(state){
 // Manguezal dos Sinos Submersos
 const frogNames=['Girino de Âmbar','Rã-Lanterna','Saltadora de Lodo','Cantora das Raízes','Guarda do Brejo','Colosso do Coro'];
 const oreNames=['Filhote de Ferro','Escavador de Trilhos','Rola-Rocha','Tatu de Polaridade','Guardião de Aço','Colosso de Magnetita'];
+const tempoPoses=new Image(),tempoFx=new Image();
+tempoPoses.src='assets/campanha/tempo-gestos.webp';
+tempoFx.src='assets/campanha/tempo-efeitos.webp';
+function tempoPose(b){
+ const c=b?.cast;
+ if(!c)return b?.release?.life>0?b.release.kind*3+2:-1;
+ const u=1-c.left/c.duration;
+ if(c.kind===0)return u<.32?0:u<.71?1:2;
+ if(c.kind===3)return c.beat>=11?11:c.beat>=1?10:9;
+ return c.kind*3+(u<.39?0:u<.83?1:2)
+}
+function tempoEffect(i,p,w,angle=0,opacity=1){
+ if(!tempoFx.naturalWidth)return;
+ ctx.save();ctx.translate(p.x,p.y);ctx.rotate(angle);ctx.globalAlpha*=opacity;
+ ctx.drawImage(tempoFx,i%2*224,Math.floor(i/2)*224,224,224,-w/2,-w/2,w,w);
+ ctx.restore()
+}
+function tempoFigure(m,foot){
+ const i=tempoPose(world.ritual);
+ if(!tempoPoses.naturalWidth||i<0||m.hp<=0)return false;
+ const size=[201,186,202,185,185,215,165,187,232,175,225,193][i];
+ clockArt(ctx,tempoPoses,i,m.x+[-11,-4,13,0,0,0,0,0,0,0,0,0][i],foot-size*154/320,size);
+ return true
+}
+
+const hourNames=['Larva de Latão','Rolador de Segundos','Escaravelho de Corda','Sentinela do Pêndulo','Devorador de Minutos','Guardião da Última Hora'];
+const hourMoves=['Pêndulo da Eternidade','Segundos Roubados','Retrocesso','Décima Terceira Badalada'];
+const hourLines=[
+ 'Tentei aprisionar aquele instante para impedir que tudo fosse perdido… e acabei condenando meu povo a uma eternidade sem amanhã.',
+ 'Escuta. A primeira gota de chuva acaba de tocar o chão. Minha irmã viu em ti uma força que nem o tempo conseguiu deter.',
+ 'A torre está aberta. Vai, herói. Devolve aos meus irmãos e irmãs os dias que lhes foram roubados.'
+];
+const hourKing=new Image(),hourProps=new Image(),hourBugs=new Image();
+hourProps.onload=()=>{if(world?.clock)paintMap()};
+hourKing.src='assets/campanha/instantes.webp';
+hourProps.src='assets/campanha/relogios.webp';
+hourBugs.src='assets/campanha/escaravelhos.webp';
+const clockWeight={x:456,y:424};
+function hourArmor(m){return m.king?(world.ritual?.open>0?1.95:.75):m.cracked>0?1.8:m.scarab===3?.71:1}
+function hourRay(m,a,r){
+ const o={x:m.x,y:m.y};let p=o;
+ for(let d=6;d<=r;d+=6){
+  const x=o.x+d*Math.cos(a),y=o.y+d*Math.sin(a);
+  if(!world.cells[cellAt(x,y)])break;
+  p={x,y}
+ }
+ return {o,p}
+}
+function launchHour(ray,k){
+ const time=Math.max(.36,distance(ray.o,ray.p)/(k===6?205:170));
+ (world.orbs??=[]).push({...ray,k,time,age:0,x:ray.o.x,y:ray.o.y})
+}
+function hourStep(dt){
+ for(const m of world.enemies){
+  if(m.king||m.hp<=0)continue;
+  const k=m.scarab,d=distance(m,player);
+  m.cracked=Math.max(0,(m.cracked||0)-dt);
+  m.cool=Math.max(0,(m.cool??.5)-dt);
+  if(m.cool||m.cracked||!k)continue;
+  if(!m.wind){
+   if(d<34||d>145+10*k||!clearSight(m,player))continue;
+   m.wind=k===2?.54:.94;
+   m.aim=hourRay(m,fireAim(m),175+14*k)
+  }
+  m.wind=Math.max(0,m.wind-dt);
+  if(m.wind)continue;
+  launchHour(m.aim,k);
+  if(k===5)for(const da of [-.37,.37])launchHour(hourRay(m,Math.atan2(m.aim.p.y-m.y,m.aim.p.x-m.x)+da,198),k);
+  m.cool=k===2?2.45:3.45
+ }
+ if(!world.orbs?.length)return;
+ for(const a of world.orbs){
+  const prev={x:a.x,y:a.y};a.age+=dt;
+  const back=a.age>a.time+.68,u=back?Math.max(0,2-(a.age-.68)/a.time):Math.min(1,a.age/a.time);
+  a.x=a.o.x+(a.p.x-a.o.x)*u;a.y=a.o.y+(a.p.y-a.o.y)*u;
+  const key=back?'returnHit':'hit';
+  if(!a[key]&&beamDistance(player,prev,a)<14){
+   a[key]=true;
+   hurtHero([0,18,20,26,32,35,48][a.k],a.k===6?hourMoves[2]:hourNames[a.k]);
+   if(player.hp<=0)return
+  }
+  if(!back)continue;
+  for(const m of world.enemies)if(!m.king&&m.hp>0&&distance(m,a)<22){
+   if(!m.cracked)burst(m,'#7dfbde',5);
+   m.cracked=2;m.wind=0
+  }
+  if(world.throne&&world.ritual&&!a.bell&&distance(a,clockWeight)<28){
+   a.bell=true;world.ritual.open=3.2;burst(clockWeight,'#95ffde',16)
+  }
+ }
+ world.orbs=world.orbs.filter(a=>a.age<2*a.time+.68)
+}
+function dodgeHour(dt,pace){
+ const a=world.orbs?.find(v=>distance(v,player)<75&&beamDistance(player,v.o,v.p)<19);
+ if(!a)return false;
+ const dir=Math.atan2(a.p.y-a.o.y,a.p.x-a.o.x);
+ for(const side of [1,-1]){
+  const p={x:player.x+side*31*Math.sin(dir),y:player.y-side*31*Math.cos(dir)};
+  if(clearSight(player,p)&&world.cells[cellAt(p.x+9,p.y+9)]&&world.cells[cellAt(p.x-9,p.y-9)]){
+   approach(player,p,135*bonus(7)*pace,dt,9);return true
+  }
+ }
+ return false
+}
+function hourCast(q,kind){
+ const duration=[2.22,1.48,1.29,3.95][kind]*(q.furious?.83:1);
+ const c={kind,duration,left:duration,a:fireAim(q),o:{x:q.x,y:q.y},p:{x:player.x,y:player.y},beat:0};
+ if(kind===2)c.rays=Array.from({length:q.furious?9:6},(_,i)=>hourRay(q,c.a+i*Math.PI*2/(q.furious?9:6),289));
+ if(kind===3)c.marks=Array.from({length:13},(_,i)=>i===12?c.p:{x:q.x+Math.sin(i*Math.PI/6)*118,y:q.y-Math.cos(i*Math.PI/6)*118});
+ return c
+}
+function hourBlade(c){
+ const a=c.a+2.5*(Math.max(0,1-c.left/(c.duration*.68))-.5);
+ return {x:c.o.x+260*Math.cos(a),y:c.o.y+260*Math.sin(a)}
+}
+function hourRisk(c,p){
+ if(c.kind===0)return beamDistance(p,c.o,hourBlade(c))<21;
+ if(c.kind===1)return distance(p,c.p)<67;
+ if(c.kind===2)return c.rays.some(r=>beamDistance(p,r.o,r.p)<19);
+ return c.marks.slice(c.beat,c.beat+3).some((s,i)=>distance(p,s)<(c.beat+i===12?76:49))
+}
+function hourEvade(c){
+ if(c.safe&&!hourRisk(c,c.safe)&&distance(player,c.safe)>3)return true;
+ c.safe=null;
+ if(!hourRisk(c,player))return false;
+ let best=Infinity;
+ for(let j=0;j<world.cells.length;j++)if(world.cells[j]){
+  const p=center(j),d=distance(p,player);
+  if(d<best&&!hourRisk(c,p)&&clearSight(player,p)){c.safe=p;best=d}
+ }
+ return !!c.safe
+}
+function hourFight(q,dt){
+ const b=world.ritual??={index:0,rest:1.35};
+ if(q.hp<=q.max*.5&&!q.furious){q.furious=true;burst(q,'#ff8e37',18)}
+ if(b.release&&(b.release.life-=dt)<=0)b.release=null;
+ if(b.toll&&(b.toll.life-=dt)<=0)b.toll=null;
+ b.open=Math.max(0,(b.open||0)-dt);
+ if(b.field&&(b.field.left-=dt)<=0)b.field=null;
+ b.slow=b.powder=!!b.field&&distance(player,b.field)<67;
+ if(!b.cast){
+  if((b.rest-=dt)>0)return;
+  b.cast=hourCast(q,b.index++%4)
+ }
+ const c=b.cast;c.left-=dt;
+ if(c.kind===0&&c.left<c.duration*.68&&!c.hit&&hourRisk(c,player)){c.hit=true;hurtHero(53,hourMoves[0])}
+ if(c.kind===3){
+  while(c.beat<13&&1-c.left/c.duration>=(c.beat+3)/15-1e-8){
+   const s=c.marks[c.beat++];b.toll={x:s.x,y:s.y,life:.24,last:c.beat===13};burst(s,'#ffbb49',12);
+   if(distance(s,player)<(c.beat===13?72:42))hurtHero(c.beat===13?68:26,hourMoves[3])
+  }
+ }
+ if(c.left>0)return;
+ if(c.kind===1)b.field={...c.p,left:3.7};
+ if(c.kind===2)c.rays.forEach(r=>launchHour(r,6));
+ b.release={kind:c.kind,life:.32};
+ b.cast=null;b.rest=q.furious?.89:1.24
+}
+function hourHint(b,c){
+ if(b?.open>0)return 'Couraça aberta · Ataque!';
+ if(b?.slow)return 'Saia do campo turquesa';
+ return c?hourMoves[c.kind]+' · '+['Desvie da lâmina','Saia do círculo','Mire no pêndulo','Fuja da sequência'][c.kind]:'Faça a esfera voltar pelo pêndulo'
+}
+function clockArt(c,img,i,x,y,w){
+ if(!img.naturalWidth)return;
+ const n=img===hourKing?2:3,r=img.naturalWidth/n;
+ c.drawImage(img,i%n*r,Math.floor(i/n)*r,r,r,x-w/2,y-w/2,w,w)
+}
+function hourFloor(c){
+ c.save();c.imageSmoothingEnabled=true;
+ c.fillStyle='#08181c';c.fillRect(0,0,COLS*48,ROWS*48);
+ for(let i=0;i<world.cells.length;i++){
+  const {x,y}=center(i),rand=randomGenerator((mapSeed+Math.imul(i+31,32251))>>>0);
+  const phase=world.throne?3:level>=933?2:level>=917?1:0;
+  c.save();c.translate(x,y);
+  if(world.cells[i]){
+   for(let j=0;j<3;j++){
+    c.fillStyle=['#375653','#67493b','#836243','#304345'][phase];
+    c.fillRect(-24,-24+16*j,48,15);
+    c.fillStyle='#0000003a';c.fillRect(-24,-23+16*j,48,14);
+    const seam=(j%2?13:-12)+rand()*6;
+    c.fillStyle='#122326';c.fillRect(seam,-24+16*j,1,16);
+    c.fillStyle='#ffe4a019';c.fillRect(-24,-24+16*j,48,1)
+   }
+   for(let k=0;k<25;k++){c.fillStyle=k%2?'#ffeea019':'#00161840';c.fillRect(rand()*46-23,rand()*46-23,rand()*4,1)}
+   for(const d of [1,COLS,-1,-COLS]){
+    if(!world.cells[i+d]){
+     c.fillStyle='#141c1d';c.fillRect(17,-24,7,48);
+     c.fillStyle='#b87c3d';c.fillRect(18,-24,1,48);c.fillRect(22,-24,1,48);
+     c.fillStyle='#ffda79';c.fillRect(19,-2,3,4)
+    }
+    c.rotate(Math.PI/2)
+   }
+   if(!world.throne&&rand()<.1){c.globalAlpha=.35;clockArt(c,hourProps,8,0,0,40)}
+  }else{
+   c.fillStyle='#0d2023';c.fillRect(-23,-23,46,46);
+   c.fillStyle='#694328';c.fillRect(-24,-6,48,3);c.fillRect(-24,4,48,2);
+   c.fillStyle='#2f635b';c.fillRect(-7,-24,9,48);
+   c.fillStyle='#967044';c.fillRect(-5,-24,1,48);
+   const border=[1,-1,COLS,-COLS].find(d=>world.cells[i+d]);
+   if(border&&(world.throne||rand()<.56)){
+    const k=rand(),z=phase;
+    const id=k<.24?[3,1,4,2][z]:k<.47?1:k<.62?5:k<.78?0:k<.91?2:4;
+    c.fillStyle='#05161cde';c.fillRect(-23,-23,46,46);
+    c.strokeStyle='#7e5732';c.strokeRect(-23,-23,46,46);
+    c.globalAlpha=.78;clockArt(c,hourProps,id,0,0,44)
+   }else{c.globalAlpha=.36;if(rand()<.36)clockArt(c,hourProps,1,0,0,34);else{c.strokeStyle='#887451';c.strokeRect(-22,-22,44,44);c.fillStyle='#102b2e';c.fillRect(-14,-14,28,28)}}
+  }
+  c.restore()
+ }
+ if(world.throne){
+  c.translate(456,312);
+  c.fillStyle='#0c2428';c.beginPath();c.arc(0,0,201,0,7);c.fill();
+  c.globalAlpha=.52;clockArt(c,hourProps,8,0,0,392);c.globalAlpha=1;
+  for(let j=0;j<60;j++){
+   c.rotate(Math.PI/30);c.fillStyle=j%5?'#bf8953':'#ffe38a';
+   c.fillRect(-1,-199,j%5?2:4,j%5?5:12)
+  }
+ }
+ c.restore()
+}
+const hourReturn=new Image();
+hourReturn.src='assets/campanha/senhor-horas.webp';
+const hourPortrait=[914,1182,106,106];
+const hourBeats=[0,.34,.71,1.05,1.44,1.86,2.31,2.73,3.14,3.55,3.93,4.29];
+const hourWidths=[196,174,173,177,156,139,121,119,117,126,141,144];
+function hourFrame(t){
+ for(let i=hourBeats.length-1;i>0;i--)if(t>=hourBeats[i])return i;
+ return 0
+}
+function drawHourReturn(m){
+ const t=m.deathTime??4.8,i=hourFrame(t),w=hourWidths[i],foot=beastFoot(m);
+ ctx.save();ctx.imageSmoothingEnabled=true;
+ groundShadow(m.x,foot,Math.min(65,41+Math.max(0,2.4-t)*13),10);
+ ctx.translate(m.x,foot);
+ if(t<4.8){
+  ctx.save();
+  ctx.globalAlpha=.4+.55*Math.exp(-12*(t-1.44)**2);
+  glow(0,-65,96,'#ffab3cd4');
+  ctx.restore()
+ }
+ ctx.drawImage(hourReturn,i%3*384,Math.floor(i/3)*384,384,384,-w/2,-w*376/384,w,w);
+ if(t>1.05&&t<3.93){
+  ctx.save();
+  for(let j=0;j<35;j++){
+   const u=(t-1.05-j%7*.1)/2.2;
+   if(u<=0||u>=1)continue;
+   const x=(j%2?1:-1)*Math.sin(u*Math.PI)*(48+46*(j*.618%1))+u*31;
+   const y=-58-u*34-Math.sin(u*6.28)*(20+49*(j*.71%1));
+   ctx.globalAlpha=Math.min(1,u*6,(1-u)*5);
+   if(j%6===0&&u<.62){
+    ctx.save();ctx.translate(x,y);ctx.rotate(u*9);clockArt(ctx,hourProps,1,0,0,15*(1-u));ctx.restore()
+   }else{ctx.fillStyle=j%3?'#ffcc65':'#fff4c7';ctx.fillRect(x,y,1.6,1.6)}
+  }
+  ctx.restore()
+ }
+ ctx.restore()
+}
+
+function hourActor(m){
+ if(m.king&&m.hp<=0&&hourReturn.naturalWidth)return drawHourReturn(m);
+ ctx.save();ctx.imageSmoothingEnabled=true;
+ if(m.king){
+  const t=m.hp>0?0:m.deathTime??4.8,u=Math.max(0,Math.min(1,(t-1.3)/2.5)),foot=beastFoot(m);
+  groundShadow(m.x,foot,65,11);
+  if(m.furious||t||world.ritual?.open)glow(m.x,m.y,99,world.ritual?.open?'#53ffeabb':'#ff992176');
+  ctx.globalAlpha=1-u;
+  if(!tempoFigure(m,foot))clockArt(ctx,hourKing,world.ritual?.cast||m.furious?1:0,m.x,foot-93,191);
+  if(t){
+   ctx.globalAlpha=u;clockArt(ctx,hourKing,2,m.x,foot-65,134);
+   ctx.globalAlpha=Math.max(0,Math.sin(t*Math.PI/4.8));
+   for(let j=0;j<21;j++){
+    const v=(j*.67+t*.46)%1;
+    clockArt(ctx,hourProps,1,m.x+Math.sin(j*8+t)*76,foot-176*(1-v),8+10*v)
+   }
+  }
+ }else{
+  const k=m.scarab,g=gaitState.get(m),size=strideSizes[18][k]+(m.brute?4:0);
+  const frame=g?.moving?[0,1,2,1][Math.floor(g.phase*4)]:m.wind?2:1;
+  groundShadow(m.x,m.y+size*.34,size*.48,6);
+  if(m.wind||m.cracked||m.hit>0||m.lucky)glow(m.x,m.y,size*.78,m.cracked?'#75ffe7df':'#ffbd4aa6');
+  clockArt(ctx,hourBugs,k*3+frame,m.x,m.y-2,size);
+  if(m.hp<m.max){ctx.fillStyle='#121817';ctx.fillRect(m.x-13,m.y-size*.55,26,3);ctx.fillStyle='#76ebd3';ctx.fillRect(m.x-12,m.y-size*.55+1,24*m.hp/m.max,2)}
+ }
+ ctx.restore()
+}
+function hourFX(view){
+ ctx.save();ctx.imageSmoothingEnabled=true;
+ const line=(a,b,col,w)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()};
+ const ring=(p,r,col)=>{ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle=col+'33';ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke()};
+ const b=world.ritual,c=b?.cast,q=world.throne&&world.enemies.find(m=>m.king);
+ const rain=q?.hp<=0?Math.max(0,(q.deathTime??4.8)-3.14)+(q.rainTime||0):0;
+ for(let j=0;j<93;j++){
+  const x=view.x+(j*.618%1)*view.width,y=view.y+((j*j*.057+rain*1.3)%1)*view.height;
+  ctx.fillStyle=j%3?'#a1efe068':'#fff3bb99';ctx.fillRect(x,y,1,rain?8:3)
+ }
+ if(q?.hp>0){
+  glow(clockWeight.x,clockWeight.y,32,b?.open?'#80ffedcc':'#ffb94ba6');
+  clockArt(ctx,hourProps,6,clockWeight.x,clockWeight.y-18,59);
+  ring(clockWeight,25,b?.open?'#73ffe6':'#ffd375')
+ }
+ if(b?.field){
+  tempoEffect(2,b.field,137,-b.field.left*.65,.78);
+  ring(b.field,67,'#5cf1df')
+ }
+ if(b?.toll)tempoEffect(7,b.toll,(b.toll.last?152:90)*(1-b.toll.life*1.65),0,Math.min(1,b.toll.life*8));
+ if(c?.kind===0){
+  const p=hourBlade(c);
+  ctx.setLineDash([4,5]);ctx.strokeStyle='#ffb14b';ctx.beginPath();ctx.arc(c.o.x,c.o.y,145,c.a-1.25,c.a+1.25);ctx.stroke();ctx.setLineDash([]);
+  line(c.o,p,'#ffa94777',27);line(c.o,p,'#ffe6a3',3);
+  const angle=Math.atan2(p.y-c.o.y,p.x-c.o.x);
+  if(tempoFx.naturalWidth){
+   tempoEffect(0,{x:c.o.x+167*Math.cos(angle),y:c.o.y+167*Math.sin(angle)},195,angle-Math.PI/2);
+   if(c.left<c.duration*.68)tempoEffect(1,{x:c.o.x+194*Math.cos(angle),y:c.o.y+194*Math.sin(angle)},95,angle,.88)
+  }else clockArt(ctx,hourProps,6,p.x,p.y,66)
+ }
+ if(c?.kind===1){
+  const u=1-c.left/c.duration;
+  tempoEffect(2,c.p,134,u*2,.3+.45*u);
+  tempoEffect(3,{x:c.p.x,y:c.p.y-33-29*(1-u)},37,0,.95);
+  ring(c.p,67,'#a1fefa')
+ }
+ if(c?.kind===3&&c.beat<13){
+  const target=c.marks[c.beat],last=c.beat===12;
+  tempoEffect(6,{x:target.x,y:target.y-(last?41:23)},last?76:46,Math.sin(c.left*15)*.23)
+ }
+ if(c?.kind===3)c.marks.slice(c.beat,c.beat+3).forEach((p,j)=>ring(p,c.beat+j===12?72:42,j?'#fabc58':'#ff6750'));
+ ctx.setLineDash([5,4]);
+ for(const m of world.enemies)if(m.hp>0&&m.wind&&m.aim)line(m.aim.o,m.aim.p,'#ffd478',2);
+ if(c?.kind===2)for(const r of c.rays){
+  line(r.o,r.p,'#ffd478',2);
+  const a=Math.atan2(r.p.y-r.o.y,r.p.x-r.o.x);
+  tempoEffect(4,{x:r.o.x+93*Math.cos(a),y:r.o.y+93*Math.sin(a)},14+15*(1-c.left/c.duration))
+ }
+ ctx.setLineDash([]);
+ for(const a of world.orbs||[]){
+  const back=a.age>=a.time;
+  line(a.o,a,back?'#ff885f':'#ffc444',2);
+  if(back){
+   const ang=Math.atan2(a.y-a.o.y,a.x-a.o.x);
+   for(let d=18;d<distance(a,a.o);d+=32){
+    const p={x:a.o.x+d*Math.cos(ang),y:a.o.y+d*Math.sin(ang)};
+    for(const sign of [-1,1])line(p,{x:p.x+8*Math.cos(ang+sign*.6),y:p.y+8*Math.sin(ang+sign*.6)},'#ffda86',2)
+   }
+  }
+  glow(a.x,a.y,20,back?'#ff6634e3':'#ffbd4bb5');if(a.k===6&&tempoFx.naturalWidth)tempoEffect(back?5:4,a,32);else clockArt(ctx,hourKing,3,a.x,a.y,26)
+ }
+ ctx.restore()
+}
+
 const owlNames=['Filhote de Prata','Sentinela do Ocaso','Caçadora de Cometas','Vigia de Bronze','Oráculo de Plumas','Guardiã do Zênite'];
 const skyLines=[
  'Vi cada estrela se apagar. Vi meus irmãos sucumbirem à escuridão. Mas, entre todos os futuros que contemplei, nunca enxerguei aquele em que alguém viria nos salvar.',
@@ -9502,7 +9857,7 @@ function advanceAudience(){
     world.passageGranted=true;
     delete world.audience;
     path=[];keys.clear();
-    record((world.sky?'A Senhora das Constelações':world.mines?'O Senhor do Norte':world.marsh?'A Senhora das Nascentes':world.steppe?'O Senhor das Chuvas':world.jade?'A Senhora das Colheitas':world.dunes?'O Senhor dos Caminhos':world.city?'A Senhora do Abrigo':world.sea?'O Senhor das Marés':world.archive?'A Dama da Palavra':world.ivory?'O Senhor da Memória':world.echo?'A Dama da Harmonia':world.glass?'O Senhor dos Espelhos':world.ice?'A Dama da Aurora':world.forge?'O Senhor das Chamas':world.wind?'A Dama dos Ventos':world.sand?'O Senhor da Terra':world.forest?'A Dama das Florestas':'A Dama das Águas')+' concedeu passagem. O portal está aberto.');
+    record((world.clock?'O Senhor das Horas':world.sky?'A Senhora das Constelações':world.mines?'O Senhor do Norte':world.marsh?'A Senhora das Nascentes':world.steppe?'O Senhor das Chuvas':world.jade?'A Senhora das Colheitas':world.dunes?'O Senhor dos Caminhos':world.city?'A Senhora do Abrigo':world.sea?'O Senhor das Marés':world.archive?'A Dama da Palavra':world.ivory?'O Senhor da Memória':world.echo?'A Dama da Harmonia':world.glass?'O Senhor dos Espelhos':world.ice?'A Dama da Aurora':world.forge?'O Senhor das Chamas':world.wind?'A Dama dos Ventos':world.sand?'O Senhor da Terra':world.forest?'A Dama das Florestas':'A Dama das Águas')+' concedeu passagem. O portal está aberto.');
     burst(center(world.exit),'#adffef',18);
   }
   hudCache='';updateHUD();saveGame();
@@ -9519,7 +9874,7 @@ function audienceStep(dt){
   }else if(auto&&activeTab===0){
     const a=world.audience;
     a.elapsed+=dt;
-    if(a.elapsed>=Math.max(5,(world.sky?skyLines:world.mines?northLines:world.marsh?springLines:world.steppe?rainLines:world.jade?riceLines:world.dunes?roadLines:world.city?refugeLines:world.sea?seaLines:world.archive?archiveLines:world.ivory?ivoryLines:world.echo?echoLines:world.glass?mirrorLines:world.ice?iceLines:world.forge?fireLines:world.wind?windLines:world.sand?earthLines:world.forest?forestLines:waterLines)[a.page].length/14))advanceAudience();
+    if(a.elapsed>=Math.max(5,(world.clock?hourLines:world.sky?skyLines:world.mines?northLines:world.marsh?springLines:world.steppe?rainLines:world.jade?riceLines:world.dunes?roadLines:world.city?refugeLines:world.sea?seaLines:world.archive?archiveLines:world.ivory?ivoryLines:world.echo?echoLines:world.glass?mirrorLines:world.ice?iceLines:world.forge?fireLines:world.wind?windLines:world.sand?earthLines:world.forest?forestLines:waterLines)[a.page].length/14))advanceAudience();
   }
   return true;
 }
@@ -9592,14 +9947,15 @@ function rewardKill(mob) {
   if(mob.king){
     if(mob.deathTime!==undefined)return;
     mob.deathTime=0;
+    if(world.clock)world.orbs=[];
     if(world.archive)world.ink=[];
     if(world.ivory)clearMarble();
     if(world.forge)resetMetal();
     world.ritual=null;
   }
   if(world.slimeDen){
-    burst(mob,world.sky?'#b0ceff':world.mines?'#8bdefd':world.marsh?'#ffd266':world.steppe?'#67dafa':world.jade?'#82edb4':world.dunes?'#ffd059':world.city?'#e2a566':world.sea?'#ffcb68':world.archive?'#84dafa':world.ivory?'#ffdcb4':world.echo?'#ffb34b':world.glass?'#67ffcb':world.ice?'#99eeff':world.forge?'#ff9b45':world.wind?'#a8eaff':world.sand?(mob.scorpion===2?'#70ffcb':'#f8b855'):world.forest?(mob.slime===2?'#aeec65':'#ef8794'):['#c5d965','#aac553','#baa74a','#c28032','#ec9533','#ffcf56'][mob.slime]||'#a8fb80',mob.king?32:10);
-    if(mob.king)unlockNotice((world.sky?'Rainha dos Mil Olhos':world.mines?'Rei da Couraça Magnética':world.marsh?'Rainha da Garganta de Âmbar':world.steppe?'Patriarca dos Chifres de Cobre':world.jade?'Imperatriz das Foices de Jade':world.dunes?'Leviatã de Porcelana':world.city?'Rainha das Casas Errantes':world.sea?'Faroleiro das Almas':world.archive?'Arquivista das Asas Negras':world.ivory?'Rei dos Galhos Brancos':world.echo?'Rainha dos Ecos':world.glass?'Basilisco das Mil Faces':world.ice?'Loba do Inverno':world.forge?'Soberano da Forja':world.wind?'Imperatriz das Mariposas':world.sand?'Rei Escorpião':world.forest?'Matriarca das Teias':'Dama Abissal')+(world.sea||world.ivory||world.glass||world.forge||world.sand?' derrotado!':' derrotada!')+' +'+mob.value+' de ouro base');
+    burst(mob,world.clock?'#ffc461':world.sky?'#b0ceff':world.mines?'#8bdefd':world.marsh?'#ffd266':world.steppe?'#67dafa':world.jade?'#82edb4':world.dunes?'#ffd059':world.city?'#e2a566':world.sea?'#ffcb68':world.archive?'#84dafa':world.ivory?'#ffdcb4':world.echo?'#ffb34b':world.glass?'#67ffcb':world.ice?'#99eeff':world.forge?'#ff9b45':world.wind?'#a8eaff':world.sand?(mob.scorpion===2?'#70ffcb':'#f8b855'):world.forest?(mob.slime===2?'#aeec65':'#ef8794'):['#c5d965','#aac553','#baa74a','#c28032','#ec9533','#ffcf56'][mob.slime]||'#a8fb80',mob.king?32:10);
+    if(mob.king)unlockNotice((world.clock?'Rei dos Instantes Perdidos':world.sky?'Rainha dos Mil Olhos':world.mines?'Rei da Couraça Magnética':world.marsh?'Rainha da Garganta de Âmbar':world.steppe?'Patriarca dos Chifres de Cobre':world.jade?'Imperatriz das Foices de Jade':world.dunes?'Leviatã de Porcelana':world.city?'Rainha das Casas Errantes':world.sea?'Faroleiro das Almas':world.archive?'Arquivista das Asas Negras':world.ivory?'Rei dos Galhos Brancos':world.echo?'Rainha dos Ecos':world.glass?'Basilisco das Mil Faces':world.ice?'Loba do Inverno':world.forge?'Soberano da Forja':world.wind?'Imperatriz das Mariposas':world.sand?'Rei Escorpião':world.forest?'Matriarca das Teias':'Dama Abissal')+(world.sea||world.ivory||world.glass||world.forge||world.sand?' derrotado!':' derrotada!')+' +'+mob.value+' de ouro base');
   }else monsterFalls.push({scene:world,x:mob.x,y:mob.y,at:timer});
   if(auto && !raid) path=[];
   missionState.kills++;
@@ -10024,6 +10380,7 @@ function stepQueen(dt){
  if(!world.throne)return;
  const q=world.enemies.find(m=>m.king&&m.hp>0);
  if(!q){world.ritual=null;return}
+ if(world.clock)return hourFight(q,dt);
  if(world.sky)return skyFight(q,dt);
  if(world.mines)return northFight(q,dt);
  if(world.marsh)return croak(q,dt);
@@ -10061,6 +10418,7 @@ function stepQueen(dt){
 }
 function evade(c){
  if(!auto||!c||c.kind==='brood')return false;
+ if(world.clock)return hourEvade(c);
  if(world.sky)return skyEvade(c);
  if(world.mines)return oreEvade(c);
  if(world.marsh)return frogEvade(c);
@@ -10100,6 +10458,7 @@ function huntHint(c){
 }
 function spellHUD(){
  const b=world.ritual,c=world.forest&&!b?.hunt?null:b?.cast,el=$('spellHint');
+ if(world.clock){el.textContent=hourHint(b,c);return}
  if(world.sky){el.textContent=skyHint(b,c);return}
  if(world.mines){el.textContent=northHint(b,c);return}
  if(world.marsh){el.textContent=frogHint(c);return}
@@ -10132,7 +10491,7 @@ function spellFrame(b){
  return [frame*192,row];
 }
 function paintSpell(){
- if(world.sky||world.mines||world.marsh||world.steppe||world.jade||world.dunes||world.city||world.sea)return;
+ if(world.clock||world.sky||world.mines||world.marsh||world.steppe||world.jade||world.dunes||world.city||world.sea)return;
  if(world.archive||world.ivory||world.echo||world.glass||world.ice||world.forge||world.wind||world.forest||world.sand)return;
  const b=world.ritual,c=b?.cast||b?.flash;
  if(!c||!effectSheet.naturalWidth)return;
@@ -10180,6 +10539,7 @@ function update(dt) {
   if(monsterFalls.length)monsterFalls=monsterFalls.filter(f=>f.scene===world && timer-f.at<9/14);
   if(world.throne){
     const queen=world.enemies.find(m=>m.king);
+    if(world.clock&&queen?.deathTime>=4.8)queen.rainTime=((queen.rainTime||0)+dt)%10;
     if(queen?.deathTime>=0&&queen.deathTime<4.8)queen.deathTime=Math.min(4.8,queen.deathTime+dt);
   }
   if(audienceStep(dt))return;
@@ -10201,7 +10561,7 @@ function update(dt) {
     walk(player,ritual.push.x*390*dt,ritual.push.y*390*dt,9);
   }else if(!dx&&!dy&&auto&&world.archive&&world.ink.length&&followInk(dt,pace)){
     path=[];
-  }else if(!dx&&!dy&&evade(ritual?.cast)){
+  }else if(!dx&&!dy&&auto&&world.clock&&dodgeHour(dt,pace)){path=[]}else if(!dx&&!dy&&evade(ritual?.cast)){
     approach(player,ritual.cast.safe,135*bonus(7)*pace,dt,9);
   }else if (dx || dy) {
     if (auto) {turnAuto(false);savePending=true;}
@@ -10239,6 +10599,7 @@ function update(dt) {
   if(!raid && !visited[world.exit] && canSeeExit(cameraView()))visited[world.exit]=1;
   stepBuddy(dt);
   const points = ritual?.seal?[]:armedSlots.map((_,i) => bladeAt(i));
+  if(world.clock){hourStep(dt);if(player.hp<=0){updateHUD();return}}
   if(world.sky){owlStep(dt);if(player.hp<=0){updateHUD();return}}
   if(world.mines){oreStep(dt);if(player.hp<=0){updateHUD();return}}
   if(world.marsh){frogStep(dt,points);if(player.hp<=0){updateHUD();return}}
@@ -10263,7 +10624,7 @@ function update(dt) {
           if (distance(mob,target) < .1) target = n;
         }
         const speed=world.forge?(mob.newt===4&&visible&&distance(player,mob)<98?105:[53,75,43,47,39,57][mob.newt]):world.wind?(mob.moth===3&&visible&&distance(mob,player)<90?108:[40,61,53,66,46,59][mob.moth]):world.sand?[64,49,57,39,68,54][mob.scorpion]??55:mob.king||mob.brute?43:63;
-        if(world.sky){if(!mob.watch&&!mob.dazzled)approach(mob,target,[55,49,86,47,52,48][mob.owl],dt,8)}else if(world.mines){if(!mob.roll&&!mob.stun)approach(mob,target,[64,53,61,49,40,44][mob.tatu],dt,8)}else if(world.marsh){if(!mob.frogMove)frogWalk(mob,target,[60,58,76,43,40,39][mob.frog]||50,dt)}else if(world.steppe){if(!mob.stamp&&!mob.shock)approach(mob,target,[65,46,49,45,67,37][mob.bison],dt,8)}else if(world.jade){if(!mob.ambush&&!mob.opening)approach(mob,target,[56,47,65,78,40,64][mob.mantis],dt,8)}else if(world.dunes){if(!mob.lured&&!mob.breach&&(distance(player,mob)<61||world.noise>0||world.throne))approach(mob,target,[44,55,79,39,53,62][mob.worm],dt,8)}else if(world.city){if(!mob.rush&&!(mob.crab===0&&mob.guard))approach(mob,target,[46,40,73,52,37,32][mob.crab],dt,8)}else if(world.sea){if(!mob.lured)approach(mob,target,[51,43,74,44,79,38][mob.jelly],dt,8)}else if(world.archive){if(!mob.script)approach(mob,mob.swoop>0?mob.aim:target,mob.swoop>0?172:[53,76,44,65,42,69][mob.crow],dt,8)}else if(world.ivory){if(!mob.rush&&!mob.dazed)approach(mob,target,[58,67,44,63,53,72][mob.deer],dt,8)}else if(world.echo)approach(mob,mob.swoop>0?mob.aim:target,mob.swoop>0?190:mob.call?0:[53,78,49,56,82,62][mob.bat],dt,8);else if(world.glass)approach(mob,mob.dash>0&&mob.lunge?mob.lunge:target,mob.dash>0?168:mob.spell&&[1,3,4].includes(mob.viper)?0:[54,64,55,48,43,71][mob.viper],dt,8);else if(world.ice)packMove(mob,target,visible,dt);else approach(mob,target,speed,dt,mob.brute?10:8);
+        if(world.clock){if(!mob.wind&&!mob.cracked)approach(mob,target,[60,52,85,46,63,48][mob.scarab],dt,8)}else if(world.sky){if(!mob.watch&&!mob.dazzled)approach(mob,target,[55,49,86,47,52,48][mob.owl],dt,8)}else if(world.mines){if(!mob.roll&&!mob.stun)approach(mob,target,[64,53,61,49,40,44][mob.tatu],dt,8)}else if(world.marsh){if(!mob.frogMove)frogWalk(mob,target,[60,58,76,43,40,39][mob.frog]||50,dt)}else if(world.steppe){if(!mob.stamp&&!mob.shock)approach(mob,target,[65,46,49,45,67,37][mob.bison],dt,8)}else if(world.jade){if(!mob.ambush&&!mob.opening)approach(mob,target,[56,47,65,78,40,64][mob.mantis],dt,8)}else if(world.dunes){if(!mob.lured&&!mob.breach&&(distance(player,mob)<61||world.noise>0||world.throne))approach(mob,target,[44,55,79,39,53,62][mob.worm],dt,8)}else if(world.city){if(!mob.rush&&!(mob.crab===0&&mob.guard))approach(mob,target,[46,40,73,52,37,32][mob.crab],dt,8)}else if(world.sea){if(!mob.lured)approach(mob,target,[51,43,74,44,79,38][mob.jelly],dt,8)}else if(world.archive){if(!mob.script)approach(mob,mob.swoop>0?mob.aim:target,mob.swoop>0?172:[53,76,44,65,42,69][mob.crow],dt,8)}else if(world.ivory){if(!mob.rush&&!mob.dazed)approach(mob,target,[58,67,44,63,53,72][mob.deer],dt,8)}else if(world.echo)approach(mob,mob.swoop>0?mob.aim:target,mob.swoop>0?190:mob.call?0:[53,78,49,56,82,62][mob.bat],dt,8);else if(world.glass)approach(mob,mob.dash>0&&mob.lunge?mob.lunge:target,mob.dash>0?168:mob.spell&&[1,3,4].includes(mob.viper)?0:[54,64,55,48,43,71][mob.viper],dt,8);else if(world.ice)packMove(mob,target,visible,dt);else approach(mob,target,speed,dt,mob.brute?10:8);
       }
     }
     const bossRadius=world.throne&&mob.king?54:0;
@@ -10277,7 +10638,7 @@ function update(dt) {
         return Math.hypot(mob.x-player.x-ux*radius,mob.y-player.y-uy*radius) < (bossRadius||(mob.brute?23:20));
       });
       if (blade >= 0) {
-        mob.hp -= Math.round(bladeDamage(armedSlots[blade])*(world.sky?skyArmor(mob):1)*(world.mines?oreArmor(mob):1)*(world.marsh?frogArmor(mob):1)*(world.steppe?bisonArmor(mob):1)*(world.jade&&mob.opening>0?1.7:1)*(world.dunes&&mob.exposed?1.8:1)*(world.city?crabFactor(mob):1)*(world.sea?(mob.king?(mob.open?1.85:1):mob.ward ? .55:mob.low?1.4:.85):1)*(world.ivory&&mob.dazed>0?1.6:1)*(world.forge&&mob.newt===2&&mob.strikeIn>.4 ? .8 : 1));
+        mob.hp -= Math.round(bladeDamage(armedSlots[blade])*(world.clock?hourArmor(mob):1)*(world.sky?skyArmor(mob):1)*(world.mines?oreArmor(mob):1)*(world.marsh?frogArmor(mob):1)*(world.steppe?bisonArmor(mob):1)*(world.jade&&mob.opening>0?1.7:1)*(world.dunes&&mob.exposed?1.8:1)*(world.city?crabFactor(mob):1)*(world.sea?(mob.king?(mob.open?1.85:1):mob.ward ? .55:mob.low?1.4:.85):1)*(world.ivory&&mob.dazed>0?1.6:1)*(world.forge&&mob.newt===2&&mob.strikeIn>.4 ? .8 : 1));
         mob.hit = .23/bonus(6)*((ritual?.powder||player.pollen)?2:1);
         burst(mob,'#b0f9df',5);
         if (mob.hp <= 0) rewardKill(mob);
@@ -10287,7 +10648,7 @@ function update(dt) {
   if(world.slimeDen&&!world.marsh){
     const i=world.giant?world.chapter:world.lineage/50-1;
     if(strideSizes[i]){
-      walkSheet(i);
+      if(!world.clock)walkSheet(i);
       for(const m of world.enemies)trackStride(m,i)
     }
   }
@@ -10725,7 +11086,7 @@ function paintDen(c){
  c.restore();
 }
 function denDust(view){
- if(world.sky||world.mines||world.marsh||world.steppe||world.jade||world.dunes||world.city||world.sea)return;
+ if(world.clock||world.sky||world.mines||world.marsh||world.steppe||world.jade||world.dunes||world.city||world.sea)return;
  if(world.archive)return looseLetters(view);
  if(world.ivory)return gardenPetals(view);
  if(world.echo)return echoDust(view);
@@ -10757,7 +11118,8 @@ function paintMap() {
   return paintRegion(c)
 }
 function paintRegion(c){
-  if(world.sky)return skyFloor(c);
+  if(world.clock)return hourFloor(c);
+ if(world.sky)return skyFloor(c);
  if(world.mines)return mineFloor(c);
  if(world.marsh)return marshFloor(c);
   if(world.steppe)return steppeFloor(c);
@@ -11037,13 +11399,13 @@ const wingOffsets={"3":[null,null,null,-21,21,-2,-21,16,4,-21,5,-15,-21,13,-11,-
 const walkURLs=["assets/campanha/marcha-slimes.webp","assets/campanha/marcha-aranhas.webp","assets/campanha/marcha-escorpioes.webp","assets/campanha/marcha-mariposas.webp","assets/campanha/marcha-salamandras.webp","assets/campanha/marcha-lobos.webp","assets/campanha/marcha-serpentes.webp","assets/campanha/marcha-morcegos.webp","assets/campanha/marcha-cervos.webp","assets/campanha/marcha-corvos.webp","assets/campanha/marcha-aguas-vivas.webp","assets/campanha/marcha-ermitoes.webp","assets/campanha/marcha-vermes.webp","assets/campanha/marcha-louva-a-deus.webp","assets/campanha/marcha-bisoes.webp",null,"assets/campanha/tatus.webp"];
 // Movimento dos monstros comuns. Estado visual separado do progresso salvo.
 const gaitState=new WeakMap(),walkSheets=[];
-const beastStrides=[29,23,24,26,25,33,29,23,35,28,32,22,32,25,37,null,29,27];
+const beastStrides=[29,23,24,26,25,33,29,23,35,28,32,22,32,25,37,null,29,27,25];
 const strideSizes=[
  [30,34,37,40,43,47],[29,34,36,40,42,45],[34,37,39,41,43,46],
  [32,42,46,49,53,57],[35,40,43,46,50,54],[41,45,48,51,54,57],
  [38,43,45,48,52,58],[39,44,47,52,56,61],[47,48,51,50,54,60],
  [42,48,51,54,55,61],[32,36,40,44,47,51],[33,38,42,45,48,52],
- [32,36,41,42,41,48],[34,40,46,44,39,51],[34,40,46,44,47,54],null,[34,39,42,45,49,54],[37,44,49,53,57,64]
+ [32,36,41,42,41,48],[34,40,46,44,39,51],[34,40,46,44,47,54],null,[34,39,42,45,49,54],[37,44,49,53,57,64],[32,40,44,50,54,60]
 ];
 function walkSheet(i){
  if(!walkSheets[i]){
@@ -11110,6 +11472,7 @@ function drawStride(m){
 }
 
 function slimeArt(mob){
+  if(world.clock)return hourActor(mob);
   if(world.sky)return owlActor(mob);
   if(!mob.king&&!world.marsh&&drawStride(mob))return;
   if(world.mines)return oreActor(mob);
@@ -11395,9 +11758,9 @@ function heroArt() {
 function cameraView(){
  const zoom=raid?1:2;
  let cx=player.x,cy=player.y;
- if(world.throne&&(world.sky||world.mines||world.marsh||world.steppe||world.jade||world.dunes||world.city||world.sea||world.archive||world.ivory||world.echo||world.glass||world.forge||world.ice)){
+ if(world.throne&&(world.clock||world.sky||world.mines||world.marsh||world.steppe||world.jade||world.dunes||world.city||world.sea||world.archive||world.ivory||world.echo||world.glass||world.forge||world.ice)){
    const smith=world.enemies.find(m=>m.king);
-   if(smith&&(smith.hp>0||smith.deathTime<4.8||(world.sky||world.mines||world.marsh||world.steppe||world.jade||world.dunes||world.city||world.sea||world.archive||world.ivory||world.echo||world.glass)&&!world.passageGranted)){
+   if(smith&&(smith.hp>0||smith.deathTime<4.8||(world.clock||world.sky||world.mines||world.marsh||world.steppe||world.jade||world.dunes||world.city||world.sea||world.archive||world.ivory||world.echo||world.glass)&&!world.passageGranted)){
      const dx=smith.x-cx,dy=smith.y-cy;
      const w=Math.max(0,Math.min(1,(265-Math.hypot(dx,dy))/90));
      cx+=dx*.46*w;cy+=Math.max(-104,Math.min(97,dy*.62-16))*w;
@@ -11416,7 +11779,7 @@ function cameraView(){
      if(allDown)cy+=38*Math.max(0,1-(4.8-t)/.48);
    }
  }
- if((world.sky||world.mines)&&world.throne&&!speaking()){
+ if((world.clock||world.sky||world.mines)&&world.throne&&!speaking()){
   const q=world.enemies.find(m=>m.king);
   if(q?.hp>0)cy=Math.max(player.y-124,Math.min(cy,q.y+36))
  }
@@ -11498,7 +11861,7 @@ function drawRegionChart(surface,mini){
     for(let x=Math.max(0,Math.floor(-left/scale));x<Math.min(COLS,(w-left)/scale);x++){
       const id=y*COLS+x;
       if(!visited[id])continue;
-      c.fillStyle=world.sky?(world.cells[id]?'#9ea5e1':'#111532'):world.mines?(world.cells[id]?'#b59b79':'#172334'):world.marsh?(world.cells[id]?'#68cfc1':'#102529'):world.steppe?(world.cells[id]?'#daa25c':'#27263b'):world.jade?(world.cells[id]?'#62acb1':'#0d2928'):world.dunes?(world.cells[id]?'#d09c61':'#462329'):world.city?(world.cells[id]?'#cbb394':'#112d36'):world.sea?(world.cells[id]?'#ac9866':'#082937'):world.archive?(world.cells[id]?'#d9b779':'#111632'):world.ivory?(world.cells[id]?'#e6d6ac':world.statues.includes(id)?'#fa9a88':'#213e2b'):world.echo?(world.cells[id]?'#d99869':'#1c101f'):world.glass?(world.cells[id]?'#95d5b5':'#241a37'):world.ice?(world.cells[id]?'#a7cedc':'#12283f'):world.forge?(world.cells[id]?'#d99767':'#411b18'):world.wind?(world.cells[id]?'#93b4dc':'#101931'):world.sand?(world.cells[id]?'#bc9266':'#382226'):world.forest?(world.cells[id]?'#927d70':'#0b272a'):world.slimeDen?(world.cells[id]?'#87906a':'#292c30'):world.cells[id]?'#65998b':'#293c44';
+      c.fillStyle=world.clock?(world.cells[id]?'#d59c51':'#0f2e32'):world.sky?(world.cells[id]?'#9ea5e1':'#111532'):world.mines?(world.cells[id]?'#b59b79':'#172334'):world.marsh?(world.cells[id]?'#68cfc1':'#102529'):world.steppe?(world.cells[id]?'#daa25c':'#27263b'):world.jade?(world.cells[id]?'#62acb1':'#0d2928'):world.dunes?(world.cells[id]?'#d09c61':'#462329'):world.city?(world.cells[id]?'#cbb394':'#112d36'):world.sea?(world.cells[id]?'#ac9866':'#082937'):world.archive?(world.cells[id]?'#d9b779':'#111632'):world.ivory?(world.cells[id]?'#e6d6ac':world.statues.includes(id)?'#fa9a88':'#213e2b'):world.echo?(world.cells[id]?'#d99869':'#1c101f'):world.glass?(world.cells[id]?'#95d5b5':'#241a37'):world.ice?(world.cells[id]?'#a7cedc':'#12283f'):world.forge?(world.cells[id]?'#d99767':'#411b18'):world.wind?(world.cells[id]?'#93b4dc':'#101931'):world.sand?(world.cells[id]?'#bc9266':'#382226'):world.forest?(world.cells[id]?'#927d70':'#0b272a'):world.slimeDen?(world.cells[id]?'#87906a':'#292c30'):world.cells[id]?'#65998b':'#293c44';
       if(world.field&&world.cells[id])c.fillStyle=dangerColors[zoneAt(world.field[id])];
       c.fillRect(left+x*scale,top+y*scale,scale+.4,scale+.4);
     }
@@ -11656,6 +12019,7 @@ function render() {
   if(world.throne&&world.sand)drawSandMoves(true);
   else if(world.throne)paintSpell();
   if(world.wind&&world.throne)drawBells();
+  if(world.clock)hourFX(view);
   if(world.sky)skyFX(view);
   if(world.mines)oreFX(view);
   if(world.marsh)marshFX(view);
@@ -11814,12 +12178,12 @@ $('demoGo').addEventListener('click',()=>{
   start();
   level=Number($('demoFloor').value);
   // Teste direto com nível aproximado de uma passagem sem bônus de XP.
-  heroLevel=Math.min(level>=851&&level<=900?630:level>=801&&level<=850?595:level>=751&&level<=800?560:level>=701&&level<=750?525:level>=651&&level<=700?490:level>=601&&level<=650?455:level>=551&&level<=600?420:level>=501&&level<=550?385:level>=451&&level<=500?350:level>=401&&level<=450?315:level>=351&&level<=400?280:level>=301&&level<=350?245:level>=251&&level<=300?210:level>=201&&level<=250?175:level>=151&&level<=200?140:level>=101&&level<=150?100:level>=51&&level<=100?70:36,1+Math.round(.7*(level-1)));
+  heroLevel=Math.min(level>=901&&level<=950?665:level>=851&&level<=900?630:level>=801&&level<=850?595:level>=751&&level<=800?560:level>=701&&level<=750?525:level>=651&&level<=700?490:level>=601&&level<=650?455:level>=551&&level<=600?420:level>=501&&level<=550?385:level>=451&&level<=500?350:level>=401&&level<=450?315:level>=351&&level<=400?280:level>=301&&level<=350?245:level>=251&&level<=300?210:level>=201&&level<=250?175:level>=151&&level<=200?140:level>=101&&level<=150?100:level>=51&&level<=100?70:36,1+Math.round(.7*(level-1)));
   points=heroLevel;
   if(level>=1){
-    const rank=level>=851&&level<=900?25:level>=801&&level<=850?24:level>=751&&level<=800?23:level>=701&&level<=750?22:level>=651&&level<=700?21:level>=601&&level<=650?20:level>=551&&level<=600?19:level>=501&&level<=550?18:level>=451&&level<=500?(level===500?16:17):level>=401&&level<=450?(level===450?15:16):level>=351&&level<=400?(level===400?14:15):level>=301&&level<=350?(level===350?13:14):level>=251&&level<=300?(level===300?12:13):level>=201&&level<=250?(level<223||level===250?11:12):level>=151&&level<=200?(level<171||level===200?9:10):level<=3?1:level<=6?2:level===50?5:level>=101&&level<=150?(level<125||level===150?8:9):level>=51&&level<=100?(level<65?6:7):Math.max(1,1+Math.ceil(Math.log(stageHealth(level,false)/32)/Math.log(2.15)));
-    const demoRanks=[5,7,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24,25];
-    if(level<=900&&level%50){
+    const rank=level>=901&&level<=950?26:level>=851&&level<=900?25:level>=801&&level<=850?24:level>=751&&level<=800?23:level>=701&&level<=750?22:level>=651&&level<=700?21:level>=601&&level<=650?20:level>=551&&level<=600?19:level>=501&&level<=550?18:level>=451&&level<=500?(level===500?16:17):level>=401&&level<=450?(level===450?15:16):level>=351&&level<=400?(level===400?14:15):level>=301&&level<=350?(level===350?13:14):level>=251&&level<=300?(level===300?12:13):level>=201&&level<=250?(level<223||level===250?11:12):level>=151&&level<=200?(level<171||level===200?9:10):level<=3?1:level<=6?2:level===50?5:level>=101&&level<=150?(level<125||level===150?8:9):level>=51&&level<=100?(level<65?6:7):Math.max(1,1+Math.ceil(Math.log(stageHealth(level,false)/32)/Math.log(2.15)));
+    const demoRanks=[5,7,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26];
+    if(level<=950&&level%50){
       const chapter=Math.floor((level-1)/50);
       heroLevel=(chapter+1)*35;points=heroLevel;
       inventory.fill(demoRanks[chapter],0,4)

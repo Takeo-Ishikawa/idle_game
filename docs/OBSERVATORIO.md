@@ -26,7 +26,7 @@ O Filhote tem alcance curto. A Sentinela vigia de longe. A Caçadora mergulha em
 - **Caçada Silenciosa** — acompanhe a sombra e desvie dos mergulhos consecutivos.
 - **Mil Faces Celestes** — três cópias cercam a verdadeira Rainha. Só ela tem reflexo. A bússola no canto inferior esquerdo aponta para ela. Afaste-se das cópias antes da explosão e aproveite os 2,4 s de vulnerabilidade.
 
-Na metade da vida, a preparação dos ataques fica 18% mais curta. A Rainha ganha feixes, estrelas e um mergulho extra. Os golpes usam atlas exclusivos. A purificação dura 4,8 s e usa 12 poses exclusivas. Após derrotar os guardas, conclua as três falas para liberar o portal ao marco 901.
+Na metade da vida, a preparação dos ataques fica 18% mais curta. A Rainha ganha feixes, estrelas e um mergulho extra. Os golpes usam atlas exclusivos. A purificação dura 4,8 s e usa 12 poses exclusivas. Após derrotar os guardas, conclua as três falas para liberar o portal ao marco 901, na [Cidade das Horas Suspensas](HORAS.md).
 
 ## Arquivos e testes
 

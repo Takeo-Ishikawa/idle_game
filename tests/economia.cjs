@@ -1,7 +1,7 @@
 const vm=require('node:vm'),open=require('./game.cjs');
 const store=new Map(),session=()=>open(store,undefined,'?teste=1',class{naturalWidth=0});
 vm.runInContext(`
-for(let c=0;c<18;c++){
+for(let c=0;c<19;c++){
  let hp=0,price=0,experience=0;
  for(let i=1;i<=49;i++){
    const d=c*50+i,next=corridorHP(d,false,0);
