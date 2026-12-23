@@ -1,0 +1,65 @@
+{
+  "slots": [
+    "capacete",
+    "peitoral",
+    "calca",
+    "botas",
+    "luvas",
+    "espada",
+    "anel",
+    "colar"
+  ],
+  "sets": [
+    {
+      "tier": 1,
+      "nome": "Aprendiz",
+      "arquivo": "t1-aprendiz.png"
+    },
+    {
+      "tier": 2,
+      "nome": "Aventureiro",
+      "arquivo": "t2-aventureiro.png"
+    },
+    {
+      "tier": 3,
+      "nome": "Mercenário",
+      "arquivo": "t3-mercenario.png"
+    },
+    {
+      "tier": 4,
+      "nome": "Cavaleiro",
+      "arquivo": "t4-cavaleiro.png"
+    },
+    {
+      "tier": 5,
+      "nome": "Veterano",
+      "arquivo": "t5-veterano.png"
+    },
+    {
+      "tier": 6,
+      "nome": "Guardião",
+      "arquivo": "t6-guardiao.png"
+    },
+    {
+      "tier": 7,
+      "nome": "Conquistador",
+      "arquivo": "t7-conquistador.png"
+    },
+    {
+      "tier": 8,
+      "nome": "Imperial",
+      "arquivo": "t8-imperial.png"
+    },
+    {
+      "tier": 9,
+      "nome": "Celestial",
+      "arquivo": "t9-celestial.png"
+    },
+    {
+      "tier": 10,
+      "nome": "Ancestral",
+      "arquivo": "t10-ancestral.png",
+      "variante": "Armadura da Criação"
+    }
+  ]
+}
