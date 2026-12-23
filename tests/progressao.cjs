@@ -30,44 +30,27 @@ const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],context);
 vm.runInContext(`
 assert.equal(swordFrames.length,806);
-const click = i => itemButtons[i].listeners.click();
+
 const navigate = i => $('tab'+i).listeners.click();
-assert.equal($('slots').children.length,8);
-assert.equal($('bag').children.length,24);
-assert.equal(armedSlots.join(','),'0');
-click(8); click(9);
-assert.equal(inventory[9],2);
-assert.equal(inventory[8],0);
-click(9); click(4);
-assert.equal(armedSlots.join(','),'0,4');
-assert.equal(inventory[4],2);
-click(4);click(0);
-assert.equal(inventory[0],2);assert.equal(inventory[4],1);
-click(0);click(8);click(4);click(9);
-assert.equal(armedSlots.length,0);
+assert.equal(wardrobe.items.length,8);assert.equal(armedSlots.length,1)
 update(.016);render();
 gold=10000;
 for(let i=0;i<7;i++) buy();
-for(let i=0;i<8;i++){click(8+i);click(i);}
+
 assert.equal(armedSlots.length,8);
-const snapshot=JSON.stringify(inventory);
+const snapshot=JSON.stringify(orbitRanks);
 const orbitPoints=armedSlots.map((_,i)=>bladeAt(i));
 assert.equal(new Set(orbitPoints.map(p=>p.x.toFixed(2)+','+p.y.toFixed(2))).size,8);
-enterFloor();assert.equal(JSON.stringify(inventory),snapshot);
+enterFloor();assert.equal(JSON.stringify(orbitRanks),snapshot);
 for(let i=5;i<6;i++){
  navigate(i);
  assert.ok($('swordPanel').hidden && !$('future').hidden);
  assert.equal($('futureTitle').textContent,tabTitles[i]);
 }
 navigate(0);assert.ok(!$('swordPanel').hidden && $('future').hidden);
-while(inventory.indexOf(0,8)!==-1) buy();
-const oldGold=gold; buy();assert.equal(oldGold,gold);
-assert.ok($('buy').disabled);
-click(10);click(11);assert.equal(inventory[11],2);
-assert.equal($('buy').disabled,false);
-let other=inventory[0];click(11);click(0);assert.equal(inventory[0],2);assert.equal(inventory[11],other);
-click(0);click(0);assert.equal(selected,-1);
-start(2);assert.equal(armedSlots.length,1);assert.equal(inventory.filter(Boolean).length,3);
+assert($('ward').open);$('wardBack').listeners.click();
+const oldGold=gold;buy();assert(gold<oldGold);assert.equal(orbitRanks[0],2);
+start(2);assert.equal(armedSlots.length,1);
 navigate(4); start(3);assert.equal(activeTab,0);
 assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
 $('upgradeSlots').listeners.click();
@@ -80,22 +63,22 @@ assert.equal(gold,80);assert.equal(slotLevels[4],3);assert.equal(slotLevels[0],1
 assert.equal(slotRows[4].detail.textContent,'Dano +20% → +30%');
 $('slotClose').listeners.click();
 upgradeSlot(4);assert.equal(gold,80);
-click(8);click(9);click(9);click(4);
-assert.equal(inventory[4],2);
+orbitRanks[4]=2;refreshArmedSlots();
+assert.equal(orbitRanks[4],2);
 const baseDamage=12*bonus(0);
 assert.equal(bladeDamage(4),Math.round(baseDamage*2.15*1.2));
-click(4);click(0);
-assert.equal(inventory[0],2);assert.equal(inventory[4],1);
+orbitRanks[0]=2;orbitRanks[4]=1;
+assert.equal(orbitRanks[0],2);assert.equal(orbitRanks[4],1);
 assert.equal(bladeDamage(0),Math.round(baseDamage*2.15));
 assert.equal(bladeDamage(4),Math.round(baseDamage*1.2));
-click(0);click(8);
+orbitRanks[0]=0;refreshArmedSlots();
 assert.equal(armedSlots.join(','),'4');
 const hit=bladeAt(0);
 world.enemies=[{id:START,x:hit.x,y:hit.y,hp:100,max:100,hit:0,brute:false,value:7}];
 buddy.cooldown=1;
 update(0);
 assert.equal(world.enemies[0].hp,100-Math.round(baseDamage*1.2));
-click(4);click(9);
+orbitRanks[4]=0;refreshArmedSlots();
 assert.equal(armedSlots.length,0);assert.equal(slotLevels[4],3);
 assert.equal(JSON.parse(localStorage.getItem(saveKey)).slotLevels[4],3);
 start(3);
@@ -105,7 +88,7 @@ assert.equal($('skillPanel').hidden,false);assert.equal($('future').hidden,true)
 assert.equal(skillRows.length,9);assert.equal(points,1);
 const upgrade=i=>skillRows[i].button.listeners.click();
 upgrade(3); assert.equal(points,0);
-gold=250;buy();assert.equal(inventory[10],2);
+gold=250;buy();assert.equal(orbitRanks[1],2);
 upgrade(2);assert.equal(ranks[2],0);
 gainXP(24);assert.equal(heroLevel,2);assert.equal(points,1);
 points=10000;batchButtons[1].button.listeners.click();assert.equal(batch,10);
@@ -154,7 +137,7 @@ Math.random=originalRandom;
 assert.deepEqual(JSON.parse(localStorage.getItem(saveKey)).pet,pet);
 start(2);assert.equal(pet.level,26);
 world.enemies=[{id:START,...center(world.entry),hp:1,max:1,hit:0,brute:false,value:7}];
-inventory.fill(0,0,MAX_BLADES);refreshArmedSlots();buddy.cooldown=0;
+orbitRanks.fill(0,0,MAX_BLADES);refreshArmedSlots();buddy.cooldown=0;
 const prevKills=kills,prevApples=pet.apples;
 update(.03);update(.03);assert.equal(kills,prevKills+1);assert.equal(pet.apples,prevApples+2);assert.equal(xp,8);
 $('closePet').listeners.click();assert.equal(activeTab,0);
@@ -186,10 +169,10 @@ start(1);navigate(4);assert.equal(relicRows.length,6);assert.equal($('rebirthBtn
 bars=5000;
 for(let i=0;i<6;i++){const b=bars,c=relicCost(i);relicRows[i].button.listeners.click();assert.equal(relics[i],1);assert.equal(bars,b-c);}
 assert.equal(relicCost(0),110);assert.equal(relicCost(3),2400);assert.equal(relicCost(5),600);
-level=51;enterFloor();const award=rebirthDrop(),beforeBars=bars,assets=JSON.stringify([inventory,slotLevels,ranks,gold,pet,fairies,ownedHeroes,heroShards,heroUpgrades,raidBook,xp,heroLevel]);
+level=51;enterFloor();const award=rebirthDrop(),beforeBars=bars,assets=JSON.stringify([orbitRanks,slotLevels,ranks,gold,pet,fairies,ownedHeroes,heroShards,heroUpgrades,raidBook,xp,heroLevel]);
 $('rebirthBtn').listeners.click();$('rebirthCancel').listeners.click();assert.equal(level,51);
 $('rebirthBtn').listeners.click();$('rebirthConfirm').listeners.click();$('rebirthConfirm').listeners.click();
-assert.equal(level,25);assert.equal(bars,beforeBars+award);assert.equal(JSON.stringify([inventory,slotLevels,ranks,gold,pet,fairies,ownedHeroes,heroShards,heroUpgrades,raidBook,xp,heroLevel]),assets);
+assert.equal(level,25);assert.equal(bars,beforeBars+award);assert.equal(JSON.stringify([orbitRanks,slotLevels,ranks,gold,pet,fairies,ownedHeroes,heroShards,heroUpgrades,raidBook,xp,heroLevel]),assets);
 start(2);assert.equal(bars,beforeBars+award);assert.equal(JSON.parse(localStorage.getItem(saveKey)).bars,bars);
 console.log('OK: melhorias por posição, troca, slot vazio, dano em combate e salvamento.');
 console.log('OK: seis artefatos, custos, renascimento, cancelamento, preservação e persistência.');
@@ -244,3 +227,4 @@ vm.runInContext('monsterAtlas.decode()',context).then(()=>{
   `,context);
   console.log('OK: 160 quadros dos monstros e 9 de derrota.');
 }).catch(error=>{console.error(error);process.exitCode=1;});
+

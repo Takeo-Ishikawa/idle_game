@@ -2,8 +2,9 @@
   "name": "laminas-do-labirinto",
   "private": true,
   "scripts": {
-    "test": "node tests/progressao.cjs && node tests/dungeons.cjs && node tests/camera.cjs && node tests/campanha.cjs && node tests/territorios.cjs && node tests/economia.cjs && node tests/mar.cjs && node tests/cidade.cjs && node tests/deserto.cjs && node tests/jade.cjs && node tests/estepe.cjs && node tests/mangue.cjs && node tests/passos.cjs && node tests/minas.cjs && node tests/ceu.cjs && node tests/horas.cjs && node tests/festival.cjs",
-    "demo": "node tools/demo.cjs"
+    "test": "node tests/progressao.cjs && node tests/dungeons.cjs && node tests/camera.cjs && node tests/campanha.cjs && node tests/territorios.cjs && node tests/economia.cjs && node tests/mar.cjs && node tests/cidade.cjs && node tests/deserto.cjs && node tests/jade.cjs && node tests/estepe.cjs && node tests/mangue.cjs && node tests/passos.cjs && node tests/minas.cjs && node tests/ceu.cjs && node tests/horas.cjs && node tests/festival.cjs && node tests/inventario.cjs && node tests/desempenho.cjs && node tests/bestiario.cjs && node tests/elites.cjs && node tests/retratos.cjs",
+    "demo": "node tools/demo.cjs",
+    "demo:inventario": "node tools/demo-inventario.cjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "0.1.100"

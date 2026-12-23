@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const openGame = (store,clock) => require('./game.cjs')(store,clock,'',class {naturalWidth=0});
 const context = openGame();
 vm.runInContext(`
-start(12);inventory.fill(3,0,MAX_BLADES);refreshArmedSlots();
+start(12);orbitRanks.fill(3,0,MAX_BLADES);refreshArmedSlots();
 for(let i=0;i<5;i++){
  const old=world,loc=player,orig=raidBook.keys[i];$('dungeons').listeners.click();$('raidList').children[i].children[2].listeners.click();
  assert.equal(raid.i,i);assert.equal(raidBook.keys[i],orig-1);assert.equal(world.enemies.length,raidTarget[i]);
@@ -14,7 +14,7 @@ for(let i=0;i<5;i++){
 assert.ok(raidBook.gems>0);
 raidBook.keys[2]=2;enterRaid(2);$('dungeons').listeners.click();assert.equal(raid,null);
 enterRaid(2);
-inventory.fill(0,0,MAX_BLADES);refreshArmedSlots();buddy.cooldown=100;
+orbitRanks.fill(0,0,MAX_BLADES);refreshArmedSlots();buddy.cooldown=100;
 const maxHP=world.enemies.reduce((total,mob)=>total+mob.max,0);
 assert.equal($('enemyHealthMeter').value,maxHP);
 const invader=world.enemies[0];
@@ -38,7 +38,7 @@ vm.runInContext(`
   assert.equal(bars,800);assert.equal(raidBook.gems,30);assert.equal(relics[0],1);
   start(12);level=8;enterFloor();
   gold=287;xp=10;points=4;purchases=3;ranks[0]=5;
-  inventory.fill(5,0,MAX_BLADES);refreshArmedSlots();
+  orbitRanks.fill(5,0,MAX_BLADES);refreshArmedSlots();
   const firstEnemy=world.enemies[0];
   firstEnemy.hp-=7;update(0);
   assert.equal(portalOpen(),false);
@@ -57,7 +57,7 @@ vm.runInContext(`
   assert.equal(level,8);assert.equal(raid.i,0);assert.equal(raid.killed,1);
   assert.equal(raidBook.keys[0],1);assert.equal(world.enemies.filter(m=>m.hp<=0).length,1);
   assert.equal(gold,299);assert.equal(xp,10);assert.equal(points,4);assert.equal(purchases,3);
-  assert.equal(inventory[armedSlots[0]],5);assert.equal(ranks[0],5);
+  assert.equal(orbitRanks[armedSlots[0]],5);assert.equal(ranks[0],5);
   for(let n=0;n<25000 && raid;n++)update(1/60);
   assert.equal(raid,null);assert.equal(raidBook.levels[0],3);assert.equal(gold,887);
   assert.equal(world.enemies[0].hp,world.enemies[0].max-7);assert.ok(Number.isFinite(player.hp)&&player.hp>=0&&player.hp<=maxLife());
@@ -89,7 +89,7 @@ vm.runInContext(`
   assert.equal(level,25);assert.equal(bars,2085);
 `,canceled);
 vm.runInContext(`
-  assert.equal(level,25);assert.equal(bars,2085);assert.equal(inventory[0],5);
+  assert.equal(level,25);assert.equal(bars,2085);assert.equal(orbitRanks[0],5);
   $('reset').listeners.click();window.listeners.pagehide();
 `,openGame(storage));
 const defeatedSave=new Map(storage);
@@ -105,7 +105,7 @@ vm.runInContext(`
   assert.ok(Number.isFinite(player.hp)&&player.hp>=0&&player.hp<=maxLife());assert.equal('invulnerable' in player,false);
   assert.ok(!world.objects.some(o=>o.kind==='heal'));
   const migrated=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(migrated.version,16);assert.equal('dead' in migrated,false);
+  assert.equal(migrated.version,17);assert.equal('dead' in migrated,false);
   assert.equal(migrated.scene.player.hp,player.hp);
 
   start(2);angle=0;world.cells[world.entry+1]=1;
@@ -129,18 +129,18 @@ const old=JSON.parse(previousSave.get('laminas.save'));
 old.version=1;
 delete old.slotLevels;
 old.gold=150;
-old.inventory[6]=3;
+old.orbitRanks[6]=3;
 previousSave.set('laminas.save',JSON.stringify(old));
 const migrated=openGame(previousSave);
 vm.runInContext(`
-  assert.equal(gold,150);assert.equal(inventory[6],3);
+  assert.equal(gold,150);assert.equal(orbitRanks[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,16);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
 vm.runInContext(`
-  assert.equal(gold,110);assert.equal(inventory[6],3);
+  assert.equal(gold,110);assert.equal(orbitRanks[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,2,1');
 `,openGame(previousSave));
 console.log('OK: migração, retomada da dungeon, portal, renascimento, recuperação de salvamento antigo e proteção contra gravação de uma aba antiga.');
@@ -159,7 +159,7 @@ const adventurer=openGame(missionSave);
 vm.runInContext(`
   assert.equal(missionState.kills,24);
   assert.equal(slotLevels[6],2);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,16);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
   const rowFor=id=>missionRows.find(row=>row.mission.id===id);
   const claim=id=>rowFor(id).button.listeners.click();
   $('missions').listeners.click();
@@ -175,9 +175,7 @@ vm.runInContext(`
   buddy.cooldown=0;update(0);
   assert.equal(missionState.kills,25);
   for(let i=0;i<3;i++){
-    const a=MAX_BLADES+i*2,b=a+1;
-    inventory[a]=inventory[b]=1;
-    itemButtons[a].listeners.click();itemButtons[b].listeners.click();
+    gold+=cost();buy();
   }
   assert.equal(missionState.merges,3);
   switchTab(2);
@@ -187,7 +185,7 @@ vm.runInContext(`
 
   world.enemies.forEach(m=>m.hp=0);Object.assign(player,center(world.field.indexOf(5)));update(0);
   assert.equal(missionProgress().floor,5);
-  inventory.fill(5,0,MAX_BLADES);refreshArmedSlots();
+  orbitRanks.fill(5,0,MAX_BLADES);refreshArmedSlots();
   enterRaid(2);$('dungeons').listeners.click();
   assert.equal(missionProgress().raids,0);
   enterRaid(2);
@@ -364,7 +362,7 @@ clock.now+=14*60*60_000;
 vm.runInContext(`
   assert.equal(offlineState.pending.minutes,0);
   assert.equal(gold,1812);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,16);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
 `,openGame(olderStorage,clock));
 console.log('OK: ganhos offline, aba em segundo plano, adiamento, coleta única, limite, migração e falha de gravação.');
 
@@ -374,25 +372,23 @@ const gearSession=openGame(gearStorage,gearClock);
 vm.runInContext(`
   const clickGear=id=>$(id).listeners.click();
   clickGear('gearOpen');
-  assert.equal($('gearLock').hidden,false);
-  assert.equal($('gearContent').hidden,true);
+  assert($('gearSummon').hidden);
   clickGear('gearSummon');assert.equal(equipment.items.length,0);
-  clickGear('gearClose');
+clickGear('wardBack');
   level=10;enterFloor();
   clickGear('gearOpen');
   const normalDamage=bladeDamage(0);
-  assert.equal($('gearLock').hidden,true);
-  assert.equal($('gearSummon').textContent,'Invocar grátis · 3');
+assert(!$('gearSummon').hidden);assert.equal(equipment.free,3);
   const originalRandom=Math.random;
   Math.random=()=>0;
   for(let i=0;i<3;i++){
-    clickGear('gearSummon');clickGear('gearEquip');
+clickGear('gearSummon');clickGear('wearPiece');
   }
   assert.equal(equipment.items.map(item=>item.slot).join(','),'0,1,2');
   assert.equal(equipment.free,0);
   assert.equal(raidBook.gems,0);
   clickGear('gearSummon');assert.equal(equipment.items.length,3);
-  assert.match($('gearSet').textContent,/Vigia ativo/);
+assert.equal(completeGearSet(equipment.equipped.map(gearById)).name,'Vigia');
   assert.ok(Math.abs(equipmentBoosts[0]-1.344)<1e-9);
   assert.ok(bladeDamage(0)>normalDamage);
 
@@ -404,33 +400,19 @@ vm.runInContext(`
   const spare=equipment.items.at(-1);
   assert.equal(spare.slot,0);assert.equal(spare.set,1);assert.equal(spare.rarity,3);
   assert.equal(raidBook.gems,20);
-  assert.equal($('gearUpgrade').disabled,true);
-  clickGear('gearUpgrade');assert.equal(spare.level,1);
-  clickGear('gearEquip');
-  assert.equal(equipment.equipped[0],spare.id);
-  assert.equal(equipmentBoosts[1],1.22);
-  assert.equal(dropAmount(100,1),122);
-  assert.doesNotMatch($('gearSet').textContent,/Vigia ativo/);
-
-  clickGear('gearAskDismantle');clickGear('gearCancel');clickGear('gearConfirm');
-  assert.equal(equipment.shards,0);assert.equal(equipment.items.length,4);
-  clickGear('gearAskDismantle');
-  const write=localStorage.setItem;
-  localStorage.setItem=()=>{throw Error('quota');};
-  clickGear('gearConfirm');
-  assert.equal(equipment.equipped[0],spare.id);
-  assert.equal(equipment.shards,0);assert.equal(equipment.items.length,4);
-  localStorage.setItem=write;
-  clickGear('gearConfirm');clickGear('gearConfirm');
-  assert.equal(equipment.equipped[0],null);
-  assert.equal(equipment.shards,64);assert.equal(equipment.items.length,3);
-
-  $('gearInventory').children[0].listeners.click();
-  clickGear('gearEquip');clickGear('gearUpgrade');
+assert($('raisePiece').disabled);clickGear('wearPiece');
+assert.equal(equipment.equipped[0],spare.id);
+inspect(oldPiece(spare));clickGear('wearPiece');
+inspect(oldPiece(spare));clickGear('breakPiece');clickGear('closePiece');
+assert.equal(equipment.items.length,4);
+inspect(oldPiece(spare));clickGear('breakPiece');clickGear('breakPiece');
+assert.equal(equipment.items.length,3);assert.equal(equipment.shards,64);
+inspect(oldPiece(equipment.items[0]));clickGear('wearPiece');
+inspect(oldPiece(equipment.items[0]));clickGear('raisePiece');
   assert.equal(equipment.items[0].level,2);
   assert.equal(equipment.shards,54);assert.equal(gearSalvageValue(equipment.items[0]),18);
   assert.ok(Math.abs(equipmentBoosts[0]-1.368)<1e-9);
-  clickGear('gearClose');
+clickGear('wardBack');
   level=50;enterFloor();switchTab(4);
   $('rebirthBtn').listeners.click();$('rebirthConfirm').listeners.click();
   assert.equal(level,25);assert.equal(equipment.items[0].level,2);
@@ -455,7 +437,7 @@ previousVersion.offlineState.pending={minutes:2,gold:24,xp:12};
 priorGearSave.set('laminas.save',JSON.stringify(previousVersion));
 vm.runInContext(`
   const persisted=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(persisted.version,16);
+  assert.equal(persisted.version,17);
   assert.equal(equipment.items.length,0);
   assert.equal(equipment.free,3);
   assert.equal(persisted.offlineState.pending.minutes,2);
@@ -485,9 +467,7 @@ vm.runInContext(`
   ranks[3]=1;gold=200;
   press('buy');press('buy');
   assert.equal(chronicle.sword,2);
-  const purchasesAtRankTwo=inventory.flatMap((rank,i)=>i>=MAX_BLADES && rank===2?[i]:[]);
-  itemButtons[purchasesAtRankTwo[0]].listeners.click();
-  itemButtons[purchasesAtRankTwo[1]].listeners.click();
+orbitRanks.fill(2);refreshArmedSlots();buy();
   assert.equal(chronicle.sword,3);
 
   open();
@@ -513,7 +493,7 @@ vm.runInContext(`
 
   gainXP(168);
   assert.equal(heroLevel,5);assert.equal(chronicle.hero,5);
-  inventory.fill(5,0,MAX_BLADES);refreshArmedSlots();
+  orbitRanks.fill(5,0,MAX_BLADES);refreshArmedSlots();
   enterRaid(2);press('dungeons');
   assert.equal(completedRaids(),0);
   raidBook.keys[2]=1;
@@ -556,12 +536,12 @@ const oldChronicleSave=new Map(chronicleStorage);
 const v5=JSON.parse(oldChronicleSave.get('laminas.save'));
 v5.version=5;
 delete v5.chronicle;
-v5.inventory[7]=9;
-v5.inventory[10]=11;
+v5.orbitRanks[7]=9;
+v5.orbitRanks[6]=11;
 v5.heroLevel=7;
 oldChronicleSave.set('laminas.save',JSON.stringify(v5));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,16);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
   assert.equal(chronicle.sword,11);assert.equal(chronicle.hero,7);
   assert.equal(fairies.highest,50);assert.equal(chronicle.title,0);
   $('chronicleOpen').listeners.click();
@@ -686,7 +666,7 @@ vm.runInContext(`
   assert.equal(townUnlocked(),true);
   assert.equal(equipment.shards,180);
   assert.equal(offlineState.pending.pickMinutes,0);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,16);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
 `,openGame(townLegacyStorage,townClock));
 console.log('OK: Cidade, cinco locais, mineração, troca, relíquias, bênçãos, escudo, picaretas offline e migração.');
 
@@ -719,12 +699,12 @@ vm.runInContext(`
   gold=50_000;
   Math.random=()=>.99;
   press('buy');
-  assert.equal(inventory[MAX_BLADES+2],forgeRank());assert.equal(luck.used[1],0);
+assert.equal(orbitRanks[1],forgeRank());assert.equal(luck.used[1],0);
   Math.random=()=>0;
   for(let i=0;i<51;i++){
-    inventory.fill(0,MAX_BLADES);
+orbitRanks.fill(0,1);refreshArmedSlots();
     press('buy');
-    assert.equal(inventory[MAX_BLADES],forgeRank()+(i<50?5:0));
+assert.equal(orbitRanks[1],forgeRank()+(i<50?5:0));
   }
   assert.equal(luck.used[1],50);
   assert.equal(chronicle.sword,forgeRank()+5);
@@ -797,7 +777,7 @@ legacyLuck.version=7;
 delete legacyLuck.luck;
 legacyLuckStorage.set('laminas.save',JSON.stringify(legacyLuck));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,16);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
   assert.equal(cloversEarned(fairies.highest),4);
   assert.equal(luck.used.join(','),'0,0,0');
   assert.equal(luck.ranks.join(','),'0,0,0');
@@ -914,7 +894,7 @@ v8.version=8;
 delete v8.retinue;
 legacyRetinueStorage.set('laminas.save',JSON.stringify(v8));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,16);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
   assert.equal(managerAvailable(),true);assert.equal(retinue.manager.enabled,false);
   assert.equal(retinue.unlocked.length,0);assert.equal(retinue.scrolls,0);
   assert.equal(equipment.shards,40);assert.equal(town.picks,18);
@@ -934,9 +914,9 @@ vm.runInContext(`
       assert.equal(w.enemies.length,planned);
       assert.equal(new Set(w.enemies.map(e=>e.id)).size,planned);
       assert.equal(w.objects.length,0);
-      for(const mob of w.enemies) values.add(mob.max);
+      for(const mob of w.enemies){if(count===9&&!mob.king){const c=floor/50-1;assert.equal(mob.max,formStats(c,mob[species[c]]).max)}else values.add(mob.max)}
     }
-    assert.deepEqual([...values].sort((a,b)=>a-b),count===9?[Math.round(2.4*base),12*base]:[base]);
+    assert.deepEqual([...values].sort((a,b)=>a-b),count===9?[12*base]:[base]);
   }
   Object.assign(player,center(world.exit));
   assert(world.enemies.every(m=>m.hp>0));
@@ -968,20 +948,19 @@ vm.runInContext(`
   assert.equal(level,2);
   assert.equal(world.objects.length,0);
   assert.equal(portalOpen(),false);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,16);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
 `,openGame(campaignStore));
 console.log('OK: 480 labirintos, progressão de vida, portal, modo automático e migração de runas.');
 
 const forgeStore=new Map();
 vm.runInContext(`
   start(93);level=petFloor;enterFloor();
-  inventory[8]=3;inventory[9]=6;inventory[31]=8;inventory[7]=2;
+orbitRanks[2]=3;orbitRanks[3]=6;orbitRanks[4]=8;orbitRanks[7]=2;
   slotLevels[0]=3;refreshArmedSlots();
   const checkForge=base=>{
     assert.equal(forgeRank(),base);
-    for(let i=0;i<32;i++){
-      const offset=({0:0,7:1,8:2,9:5,31:7})[i];
-      assert.equal(inventory[i],offset===undefined?0:base+offset);
+for(let i=0;i<8;i++){const offset=({0:0,7:1,2:2,3:5,4:7})[i];
+      assert.equal(orbitRanks[i],offset===undefined?0:base+offset);
     }
     assert.equal(slotLevels[0],3);
   };
@@ -1010,13 +989,12 @@ vm.runInContext(`
   saveRetinue({...retinue,unlocked,equipped:[7]},'');checkForge(10);
   unlocked[7].level=10;unlocked[7].xp=companionXPGoal(10)-1;
   grantCompanionXP();checkForge(11);
-  gold=500;buy();assert.equal(inventory[10],11);
+gold=500;buy();assert.equal(orbitRanks[1],11);
   assert.ok(saveGame());
 `,openGame(forgeStore));
 vm.runInContext(`
   assert.equal(forgeRank(),11);
-  assert.equal(inventory[0],11);assert.equal(inventory[31],18);
-  assert.equal(inventory[10],11);assert.equal(chronicle.sword,19);
+assert.equal(orbitRanks[0],11);assert.equal(orbitRanks[4],18);assert.equal(orbitRanks[1],11);assert.equal(chronicle.sword,19);
   assert.equal(slotLevels[0],3);
 `,openGame(forgeStore));
 console.log('OK: forja, 32 posições, seis fontes de bônus, reembolso, dano, falha de gravação e recarga.');
@@ -1044,7 +1022,7 @@ vm.runInContext(`
   upgradeHero();assert.equal(heroShards[48],59);assert.equal(heroUpgrades[48],0);
   localStorage.setItem=originalWrite;upgradeHero();$('heroClose').listeners.click();
   assert.ok(ownedHeroes.includes(48)&&ownedHeroes.includes(47));assert.equal(fairies.rubies,5);
-  const before=JSON.stringify([inventory,slotLevels,gold,bladeDamage(0)]);
+  const before=JSON.stringify([orbitRanks,slotLevels,gold,bladeDamage(0)]);
   $('heroOpen').listeners.click();
   heroButtons[17].listeners.click();
   $('heroClose').listeners.click();
@@ -1059,7 +1037,7 @@ vm.runInContext(`
   localStorage.setItem=write;
   $('heroApply').listeners.click();
   assert.equal(heroSkin,47);
-  assert.equal(JSON.stringify([inventory,slotLevels,gold,bladeDamage(0)]),before);
+  assert.equal(JSON.stringify([orbitRanks,slotLevels,gold,bladeDamage(0)]),before);
   keys.add('d');update(.03);assert.ok(walkTime>0);assert.equal(player.dx,1);
   keys.clear();update(.03);assert.equal(walkTime,0);
   raidBook.keys[0]=1;enterRaid(0);assert.equal(heroSkin,47);

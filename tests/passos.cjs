@@ -29,6 +29,7 @@ for(let i=0;i<15;i++){
  assert.equal(world.chapter,i);update(.02);
  for(let k=0;k<6;k++){
   const actor=world.enemies.find(e=>!e.king&&e[species[i]]===k);
+  assert(actor);Object.assign(actor,{x:player.x>180?player.x-144:player.x+144,y:player.y,hp:actor.max});update(.01);
   assert(actor && gaitState.get(actor)?.i===i,'território '+(i+1)+' forma '+k);
   const m={x:0,y:0,hp:1,[species[i]]:k};
   trackStride(m,i);assert(!stridePose(m));

@@ -5,7 +5,7 @@ const store=new Map();
 const game=openGame(store);
 const run=(script,context=game)=>vm.runInContext(script,context);
 async function check(){
-  await run('Promise.all([wordSheet,inkPoses,inkFx,crowSheet,archivist,libraryArt,memorySheet,stagPoses,stagFx,deerSheet,stagKing,gardenArt,harmonySheet,echoPoses,echoFx,batSheet,echoQueen,caveArt,glassReturn,maskPoses,maskFx,basilisk,palaceArt,vipers,auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge,newts,kiln,lord,windCycle,empressCasts,empressFx,mothSheet,empressSheet,cathedralSheet,earthCycle,kingSheet,sandPoses,sandEffects,templeSheet,scorpSheet,slimeAtlas,spiderSheet,queenAtlas,matSheet,cycle,silkLady,pureAtlas,deathAtlas].map(img=>img.decode()))');
+  await run('Promise.all([wordSheet,inkPoses,inkFx,crowSheet,archivist,libraryArt,memorySheet,stagPoses,stagFx,deerSheet,stagKing,gardenArt,harmonySheet,echoPoses,echoFx,batSheet,echoQueen,caveArt,glassReturn,maskPoses,maskFx,basilisk,palaceArt,vipers,auroraReturn,wolfPoses,wolfFx,wolfSheet,iceQueen,winterProps,forgePoses,forgeEffects,rebirthForge,newts,kiln,lord,windCycle,empressCasts,empressFx,mothSheet,empressSheet,cathedralSheet,earthCycle,kingSheet,sandPoses,sandEffects,templeSheet,scorpSheet,slimeAtlas,spiderSheet,queenAtlas,matSheet,cycle,silkLady,pureAtlas,deathAtlas].map(img=>{requestSheet(img);return img.decode()}))');
   run(`
     start(41);
     for(const [atlas,w,h] of [[crowSheet,720,1440],[archivist,1152,1152],[libraryArt,1024,1024],[deerSheet,720,1440],[stagKing,1152,1152],[gardenArt,1024,1024],[batSheet,720,1440],[echoQueen,1152,1152],[caveArt,1024,1024]]){
@@ -73,7 +73,7 @@ async function check(){
     assert.equal(earthCycle.naturalWidth,1152);assert.equal(earthCycle.naturalHeight,864);
     assert.equal(maxLife(),100);assert.equal(maxLife(2),120);
     player.grace=0;
-    for(const m of world.enemies.slice(0,2))Object.assign(m,{x:player.x,y:player.y,strikeIn:.01,depth:1,zone:0,brute:false});
+    for(const m of world.enemies.slice(0,2))Object.assign(m,{x:player.x,y:player.y,strikeIn:.01,depth:1,zone:0,slime:0,brute:false,contact:formStats(0,0).contact});
     stepContact(.02);assert.equal(player.hp,90);
     stepContact(.1);assert.equal(player.hp,90);
     world.enemies[0].hp=0;rewardKill(world.enemies[0]);assert.equal(player.hp,90);
@@ -420,3 +420,4 @@ async function check(){
   console.log('OK 5010 mapas, combate, dez purificações, portais, modo de teste separado e migração v11.');
 }
 check().catch(e=>{console.error(e);process.exitCode=1});
+

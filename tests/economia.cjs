@@ -15,7 +15,7 @@ for(let c=0;c<20;c++){
  }
  const room=expedition(7,c*50+1).room;
  for(const m of room.enemies){
-   const expected=territoryPrize(c,5,false,m.king?'boss':'guard');
+   const expected=m.king?territoryPrize(c,5,false,'boss'):territoryPrize(c,m[species[c]]);
    assert.equal(m.value,expected.value);assert.equal(m.xpBase,expected.xpBase);
  }
 }
@@ -35,13 +35,13 @@ store.set(key,JSON.stringify(data));
 vm.runInContext(`
 const first=world.enemies[0];
 assert.equal(first.hp,Math.round(first.max/2));assert.equal(world.enemies[1].hp,0);
-assert.equal(first.max,Math.round(Math.ceil(corridorHP(first.depth,first.brute,stageReduction(world.petMode))*1.3)*resistance(first.zone)));
+assert.equal(first.max,formStats(0,first.zone,first.brute).max);
 assert.equal(world.room.enemies.find(e=>e.king).xpBase,1200);
 assert(world.enemies.every(e=>e.value>=22&&e.xpBase>=24));
 saveGame()
 `,session());
 assertVersion();
-function assertVersion(){require('node:assert').equal(JSON.parse(store.get(key)).version,16)}
+function assertVersion(){require('node:assert').equal(JSON.parse(store.get(key)).version,17)}
 console.log('OK economia dos vinte territórios, primeiro abate e migração de vida e prêmios.');
 // Um salvamento v15 já traz xpBase. Fortalecer uma única vez, inclusive na câmara.
 const prior=JSON.parse(store.get(key));
@@ -53,7 +53,7 @@ Object.assign(boss,{hp:3000,max:12204});
 store.set(key,JSON.stringify(prior));
 for(let reload=0;reload<2;reload++)vm.runInContext(`
  const mob=world.enemies[0],queen=world.room.enemies.find(e=>e.king);
- assert.equal(mob.max,220);assert.equal(mob.hp,55);
+ assert.equal(mob.max,formStats(0,mob.slime,mob.brute).max);assert.equal(mob.hp,Math.round(mob.max/4));
  assert.equal(world.enemies[1].hp,0);
  assert.equal(queen.max,24408);assert.equal(queen.hp,6000);
  saveGame();

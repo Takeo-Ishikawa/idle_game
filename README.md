@@ -31,6 +31,12 @@ RPG idle de exploração com espadas orbitais. Os primeiros 1000 andares são ma
 
 As 120 formas comuns dos 20 territórios têm três poses de movimento cada. Veja os [ciclos dos territórios 1 a 15](docs/MOVIMENTOS.md), os [saltos das Rãs de Âmbar](docs/MANGUE.md#movimento-dos-seis-monstros), as [investidas dos Tatus de Magnetita](docs/MINAS.md), os [voos das Corujas de Prata](docs/OBSERVATORIO.md), os [Escaravelhos do Tempo](docs/HORAS.md) e as [Raposas de Fogo-Fátuo](docs/FESTIVAL.md). Para gerar uma versão portátil com o seletor de territórios, use `node tools/demo-movimentos.cjs laminas-movimentos.html`.
 
+## Versão leve e inventário geral
+
+Abra [o inventário](docs/INVENTARIO.md) pela primeira aba. A mochila reúne os oito tipos de equipamento, com 10 tiers básicos, 20 famílias territoriais e 8 raridades. Os efeitos temáticos dos conjuntos estão em desenvolvimento. Os [catálogos e originais](assets/equipamentos/README.md) permanecem disponíveis. A versão jogável usa folhas WebP compactas.
+
+O [bestiário](docs/BESTIARIO.md) registra encontros e variantes de elite. A [edição leve](docs/DESEMPENHO.md) carrega imagens por território e libera recursos ao sair. Para testar os 240 itens sem modificar a campanha, execute `npm run demo:inventario` e abra `laminas-inventario.html`.
+
 ## Como jogar e testar
 
 Abra `index.html` mantendo a pasta `assets` ao lado. Para usar sempre a mesma origem de salvamento, execute `python -m http.server 8000` na raiz e abra [a campanha](http://localhost:8000/).
@@ -51,18 +57,18 @@ Para abrir diretamente a câmara da Imperatriz na primeira execução, gere a ve
 - Em Heróis, invoque 1 por 10 rubis ou 5 por 45. Cada sorteio entrega de 1 a 10 fragmentos de um dos 49 personagens, com chances iguais e repetições. Ao juntar 50 do mesmo herói, ele é liberado automaticamente e o excedente fica disponível. Toque no retrato para gastar 50 fragmentos por aprimoramento e ganhar 10% de dano por nível adicional enquanto o herói estiver ativo. Cada novo herói soma 5% ao bônus de dano da coleção. A coleção persiste no renascimento. O primeiro personagem é gratuito e partidas antigas também mantêm o personagem ativo, os rubis e os bônus anteriores. Os desbloqueios anteriores permanecem disponíveis.
 - Toque no retrato na aba Heróis ou em Menu → Personagens para ver a caminhada e usar um herói desbloqueado. A escolha fica em `heroSkin` e a coleção em `ownedHeroes`. Todos ficam de frente ao parar, independentemente da direção anterior. A Maga Astral ocupa a posição 49. A caminhada acompanha oito direções. A Maga usa 21 quadros de 160 × 160 e aparece 50% maior, mantendo a colisão e o alcance das espadas.
 - O herói começa com 100 PV, ganha 5 por nível adicional e 10 por ponto em Vida máxima. Os inimigos atacam em ritmos próprios. Ao cair, o herói retorna em três segundos ao último marco de perigo alcançado ou à entrada da câmara. A barra dos inimigos soma os PV restantes.
-- Oito slots orbitais e 24 espaços no inventário. Selecione origem e destino para equipar, trocar ou fundir duas espadas iguais no inventário. Cada posição orbital tem seu próprio nível de melhoria.
-- A forja ajusta todas as espadas equipadas e guardadas pela variação do nível de geração. Fusões, bônus de sorte e melhorias de posição são preservados. Redistribuir pontos remove das espadas a parte concedida pela habilidade. Partidas anteriores mantêm os níveis salvos até a próxima mudança de forja.
+- Até oito lâminas. Amplie a órbita com ouro e melhore os slots individualmente.
+- A forja ajusta os níveis orbitais e mantém as melhorias das posições.
 - Nove skills passivas com compras em lote, XP e redistribuição. Pet com 36 formas, maçãs, evolução e combate.
 - Cinco dungeons em sala aberta. Ouro e XP têm 50 inimigos, Gemas tem 10 e Pet e Rubis têm 20. Todos aparecem na entrada. A saída retorna ao andar original.
 - Dez missões de progresso cumulativo com recompensa manual em gemas ou rubis.
 - Seis artefatos permanentes. A partir do andar 50, o renascimento concede barras antigas e retorna à metade do andar, preservando os equipamentos e a progressão do personagem.
 - Salvamento automático no navegador. A expedição retoma o mapa, a posição, o equipamento e o progresso, inclusive dentro de uma dungeon. A primeira abertura migra pets, bônus das antigas fadas, dungeons, artefatos e barras da versão anterior.
 - Ganhos offline são exibidos no retorno ao jogo e ficam disponíveis até a coleta manual.
-- Equipamentos desbloqueiam no andar 10. Capacete, armadura e calçado podem completar conjuntos de dano, ouro e XP.
+- O inventário está disponível desde o início. As invocações de Vigia, Prospector e Erudito são desbloqueadas no marco 10.
 - Marcos e títulos usam recordes da conta e concedem gemas e bônus permanentes.
 - A Cidade abre no andar 15 e reúne biblioteca, mina, elfos e mercado. A forja abre no andar 30.
-- Trevos desbloqueiam efeitos de sorte para incursões, compras de espadas e conclusão de andares.
+- Trevos desbloqueiam efeitos de sorte para incursões, melhorias da órbita e conclusão de andares.
 - Gerente de renascimento e companheiros são desbloqueados pelo recorde de andar 50.
 - A aba Loja é um espaço reservado. A entrega atual é HTML para navegador.
 
@@ -84,11 +90,11 @@ Os sprites dos dois pacotes foram extraídos do APK de referência Idle Sword Ma
 ## Sistemas implementados
 
 1. **Salvar e retomar a expedição (concluído).** A chave `laminas.save` reúne o estado da partida em um salvamento versionado. Passagem pelo portal, abates e recompensas, entrada e saída de dungeons e renascimento são gravados junto com o estado que originou a mudança. Os testes simulam fechar e reabrir o jogo, migrar os dados antigos e retomar a dungeon.
-2. **Melhorias nos oito slots (concluído).** Em Espadas, abra Melhorar slots. O nível é próprio de cada posição, mesmo quando ela está vazia. Cada melhoria custa 40 vezes o nível atual em ouro e soma 10 pontos percentuais ao bônus de dano da espada equipada. Os níveis vão de 1 a 100 e permanecem no salvamento, no renascimento e em novas expedições.
-3. **Missões com coleta (concluído).** O botão Missões mostra as recompensas disponíveis. Cada meta acompanha abates, fusões, formas do pet, o maior andar ou vitórias em dungeons. A recompensa e o registro de coleta são gravados juntos. Os salvamentos anteriores preservam os abates da expedição atual e aproveitam os registros existentes de pet, andares e dungeons. A contagem de fusões começa com esta atualização.
+2. **Melhorias nos oito slots (concluído).** Na tela do labirinto, abra Melhorar slots. O nível é próprio de cada posição, mesmo quando ela está vazia. Cada melhoria custa 40 vezes o nível atual em ouro e soma 10 pontos percentuais ao bônus de dano da espada equipada. Os níveis vão de 1 a 100 e permanecem no salvamento, no renascimento e em novas expedições.
+3. **Missões com coleta (concluído).** O botão Missões mostra as recompensas disponíveis. Cada meta acompanha abates, melhorias da órbita, formas do pet, o maior andar ou vitórias em dungeons. A recompensa e o registro de coleta são gravados juntos. Os salvamentos anteriores preservam os abates da expedição atual e aproveitam os registros existentes de pet, andares e dungeons. A contagem de fusões começa com esta atualização.
 4. **Ganhos offline (concluído).** Ao voltar, o painel mostra os minutos acumulados e as recompensas em ouro, XP, maçãs, gemas e rubis. A contagem começa na primeira abertura desta versão e acumula até oito horas por coleta. Por minuto são ganhos 4 + andar em ouro e 2 + metade do andar arredondada para baixo em XP, com o valor do andar limitado a 100 para esse cálculo. Cada 5, 20 e 30 minutos gera uma maçã, um rubi e uma gema, respectivamente. O botão Depois guarda o saldo no salvamento.
-5. **Automação de espadas.** Os controles Auto-invocar e Auto-fusão permitem gastar ouro e combinar espadas iguais do inventário. A escolha de herói fica no menu de personagens.
-6. **Equipamentos e desmontagem (concluído).** Em Espadas, abra Equipamentos após alcançar o andar 10. As três primeiras invocações são grátis e dão uma peça para cada posição. As seguintes custam 10 gemas. Há quatro raridades e três conjuntos. As peças podem ser melhoradas até o nível 100 com fragmentos. Desmontar devolve os fragmentos investidos e concede fragmentos de acordo com a raridade. Peças, posições equipadas e fragmentos permanecem no renascimento e em novas expedições.
+5. **Órbita.** O ouro amplia a órbita e depois fortalece a lâmina de menor nível.
+6. **Inventário.** Toque em uma peça para comparar, trocar ou desmontar. O jogo pausa durante a consulta.
 7. **Marcos e títulos (concluído).** Abra Marcos e títulos no Menu superior. Os marcos acompanham maior andar, recorde de nível do herói, dungeons concluídas e melhor espada obtida por compra ou fusão. Cada trilha tem três metas com resgate manual de gemas e bônus permanentes. Os seis títulos exigem simultaneamente um recorde de andar e de espada. Os dois recordes e o título sobrevivem a novas expedições. Ao migrar um salvamento antigo, o registro de espada começa na melhor peça do inventário ou dos slots orbitais, e o recorde de nível começa no nível atual do herói.
 8. **Cidade (concluído).** Abra Cidade no Menu superior. Minere com as dez picaretas iniciais, adquiridas depois no mercado ou nos ganhos offline desde o desbloqueio. Os topázios invocam relíquias permanentes da biblioteca e as esmeraldas melhoram as bênçãos dos elfos. O mercado troca gemas comuns e gemas de mercado por recursos. Do andar 30 em diante, a forja consome fragmentos de equipamento para temperar o escudo e reforçar conjuntos. Falhas rendem brasas para melhorar ou sortear posições do escudo.
 9. **Trevos e drops de sorte (concluído).** Abra Trevos no Menu superior. O primeiro trevo vem ao alcançar o andar 15 e os seguintes a cada cinco novos andares de recorde, inclusive para salvamentos anteriores. Distribua os trevos entre incursões (até 4 ativações por dia), espadas compradas com cinco níveis extras (até 50 por dia) e achados no portal (1 por dia). Cada trevo acrescenta 3, 5 ou 4 pontos percentuais de chance, respectivamente, até 60%. É possível redistribuir os trevos uma vez por dia. Os limites viram com a data local e continuam contando após a redistribuição.
@@ -109,4 +115,5 @@ A distância pelo caminho até a câmara define seis faixas de perigo. Avançar 
 
 Veja [Territórios e dificuldade](docs/TERRITORIOS.md) para consultar vida, dano, recompensas e resultados do Auto. O [guia da campanha](docs/CAMPANHA.md) descreve os vinte encontros. A partir do 1001, o gerador geral volta a criar andares independentes com saída após a eliminação dos inimigos.
 
-O salvamento da campanha usa a versão 16. Ao retomar uma expedição antiga, termine o mapa em andamento para entrar na nova geração. Nas partidas com territórios já existentes, a migração preserva abates e a fração de vida restante dos inimigos.
+O salvamento da campanha usa a versão 17. Ao retomar uma expedição antiga, termine o mapa em andamento para entrar na nova geração. Nas partidas com territórios já existentes, a migração preserva abates e a fração de vida restante dos inimigos.
+
