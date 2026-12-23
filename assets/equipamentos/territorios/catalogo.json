@@ -12,73 +12,93 @@
   "sets": [
     {
       "territorio": 1,
-      "local": "Slimes Abissais",
+      "local": "Labirinto dos Slimes",
       "nome": "Pele Abissal",
       "efeitoPrevisto": "Absorção de dano",
-      "arquivo": "01-pele-abissal.png"
+      "arquivo": "01-pele-abissal.png",
+      "descricao": "Gel verde com bolhas de âmbar em molduras de bronze.",
+      "mecanicaPrevista": "Absorve parte do dano recebido em uma barreira."
     },
     {
       "territorio": 2,
       "local": "Floresta Sepultada",
       "nome": "Tecelão Sombrio",
       "efeitoPrevisto": "Envenenamento",
-      "arquivo": "02-tecelao-sombrio.png"
+      "arquivo": "02-tecelao-sombrio.png",
+      "descricao": "Quitina escura, teias claras e gotas de veneno verde.",
+      "mecanicaPrevista": "Golpes aplicam veneno que causa dano ao longo do tempo."
     },
     {
       "territorio": 3,
       "local": "Sepulcro do Sol",
       "nome": "Ferrão Imperial",
       "efeitoPrevisto": "Perfuração de armadura",
-      "arquivo": "03-ferrao-imperial.png"
+      "arquivo": "03-ferrao-imperial.png",
+      "descricao": "Placas segmentadas e ferrões de escorpião.",
+      "mecanicaPrevista": "Os golpes ignoram parte da armadura do alvo."
     },
     {
       "territorio": 4,
-      "local": "Catedral dos Ventos",
+      "local": "Catedral dos Ventos Perdidos",
       "nome": "Asas Espectrais",
       "efeitoPrevisto": "Esquiva",
-      "arquivo": "04-asas-espectrais.png"
+      "arquivo": "04-asas-espectrais.png",
+      "descricao": "Asas de mariposa translúcidas e seda lilás.",
+      "mecanicaPrevista": "Concede chance de evitar um golpe recebido."
     },
     {
       "territorio": 5,
-      "local": "Forja do Coração",
+      "local": "Forja do Coração Adormecido",
       "nome": "Coração Vulcânico",
       "efeitoPrevisto": "Queimadura",
-      "arquivo": "05-coracao-vulcanico.png"
+      "arquivo": "05-coracao-vulcanico.png",
+      "descricao": "Basalto rachado em volta de um núcleo de magma.",
+      "mecanicaPrevista": "Incendeia o alvo e causa dano periódico de fogo."
     },
     {
       "territorio": 6,
-      "local": "Vale dos Uivos",
+      "local": "Vale dos Uivos Silenciosos",
       "nome": "Presa Invernal",
       "efeitoPrevisto": "Congelamento",
-      "arquivo": "06-presa-invernal.png"
+      "arquivo": "06-presa-invernal.png",
+      "descricao": "Pele de lobo, presas e cristais de gelo.",
+      "mecanicaPrevista": "Acumula frio até congelar o inimigo brevemente."
     },
     {
       "territorio": 7,
       "local": "Palácio das Mil Faces",
       "nome": "Reflexo de Vidro",
       "efeitoPrevisto": "Reflexão de dano",
-      "arquivo": "07-reflexo-de-vidro.png"
+      "arquivo": "07-reflexo-de-vidro.png",
+      "descricao": "Escamas espelhadas e serpentes de vidro.",
+      "mecanicaPrevista": "Devolve ao atacante parte do dano recebido."
     },
     {
       "territorio": 8,
-      "local": "Abismo das Vozes",
+      "local": "Abismo das Vozes Roubadas",
       "nome": "Eco Profundo",
       "efeitoPrevisto": "Repetição de ataques",
-      "arquivo": "08-eco-profundo.png"
+      "arquivo": "08-eco-profundo.png",
+      "descricao": "Asas de morcego e ondas sonoras em magenta.",
+      "mecanicaPrevista": "Repete um ataque com potência reduzida."
     },
     {
       "territorio": 9,
-      "local": "Jardim das Memórias",
+      "local": "Jardim das Memórias Petrificadas",
       "nome": "Marfim Eterno",
       "efeitoPrevisto": "Fortificação",
-      "arquivo": "09-marfim-eterno.png"
+      "arquivo": "09-marfim-eterno.png",
+      "descricao": "Galhadas, madeira petrificada e marfim esculpido.",
+      "mecanicaPrevista": "Ao sofrer golpes, acumula defesa temporária."
     },
     {
       "territorio": 10,
-      "local": "Arquivo dos Nomes",
+      "local": "Arquivo dos Nomes Apagados",
       "nome": "Tinta Proibida",
       "efeitoPrevisto": "Maldição",
-      "arquivo": "10-tinta-proibida.png"
+      "arquivo": "10-tinta-proibida.png",
+      "descricao": "Penas de corvo, pergaminhos e selos violetas.",
+      "mecanicaPrevista": "Amaldiçoa o alvo para aumentar o dano que ele recebe."
     }
   ]
 }

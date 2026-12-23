@@ -13,53 +13,83 @@
     {
       "tier": 1,
       "nome": "Aprendiz",
-      "arquivo": "t1-aprendiz.png"
+      "arquivo": "t1-aprendiz.png",
+      "descricao": "Couro, linho, madeira e ferro simples.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     },
     {
       "tier": 2,
       "nome": "Aventureiro",
-      "arquivo": "t2-aventureiro.png"
+      "arquivo": "t2-aventureiro.png",
+      "descricao": "Couro reforçado com placas e rebites de bronze.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     },
     {
       "tier": 3,
       "nome": "Mercenário",
-      "arquivo": "t3-mercenario.png"
+      "arquivo": "t3-mercenario.png",
+      "descricao": "Malha de ferro, proteções rígidas e tiras de couro vermelho.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     },
     {
       "tier": 4,
       "nome": "Cavaleiro",
-      "arquivo": "t4-cavaleiro.png"
+      "arquivo": "t4-cavaleiro.png",
+      "descricao": "Placas de aço temperado sobre tecido azul.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     },
     {
       "tier": 5,
       "nome": "Veterano",
-      "arquivo": "t5-veterano.png"
+      "arquivo": "t5-veterano.png",
+      "descricao": "Aço negro em camadas com bordas de prata.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     },
     {
       "tier": 6,
       "nome": "Guardião",
-      "arquivo": "t6-guardiao.png"
+      "arquivo": "t6-guardiao.png",
+      "descricao": "Mitril azul-claro em placas finas e leves.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     },
     {
       "tier": 7,
       "nome": "Conquistador",
-      "arquivo": "t7-conquistador.png"
+      "arquivo": "t7-conquistador.png",
+      "descricao": "Adamantita maciça com detalhes dourados e emblemas de leão.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     },
     {
       "tier": 8,
       "nome": "Imperial",
-      "arquivo": "t8-imperial.png"
+      "arquivo": "t8-imperial.png",
+      "descricao": "Oricalco vermelho com louros gravados no metal.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     },
     {
       "tier": 9,
       "nome": "Celestial",
-      "arquivo": "t9-celestial.png"
+      "arquivo": "t9-celestial.png",
+      "descricao": "Prata estelar, cristais translúcidos e inscrições luminosas.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     },
     {
       "tier": 10,
       "nome": "Ancestral",
       "arquivo": "t10-ancestral.png",
-      "variante": "Armadura da Criação"
+      "variante": "Armadura da Criação",
+      "descricao": "Armadura da Criação em cristal primordial, com estrelas e órbitas douradas.",
+      "efeitoPrevisto": "Aumenta o atributo principal da peça conforme o tier."
     }
-  ]
+  ],
+  "atributosPrevistos": {
+    "capacete": "Vida máxima",
+    "peitoral": "Defesa",
+    "calca": "Resistência a efeitos negativos",
+    "botas": "Velocidade de movimento",
+    "luvas": "Velocidade de ataque",
+    "espada": "Dano das espadas orbitais",
+    "anel": "Chance de crítico",
+    "colar": "Dano crítico"
+  }
 }
