@@ -1,0 +1,84 @@
+{
+  "slots": [
+    "capacete",
+    "peitoral",
+    "calca",
+    "botas",
+    "luvas",
+    "espada",
+    "anel",
+    "colar"
+  ],
+  "sets": [
+    {
+      "territorio": 1,
+      "local": "Slimes Abissais",
+      "nome": "Pele Abissal",
+      "efeitoPrevisto": "Absorção de dano",
+      "arquivo": "01-pele-abissal.png"
+    },
+    {
+      "territorio": 2,
+      "local": "Floresta Sepultada",
+      "nome": "Tecelão Sombrio",
+      "efeitoPrevisto": "Envenenamento",
+      "arquivo": "02-tecelao-sombrio.png"
+    },
+    {
+      "territorio": 3,
+      "local": "Sepulcro do Sol",
+      "nome": "Ferrão Imperial",
+      "efeitoPrevisto": "Perfuração de armadura",
+      "arquivo": "03-ferrao-imperial.png"
+    },
+    {
+      "territorio": 4,
+      "local": "Catedral dos Ventos",
+      "nome": "Asas Espectrais",
+      "efeitoPrevisto": "Esquiva",
+      "arquivo": "04-asas-espectrais.png"
+    },
+    {
+      "territorio": 5,
+      "local": "Forja do Coração",
+      "nome": "Coração Vulcânico",
+      "efeitoPrevisto": "Queimadura",
+      "arquivo": "05-coracao-vulcanico.png"
+    },
+    {
+      "territorio": 6,
+      "local": "Vale dos Uivos",
+      "nome": "Presa Invernal",
+      "efeitoPrevisto": "Congelamento",
+      "arquivo": "06-presa-invernal.png"
+    },
+    {
+      "territorio": 7,
+      "local": "Palácio das Mil Faces",
+      "nome": "Reflexo de Vidro",
+      "efeitoPrevisto": "Reflexão de dano",
+      "arquivo": "07-reflexo-de-vidro.png"
+    },
+    {
+      "territorio": 8,
+      "local": "Abismo das Vozes",
+      "nome": "Eco Profundo",
+      "efeitoPrevisto": "Repetição de ataques",
+      "arquivo": "08-eco-profundo.png"
+    },
+    {
+      "territorio": 9,
+      "local": "Jardim das Memórias",
+      "nome": "Marfim Eterno",
+      "efeitoPrevisto": "Fortificação",
+      "arquivo": "09-marfim-eterno.png"
+    },
+    {
+      "territorio": 10,
+      "local": "Arquivo dos Nomes",
+      "nome": "Tinta Proibida",
+      "efeitoPrevisto": "Maldição",
+      "arquivo": "10-tinta-proibida.png"
+    }
+  ]
+}
