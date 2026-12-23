@@ -99,6 +99,96 @@
       "arquivo": "10-tinta-proibida.png",
       "descricao": "Penas de corvo, pergaminhos e selos violetas.",
       "mecanicaPrevista": "Amaldiçoa o alvo para aumentar o dano que ele recebe."
+    },
+    {
+      "territorio": 11,
+      "local": "Mar Suspenso dos Náufragos",
+      "nome": "Farol das Marés",
+      "efeitoPrevisto": "Onda de repulsão",
+      "descricao": "Cobre oxidado, cordas náuticas e medusas iluminadas pelo farol.",
+      "mecanicaPrevista": "Ao sofrer dano, libera uma onda que afasta inimigos comuns próximos.",
+      "arquivo": "11-farol-das-mares.png"
+    },
+    {
+      "territorio": 12,
+      "local": "Cidade das Casas Errantes",
+      "nome": "Bastião Errante",
+      "efeitoPrevisto": "Abrigo móvel",
+      "descricao": "Muralhas de basalto, telhados de barro e janelas acesas.",
+      "mecanicaPrevista": "Caminhar acumula proteção. Ao parar, cria um abrigo temporário que reduz o dano recebido.",
+      "arquivo": "12-bastiao-errante.png"
+    },
+    {
+      "territorio": 13,
+      "local": "Deserto dos Passos Ocultos",
+      "nome": "Trilha de Porcelana",
+      "efeitoPrevisto": "Rastro cortante",
+      "descricao": "Porcelana branca com desenhos em azul-cobalto e fissuras douradas.",
+      "mecanicaPrevista": "Deixa fragmentos no caminho que ferem perseguidores ao pisarem neles.",
+      "arquivo": "13-trilha-de-porcelana.png"
+    },
+    {
+      "territorio": 14,
+      "local": "Arrozais da Lua Partida",
+      "nome": "Colheita Lunar",
+      "efeitoPrevisto": "Execução",
+      "descricao": "Placas de jade, espigas de arroz e lâminas em crescente.",
+      "mecanicaPrevista": "Uma foice finaliza inimigos comuns com pouca vida. Contra chefes, causa dano adicional na fase final.",
+      "arquivo": "14-colheita-lunar.png"
+    },
+    {
+      "territorio": 15,
+      "local": "Estepe dos Trovões Acorrentados",
+      "nome": "Trovão Acorrentado",
+      "efeitoPrevisto": "Raio em cadeia",
+      "descricao": "Chifres de cobre, pelagem de bisão e arcos elétricos entre elos.",
+      "mecanicaPrevista": "Um golpe carrega um raio que salta entre alvos próximos sem atingir o mesmo alvo duas vezes.",
+      "arquivo": "15-trovao-acorrentado.png"
+    },
+    {
+      "territorio": 16,
+      "local": "Manguezal dos Sinos Submersos",
+      "nome": "Sino de Âmbar",
+      "efeitoPrevisto": "Purificação",
+      "descricao": "Âmbar translúcido, folhas do mangue e sinos dourados.",
+      "mecanicaPrevista": "O toque do sino remove um efeito negativo do herói e reduz brevemente a duração dos próximos.",
+      "arquivo": "16-sino-de-ambar.png"
+    },
+    {
+      "territorio": 17,
+      "local": "Minas da Bússola Partida",
+      "nome": "Norte Magnético",
+      "efeitoPrevisto": "Atração magnética",
+      "descricao": "Couraça de magnetita com bússolas e agulhas vermelhas.",
+      "mecanicaPrevista": "Um pulso atrai inimigos comuns para o alcance das espadas orbitais.",
+      "arquivo": "17-norte-magnetico.png"
+    },
+    {
+      "territorio": 18,
+      "local": "Observatório do Céu Invertido",
+      "nome": "Vigília de Prata",
+      "efeitoPrevisto": "Revelação",
+      "descricao": "Penas de prata, olhos dourados e mapas de constelações.",
+      "mecanicaPrevista": "Revela temporariamente inimigos próximos na neblina e aumenta a chance de crítico contra os revelados.",
+      "arquivo": "18-vigilia-de-prata.png"
+    },
+    {
+      "territorio": 19,
+      "local": "Cidade das Horas Suspensas",
+      "nome": "Ampulheta Suspensa",
+      "efeitoPrevisto": "Dilatação temporal",
+      "descricao": "Élitros de escaravelho, relógios e engrenagens de latão.",
+      "mecanicaPrevista": "Cria uma área que desacelera o movimento e a preparação dos ataques inimigos.",
+      "arquivo": "19-ampulheta-suspensa.png"
+    },
+    {
+      "territorio": 20,
+      "local": "Festival das Lanternas Afogadas",
+      "nome": "Travessia das Chamas",
+      "efeitoPrevisto": "Segunda chance",
+      "descricao": "Máscara de raposa, caudas brancas e lanternas de fogo-fátuo.",
+      "mecanicaPrevista": "Uma vez por expedição, uma lanterna se apaga para impedir um golpe fatal e devolver parte da vida.",
+      "arquivo": "20-travessia-das-chamas.png"
     }
   ]
 }
