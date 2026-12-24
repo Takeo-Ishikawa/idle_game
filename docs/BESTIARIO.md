@@ -11,7 +11,7 @@ Cada evolução descoberta mostra os atributos de ambas as variantes. Use **Elit
 ## Balanceamento
 
 - Os seis níveis de perigo continuam seguindo a distância por caminhos transitáveis até a câmara. A vida, o dano de contato, o intervalo de ataque e as recompensas base dependem da evolução e da variante. Guardas da mesma forma usam a mesma ficha. Habilidades, efeitos de estado e proteções próprias continuam ativos.
-- A vida de referência usa o centro de cada faixa da curva anterior, exceto o Slime I, que usa o marco 2. Para as formas comuns e elites, os redutores de vida do inimigo passam a multiplicar o dano de espadas e pet pela razão entre a vida original e a reduzida.
+- A vida de referência usa o centro de cada faixa da curva anterior, exceto o Slime I, que usa o marco 2. Para as formas comuns e elites, os redutores de vida do inimigo passam a multiplicar o dano das lâminas pela razão entre a vida original e a reduzida.
 - Uma elite tem 25% a mais de vida e dano de contato, com arredondamento. Ouro e XP recebem peso 1,4 antes dos arredondamentos e bônus do herói. A velocidade de ataque continua própria da evolução.
 - A chance inicial de elite sobe de 13% para 35,5% em passos de 4,5 pontos percentuais. A geração garante ao menos uma elite por faixa povoada e uma na posição ocupada mais próxima da câmara na última faixa.
 - Chefes, invocações especiais, mapas gerais e dungeons mantêm regras próprias.
