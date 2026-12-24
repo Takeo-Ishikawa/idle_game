@@ -2,7 +2,7 @@ const vm=require('node:vm'),open=require('./game.cjs'),save=new Map();
 const check=s=>vm.runInContext(s,open(save,undefined,'?teste=1',class{naturalWidth=0}));
 check(`
 $('demoFloor').value=801;$('demoGo').listeners.click();rootSeed=42;prepareFloor();
-turnAuto(false);assert(world.mines&&world.giant&&world.chapter===16);
+assert(world.mines&&world.giant&&world.chapter===16);
 assert.equal(new Set(world.enemies.map(e=>e.tatu)).size,6);
 for(let k=0;k<6;k++){
  const m={id:0,tatu:k,hp:1,x:0,y:0},seen=new Set();
@@ -60,7 +60,7 @@ console.log('OK 12 poses do Rei em combate normal e em fúria.')
 `)
 
 check(`
-$('demoFloor').value=850;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=850;$('demoGo').listeners.click();
 const q=world.enemies.find(m=>m.king);world.ritual={index:2,rest:0};
 northFight(q,.2);assert.equal(ironFrame(world.ritual),6);saveGame()
 `);
@@ -79,7 +79,7 @@ northBeats.forEach((t,i)=>{
  if(i)assert.equal(northFrame(t-.001),i-1)
 });
 assert.equal(northFrame(4.8),11);
-$('demoFloor').value=850;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=850;$('demoGo').listeners.click();
 const q=world.enemies.find(m=>m.king);
 q.hp=0;rewardKill(q);q.deathTime=1.81;
 assert(!world.ritual&&!portalOpen()&&!speaking());saveGame()

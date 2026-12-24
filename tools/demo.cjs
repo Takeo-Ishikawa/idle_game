@@ -8,3 +8,4 @@ const html = source.replace(/^const testMaps = .+;$/m, 'const testMaps = true;')
     'data:image/' + format + ';base64,' + fs.readFileSync(path.join(root, file)).toString('base64'));
 if (!html.includes('const testMaps = true;') || html.includes('assets/')) throw Error('Confira as referências aos recursos da demonstração.');
 fs.writeFileSync(path.resolve(process.argv[2] || 'laminas-terra.html'), html);
+

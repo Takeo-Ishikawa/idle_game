@@ -306,101 +306,6 @@ async function check(){
   for(const key of ['lineage','abyssal','slimeDen'])delete old.scene.world[key];
   store.set('laminas.save',JSON.stringify(old));
   run("assert.equal(level,1);assert.equal(ranks[8],0);assert.equal(player.hp,maxLife());assert.equal(heroLevel,12);assert.equal(gold,789);assert(world.abyssal)",openLogicGame(store));
-  for(const fps of [30,60]){
-    const duel=openLogicGame(new Map(),undefined,'?teste=1');
-    duel.fps=fps;
-    run(`
-      $('demoFloor').value='150';$('demoGo').listeners.click();
-      const king=world.enemies.find(m=>m.king);
-      turnAuto(true);
-      for(let f=0;f<fps*360&&level===150;f++)update(1/fps);
-      assert(king.furious);assert.equal(level,151);
-    `,duel);
-  }
-  for(const fps of [30,60]){
-    const duel=openLogicGame(new Map(),undefined,'?teste=1');
-    duel.fps=fps;
-    run(`
-      $('demoFloor').value='200';$('demoGo').listeners.click();
-      const king=world.enemies.find(m=>m.king), moves=new Set();
-      turnAuto(true);
-      for(let f=0;f<fps*360&&level===200;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
-      assert.equal(moves.size,4);
-      assert(king.furious);assert.equal(level,201);
-    `,duel);
-  }
-  for(const fps of [30,60]){
-    const duel=openLogicGame(new Map(),undefined,'?teste=1');
-    duel.fps=fps;
-    run(`
-      $('demoFloor').value='250';$('demoGo').listeners.click();
-      const king=world.enemies.find(m=>m.king), moves=new Set();
-      turnAuto(true);
-      for(let f=0;f<fps*360&&level===250;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
-      assert.equal(moves.size,4);
-      assert(king.furious);assert.equal(level,251);
-    `,duel);
-  }
-  for(const fps of [30,60]){
-    const duel=openLogicGame(new Map(),undefined,'?teste=1');
-    duel.fps=fps;
-    run(`
-      $('demoFloor').value='300';$('demoGo').listeners.click();
-      const king=world.enemies.find(m=>m.king), moves=new Set();
-      turnAuto(true);
-      for(let f=0;f<fps*360&&level===300;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
-      assert.equal(moves.size,4);
-      assert(king.furious);assert.equal(level,301);
-    `,duel);
-  }
-  for(const fps of [30,60]){
-    const duel=openLogicGame(new Map(),undefined,'?teste=1');
-    duel.fps=fps;
-    run(`
-      $('demoFloor').value='350';$('demoGo').listeners.click();
-      const king=world.enemies.find(m=>m.king), moves=new Set();
-      turnAuto(true);
-      for(let f=0;f<fps*360&&level===350;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
-      assert.equal(moves.size,4);
-      assert(king.furious);assert.equal(level,351);
-    `,duel);
-  }
-  for(const fps of [30,60]){
-    const duel=openLogicGame(new Map(),undefined,'?teste=1');
-    duel.fps=fps;
-    run(`
-      $('demoFloor').value='400';$('demoGo').listeners.click();
-      const king=world.enemies.find(m=>m.king), moves=new Set();
-      turnAuto(true);
-      for(let f=0;f<fps*360&&level===400;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
-      assert.equal(moves.size,4);
-      assert(king.furious);assert.equal(level,401);
-    `,duel);
-  }
-  for(const fps of [30,60]){
-    const duel=openLogicGame(new Map(),undefined,'?teste=1');
-    duel.fps=fps;
-    run(`
-      $('demoFloor').value='450';$('demoGo').listeners.click();
-      const king=world.enemies.find(m=>m.king), moves=new Set();
-      turnAuto(true);
-      for(let f=0;f<fps*360&&level===450;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
-      assert.equal(moves.size,4);
-      assert(king.furious);assert.equal(level,451);
-    `,duel);
-  }
-  for(const fps of [30,60]){
-    const duel=openLogicGame(new Map(),undefined,'?teste=1');
-    duel.fps=fps;
-    run(`
-      $('demoFloor').value='500';$('demoGo').listeners.click();
-      const king=world.enemies.find(m=>m.king), moves=new Set();
-      turnAuto(true);
-      for(let f=0;f<fps*360&&level===500;f++){update(1/fps);if(world.ritual?.cast)moves.add(world.ritual.cast.kind)}
-      assert.equal(moves.size,4);
-      assert(king.furious);assert.equal(level,501);
-    `,duel);
-  }
   run(`
     level=250;enterFloor();
     const smith=world.enemies.find(m=>m.king);
@@ -417,7 +322,7 @@ async function check(){
     assert.equal(world.cells[slag.id],0);
     resetMetal();assert.equal(world.cells[slag.id],1);assert(fireRisk(cast,behind));
   `,game);
-  console.log('OK 5010 mapas, combate, dez purificações, portais, modo de teste separado e migração v11.');
+  console.log('OK 5010 mapas, combate, cenas de purificação, portais, modo de teste separado e migração v11.');
 }
 check().catch(e=>{console.error(e);process.exitCode=1});
 

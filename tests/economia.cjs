@@ -41,7 +41,7 @@ assert(world.enemies.every(e=>e.value>=22&&e.xpBase>=24));
 saveGame()
 `,session());
 assertVersion();
-function assertVersion(){require('node:assert').equal(JSON.parse(store.get(key)).version,17)}
+function assertVersion(){require('node:assert').equal(JSON.parse(store.get(key)).version,18)}
 console.log('OK economia dos vinte territórios, primeiro abate e migração de vida e prêmios.');
 // Um salvamento v15 já traz xpBase. Fortalecer uma única vez, inclusive na câmara.
 const prior=JSON.parse(store.get(key));

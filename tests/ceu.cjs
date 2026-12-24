@@ -1,7 +1,7 @@
 const vm=require('node:vm'),open=require('./game.cjs'),save=new Map();
 const check=s=>vm.runInContext(s,open(save,undefined,'?teste=1',class{naturalWidth=0}));
 check(`
-$('demoFloor').value=851;$('demoGo').listeners.click();rootSeed=42;prepareFloor();turnAuto(false);
+$('demoFloor').value=851;$('demoGo').listeners.click();rootSeed=42;prepareFloor();
 assert(world.sky&&world.chapter===17&&world.giant);
 assert.equal(new Set(world.enemies.map(m=>m.owl)).size,6);
 for(let k=0;k<6;k++){
@@ -48,7 +48,7 @@ Object.assign(player,center(world.exit));update(0);assert.equal(level,901);asser
 console.log('OK Observatório, seis voos, cobertura, mira, quatro ataques, fúria, recarga, diálogo e portal 901.')
 `)
 check(`
-$('demoFloor').value=900;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=900;$('demoGo').listeners.click();
 const q=world.enemies.find(m=>m.king);
 for(const furious of [false,true]){
  q.furious=furious;
@@ -78,7 +78,7 @@ assert.equal(eyePose(world.ritual),5);skyFight(q,.32);assert.equal(eyePose(world
 console.log('OK 12 poses, fúria, pouso entre mergulhos, recarga e limite dos feixes.')
 `)
 check(`
-$('demoFloor').value=900;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=900;$('demoGo').listeners.click();
 const q=world.enemies.find(m=>m.king);
 assert.equal(starBeats.length,12);
 starBeats.forEach((t,i)=>{assert.equal(starFrame(t),i);if(i)assert.equal(starFrame(t-.001),i-1)});

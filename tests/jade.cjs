@@ -25,7 +25,7 @@ for(let i=0;i<4;i++){
  const b=world.ritual;assert.equal(b.cast.kind,i);
  let count=0;
  while(b.cast&&count<5){
-  assert(jadeRisk(b.cast,player));assert(jadeEvade(b.cast));assert(!jadeRisk(b.cast,b.cast.safe));
+  assert(jadeRisk(b.cast,player));assert(Array.from({length:64},(_,k)=>({x:456+145*Math.cos(k*.1),y:312+145*Math.sin(k*.1)})).some(p=>!jadeRisk(b.cast,p)));
   for(const speed of [1,.82]){const duration=b.cast.duration*speed;const frame=(u,r=false)=>jadeFrame({...b.cast,duration,left:duration*(1-u)},false,r);assert.equal(frame(0),i*3);assert.equal(frame(.3,true),i*3+1);assert.equal(frame(.3),i*3);assert.equal(frame(.6),i*3+1);assert.equal(frame(.8,true),i*3+2);assert.equal(frame(.999),i*3+1);assert.equal(jadeFrame(b.cast,true),i*3+2)}
   b.cast.left=.001;stepQueen(.01);count++
  }

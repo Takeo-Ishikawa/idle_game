@@ -26,7 +26,7 @@ console.log('OK camera');
 `,openGame())
 
 const context=openGame();
-vm.runInContext('Promise.all([monsterAtlas,heroAtlas,swordAtlas,petAtlas,strideAtlas,astralAtlas].map(img=>img.decode()))',context).then(()=>{
+vm.runInContext('Promise.all([monsterAtlas,heroAtlas,swordAtlas,strideAtlas,astralAtlas].map(img=>img.decode()))',context).then(()=>{
 vm.runInContext(`
   start(42);
   assert.equal(strideAtlas.naturalWidth,1280);
@@ -63,16 +63,10 @@ vm.runInContext(`
   update(.02);assert.equal(walkY,1);assert.equal(walkX,0);
   for(let i=0;i<36;i++)update(.02);
   assert.equal(walkTime,0);
-  start(42);turnAuto(true);
-  let observed=new Set();
-  for(let i=0;i<3000 && level<18;i++){
-    update(1/60);
-    if(walkTime>0)observed.add(walkX+','+walkY);
-  }
-  for(const d of ['0,-1','0,1','-1,0','1,0'])assert.ok(observed.has(d),d);
-  assert(level>1);
+  start(42);const initial={x:player.x,y:player.y};for(let i=0;i<180;i++)update(1/60);assert.equal(initial.x,player.x);assert.equal(initial.y,player.y);
   raidBook.keys[0]=1;enterRaid(0);update(.03);render();finishRaid(false);
   assert.equal(walkTime,0);
-  console.log('OK 49 heroes x 6 new directions, keys, walls, touch, auto, dungeon');
+  console.log('OK 49 heroes x 6 new directions, keys, walls, touch, manual, dungeon');
 `,context)
 }).catch(err=>{console.error(err);process.exitCode=1})
+

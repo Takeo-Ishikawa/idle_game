@@ -41,3 +41,4 @@ function openGame(savedStore = new Map(),clock,search='',ImageClass=Image) {
   return context;
 }
 module.exports = openGame;
+

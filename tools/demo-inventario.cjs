@@ -5,7 +5,7 @@ process.argv[2]=target;
 require('./demo.cjs');
 const seed=`
 if(!restoredVersion){
- for(let set=1;set<outfits.length;set++){
+ for(let set=0;set<outfits.length;set++){
   for(let slot=0;slot<8;slot++){
    const sample=grantGear(set,slot,(set*3+slot)%8);
    if(set===8)wardrobe.worn[slot]=sample.id

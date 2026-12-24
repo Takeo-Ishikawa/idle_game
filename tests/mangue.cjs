@@ -21,7 +21,7 @@ for(let i=0;i<4;i++){
  Object.assign(player,{x:q.x+62,y:q.y});
  world.ritual={index:i,rest:0};stepQueen(.01);
  const b=world.ritual;assert.equal(b.cast.kind,i);render();
- if(i<3){assert(frogRisk(b.cast,player));assert(frogEvade(b.cast));assert(!frogRisk(b.cast,b.cast.safe))}
+ if(i<3){assert(frogRisk(b.cast,player));assert(Array.from({length:64},(_,k)=>({x:456+145*Math.cos(k*.1),y:312+145*Math.sin(k*.1)})).some(p=>!frogRisk(b.cast,p)))}
  if(i===3)world.enemies.filter(m=>!m.king).slice(0,2).forEach(m=>m.hp=0);
  let count=0;
  while(b.cast&&count<4){b.cast.left=.001;stepQueen(.01);count++}

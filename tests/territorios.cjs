@@ -34,9 +34,9 @@ const first=world.entry;
 const mid=world.field.indexOf(27);
 Object.assign(player,center(mid));update(0);
 assert.equal(level,27);
-const savedBars=bars,checkpoint=world.checkpoint;
+const savedKeys=raidBook.keys.join(),checkpoint=world.checkpoint;
 for(const id of [first,mid]){Object.assign(player,center(id));update(0)}
-assert.equal(bars,savedBars);assert.equal(world.checkpoint,checkpoint);
+assert.equal(raidBook.keys.join(),savedKeys);assert.equal(world.checkpoint,checkpoint);
 assert.equal(localDepth(),27);assert(world.giant);assert.equal(mapMarkers().exit,null);
 player.hp=0;player.down=.02;update(.04);assert.equal(cellAt(player.x,player.y),mid);
 saveGame()

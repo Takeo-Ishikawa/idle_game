@@ -51,3 +51,4 @@ advanceAudience();advanceAudience();assert(!portalOpen());advanceAudience();asse
 Object.assign(player,center(world.exit));update(0);assert(level===551&&world.city&&world.giant);
 console.log('OK Arquivo, luzes, retorno, quatro ataques, fúria, diálogo e saída do Farol.');
 `);
+

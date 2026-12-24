@@ -1,7 +1,7 @@
 const vm=require('node:vm'),open=require('./game.cjs'),save=new Map();
 const check=s=>vm.runInContext(s,open(save,undefined,'?teste=1',class{naturalWidth=0}));
 check(`
-$('demoFloor').value=901;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=901;$('demoGo').listeners.click();
 assert(world.clock&&world.giant&&world.chapter===18);
 assert.equal(new Set(world.enemies.map(m=>m.scarab)).size,6);
 for(let k=0;k<6;k++){
@@ -47,7 +47,7 @@ Object.assign(player,center(world.exit));update(0);assert.equal(level,951);asser
 console.log('OK Cidade, seis ciclos, reversão, pêndulo, quatro ataques, fúria, recarga e saída 951.')
 `)
 check(`
-$('demoFloor').value=950;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=950;$('demoGo').listeners.click();
 const q=world.enemies.find(m=>m.king);
 assert.equal(tempoPose(null),-1);
 for(const furious of [false,true])for(let k=0;k<4;k++){
@@ -76,7 +76,7 @@ q.hp=0;rewardKill(q);assert.equal(tempoPose(world.ritual),-1);
 console.log('OK 12 poses, fúria, 13 badaladas, retorno, interrupção e recarga.')
 `)
 check(`
-$('demoFloor').value=950;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=950;$('demoGo').listeners.click();
 const king=world.enemies.find(e=>e.king);
 assert.equal(hourBeats.length,12);
 hourBeats.forEach((t,i)=>{assert.equal(hourFrame(t),i);if(i)assert.equal(hourFrame(t-.001),i-1)});

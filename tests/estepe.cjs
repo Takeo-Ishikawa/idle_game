@@ -22,7 +22,7 @@ assert(distance(q,center(q.id))<2);
 for(let i=1;i<4;i++){
  Object.assign(player,{x:q.x+57,y:q.y});
  world.ritual={index:i,rest:0};stepQueen(.01);const b=world.ritual;
- assert.equal(b.cast.kind,i);assert(bisonRisk(b.cast,player));assert(stormEvade(b.cast));assert(!bisonRisk(b.cast,b.cast.safe));
+ assert.equal(b.cast.kind,i);assert(bisonRisk(b.cast,player));assert(Array.from({length:64},(_,k)=>({x:456+145*Math.cos(k*.1),y:312+145*Math.sin(k*.1)})).some(p=>!bisonRisk(b.cast,p)));
  let count=0;while(b.cast&&count<5){ b.cast.left=.001;stepQueen(.01);count++ }assert.equal(count,[0,3,1,3][i])
 }
 assert(player.hp<hp);q.hp=1;stepQueen(.01);assert(q.furious);

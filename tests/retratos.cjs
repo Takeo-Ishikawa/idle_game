@@ -8,7 +8,7 @@ for(let i=0;i<180;i++){
  for(let j=3;j<a.length;j+=4)if(a[j]>90)count++;
  assert(count>100,'empty '+i);
 }
-$('demoFloor').value=1000;$('demoGo').listeners.click();turnAuto(false);scanBeasts();openGuide();
+$('demoFloor').value=1000;$('demoGo').listeners.click();scanBeasts();openGuide();
 assert($('guide').open);assert(bestiary[139]);
 $('guideKind').value='all';guideRefresh();assert.equal($('guideList').children.length,180);
 $('guideFind').value='imperatriz';guideRefresh();assert.equal($('guideList').children.length,1);

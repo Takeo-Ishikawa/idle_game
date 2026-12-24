@@ -1,7 +1,7 @@
 const vm=require('node:vm'),open=require('./game.cjs'),save=new Map();
 const check=s=>vm.runInContext(s,open(save,undefined,'?teste=1',class{naturalWidth=0}));
 check(`
-$('demoFloor').value=951;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=951;$('demoGo').listeners.click();
 assert(world.festival&&world.giant&&world.chapter===19);
 assert.equal(new Set(world.enemies.map(e=>e.fox)).size,6);
 for(let k=0;k<6;k++){
@@ -45,7 +45,7 @@ Object.assign(player,center(world.exit));update(0);assert.equal(level,1001);asse
 console.log('OK Festival, 6 raposas, passarela, recarga, 3 altares, 4 ataques, fúria, diálogo e portal 1001.')
 `)
 check(`
-$('demoFloor').value=1000;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=1000;$('demoGo').listeners.click();
 const q=world.enemies.find(e=>e.king);
 assert.equal(foxPose(null),-1);
 for(const fury of [false,true])for(let k=0;k<4;k++){
@@ -72,7 +72,7 @@ q.hp=0;rewardKill(q);assert.equal(foxPose(world.ritual),-1);
 console.log('OK 12 poses da Imperatriz, três cortes, fúria, recarga e interrupção.')
 `)
 check(`
-$('demoFloor').value=1000;$('demoGo').listeners.click();turnAuto(false);
+$('demoFloor').value=1000;$('demoGo').listeners.click();
 const q=world.enemies.find(e=>e.king);
 assert.equal(foxBeats.length,12);
 foxBeats.forEach((t,i)=>{assert.equal(foxFrame(t),i);if(i)assert.equal(foxFrame(t-.001),i-1)});
