@@ -4,6 +4,8 @@ RPG de ação e exploração com Lyra, uma espadachim oni, e combate direcional 
 
 [Como jogar](#jogar) · [Mudanças desta versão](docs/LYRA.md) · [Como testar](#desenvolvimento)
 
+**[GDD oficial · Lâminas do Labirinto](docs/GDD.md)** — Documento de design com regras, história, fichas dos 20 territórios, equipamentos, decisões e planejamento. Contém spoilers.
+
 ## Guia da campanha
 
 - [Inventário e chances de saque](docs/INVENTARIO.md) · [20 conjuntos e efeitos](docs/CONJUNTOS.md)

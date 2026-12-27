@@ -1,5 +1,7 @@
 # Planejamento de Lâminas do Labirinto
 
+Consulte o [GDD oficial](GDD.md) para o design consolidado e os critérios de validação.
+
 A campanha temática chega ao marco 1000 no [Festival das Lanternas Afogadas](FESTIVAL.md). O gerador geral continua a partir do 1001.
 
 ## O que já está jogável
