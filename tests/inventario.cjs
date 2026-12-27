@@ -21,7 +21,7 @@ $('rightGear').children[0].listeners.click();assert.equal($('packGrid').children
 $('packGrid').children[0].listeners.click();tap('wearPiece');assert(maxLife()>base);assert.equal(wornAt(0).id,1);
 $('packFilter').value='all';paintBag(true);
 for(const x of wardrobe.items.slice(1)){inspect(x);tap('wearPiece')}
-assert.equal($('packGrid').children.length,0);assert(bladeDamage(0)>power);assert.equal(weaponSheet.set,0);assert.equal(weaponSheet.src,outfits[0].url);assert(outfits[0].arquivo.includes('t1-aprendiz'));
+assert.equal($('packGrid').children.length,0);assert(bladeDamage(0)>power);assert.equal(wornAt(5).set,0);assert(swordDamage()>power);assert(outfits[0].arquivo.includes('t1-aprendiz'));
 const strong=grantGear(9,5,7);inspect(strong);tap('wearPiece');
 assert.equal(wornAt(5).id,strong.id);assert.equal($('packGrid').children.length,1);assert.equal(wornAt(5).extra.length,7);
 assert(validPack(wardrobe));assert(!validPack({...wardrobe,worn:Array(8).fill(1)}));

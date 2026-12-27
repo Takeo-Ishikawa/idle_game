@@ -33,12 +33,12 @@ Os valores abaixo são gerados pela mesma função usada no inventário. A recor
 
 ## Regras de combate
 
-- As lâminas disparam os efeitos ofensivos. O dano secundário pode matar e conceder recompensas, sem disparar novas cadeias. Veneno e fogo renovam a duração sem reiniciar a contagem do próximo pulso.
-- A perfuração reduz as proteções existentes e preserva as vulnerabilidades. Não cria armadura em alvos sem proteção. A maldição beneficia os golpes das lâminas.
+- Os cortes disparam os efeitos ofensivos. O dano secundário pode matar e conceder recompensas, sem disparar novas cadeias. Veneno e fogo renovam a duração sem reiniciar a contagem do próximo pulso.
+- A perfuração reduz as proteções existentes e preserva as vulnerabilidades. Não cria armadura em alvos sem proteção. A maldição beneficia os golpes da espada.
 - A reflexão ocorre no contato direto. Atração e repulsão respeitam as paredes e poupam chefes. O gelo e a dilatação afetam a aproximação e o preparo do contato. Os golpes especiais dos chefes conservam os tempos originais.
 - A revelação mostra inimigos no mapa sem explorar novas células. Para o sino, a prioridade é veneno, teia e pólen.
-- A lanterna vale uma vez por expedição. Trocar de equipamento, recarregar a partida e atravessar o portal não restauram a carga. Nova expedição reinicia a carga. As recargas e o uso da lanterna ficam no campo setRun do salvamento v17. Proteções, pulsos e rastros no terreno são temporários e reiniciam ao recriar a cena.
-- Os conjuntos territoriais coexistem com as antigas armaduras de gemas. Os itens de tier e as armaduras de gemas não contam como peças territoriais.
+- A lanterna vale uma vez por expedição. Trocar de equipamento, recarregar a partida e atravessar o portal não restauram a carga. Uma nova campanha ou a geração do mapa após uma derrota reinicia a carga. As recargas e o uso da lanterna ficam no campo setRun do salvamento v18. Proteções, pulsos e rastros no terreno são temporários e reiniciam ao recriar a cena.
+- Os conjuntos territoriais coexistem com as armaduras de gemas importadas de partidas antigas. Os itens de tier e as armaduras de gemas não contam como peças territoriais.
 
 ## Testes
 

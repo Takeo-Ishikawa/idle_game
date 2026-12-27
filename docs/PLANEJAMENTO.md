@@ -6,10 +6,10 @@ A campanha temática chega ao marco 1000 no [Festival das Lanternas Afogadas](FE
 
 | Entrega | Resultado |
 | --- | --- |
-| Base do RPG | Heróis e fragmentos, espadas orbitais, forja, inventário, fusão, melhorias por posição, automação e habilidades. |
-| Progressão permanente | Pets, dungeons, artefatos, renascimento do jogador, Cidade, equipamentos, missões, títulos, marcos, trevos, gerente, companheiros e ganhos offline. |
-| Exploração | Vinte mapas contínuos por semente, seis faixas de perigo, marcos de retorno, modo Auto, câmera 2×, minimapa, panorâmica com névoa e profundidade dos personagens. |
-| Combate | PV, Vida máxima, retorno após derrota, ataques individuais, fúria, esquiva automática, efeitos de veneno e teia. |
+| Base do RPG | [Lyra e acampamento](LYRA.md), joystick dinâmico, espada direcional manual, técnicas e habilidades. |
+| Progressão | Nível, ouro, XP, gemas, missões, títulos, marcos e bestiário. Equipamentos e fragmentos duram até a derrota. |
+| Exploração | Vinte territórios, seis faixas de perigo, câmera 2×, minimapa com névoa e novo labirinto após a derrota. |
+| Combate | PV, colisão entre corpos, perseguição pelas quinas, ataques individuais, fúria e efeitos dos conjuntos. |
 | Capítulos | Seis formas comuns e um soberano por família. Vinte câmaras com quatro golpes por chefe e desfechos com purificação, diálogo e autorização do portal. |
 | Território 10 | Corvos de Tinta, Tinta Viva, quatro ataques da Arquivista, renascimento da Dama da Palavra e portal do 501. |
 | Território 11 | Águas-vivas de Âmbar, lanternas, Faroleiro das Almas, purificação em 12 quadros e passagem para o 551. |
@@ -24,13 +24,13 @@ A campanha temática chega ao marco 1000 no [Festival das Lanternas Afogadas](FE
 | Território 20 | Raposas de Fogo-Fátuo, passarelas, altares, quatro golpes da Imperatriz e renascimento da Senhora das Travessias. |
 | Movimento | 120 formas comuns com três poses por criatura. A distância percorrida determina o ritmo. |
 
-Veja as [curvas de vida, dano, XP e ouro](TERRITORIOS.md). Falta medir uma campanha completa sem o equipamento do seletor, comparando exploração livre e Auto em aparelhos de entrada.
+Veja [territórios e dificuldade](TERRITORIOS.md). Falta medir uma campanha completa com combate manual e sem o equipamento do seletor em aparelhos de entrada.
 
 As regras de cada encontro e os arquivos usados estão em [Campanha](CAMPANHA.md). Consulte o [README](../README.md) para economia, desbloqueios e comandos.
 
-## Próxima etapa · Bestiário
+## Bestiário disponível
 
-Desenvolver em versão de teste uma coleção dos monstros enfrentados. Registrar descobertas e abates, mostrar a arte da criatura e informações para a próxima luta. Validar a persistência em partidas antigas, a navegação no celular e o sigilo das fichas ainda bloqueadas.
+O [Bestiário](BESTIARIO.md) registra encontros e abates, distingue elites e mostra as chances de saque por peça e raridade. A próxima validação em aparelho físico inclui legibilidade das fichas e uso simultâneo dos dois controles.
 
 O Eclipse continua reservado para mais adiante.
 
@@ -39,7 +39,7 @@ O Eclipse continua reservado para mais adiante.
 O áudio próprio do Abismo segue pendente. A Loja continua reservada. Melhorias automáticas de habilidades, consumíveis, bônus temporários, rankings, configurações, códigos e transferência de progresso permanecem em avaliação. Antes de distribuir comercialmente, conferir os direitos dos recursos herdados dos pacotes de referência. A entrega atual roda em navegador.
 
 ## Validação manual antes de uma distribuição
-
+- [ ] Testar dois dedos, rotação da tela, entrada pelo portão, retorno voluntário e recarga durante a derrota em celular.
 - [ ] Abrir uma partida antiga e conferir herói, inventário, saldo e Vida máxima. Entrar e sair de uma dungeon a partir de um mapa ampliado.
 - [ ] Usar o mapa por toque, pinça e mouse. Confirmar que a névoa não revela inimigos distantes e que a câmera volta ao herói ao fechar.
 - [ ] Passar atrás dos chefes e depois à frente. Conferir as patas, sombras e o ponto de apoio das formas purificadas.

@@ -208,21 +208,21 @@ async function check(){
   class UnloadedImage { naturalWidth=0; naturalHeight=0; complete=false }
   const openLogicGame=(saved,clock,search)=>openGame(saved,clock,search,UnloadedImage);
   run(`
-    start(41);heroLevel=100;level=500;enterFloor();Object.assign(player,center(world.enemies.find(m=>m.king).id));
+    if(visit)leaveVisit();start(41);heroLevel=100;level=500;enterFloor();Object.assign(player,center(world.enemies.find(m=>m.king).id));
     player.grace=0;
     for(const count of [1,8]){
-      armedSlots=Array.from({length:count},(_,i)=>i);
+      player.swing=null;world.enemies=[];
       world.ritual={cast:{kind:'erase'}};
-      drawStroke({x:player.x+ORBIT,y:player.y},Math.PI/2,true);
+      drawStroke({x:player.x+reach(),y:player.y},Math.PI/2,true);player.aim=0;attackNow();
       for(let i=0;i<60;i++){
-        angle=-Math.PI/2+i*.06;
-        advanceInk(1/60,armedSlots.map((_,j)=>bladeAt(j)))
+        
+        advanceInk(1/60,swordPoints(stepSword(1/60)))
       }
       assert.equal(world.ink.length,0);assert(world.ritual.cast.cut);assert.equal(world.fragments,count===1?1:2)
     }
     const hp=player.hp;
     const line=drawStroke(player,0);advanceInk(line.wet+.01,[]);
-    assert.equal(player.hp,hp-74);angle=0;advanceInk(.2,[bladeAt(0)]);
+    assert.equal(player.hp,hp-74);advanceInk(.2,swordPoints({a:0}));
     assert.equal(world.ink.length,1);assert.equal(player.hp,hp-74);
     advanceInk(1,[]);assert.equal(world.ink.length,0);
     drawStroke({x:player.x+85,y:player.y},Math.PI/2,true);

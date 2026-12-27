@@ -2,7 +2,7 @@
 
 ## Jogar
 
-Abra [o seletor de teste](http://localhost:8000/?teste=1) com o servidor do [README](../README.md). Selecione **1 · Entrada**, pressione **Gerar mapa** e use as setas, WASD, toque ou Auto. O seletor oferece uma partida equipada para a demonstração. Gerar mapa reinicia o teste. A gravação de teste usa teste-territorios.save.
+Abra [o seletor de teste](http://localhost:8000/?teste=1) com o servidor do [README](../README.md). Selecione **1 · Entrada**, pressione **Gerar mapa** e use as setas, WASD, ou toque para andar e Espaço, J ou toque à direita para atacar. O seletor oferece uma partida equipada para a demonstração. Gerar mapa reinicia o teste. A gravação de teste usa teste-territorios.save.
 
 Os vinte capítulos têm um mapa de 81 × 61 blocos cada. A área jogável varia conforme a semente. A saída das antigas fases desapareceu. Procure o arco dourado da câmara, indicado por um losango quando descoberto. É possível passar pelos inimigos. Ao entrar, a luta fica restrita à arena e o mapa ampliado mantém o trecho explorado. O portal para o próximo capítulo exige o chefe, os oito guardas e eventuais invocações e o fim da conversa. O conteúdo geral após o 1000 mantém a geração anterior.
 
@@ -19,30 +19,15 @@ A busca em largura mede a distância pelos corredores até a entrada da câmara 
 | 33–40 | 5 | Avançado |
 | 41–49 | 6 | Avançado |
 
-O nível de perigo no painel acompanha a posição atual. O marco de progresso usado para desbloqueios guarda o maior avanço desta travessia. Voltar pelo mesmo caminho não duplica recompensas. Os atalhos do Jardim não rebaixam os monstros já gerados. O último marco de mudança de perigo atingido é o ponto de retorno após morrer fora da câmara.
+O perigo varia com a posição. Ao morrer na campanha, Lyra recomeça o território em outra planta. O maior marco continua registrado e os marcos repetidos não dão novas chaves. O retorno por marco existe apenas no seletor de testes.
 
-## Ouro e experiência
+## Dificuldade e recompensas
 
-| Perigo | Ouro | XP | Vida comum dos slimes sem reduções |
-| --- | ---: | ---: | ---: |
-| 1 | 22 | 24 | 57–238 |
-| 2 | 27 | 37 | 286–522 |
-| 3 | 34 | 52 | 597–900 |
-| 4 | 42 | 70 | 1.008–1.399 |
-| 5 | 51 | 93 | 1.545–2.039 |
-| 6 | 63 | 120 | 2.235–2.952 |
+Cada evolução tem valores fixos de vida, dano e cadência. A proximidade da câmara aumenta a presença de formas avançadas e elites. Uma elite ganha 25% de vida e dano de contato. Ouro e XP usam fator 1,4 antes dos arredondamentos e bônus. Consulte o [Bestiário](BESTIARIO.md) para as regras de saque e o [guia da campanha](CAMPANHA.md) para os ataques dos guardiões.
 
-Cada território após o primeiro soma 66% do ouro e 190% da XP da tabela inicial. A elite multiplica os prêmios por 1,4. Guardas e chefes usam a sexta faixa com fatores de 1,2 e 10, respectivamente. A Dama rende 630 de ouro e 1.200 XP antes dos bônus. As invocações seguem regras próprias.
+## Histórico das simulações antigas
 
-## Dificuldade da campanha
-
-Os vinte territórios têm multiplicadores fixos sobre a versão de equilíbrio. A função `corridorHP` interpola os ajustes por capítulo sobre `stageHealth` e adiciona 15% para elites. A vida de monstros comuns e elites cresce em 2,20 / 2,36 / 2,52 / 2,68 / 2,84 / 3,00 vezes conforme a faixa. Guardas recebem 2,4 vezes a vida anterior. Chefes têm o dobro de vida. A resistência das invocações deriva da vida do chefe. A Dama tem 24.408 PV sem reduções.
-
-O dano recebido nos corredores é multiplicado por 1,8. Nas câmaras o fator começa em 2,2 e sobe 0,1 por capítulo até 3,6. Inclui contato, veneno e magias. O primeiro golpe de contato exige 30% do período de ataque nos corredores e 35% nas câmaras, antes 45%. O intervalo entre golpes continua específico de cada criatura.
-
-O herói mantém o progresso de combate e retorna após três segundos. É possível vencer sem morrer. A entrada da câmara continua livre. Ouro, XP, habilidades e dungeons de recursos mantêm as regras anteriores.
-
-## Resultados do Auto
+Os resultados abaixo documentam a versão com espadas orbitais e modo Auto. A campanha atual usa ataques manuais e gera outro mapa após a derrota.
 
 Simulações a 30 atualizações por segundo. Em dez mapas com três espadas iniciais, compra e fusão de espadas, Forja e Vida, todas as travessias terminaram após 3 a 10 derrotas, com média de 4. A rotina de teste reorganiza o inventário de forma idealizada. Sem investimento, nenhuma das três tentativas fechou o primeiro território no limite de dez derrotas. Com os equipamentos do seletor, os dez primeiros capítulos foram testados separadamente em três sementes cada. Todos terminaram com 2 a 11 derrotas. No [Mar Suspenso](MAR.md), três simulações independentes com nível 385 e quatro espadas de grau 18 terminaram com quatro derrotas cada. Os resultados não medem o desempenho de jogadores humanos nem uma campanha contínua.
 

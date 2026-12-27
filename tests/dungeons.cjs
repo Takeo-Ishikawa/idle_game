@@ -105,7 +105,7 @@ vm.runInContext(`
   assert.ok(Number.isFinite(player.hp)&&player.hp>=0&&player.hp<=maxLife());assert.equal('invulnerable' in player,false);
   assert.ok(!world.objects.some(o=>o.kind==='heal'));
   const migrated=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(migrated.version,17);assert.equal('dead' in migrated,false);
+  assert.equal(migrated.version,18);assert.equal('dead' in migrated,false);
   assert.equal(migrated.scene.player.hp,player.hp);
 
   start(2);angle=0;world.cells[world.entry+1]=1;
@@ -135,7 +135,7 @@ const migrated=openGame(previousSave);
 vm.runInContext(`
   assert.equal(gold,150);assert.equal(orbitRanks[6],3);
   assert.equal(slotLevels.join(','),'1,1,1,1,1,1,1,1');
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,18);
   $('upgradeSlots').listeners.click();slotRows[6].button.listeners.click();
   assert.equal(gold,110);assert.equal(slotLevels[6],2);
 `,migrated);
@@ -159,7 +159,7 @@ const adventurer=openGame(missionSave);
 vm.runInContext(`
   assert.equal(missionState.kills,24);
   assert.equal(slotLevels[6],2);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,18);
   const rowFor=id=>missionRows.find(row=>row.mission.id===id);
   const claim=id=>rowFor(id).button.listeners.click();
   $('missions').listeners.click();
@@ -362,7 +362,7 @@ clock.now+=14*60*60_000;
 vm.runInContext(`
   assert.equal(offlineState.pending.minutes,0);
   assert.equal(gold,1812);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,18);
 `,openGame(olderStorage,clock));
 console.log('OK: ganhos offline, aba em segundo plano, adiamento, coleta única, limite, migração e falha de gravação.');
 
@@ -437,7 +437,7 @@ previousVersion.offlineState.pending={minutes:2,gold:24,xp:12};
 priorGearSave.set('laminas.save',JSON.stringify(previousVersion));
 vm.runInContext(`
   const persisted=JSON.parse(localStorage.getItem(saveKey));
-  assert.equal(persisted.version,17);
+  assert.equal(persisted.version,18);
   assert.equal(equipment.items.length,0);
   assert.equal(equipment.free,3);
   assert.equal(persisted.offlineState.pending.minutes,2);
@@ -541,7 +541,7 @@ v5.orbitRanks[6]=11;
 v5.heroLevel=7;
 oldChronicleSave.set('laminas.save',JSON.stringify(v5));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,18);
   assert.equal(chronicle.sword,11);assert.equal(chronicle.hero,7);
   assert.equal(fairies.highest,50);assert.equal(chronicle.title,0);
   $('chronicleOpen').listeners.click();
@@ -666,7 +666,7 @@ vm.runInContext(`
   assert.equal(townUnlocked(),true);
   assert.equal(equipment.shards,180);
   assert.equal(offlineState.pending.pickMinutes,0);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,18);
 `,openGame(townLegacyStorage,townClock));
 console.log('OK: Cidade, cinco locais, mineração, troca, relíquias, bênçãos, escudo, picaretas offline e migração.');
 
@@ -777,7 +777,7 @@ legacyLuck.version=7;
 delete legacyLuck.luck;
 legacyLuckStorage.set('laminas.save',JSON.stringify(legacyLuck));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,18);
   assert.equal(cloversEarned(fairies.highest),4);
   assert.equal(luck.used.join(','),'0,0,0');
   assert.equal(luck.ranks.join(','),'0,0,0');
@@ -894,7 +894,7 @@ v8.version=8;
 delete v8.retinue;
 legacyRetinueStorage.set('laminas.save',JSON.stringify(v8));
 vm.runInContext(`
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,18);
   assert.equal(managerAvailable(),true);assert.equal(retinue.manager.enabled,false);
   assert.equal(retinue.unlocked.length,0);assert.equal(retinue.scrolls,0);
   assert.equal(equipment.shards,40);assert.equal(town.picks,18);
@@ -948,7 +948,7 @@ vm.runInContext(`
   assert.equal(level,2);
   assert.equal(world.objects.length,0);
   assert.equal(portalOpen(),false);
-  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,17);
+  assert.equal(JSON.parse(localStorage.getItem(saveKey)).version,18);
 `,openGame(campaignStore));
 console.log('OK: 480 labirintos, progressão de vida, portal, modo automático e migração de runas.');
 

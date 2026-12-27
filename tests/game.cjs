@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {createCanvas,Image} = require('@napi-rs/canvas');
 
 function element() {
-  return {dataset:{},style:{},listeners:{},classList:{toggle(){}},hidden:true,children:[],
+  return {dataset:{},offsetWidth:100,style:{setProperty(k,v){this[k]=v}},setPointerCapture(){},getBoundingClientRect(){return {left:0,top:720,width:480,height:100}},listeners:{},classList:{toggle(){}},hidden:true,children:[],
     append(...n){this.children.push(...n)},replaceChildren(...n){this.children=n},
     showModal(){this.open=true},close(){this.open=false},focus(){},setAttribute(){},addEventListener(name,handler){this.listeners[name]=handler}};
 }
@@ -22,7 +22,7 @@ function openGame(savedStore = new Map(),clock,search='',ImageClass=Image) {
     querySelector: () => main,
     getElementById(id) {
       if (!elements.has(id)) {
-        const node = id==='portraitDama' ? Object.assign(createCanvas(96,96),element())
+        const node = id==='campView' ? Object.assign(createCanvas(912,624),element()) : id==='portraitDama' ? Object.assign(createCanvas(96,96),element())
           : id==='miniView' ? Object.assign(createCanvas(240,180),element()) : element();
         elements.set(id,node);
       }

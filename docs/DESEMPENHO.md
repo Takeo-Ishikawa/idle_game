@@ -1,6 +1,8 @@
 # Lâminas do Labirinto — edição leve
 
-Extraia a pasta inteira e abra index.html. Para servir localmente, mantenha assets ao lado do HTML. A campanha usa o salvamento v17. O navegador associa os dados à origem e, para arquivos locais, pode separá-los pelo caminho. Mantenha a versão anterior até conferir o progresso. O HTML portátil é uma demonstração com todos os equipamentos e chave separada teste-inventario.
+A campanha usa o salvamento v18. A versão portátil gerada com `npm run portatil` inclui as imagens e usa a chave da campanha. As demonstrações de inventário e conjuntos são separadas. Arquivos locais podem ter armazenamentos diferentes conforme o caminho.
+
+O retrato do inventário é carregado sob demanda. A colisão entre corpos considera os monstros próximos e reutiliza o campo de distâncias da perseguição. Veja [os testes de movimento](LYRA.md).
 
 ## Desempenho
 
