@@ -2,9 +2,15 @@
 
 RPG de ação e exploração com Lyra, uma espadachim oni, e combate direcional manual. Os primeiros 1000 marcos formam 20 territórios contínuos. Cada labirinto tem uma câmara de chefe. O perigo aumenta conforme diminui a distância pelo caminho até a câmara.
 
-[Como jogar](#jogar) · [Mudanças desta versão](docs/LYRA.md) · [Como testar](#desenvolvimento)
+[Como jogar](#jogar) · [Combate em oito direções](#combate-em-oito-direções) · [Como testar](#desenvolvimento)
 
-**[GDD oficial · Lâminas do Labirinto](docs/GDD.md)** — Documento de design com regras, história, fichas dos 20 territórios, equipamentos, decisões e planejamento. Contém spoilers.
+**[GDD oficial 1.1 · Lâminas do Labirinto](docs/GDD.md)** — Documento de design com regras, história, fichas dos 20 territórios, equipamentos, decisões e planejamento. Contém spoilers.
+
+## Combate em oito direções
+
+Na metade direita da área de controles, deslize rapidamente para esquivar ou mantenha o toque para defender. A partir da guarda, arraste para cima e solte para executar a carga ou deslize para o lado para usar o especial. No teclado, use Shift, K, L e I, respectivamente.
+
+O [primeiro território](docs/GDD.md#territorio-01) tem seis ataques próprios dos slimes e uma luta contra a Dama com invocações interrompíveis. O bestiário registra as respostas a cada ataque.
 
 ## Guia da campanha
 
@@ -41,7 +47,7 @@ RPG de ação e exploração com Lyra, uma espadachim oni, e combate direcional 
 
 ![A Imperatriz das Nove Caudas renasce como Senhora das Travessias](assets/campanha/dama-travessias.webp)
 
-As 120 formas comuns dos 20 territórios têm três poses de movimento cada. Veja os [ciclos dos territórios 1 a 15](docs/MOVIMENTOS.md), os [saltos das Rãs de Âmbar](docs/MANGUE.md#movimento-dos-seis-monstros), as [investidas dos Tatus de Magnetita](docs/MINAS.md), os [voos das Corujas de Prata](docs/OBSERVATORIO.md), os [Escaravelhos do Tempo](docs/HORAS.md) e as [Raposas de Fogo-Fátuo](docs/FESTIVAL.md). Para gerar uma versão portátil com o seletor de territórios, use `node tools/demo-movimentos.cjs laminas-movimentos.html`.
+As seis formas dos slimes têm 15 quadros por direção. As formas comuns dos demais territórios mantêm três poses de movimento cada. Veja os [ciclos dos territórios 1 a 15](docs/MOVIMENTOS.md), os [saltos das Rãs de Âmbar](docs/MANGUE.md#movimento-dos-seis-monstros), as [investidas dos Tatus de Magnetita](docs/MINAS.md), os [voos das Corujas de Prata](docs/OBSERVATORIO.md), os [Escaravelhos do Tempo](docs/HORAS.md) e as [Raposas de Fogo-Fátuo](docs/FESTIVAL.md). Para gerar uma versão portátil com o seletor de territórios, use `node tools/demo-movimentos.cjs laminas-movimentos.html`.
 
 
 ## Jogar
@@ -49,7 +55,7 @@ As 120 formas comuns dos 20 territórios têm três poses de movimento cada. Vej
 Abra `index.html` com a pasta `assets` ao lado. No celular, prefira o [HTML portátil](#desenvolvimento), que incorpora as imagens em um único arquivo.
 
 1. No acampamento, toque no portão ao norte ou use **Menu → Entrar no labirinto**.
-2. Na região inferior da área de jogo, arraste à esquerda para andar. Aponte e toque à direita para atacar. Cada toque dá um golpe. No computador, use WASD ou as setas e ataque com **Espaço** ou **J**.
+2. Na região inferior da área de jogo, arraste à esquerda para andar. Aponte e toque à direita para atacar. Encadeie três golpes para executar o giro. No computador, use WASD ou as setas e ataque com **Espaço** ou **J**.
 3. Toque na parte superior do cenário para traçar um caminho. Toque no minimapa para ampliar a área descoberta. Procure o arco da câmara. É possível entrar sem derrotar todos os monstros dos corredores.
 4. Equipe o saque pelo **Inventário**, melhore a espada em **Habilidades** e consulte as chances de cada peça no **Bestiário**.
 5. Na câmara, derrote o guardião e os demais inimigos. Avance o diálogo após a purificação para abrir o portal.
@@ -71,7 +77,7 @@ Com Node.js 24, execute na raiz do repositório
 ```sh
 npm install
 npm test
-npm run portatil -- laminas-quinas.html
+npm run portatil -- laminas-dama-abissal.html
 ```
 
 O último comando gera o HTML portátil da campanha. Para servir os arquivos localmente, execute `python -m http.server 8000` na raiz e abra [a campanha](http://localhost:8000/) ou [o seletor de testes](http://localhost:8000/?teste=1). Use a campanha normal para validar o acampamento e a derrota. O seletor mantém o retorno por marco para repetir encontros.

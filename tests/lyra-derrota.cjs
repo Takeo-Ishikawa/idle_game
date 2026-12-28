@@ -2,7 +2,7 @@ const vm=require('node:vm'),open=require('./game.cjs'),db=new Map();
 const run=code=>vm.runInContext(code,open(db,undefined,'',class{naturalWidth=0}),{displayErrors:false});
 run(`
 leaveVisit();
-const original=world.cells.slice(),old={...player};
+const original=world.cells.slice(),old={...player},monsters=world.enemies;world.enemies=[];
 world.cells.fill(0);
 for(let x=1;x<6;x++)world.cells[COLS+x]=1;
 Object.assign(player,center(COLS+2));
@@ -12,7 +12,7 @@ const x0=player.x;walk(player,29,29,9);
 assert(Math.abs(player.x-x0-29)<.001);assert(player.y+15<2*TILE);
 player.y=2*TILE-10;alignFeet();assert(player.y+15<2*TILE);
 walk(player,0,-57,9);assert(player.y>=TILE&&player.y<TILE+2);
-world.cells=original;player=old;
+world.cells=original;player=old;world.enemies=monsters;
 gold=783;player.grace=0;
 for(let i=0;i<8;i++)wardrobe.worn[i]=grantGear(10,i,1).id;
 grantGear(12,4,4);equipment.shards=59;

@@ -21,7 +21,7 @@ for(let j=0;j<16;j++){
  a.x=260+62*Math.cos(t);a.y=260+62*Math.sin(t);
  for(let i=0;i<60;i++)approach(a,player,70,.04,8);
  assert(distance(a,player)>=19.99&&distance(a,player)<=21);
- a.strikeIn=.01;const hp=player.hp;stepContact(.02);assert(player.hp<hp);
+ delete a.jump01;const hp=player.hp;stepContact(.02);assert.equal(player.hp,hp);for(let t=0;t<35;t++)stepContact(.02);assert(player.hp<hp);
 }
 world.enemies=Array.from({length:4},()=>mob(260,260));
 for(let n=0;n<5;n++)separateBodies();

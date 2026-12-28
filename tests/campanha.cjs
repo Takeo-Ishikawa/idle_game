@@ -74,7 +74,7 @@ async function check(){
     assert.equal(maxLife(),100);assert.equal(maxLife(2),120);
     player.grace=0;
     for(const m of world.enemies.slice(0,2))Object.assign(m,{x:player.x,y:player.y,strikeIn:.01,depth:1,zone:0,slime:0,brute:false,contact:formStats(0,0).contact});
-    stepContact(.02);assert.equal(player.hp,90);
+    stepContact(.02);assert.equal(player.hp,100);for(let t=0;t<35;t++)stepContact(.02);assert.equal(player.hp,90);
     stepContact(.1);assert.equal(player.hp,90);
     world.enemies[0].hp=0;rewardKill(world.enemies[0]);assert.equal(player.hp,90);
     for(let floor=1;floor<=501;floor++)for(let seed=1;seed<=10;seed++){

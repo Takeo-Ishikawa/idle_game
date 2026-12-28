@@ -36,6 +36,10 @@ O [Bestiário](BESTIARIO.md) registra encontros e abates, distingue elites e mos
 
 O Eclipse continua reservado para mais adiante.
 
+## Combate direcional · GDD 1.1
+
+Lyra, as seis formas do primeiro labirinto e a Dama receberam animações em oito direções. A [ficha do encontro](GDD.md#territorio-01) descreve os ataques e as respostas. Antes de estender o padrão a outras famílias, validar os gestos da guarda, o desempenho na câmara e a dificuldade das três levas de reforços em celular.
+
 ## Pendências sem data definida
 
 O áudio próprio do Abismo segue pendente. A Loja continua reservada. Melhorias automáticas de habilidades, consumíveis, bônus temporários, rankings, configurações, códigos e transferência de progresso permanecem em avaliação. Antes de distribuir comercialmente, conferir os direitos dos recursos herdados dos pacotes de referência. A entrega atual roda em navegador.

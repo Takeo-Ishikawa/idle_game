@@ -1,9 +1,9 @@
 # Lâminas do Labirinto
 ## Documento oficial de design do jogo
 
-**GDD 1.0 · 27 de dezembro de 2026** · Campanha de navegador · Salvamento 18
+**GDD 1.1 · 27 de dezembro de 2026** · Campanha de navegador · Salvamento 18
 
-Referência jogável [ee1482d](https://github.com/Takeo-Ishikawa/idle_game/tree/ee1482deecb6a2a993d7e60569d88f48d5e3cd5b) · [Código](../index.html) · [Como executar](../README.md#desenvolvimento)
+Referência jogável desta edição · [Código da campanha](../index.html) · [Testes](../tests) · [Como executar](../README.md#desenvolvimento)
 
 Lyra desce para libertar uma família de guardiões corrompidos. Cada tentativa coloca em risco o equipamento que ela encontrou. Ao voltar depois de uma derrota, ela conhece melhor os inimigos, mas precisa descobrir outro caminho até a câmara.
 
@@ -83,7 +83,11 @@ O acampamento é a área externa segura. A trilha leva ao portão no norte. O jo
 | Ação | Toque | Computador |
 | --- | --- | --- |
 | Andar e apontar | Arrastar à esquerda na região inferior | WASD ou setas |
-| Cortar | Um toque à direita na região inferior | Espaço ou J |
+| Combo | Até três toques curtos à direita, um por golpe | Espaço ou J para cada golpe |
+| Esquiva | Deslizar pelo menos 24 px na metade direita antes de completar 180 ms | Shift com a direção desejada |
+| Guarda | Manter o toque na metade direita por 180 ms | Segurar K |
+| Ataque carregado | Depois de iniciar a guarda, arrastar 32 px para cima e soltar quando quiser atacar | Segurar L e soltar |
+| Especial | Depois de iniciar a guarda, arrastar 32 px para um dos lados | I |
 | Escolher destino | Tocar num piso acessível na região superior | Clicar no piso |
 | Consultar mapa | Tocar no minimapa, arrastar e usar pinça | Clicar, arrastar e ajustar o zoom |
 | Avançar fala | Tocar no diálogo | Clicar no diálogo |
@@ -113,26 +117,41 @@ A névoa revela células próximas com linha de visão. O minimapa mostra a posi
 
 ## 05 · Combate e colisões
 
-### Um toque, um impacto
+### Combo, mira e impacto
 
-O comando registra a direção naquele instante. O desenho usa quatro direções e o teste de acerto usa o ângulo real da mira. Segurar o dedo ou aproximar-se do inimigo não repete o ataque.
+Lyra se move e luta em oito direções. Cada comando de ataque fixa uma delas no início do golpe. Sem comando de movimento, vale a última orientação. O combate é manual. Encadear golpes exige um novo toque depois da recuperação.
 
 | Parâmetro | Regra |
 | --- | --- |
 | Duração base | 0,5 s divididos pelos fatores de velocidade da habilidade e das luvas. Pólen ou pó ritual dobra o numerador. Piso de 0,16 s. |
-| Impacto | Ao cruzar 36% da animação, uma vez. Sem bônus, o corte chega em 0,18 s. |
+| Impacto do combo | Cada golpe verifica o acerto uma vez, a 36% da animação. Sem bônus, o corte chega em 0,18 s. |
 | Alcance | 32 px + 0,4 px por ponto de alcance. O teste soma 5 px contra elites ou 22 px contra chefes. |
-| Abertura | Produto escalar da direção unitária pelo vetor até o alvo ≥ 0,42 × distância. Aproximadamente 130° de abertura total. |
-| Elegibilidade | Alvo vivo à frente, dentro do alcance, com linha de visão e fora do estado aéreo que impede o golpe. |
+| Abertura | Os dois primeiros golpes cobrem cerca de 130° à frente. O terceiro gira 360°. |
+| Elegibilidade | Alvo vivo dentro do arco e do alcance, com linha de visão e fora do estado aéreo que impede o golpe. |
 | Recuperação | O aro dourado acompanha o ciclo. Outro ataque exige novo comando após a recuperação. |
 
 O corte acerta todos os alvos válidos. Um inimigo pode sair da área durante a preparação. A mira não gira junto com a animação depois do comando. Pontos de contato da espada também permitem interagir com objetos específicos, como tinta, lanternas, tambores e o sino.
 
+A janela para continuar o combo dura 0,55 s após o fim de cada movimento. O dano dos três golpes equivale a 100%, 115% e 150% da força da espada. Perder a janela reinicia a sequência.
+
+### Técnicas de Lyra
+
+| Técnica | Regra em combate |
+| --- | --- |
+| Esquiva | Dura 0,30 s e protege nos primeiros 0,21 s. Percorre até 96 px no labirinto. Pode cruzar um inimigo se houver espaço para terminar a esquiva. Paredes limitam o trajeto. A recarga de 1,2 s começa no acionamento. |
+| Guarda frontal | Cobre 120° e reduz em 70% o dano dos ataques bloqueáveis que vêm desse arco. Um ataque pelas costas ainda acerta. |
+| Defesa perfeita | Nos primeiros 0,20 s de guarda, anula um ataque bloqueável e inicia o contra-ataque. Para abrir outra janela perfeita, aguarde 0,85 s desde a ativação da anterior. |
+| Contra-ataque | Dura 0,40 s e causa 180% do dano da espada se o alvo ainda estiver ao alcance. |
+| Carga | Atinge potência máxima em 0,90 s. Soltar antes gera dano proporcional, de 100% a 300%. A execução dura 0,55 s. |
+| Especial | Dura 0,78 s e tem recarga de 8 s. Os cortes de 180% e 240% ocorrem a 28% e 58% da animação. Cada um confere novamente alcance, arco e paredes. |
+
+Lyra reage ao dano e cai na direção do golpe que executava ou na última direção para a qual estava virada. A reação visual não concede imunidade. A derrota mantém o retorno ao acampamento em três segundos.
+
 ### Ataque inimigo
 
-Cada inimigo controla a própria recarga. O primeiro contato exige 30% do intervalo nos corredores, 35% nas câmaras e 45% fora deles. A distância e a visão livre precisam ser mantidas. Dois atacantes podem acertar no mesmo instante. Lyra não recebe invulnerabilidade geral entre impactos e não se cura por abate. Entrada e retorno concedem proteção breve.
+Cada inimigo controla a própria recarga. Para inimigos com dano de contato convencional, o primeiro golpe exige 30% do intervalo nos corredores, 35% nas câmaras e 45% fora deles. A distância e a visão livre precisam ser mantidas. Dois atacantes podem acertar no mesmo instante. Lyra não recebe invulnerabilidade geral entre impactos e não se cura por abate. Entrada e retorno concedem proteção breve.
 
-O contato alcança 21 px normalmente, 24 para elites e 45 para chefes. A segunda forma da Forja alcança 32 px. A cadência de contato do chefe passa de 2 para 1,9 s com metade da vida. A magia tem relógio próprio. Fúria pode alterar ritmo, sequências e poses conforme o guardião.
+O contato convencional alcança 21 px normalmente, 24 para elites e 45 para chefes. A segunda forma da Forja alcança 32 px. A cadência de contato do chefe passa de 2 para 1,9 s com metade da vida. A magia tem relógio próprio. Fúria pode alterar ritmo, sequências e poses conforme o guardião. Os seis slimes e a Dama seguem os ataques próprios detalhados na [ficha do primeiro território](#territorio-01).
 
 ### Pés, paredes e perseguição
 
@@ -632,7 +651,7 @@ Berçário de Musgo → Galerias Fósseis → Abismo de Âmbar
 
 O musgo dá lugar a fósseis e âmbar. A primeira câmara apresenta a Dama em escala gigante no centro, com slimes menores ao redor. Abra uma rota lateral antes da próxima invocação. A purificação dá a Lyra o pedido que conduz a campanha.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
+| Evolução | PV | Dano do ataque | Intervalo (s) | Ouro | XP |
 | --- | --- | --- | --- | --- | --- |
 | Slime I | 81 / 101 | 5 / 6 | 1,1 | 22 / 31 | 24 / 34 |
 | Slime II | 415 / 519 | 16 / 20 | 1 | 27 / 38 | 37 / 52 |
@@ -641,14 +660,34 @@ O musgo dá lugar a fósseis e âmbar. A primeira câmara apresenta a Dama em es
 | Slime V | 1.820 / 2.275 | 37 / 46 | 1,55 | 51 / 71 | 93 / 130 |
 | Slime VI | 2.577 / 3.221 | 42 / 53 | 1,7 | 63 / 88 | 120 / 168 |
 
+### Como ler os ataques dos slimes
+
+O dano da tabela é o total base por sequência, na ordem comum / elite. Cada monstro tem seu próprio ciclo. Um golpe bloqueável pode ser aparado de frente para atordoar o atacante por 1,2 s. Os tempos abaixo consideram velocidade normal.
+
+| Forma | Sinal e execução | Resposta de Lyra |
+| --- | --- | --- |
+| I · Salto Viscoso | Fixa o ponto de pouso, comprime o corpo por 0,44 s e salta por 0,26 s. | Saia da posição inicial ou apare na aterrissagem. |
+| II · Mordida Abissal | Abre as mandíbulas e avança nos últimos 0,12 s antes do impacto aos 0,42 s. | Dê um passo lateral ou apare a mordida. |
+| III · Investida Predatória | Mira por 0,55 s e corre em linha reta por até 0,32 s. Para ao encontrar uma parede ou um corpo. | Saia da linha e ataque durante a frenagem. |
+| IV · Garras Corrosivas | Corta aos 0,36 s e 0,76 s. O primeiro golpe usa 45% do dano, arredondado para baixo. O segundo usa o restante. A corrosão é visual. | Há 0,40 s para sair entre os golpes. Aparar o primeiro cancela o segundo. |
+| V · Ruptura Abissal | Ergue os braços e golpeia o chão aos 0,70 s num leque de 120° e 84 px. | Saia do leque, bloqueie ou esquive antes do impacto. Aproveite os 0,85 s de recuperação. |
+| VI · Língua do Abismo | Mira por 0,62 s. A língua percorre até 144 px a 480 px/s. Um acerto sem defesa puxa Lyra por até 42 px em 0,18 s. | Saia da faixa ou defenda de frente para evitar o puxão. A aproximação respeita paredes e corpos. |
+
 **Dama Abissal** · 24.408 PV · 630 de ouro · 1.200 XP
+
+A Dama permanece no centro da câmara. Ela fixa a direção ao preparar cada ataque. Garras e magias ocupam momentos distintos. A esquiva no impacto evita tanto o dano quanto os efeitos secundários.
 
 | Ataque | Resposta |
 | --- | --- |
-| Chamado da ninhada | Abra espaço para os reforços de vários estágios |
-| Poços abissais | Saia dos círculos marcados |
-| Fenda do eclipse | Saia das faixas antes da ruptura |
-| Maré de âmbar | Afaste-se do centro |
+| Garras da Dama | O corte atinge um arco frontal de 120° após 0,48 s. Saia do arco, defenda ou apare. |
+| Chamado da Ninhada | Acerte a Dama com carga máxima ou especial durante os 1,5 s de conjuração para cancelar a leva. Os três grupos usam as formas II e III, depois III, IV e II e por fim IV, V e VI. |
+| Poços Abissais | Saia dos círculos ou esquive no impacto. A guarda não bloqueia o chão. O acerto aplica lentidão por 2,4 s. |
+| Fenda do Eclipse | Saia das faixas ou defenda olhando para a Dama. O golpe sem proteção sela a espada por 1,25 s. |
+| Maré de Âmbar | Afaste-se do centro ou defenda de frente para impedir a repulsão. |
+
+A defesa perfeita contra as garras, a Fenda ou a Maré atordoa a Dama por 1,2 s. Interromper o Chamado também a atordoa. Ao chegar a 50% de vida, ela interrompe a ação para uma transformação de 1,65 s. Em fúria, os Poços tentam criar até quatro círculos extras, a Fenda passa de duas para três faixas e o raio da Maré cresce de 89 para 104 px.
+
+Após a derrota, a Dama se dissolve e ressurge aos 1,8 s. O diálogo aguarda o fim da sequência de 4,8 s e a eliminação dos inimigos restantes. O portal só abre após as três falas.
 
 **Após a purificação · Dama das Águas**
 
@@ -1367,11 +1406,13 @@ Os corredores combinam arte em pixels, pedra ou matéria local, fontes de luz e 
 
 | Recurso | Uso |
 | --- | --- |
-| [Movimento de Lyra](../assets/lyra.webp) | Folha 768 × 512, seis colunas e quatro direções em células de 128 px. |
-| [Ataques](../assets/ataques.webp) | Quatro fases por direção em células de 224 px. A animação e a janela de dano compartilham o progresso do golpe. |
+| [Movimento de Lyra](../assets/lyra.webp) | Quatro direções cardeais complementadas pelas [diagonais](../assets/lyra-diagonais.webp). |
+| Lyra em combate | [Combo](../assets/lyra-combo.webp), [esquiva](../assets/lyra-esquiva.webp), [guarda e contra-ataque](../assets/lyra-defesa.webp), [carga](../assets/lyra-carga.webp), [especial](../assets/lyra-especial.webp), [dano e queda](../assets/lyra-dano-morte.webp) e [queda diagonal](../assets/lyra-queda-diagonal.webp). |
+| Slimes | Seis folhas de 15 colunas e 8 linhas com células de 128 px. São 720 quadros de marcha, combate, reação, atordoamento e dissolução. |
+| [Dama](../assets/dama) | Sete folhas de 4 colunas e 8 linhas com células de 256 px. São 224 quadros incluindo garras, magias, fúria, queda e purificação. As folhas de queda e retorno são solicitadas quando restam até 30% dos PV. |
 | [Retrato](../assets/lyra-retrato.webp) | Ilustração com transparência, ajustada entre nome e nível. Não muda com a combinação de itens. |
 | [Conjuntos](../assets/equipamentos) | Folhas WebP com quatro colunas e duas linhas. Os itens usam recortes da mesma folha. |
-| [Criaturas e ambientes](../assets/campanha) | Três poses de movimento por forma comum. O ritmo acompanha a distância percorrida. Cada chefe tem efeitos, derrota e retorno próprios. |
+| [Criaturas e ambientes](../assets/campanha) | Nos demais territórios, três poses de movimento por forma comum. O ritmo acompanha a distância percorrida. Cada chefe tem efeitos, derrota e retorno próprios. |
 
 As sombras e a ordem de desenho usam o apoio dos pés. Lyra pode aparecer atrás de uma criatura alta sem atravessar sua base. A câmera fica em 2× nos labirintos e câmaras, com enquadramento adaptado ao encontro. As dungeons usam 1×. O mapa panorâmico tem escala própria.
 
@@ -1388,7 +1429,7 @@ O jogo usa HTML, CSS, JavaScript e Canvas 2D. O [arquivo central](../index.html)
 | Alteração | Identificadores para localizar no código | Verificação principal |
 | --- | --- | --- |
 | Geração e entrada | `expedition`, `flood`, `exploreDepth`, `enterSanctum` | Câmara acessível, seis faixas, névoa e chaves |
-| Controle e golpe | `startControl`, `attackNow`, `stepSword`, `swordConnects` | Dois dedos, direção fixa, um impacto |
+| Controle e golpe | `startControl`, `attackNow`, `stepSword`, `swordConnects` | Dois dedos, direção fixa, combo e impactos do especial |
 | Movimento | `floorFits`, `clearPassage`, `chasePoint`, `walk`, `separateBodies` | Quinas, pouso e alcance de contato |
 | Vida | `hurtHero`, `loseGear`, `stepLife`, `restartTerritory` | Lanterna, descarte, recarga e nova semente |
 | Inimigos | `formStats`, `attackPeriod`, `contactDamage`, `guideName` | Mesmo valor na ficha e no combate |
@@ -1411,7 +1452,7 @@ Na raiz do repositório, com Node.js 24 e npm disponíveis
 ```sh
 npm install
 npm test
-npm run portatil -- laminas-quinas.html
+npm run portatil -- laminas-dama-abissal.html
 python -m http.server 8000
 ```
 
@@ -1422,6 +1463,8 @@ Abra [a campanha](http://localhost:8000/) para testar derrota e acampamento ou [
 | campanha, territorios, economia | Geração, transições, recompensas e migração |
 | oni, tela, camera | Portão, controles, mira, zoom, menu e cancelamento de toques |
 | colisao, quinas, curvas | Contato em 16 ângulos, 192 situações de esquina e 1.728 verificações em filas e curvas |
+| diagonais, dano-morte | Oito direções de Lyra, técnicas, reação ao dano e queda |
+| salto, mordida, investida, garras, ruptura, lingua, dama | Ataques por direção, defesa, esquiva, efeitos, invocação, fúria, purificação e passagem à floresta |
 | lyra-derrota, novo-labirinto | Derrota e recarga, espada inicial, novo mapa, mesmo território e chaves |
 | bestiario, elites, saque, inventario, conjuntos | 180 registros, sorteio, integração de equipamento, bônus e persistência |
 | Testes de territórios, passos e retratos | Ataques, poses, efeitos, transformações, diálogos e portais |
@@ -1447,6 +1490,7 @@ A sequência abaixo registra as mudanças de design. Os termos antigos ainda apa
 | Retrato | O sprite de mapa ampliado perdeu nitidez. Uma ilustração própria o substituiu. Foi testada a sobreposição de roupas. | A sobreposição foi revertida. A imagem aprovada é fixa. |
 | Risco de derrota | Primeiro saíram as peças, depois a planta passou a ser renovada | O progresso pessoal continua e a próxima tentativa começa sem o equipamento anterior. |
 | Colisões | Ajuste dos pés, aproximação da parede superior, separação de corpos e navegação por largura | As filas não devem se empilhar e o perseguidor deve completar curvas sem atravessar blocos. |
+| Combate em oito direções · GDD 1.1 | Técnicas de Lyra, seis evoluções e Dama dos Slimes Abissais | Os sinais de preparação permitem escolher entre reposicionamento, esquiva, defesa e interrupção. |
 
 Os registros de vitórias do modo Auto em [Territórios](TERRITORIOS.md) são históricos. Para avaliar o equilíbrio da campanha atual, use uma partida manual, sem o equipamento de demonstração.
 
@@ -1457,6 +1501,7 @@ Os registros de vitórias do modo Auto em [Territórios](TERRITORIOS.md) são hi
 | Estado | Frente | Limite da decisão |
 | --- | --- | --- |
 | Entregue | Campanha até o Festival, exploração, combate manual, inventário, saque e bestiário | O gerador geral assume depois do marco 1000. Não há território temático 21 definido nesta edição. |
+| Entregue | Combate em oito direções da Lyra e ataques próprios no Labirinto dos Slimes | A adaptação das criaturas dos demais territórios permanece em avaliação. |
 | Pendente | Medir campanha manual completa, usabilidade em tela pequena e desempenho em celular de entrada | A cobertura automatizada não substitui essa sessão. |
 | Pendente | Áudio próprio do Abismo das Vozes Roubadas | Sem data de entrega. |
 | Reservado | Eclipse e Loja | O Eclipse foi adiado para uma etapa mais avançada. Não há economia de loja aprovada. |
@@ -1467,7 +1512,7 @@ Os registros de vitórias do modo Auto em [Territórios](TERRITORIOS.md) são hi
 
 Esta ordem é uma proposta de trabalho. Não representa compromisso de lançamento.
 
-1. **Primeira sessão em celular.** Partir do acampamento, atravessar o portão, andar e atacar com dois dedos. Alternar de aplicativo durante o toque e voltar. O resultado esperado é ter os controles livres, sem golpe fantasma ou movimento preso.
+1. **Primeira sessão em celular.** Partir do acampamento, atravessar o portão, andar e atacar com dois dedos. Alternar de aplicativo durante o toque e voltar. O resultado esperado é ter os controles livres, sem golpe fantasma ou movimento preso. Testar os dois gestos a partir da guarda e verificar se um deslize rápido produz esquiva. Na câmara, conferir os avisos de ataque e a estabilidade durante as invocações.
 2. **Risco e recuperação.** Equipar itens de duas famílias, abrir o mapa e voltar pelo menu. Depois provocar derrota com e sem lanterna e recarregar durante a contagem. Conferir PV, arma inicial, peças, fragmentos, grau, névoa, mapa e chaves.
 3. **Navegação.** Conduzir três inimigos por duas curvas em direções opostas. Testar Lyra rente às duas paredes, comum e elite em fila, salto das rãs e investidas contra para-raios e polos. Verificar se o primeiro atacante alcança Lyra e o seguinte avança quando a passagem se abre.
 4. **Campanha longa.** Visitar as 20 câmaras. Concluir cada uma com o chefe derrotado antes e depois dos guardas. Reabrir a gravação no meio da purificação, no diálogo e após a autorização. Verificar todas as transições de 50 em 50 até 1000 → 1001.
