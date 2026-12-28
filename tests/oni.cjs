@@ -41,7 +41,7 @@ for(const [dir,[dx,dy]] of [[0,1],[-1,0],[1,0],[0,-1]].entries()){
  for(let i=0;i<25;i++)update(.03);
  assert.equal(front.hp,500-dmg);assert(!player.swing);
 }
-player.swing=null;world.enemies=[{x:300,y:240,hp:100}];ranks[5]=100;
+player.swing=null;world.enemies=[{x:300,y:240,hp:100}];
 world.cells[cellAt(270,240)]=0;player.aim=0;attackNow();
 assert(!swordConnects(world.enemies[0],stepSword(.19)));player.swing=null;
 world.cells.fill(1);world.ritual={seal:1};attackNow();stepSword(.03);assert(!player.swing);
@@ -80,7 +80,6 @@ player.swing=null;canvas.listeners.pointerdown(finger);window.listeners.blur();a
 canvas.listeners.pointerdown(finger);canvas.listeners.pointermove({...finger,clientX:140});
 assert(moveX()>0);$('more').open=true;$('more').listeners.toggle();assert.equal(moveX(),0);assert.equal(pad.dataset.visible,'0');
 zone.listeners.pointerdown(second);assert.equal(attack.dataset.visible,'0');assert(!player.swing);$('more').open=false;
-switchTab(1);attackNow();assert(!player.swing);$('upgradeSlots').listeners.click();assert($('slotMenu').open);
-$('slotClose').listeners.click();switchTab(0);$('tab0').listeners.click();assert($('ward').open);attackNow();assert(!player.swing);
-console.log('OK dois dedos, cancelamento, teclado, menu, treino e inventário.')
+$('tab0').listeners.click();assert($('ward').open);attackNow();assert(!player.swing);
+console.log('OK dois dedos, cancelamento, teclado, menu e inventário.')
 `)

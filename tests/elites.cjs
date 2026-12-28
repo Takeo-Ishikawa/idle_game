@@ -7,13 +7,13 @@ for(let c=0;c<20;c++){
  for(let z=0;z<6;z++){
    const a=formStats(c,z),b=formStats(c,z,true),mobs=map.enemies.filter(m=>m.zone===z);
    assert(a.max>last&&b.max===Math.round(a.max*1.25));last=a.max;
-   assert(b.contact===Math.round(a.contact*1.25)&&b.value>a.value&&b.xpBase>a.xpBase);
+   assert(b.contact===Math.round(a.contact*1.25)&&b.value>a.value);
    assert(mobs.some(isElite));
    const entry=formEntry(c*7+z,{kills:0});
    for(const m of mobs){
      const expected=isElite(m)?b:a;
      assert.equal(m.max,expected.max);assert.equal(contactDamage(m),expected.contact);
-     assert.equal(m.value,expected.value);assert.equal(m.xpBase,expected.xpBase);
+     assert.equal(m.value,expected.value);assert(!("xpBase" in m));
      assert.equal(attackPeriod(m,map),entry.period);
    }
  }

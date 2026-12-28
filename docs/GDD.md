@@ -1,11 +1,11 @@
 # Lâminas do Labirinto
 ## Documento oficial de design do jogo
 
-**GDD 1.1 · 27 de dezembro de 2026** · Campanha de navegador · Salvamento 18
+**GDD 1.2 · 27 de dezembro de 2026** · Campanha de navegador · Salvamento 22
 
 Referência jogável desta edição · [Código da campanha](../index.html) · [Testes](../tests) · [Como executar](../README.md#desenvolvimento)
 
-Lyra desce para libertar uma família de guardiões corrompidos. Cada tentativa coloca em risco o equipamento que ela encontrou. Ao voltar depois de uma derrota, ela conhece melhor os inimigos, mas precisa descobrir outro caminho até a câmara.
+Lyra desce para libertar uma família de guardiões corrompidos. Cada tentativa coloca em risco o equipamento que ela leva consigo. Ao voltar depois de uma derrota, ela conhece melhor os inimigos, mas precisa descobrir outro caminho até a câmara.
 
 > **Como ler.** As seções 01 a 14 descrevem a versão jogável. A seção 15 registra decisões anteriores. A seção 16 distingue pendências, propostas e conteúdo reservado. Os números são uma fotografia da versão acima. Os diálogos da seção 12 revelam a história até o marco 1000.
 
@@ -19,8 +19,8 @@ Lyra desce para libertar uma família de guardiões corrompidos. Cada tentativa 
 | [04 · Exploração e geração](#04--exploração-e-geração) | [12 · Bestiário e campanha](#12--bestiário-e-campanha) |
 | [05 · Combate e colisões](#05--combate-e-colisões) | [13 · Interface e direção artística](#13--interface-e-direção-artística) |
 | [06 · Derrota e persistência](#06--derrota-e-persistência) | [14 · Arquitetura e validação](#14--arquitetura-e-validação) |
-| [07 · Progressão e habilidades](#07--progressão-e-habilidades) | [15 · Histórico das decisões](#15--histórico-das-decisões) |
-| [08 · Economia, missões e títulos](#08--economia-missões-e-títulos) | [16 · Planejamento e pendências](#16--planejamento-e-pendências) |
+| [07 · Progressão e atributos](#07--progressão-e-atributos) | [15 · Histórico das decisões](#15--histórico-das-decisões) |
+| [08 · Economia, marcos e títulos](#08--economia-marcos-e-títulos) | [16 · Planejamento e pendências](#16--planejamento-e-pendências) |
 
 ## 01 · Identidade e escopo
 
@@ -30,20 +30,20 @@ RPG de ação individual em visão superior, com exploração procedural, combat
 | --- | --- |
 | Mundo | Um acampamento, 20 territórios de 50 marcos, gerador geral a partir de 1001 |
 | Encontros | 120 formas comuns com variantes de elite, 20 chefes e 80 ataques principais |
-| Diário | 180 fichas, contando as 40 aparências adicionais de mapas gerais e dungeons |
+| Diário | 180 fichas, contando as 40 aparências adicionais de mapas gerais |
 | Equipamento | 10 famílias básicas e 20 locais, oito posições por família, oito raridades |
-| Progressão | Oito habilidades, até oito técnicas de espada, três dungeons e oito missões |
+| Progressão | Equipamentos, efeitos de conjunto, marcos, títulos, descobertas e vida por território |
 
 **Decisões que definem a experiência**
 
 - **Ler o espaço.** Uma fila de inimigos numa passagem pode ser mais fácil de enfrentar que o mesmo grupo numa sala. A espada atinge vários alvos à frente, mas a parede bloqueia o corte.
-- **Escolher o risco.** A entrada da câmara não exige limpar o mapa. Explorar mais oferece XP, ouro e peças, com o risco de perder o equipamento reunido.
+- **Escolher o risco.** A entrada da câmara não exige limpar o mapa. Explorar mais oferece ouro e peças, com o risco de perder o equipamento reunido.
 - **Aprender com a derrota.** A distribuição do mapa muda. A ficha de cada evolução permanece estável, e o diário conserva descobertas.
 - **Libertar o guardião.** Vencer a luta abre uma cena de reconhecimento. O guardião purificado autoriza a passagem e entrega uma pista sobre a família.
 
 ### Exemplo de uma primeira tentativa
 
-Lyra deixa a fogueira com 100 PV básicos e a espada inicial. Um Slime I comum tem 81 PV e concede 24 XP de base, suficientes para o primeiro nível sem bônus. O jogador pode investir o ponto recebido em vida ou dano. Uma peça do Aprendiz oferece um bônus imediato. Uma peça de Pele Abissal também pode completar um par que concede barreira. Se a luta seguinte terminar em derrota, a escolha de habilidade continua valendo e as peças desaparecem.
+Lyra parte com a espada inicial, 100 PV e 12 de ouro. Um Slime I comum tem 81 PV e rende 22 de ouro antes dos bônus. Se encontrar uma segunda peça de Pele Abissal, ela pode equipar o par para obter uma barreira ou voltar ao arco para proteger a peça no baú. Em caso de derrota, só o equipamento levado na expedição se perde.
 
 ## 02 · História e universo
 
@@ -76,9 +76,9 @@ A seção 12 preserva as falas na ordem da versão jogável. O estado da audiên
 
 Lyra é uma espadachim oni. A silhueta combina cabelo preso de lado, mecha clara, flor branca, dois chifres e roupa vermelha com detalhes dourados. No inventário, a ilustração de corpo inteiro preserva essa identidade. No cenário, o sprite mostra deslocamento, repouso, piscada, reação ao dano e cortes direcionais.
 
-O acampamento é a área externa segura. A trilha leva ao portão no norte. O jogador pode caminhar até a passagem, tocar no portão ou escolher a entrada pelo menu. Enquanto Lyra está fora, a simulação do labirinto fica suspensa. É possível abrir o inventário e conferir habilidades antes de partir.
+O acampamento é a área externa segura. A trilha leva ao portão no norte. O jogador pode caminhar até a passagem, tocar no portão ou escolher a entrada pelo menu. Enquanto Lyra está fora, a simulação do labirinto fica suspensa. É possível abrir o inventário e organizar o baú antes de partir.
 
-![Trilha entre a tenda, a fogueira e a entrada do labirinto](../assets/acampamento.webp)
+![Baú ao lado da barraca de Lyra](acampamento-bau.png)
 
 | Ação | Toque | Computador |
 | --- | --- | --- |
@@ -91,6 +91,8 @@ O acampamento é a área externa segura. A trilha leva ao portão no norte. O jo
 | Escolher destino | Tocar num piso acessível na região superior | Clicar no piso |
 | Consultar mapa | Tocar no minimapa, arrastar e usar pinça | Clicar, arrastar e ajustar o zoom |
 | Avançar fala | Tocar no diálogo | Clicar no diálogo |
+| Voltar pela entrada do primeiro labirinto | Aproximar-se do arco e tocar em **Voltar ao acampamento** | Clicar no botão ou pressionar E |
+| Abrir o baú | Tocar no cofre junto à barraca ou no botão **Baú** | Clicar no cofre ou no botão |
 
 Os 45% superiores da área de jogo ficam disponíveis para escolher um destino. Abaixo desse limite, cada metade recebe um controle dinâmico. O ponto inicial do joystick é neutro. Um dedo pode permanecer em movimento enquanto o outro ataca. Soltar, cancelar o toque ou perder o foco libera o respectivo controle. O joystick cancela uma rota marcada. Parada, Lyra usa a última direção apontada.
 
@@ -100,18 +102,18 @@ Cada território tem um único mapa de **81 × 61 células**, com células de 48
 
 Os 49 marcos de exploração representam progresso relativo pelos corredores. O 50º corresponde à câmara, que usa uma área local de 19 × 13 células. O mapa ampliado preserva a parte explorada ao entrar. O encontro usa coordenadas locais para os golpes do chefe. Para o território de número N, o primeiro marco é 50 × (N − 1) + 1 e a câmara fica no marco 50 × N.
 
-| Marcos locais | Perigo | Ambiente | Chance inicial de elite | Ouro / XP comuns no território 1 |
+| Marcos locais | Perigo | Ambiente | Chance inicial de elite | Ouro comum no território 1 |
 | --- | --- | --- | --- | --- |
-| 1–8 | 1 | Entrada | 13% | 22 / 24 |
-| 9–16 | 2 | Entrada | 17,5% | 27 / 37 |
-| 17–24 | 3 | Intermediário | 22% | 34 / 52 |
-| 25–32 | 4 | Intermediário | 26,5% | 42 / 70 |
-| 33–40 | 5 | Profundo | 31% | 51 / 93 |
-| 41–49 | 6 | Profundo | 35,5% | 63 / 120 |
+| 1–8 | 1 | Entrada | 13% | 22 |
+| 9–16 | 2 | Entrada | 17,5% | 27 |
+| 17–24 | 3 | Intermediário | 22% | 34 |
+| 25–32 | 4 | Intermediário | 26,5% | 42 |
+| 33–40 | 5 | Profundo | 31% | 51 |
+| 41–49 | 6 | Profundo | 35,5% | 63 |
 
 A formação final garante pelo menos uma elite em cada faixa povoada e uma na posição ocupada mais próxima da câmara na faixa final. A chance inicial, portanto, não é a proporção final garantida. A coroa marca a elite no cenário.
 
-A névoa revela células próximas com linha de visão. O minimapa mostra a posição de Lyra, ameaças visíveis e a passagem descoberta. O mapa panorâmico suspende a ação. A revelação temporária de inimigos pelo conjunto do Observatório não explora o terreno. O perigo na tela depende da posição atual. Voltar para a entrada não desfaz o recorde nem repete as chaves.
+A névoa revela células próximas com linha de visão. O minimapa mostra a posição de Lyra, ameaças visíveis e a passagem descoberta. O mapa panorâmico suspende a ação. A revelação temporária de inimigos pelo conjunto do Observatório não explora o terreno. O perigo na tela depende da posição atual. Voltar para a entrada não desfaz o recorde.
 
 **Exemplo.** Nos Arrozais, o marco global 683 equivale ao 33º marco local. A área já está no perigo 5. O jogador pode recuar para evitar uma emboscada ou procurar o arco que leva à Imperatriz no marco 700.
 
@@ -123,9 +125,9 @@ Lyra se move e luta em oito direções. Cada comando de ataque fixa uma delas no
 
 | Parâmetro | Regra |
 | --- | --- |
-| Duração base | 0,5 s divididos pelos fatores de velocidade da habilidade e das luvas. Pólen ou pó ritual dobra o numerador. Piso de 0,16 s. |
+| Duração base | 0,5 s divididos pelo fator de velocidade de ataque do equipamento. Pólen ou pó ritual dobra o numerador. Piso de 0,16 s. |
 | Impacto do combo | Cada golpe verifica o acerto uma vez, a 36% da animação. Sem bônus, o corte chega em 0,18 s. |
-| Alcance | 32 px + 0,4 px por ponto de alcance. O teste soma 5 px contra elites ou 22 px contra chefes. |
+| Alcance | 32 px. O teste soma 5 px contra elites ou 22 px contra chefes. |
 | Abertura | Os dois primeiros golpes cobrem cerca de 130° à frente. O terceiro gira 360°. |
 | Elegibilidade | Alvo vivo dentro do arco e do alcance, com linha de visão e fora do estado aéreo que impede o golpe. |
 | Recuperação | O aro dourado acompanha o ciclo. Outro ataque exige novo comando após a recuperação. |
@@ -174,112 +176,93 @@ A distância entre dois centros usa a soma dos raios. Um comum parado a 20 px po
 
 | Evento | Mapa | Itens e progresso |
 | --- | --- | --- |
-| Menu → Acampamento | Conserva a planta, a exploração e os inimigos da campanha | Mantém as peças. A simulação fica suspensa. |
-| Saída voluntária de dungeon | Encerra o desafio e retoma a origem | Mantém ganhos já registrados. A chave foi consumida na entrada. |
+| Portal de Retorno no território 1 | Preserva planta, posição, névoa já revelada e inimigos | Conserva vida, peças, fragmentos e ouro |
+| Menu → Acampamento nos demais territórios | Suspende o mapa até a reentrada | Mantém o que Lyra carrega |
 | Golpe fatal prevenido pela lanterna | Continua no encontro | Recupera a fração de PV do grau equipado e consome a carga da tentativa. |
-| Derrota efetiva | Retorno em 3 s e outra planta, com a névoa restaurada | Perde todas as peças e fragmentos. Volta com a espada inicial. |
+| Derrota efetiva | Retorno em 3 s e outra planta, com a névoa restaurada | Perde as peças equipadas, as da mochila e os fragmentos. Volta com a espada inicial. |
 | Nova expedição pelo comando de reinício | Recomeça a campanha no primeiro território | Reinicializa a progressão da expedição. Não usar para simplesmente voltar à fogueira. |
 
-**Ordem de resolução.** O jogo aplica defesa e efeitos de proteção. Se a lanterna evitar a morte, mantém o equipamento. Se a vida realmente chegar a zero, interrompe o corte e o movimento, remove itens atuais e antigos, limpa bônus, recalcula a vida máxima e salva. Durante a contagem não se recebe outro saque de equipamento. Reabrir a página nesse intervalo não recupera as peças.
+**Ordem de resolução.** O jogo aplica defesa e efeitos de proteção. Se a lanterna evitar a morte, mantém o equipamento. Se a vida realmente chegar a zero, interrompe o corte e o movimento, remove os itens atuais e antigos que Lyra carrega, limpa bônus, recalcula a vida máxima e salva. Durante a contagem não se recebe outro saque de equipamento. Reabrir a página nesse intervalo não recupera as peças.
 
-Depois da contagem, a campanha escolhe outra semente, retorna ao primeiro marco do território e prepara o mapa antes de salvar o acampamento. A derrota na câmara ou em dungeon auxiliar também encerra essa tentativa. No conteúdo geral depois de 1000, o número do andar fica igual. A posição sorteada do arco pode coincidir por acaso com uma posição anterior.
+Depois da contagem, a campanha escolhe outra semente, retorna ao primeiro marco do território e prepara o mapa antes de salvar o acampamento. A derrota na câmara também encerra essa tentativa. No conteúdo geral depois de 1000, o número do andar fica igual. A posição sorteada do arco pode coincidir por acaso com uma posição anterior.
 
 | Conservado após derrota | Reiniciado ou perdido |
 | --- | --- |
-| Nível, XP, habilidades, treino e força das técnicas | Arma obtida, armadura, acessórios, reservas na mochila, fragmentos |
-| Ouro, gemas, chaves restantes, missões, títulos e recordes | Bônus das peças, efeitos de conjunto e recargas da tentativa |
+| Baú inteiro, ouro carregado e gemas | Peças equipadas e da mochila, inclusive armas de saque, itens antigos e fragmentos |
+| Títulos, recordes e bônus da crônica | Bônus de equipamentos perdidos, graus de conjunto e recargas da tentativa |
 | Descobertas, abates do bestiário e território alcançado | Exploração, situação dos inimigos, objetivos locais e progresso da câmara |
 
-**Exemplo.** Morrer no marco 750 leva Lyra ao acampamento. Na entrada seguinte, o território continua sendo a Estepe, a partir do marco 701. O recorde 750 permanece e os marcos já alcançados não voltam a distribuir chaves. O seletor de desenvolvimento usa o retorno por marco para ensaiar encontros, em uma gravação separada.
+**Exemplo.** Morrer no marco 750 leva Lyra ao acampamento. Na entrada seguinte, o território continua sendo a Estepe, a partir do marco 701. O recorde 750 permanece. O seletor de desenvolvimento usa o retorno por marco para ensaiar encontros, em uma gravação separada.
 
-## 07 · Progressão e habilidades
+### Como sair em segurança
 
-### Níveis e atributos
+O arco de pedra com cristal verde fica na célula inicial do Labirinto dos Slimes. A marca turquesa do mapa identifica a entrada. Mesmo ao alcançar um novo ponto de controle, o arco continua no mesmo lugar. A ação aparece até 42,24 pixels do centro, com linha de visão livre. Caminhar sobre o arco não dispara a saída. Lyra precisa estar viva e confirmar pelo botão ou pela tecla E.
 
-Lyra começa no nível 1 com um ponto, 12 de ouro e a primeira técnica. A XP para o nível seguinte é **24 + 12 × (nível − 1)**. O excedente continua na barra interna e um prêmio pode conceder vários níveis. Cada nível concede um ponto. A redistribuição de habilidades é gratuita.
+No primeiro território, o menu não oferece retorno remoto. A câmara da Dama também não tem saída direta para o acampamento. Ao usar o arco, a rota e os golpes em andamento são cancelados. O portão ao norte do acampamento retoma a mesma expedição. Visitar o baú não recarrega a lanterna nem restaura PV.
 
-Cada habilidade vai até 100. Com n pontos já investidos, o próximo custa 1 + piso(n ÷ 10) pontos, exceto Forja, que custa n + 1. Uma compra em lote soma os preços sucessivos.
+## 07 · Progressão e atributos
 
-| Habilidade | Ganho por ponto | Aplicação |
-| --- | --- | --- |
-| Dano | +5% da base | Potência de cada técnica |
-| Ouro | +5% da base | Recompensas normais de combate |
-| Experiência | +5% da base | Progressão de nível |
-| Forja da espada | +1 de força base | Ajusta técnicas existentes e o início das novas |
-| Alcance | +0,4 px | Distância máxima do corte |
-| Velocidade de ataque | +1% | Divide o tempo do ciclo |
-| Movimento | +1% | Velocidade base de 135 px/s antes dos demais fatores |
-| Vida máxima | +10 PV | Soma à base antes do equipamento |
+A expedição começa com a espada inicial e 12 de ouro. Abater inimigos rende ouro e pode render peças. A decisão de manter o saque em uso ou guardar uma reserva no acampamento determina o que estará disponível depois de uma derrota.
 
-A vida máxima é o arredondamento de **[100 + 5 × (nível − 1) + 10 × pontos de Vida] × fator do capacete e bônus de vida**. Trocar equipamento ajusta a vida atual proporcionalmente. No nível 9, com dois pontos de Vida e +8% de equipamento, a capacidade é 173 PV.
+| Atributo | Cálculo atual |
+| --- | --- |
+| Vida máxima | Arredondar (100 + 100 × territórios concluídos) × fator de vida do equipamento × fator legado de vida |
+| Territórios concluídos | Parte inteira de (maior marco − 1) ÷ 50, limitada a 20. São 100 PV básicos no marco 50, 200 no 51 e 2.100 no 1.001. |
+| Corte | Arredondar 12 × fator de dano da arma e extras × fator legado de dano × bônus de dano da crônica |
+| Movimento | 135 px/s antes dos modificadores de equipamento e terreno |
+| Alcance | 32 px de base, com as tolerâncias da seção 05 |
 
-### A espada de Lyra
-
-A segunda técnica chega no nível 5. As seguintes chegam nos níveis 10, 15, 20, 25, 30 e 35. Todas contribuem para o mesmo golpe. **Reforçar** escolhe a técnica de menor força. **Treinar** permite escolher uma posição já liberada.
-
-- A força inicial da forja é 1 + graduação da Forja. Reforçar custa o arredondamento para cima de (18 + 4 × compras) × 2 elevado à diferença entre a menor força e a forja, com expoente entre 0 e 40.
-- O treino começa em 1 e termina em 100. O próximo nível custa 40 × nível atual em ouro. Cada avanço acrescenta 10% à técnica correspondente.
-- A potência individual arredonda 12 × 2,15 elevado a (força − 1) × fator de treino × fatores de arma, habilidade, equipamento legado e crônica.
-- O dano do corte arredonda a maior potência mais 15% da soma das demais. Duas técnicas de potência 26 e 12 resultam em 28 antes de crítico, armadura e efeitos do alvo.
+Repetir um marco não acrescenta vida. Equipar ou guardar uma peça que muda a vida máxima ajusta a vida atual proporcionalmente, com arredondamento para baixo e mínimo de 1 PV para Lyra viva. A falta de uma arma de saque libera a espada inicial. Os comandos de combate permanecem disponíveis desde a primeira partida.
 
 A chance de crítico vem das peças e de efeitos como Vigília de Prata. O multiplicador inicial de um crítico é 1,5. Acessórios podem ampliar a chance e o dano. A ficha de ataque do inventário permite comparar o corte antes dos modificadores situacionais.
 
-## 08 · Economia, missões e títulos
+## 08 · Economia, marcos e títulos
 
-### Recompensas por combate
+### Ouro e gemas
 
-Na tabela de perigo da seção 04, use o índice de território c começando em zero. O ouro usa a base da faixa × (1 + 0,66 × c). A XP usa a base × (1 + 1,9 × c). Para elites aplique peso 1,4 antes do arredondamento. A geração prevê pesos de 1,2 para guardas e 10 para chefes na última faixa. Ao aplicar as fichas, guardas das seis formas recebem os valores de sua evolução e variante. Os bônus pessoais entram depois. Frações de ouro e XP são acumuladas para evitar perdas repetidas por arredondamento.
+Cada região usa a base da seção 04 multiplicada por 1 + 0,76 × (território − 1). A elite aplica peso 1,4. O chefe usa a sexta faixa com peso 10. Arredonde o resultado e aplique os bônus de ouro da crônica e de peças antigas. Frações de ouro passam ao próximo abate. A seção 12 mostra as bases antes desses bônus.
 
-**Onde gastar.** Ouro paga reforços e treinos. Pontos de habilidade são distribuídos na ficha. Chaves abrem desafios. Fragmentos servem às melhorias legadas compatíveis. Gemas permanecem como saldo de recompensas. A loja continua reservada e a compra de armadura foi retirada.
-
-### Dungeons auxiliares
-
-Há uma chave inicial de cada tipo. Avançar por marcos inéditos distribui as próximas chaves em rotação. Entrar consome uma chave. A meta concluída aumenta o nível daquele desafio. L é o nível da dungeon.
-
-| Tipo | Abates | Base por abate |
-| --- | --- | --- |
-| Ouro | 50 | 6 × L, com fatores de equipamento legado e crônica |
-| XP | 50 | 4 × L, processado pelo ganho de experiência |
-| Gemas | 10 | Inteiro entre 1 e 1 + piso(L ÷ 10) |
-
-As três salas não sorteiam equipamento. Uma dungeon de gemas no nível 1 rende 10 gemas se concluída. Voltar antes do fim não devolve a chave.
-
-### Missões de resgate único
-
-| Objetivo | Gemas |
-| --- | --- |
-| Derrote 25 monstros | 10 |
-| Reforce a espada 3 vezes | 10 |
-| Alcance o andar 5 | 20 |
-| Conclua 1 dungeon | 15 |
-| Derrote 150 monstros | 30 |
-| Reforce a espada 15 vezes | 25 |
-| Alcance o andar 15 | 40 |
-| Conclua 10 dungeons | 50 |
+O ouro pode circular entre a bolsa e o baú. Ambos os saldos sobrevivem à morte. Gemas permanecem na carteira do menu. A loja e novos usos para essas moedas continuam em aberto. Fragmentos servem às peças antigas e não podem ser depositados.
 
 ### Marcos e títulos
 
-Cada trilha tem três resgates. Os bônus da mesma estatística somam-se na crônica. Os títulos são obtidos em sequência e exigem os dois recordes indicados.
+Em **Menu → Marcos e títulos**, resgate cada etapa uma vez. Cada trilha concede 10, 20 e 35 gemas nas três metas. O percentual indicado soma-se por etapa resgatada.
 
-| Trilha | Metas | Gemas | Bônus por etapa |
+| Trilha | Metas | Bônus por etapa |
+| --- | --- | --- |
+| Maior marco | 5 / 15 / 35 | +8% de dano |
+| Monstros derrotados | 25 / 150 / 500 | +4% de ouro |
+| Guardiões libertados | 1 / 5 / 15 | +4% de dano |
+| Criaturas descobertas | 3 / 8 / 16 | +8% de ouro |
+
+Os títulos são sequenciais e dependem do maior marco atingido. Os bônus da mesma categoria são somados.
+
+| Título | Marco | Bônus | Gemas |
 | --- | --- | --- | --- |
-| Maior andar | 5 / 15 / 35 | 10 / 20 / 35 | +8% dano |
-| Recorde de nível do herói | 5 / 15 / 35 | 10 / 20 / 35 | +12% XP |
-| Dungeons concluídas | 1 / 5 / 15 | 10 / 20 / 35 | +8% XP |
-| Melhor espada desbloqueada | 3 / 8 / 16 | 10 / 20 / 35 | +8% ouro |
+| Batedor das Ruínas | 5 | +10% de dano | 15 |
+| Guardião do Portal | 12 | +10% de ouro | 25 |
+| Sentinela Rúnica | 25 | +10% de ouro | 35 |
+| Campeão do Labirinto | 50 | +15% de dano | 50 |
+| Mestra da Espada | 80 | +15% de ouro | 65 |
+| Lenda das Lâminas | 125 | +15% de dano | 80 |
 
-| Título | Marco | Força da espada | Bônus | Gemas |
-| --- | --- | --- | --- | --- |
-| Batedor das Ruínas | 5 | 3 | +10% dano | 15 |
-| Guardião do Portal | 12 | 6 | +10% ouro | 25 |
-| Sentinela Rúnica | 25 | 10 | +10% XP | 35 |
-| Campeão do Labirinto | 50 | 16 | +15% dano | 50 |
-| Mestra da Espada | 80 | 24 | +15% ouro | 65 |
-| Lenda das Lâminas | 125 | 32 | +15% XP | 80 |
-
-A cada mil marcos há um resgate de redução de vida dos inimigos. O ajuste da curva usa 997 × títulos conquistados + 165,619 × resgates de milhar. As formas de ficha fixa recebem a compensação no dano da espada, preservando os valores registrados no bestiário.
+Cada título também acrescenta 3% ao multiplicador de dano contra formas e chefes da campanha, exceto invocações. Depois do marco 1.000, a vida dos novos inimigos gerais é dividida por 1 + 0,03 × títulos + 0,05 × reduções resgatadas. Cada mil marcos libera outro resgate.
 
 ## 09 · Inventário e saque
+
+### Baú do acampamento
+
+**Com Lyra** mostra a mochila e, ao final, as peças em uso. **No baú** exibe os depósitos. Cada lado indica seu saldo. A lista carrega 48 peças por vez. É possível ter cópias do mesmo modelo com atributos distintos.
+
+| Ação | Resultado |
+| --- | --- |
+| Guardar ou retirar ouro | Informe uma quantidade inteira positiva até o saldo da origem ou use **Máx.**. Confirme a transferência. |
+| Guardar | Selecione a peça e confira raridade e atributos. A peça deixa a mochila e conserva sua identidade, atributos extras e conjunto. |
+| Desequipar e guardar | Libera a posição e recalcula bônus, vida e efeitos de conjunto. A espada inicial é permanente e não ocupa espaço no baú. |
+| Guardar mochila | Transfere todas as peças soltas. As peças em uso ficam com Lyra. |
+| Retirar ou retirar todas | Devolve as peças à mochila. O jogador escolhe quais equipar no inventário. |
+
+**Exemplo de recuperação.** Lyra volta pelo arco com 732 de ouro, guarda 500 e deposita uma arma. Se morrer com 232 de ouro na expedição seguinte, ela ainda tem 232 consigo, 500 no baú e a arma guardada. Para usá-la novamente, retire a arma e equipe-a pelo inventário.
 
 ### Percurso da peça
 
@@ -288,11 +271,11 @@ A mochila começa vazia. No topo, quatro espaços de cada lado cercam a ilustra�
 1. Toque em uma posição vazia para filtrar a mochila ou abra uma peça para comparar atributos.
 2. Equipe a peça. A anterior volta para a mochila e os bônus são recalculados. Toque na posição ocupada para retirar.
 3. Em **Conjuntos**, equipe as melhores raridades disponíveis daquela família. Posições ausentes conservam a peça atual.
-4. Desmonte apenas itens guardados. A confirmação é feita em duas etapas. Uma peça atual rende 2 × (1 + índice de raridade) fragmentos, de 2 a 16. As armaduras antigas têm cálculo próprio.
+4. Desmonte apenas itens da mochila. A confirmação é feita em duas etapas. Uma peça atual rende 2 × (1 + índice de raridade) fragmentos, de 2 a 16. As armaduras antigas têm cálculo próprio.
 
 ### Probabilidade por abate elegível
 
-Há no máximo uma peça por abate. Primeiro ocorre o teste de saque. Se passar, o jogo sorteia família, posição com pesos iguais e raridade. Invocações, dungeons auxiliares e mapas gerais ficam fora do sorteio.
+Há no máximo uma peça por abate. Primeiro ocorre o teste de saque. Se passar, o jogo sorteia família, posição com pesos iguais e raridade. Invocações e mapas gerais ficam fora do sorteio.
 
 | Alvo | Sai peça | Família local se saiu | Uma peça básica específica por abate | Uma peça local específica por abate |
 | --- | --- | --- | --- | --- |
@@ -616,7 +599,7 @@ Cada linha descreve o resultado total do grau. Não some o grau anterior ao atua
 
 O diário registra uma criatura ao vê-la com linha de visão até 124 px, acertá-la ou abatê-la. Entrar na câmara identifica seu chefe. A ficha distingue avistamento e abates de elite. Uma derrota de Lyra conserva o registro. O painel de saque usa as mesmas regras da seção 09.
 
-**Como ler as fichas.** Os valores antes e depois da barra são comum / elite. O intervalo em segundos é próprio da forma. PV e dano de contato vêm da ficha fixa. Ouro e XP são bases por abate antes dos bônus do jogador. Para chefes, a referência usa uma campanha sem redução de vida por crônica. Dano de magia, proteção, fúria e invocações têm regras próprias. As falas estão transcritas do jogo. As respostas aos golpes são orientações táticas.
+**Como ler as fichas.** Os valores antes e depois da barra são comum / elite. O intervalo em segundos é próprio da forma. PV e dano de contato vêm da ficha fixa. O ouro é a base por abate antes dos bônus do jogador. Para chefes, a referência usa uma campanha sem redução de vida por crônica. Dano de magia, proteção, fúria e invocações têm regras próprias. As falas estão transcritas do jogo. As respostas aos golpes são orientações táticas.
 
 | Marcos | Território | Guardião | Forma liberta |
 | --- | --- | --- | --- |
@@ -651,14 +634,14 @@ Berçário de Musgo → Galerias Fósseis → Abismo de Âmbar
 
 O musgo dá lugar a fósseis e âmbar. A primeira câmara apresenta a Dama em escala gigante no centro, com slimes menores ao redor. Abra uma rota lateral antes da próxima invocação. A purificação dá a Lyra o pedido que conduz a campanha.
 
-| Evolução | PV | Dano do ataque | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Slime I | 81 / 101 | 5 / 6 | 1,1 | 22 / 31 | 24 / 34 |
-| Slime II | 415 / 519 | 16 / 20 | 1 | 27 / 38 | 37 / 52 |
-| Slime III | 764 / 955 | 23 / 29 | 1,25 | 34 / 48 | 52 / 73 |
-| Slime IV | 1.225 / 1.531 | 30 / 38 | 1,15 | 42 / 59 | 70 / 98 |
-| Slime V | 1.820 / 2.275 | 37 / 46 | 1,55 | 51 / 71 | 93 / 130 |
-| Slime VI | 2.577 / 3.221 | 42 / 53 | 1,7 | 63 / 88 | 120 / 168 |
+| Evolução | PV | Dano do ataque | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Slime I | 81 / 101 | 5 / 6 | 1,1 | 22 / 31 |
+| Slime II | 415 / 519 | 16 / 20 | 1 | 27 / 38 |
+| Slime III | 764 / 955 | 21 / 26 | 1,25 | 34 / 48 |
+| Slime IV | 1.225 / 1.531 | 27 / 34 | 1,15 | 42 / 59 |
+| Slime V | 1.820 / 2.275 | 32 / 40 | 1,55 | 51 / 71 |
+| Slime VI | 2.577 / 3.221 | 39 / 49 | 1,7 | 63 / 88 |
 
 ### Como ler os ataques dos slimes
 
@@ -673,7 +656,7 @@ O dano da tabela é o total base por sequência, na ordem comum / elite. Cada mo
 | V · Ruptura Abissal | Ergue os braços e golpeia o chão aos 0,70 s num leque de 120° e 84 px. | Saia do leque, bloqueie ou esquive antes do impacto. Aproveite os 0,85 s de recuperação. |
 | VI · Língua do Abismo | Mira por 0,62 s. A língua percorre até 144 px a 480 px/s. Um acerto sem defesa puxa Lyra por até 42 px em 0,18 s. | Saia da faixa ou defenda de frente para evitar o puxão. A aproximação respeita paredes e corpos. |
 
-**Dama Abissal** · 24.408 PV · 630 de ouro · 1.200 XP
+**Dama Abissal** · 24.408 PV · 630 de ouro
 
 A Dama permanece no centro da câmara. Ela fixa a direção ao preparar cada ataque. Garras e magias ocupam momentos distintos. A esquiva no impacto evita tanto o dano quanto os efeitos secundários.
 
@@ -707,16 +690,16 @@ Trilha das Teias → Mata Sepultada → Ninho da Matriarca
 
 Raízes e teias substituem a alvenaria do primeiro mapa. A Tecelã reduz a mobilidade e a Venenosa aplica toxina. Preserve uma faixa de chão livre para romper o fio da Matriarca. A guardiã purificada veste as próprias teias e mantém uma expressão preocupada.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Filhote de Aranha | 2.675 / 3.344 | 34 / 43 | 1,15 | 37 / 51 | 70 / 97 |
-| Tecelã | 3.755 / 4.694 | 41 / 51 | 1,55 | 45 / 63 | 107 / 150 |
-| Aranha Venenosa | 5.166 / 6.458 | 47 / 59 | 1,7 | 56 / 79 | 151 / 211 |
-| Aranha Caçadora | 6.984 / 8.730 | 55 / 69 | 0,9 | 70 / 98 | 203 / 284 |
-| Aranha Couraçada | 9.310 / 11.638 | 64 / 80 | 2 | 85 / 119 | 270 / 378 |
-| Devoradora | 12.267 / 15.334 | 73 / 91 | 1,75 | 105 / 146 | 348 / 487 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Filhote de Aranha | 2.585 / 3.231 | 31 / 39 | 1,15 | 39 / 54 |
+| Tecelã | 3.422 / 4.278 | 37 / 46 | 1,55 | 48 / 67 |
+| Aranha Venenosa | 4.420 / 5.525 | 42 / 53 | 1,7 | 60 / 84 |
+| Aranha Caçadora | 5.596 / 6.995 | 50 / 63 | 0,9 | 74 / 103 |
+| Aranha Couraçada | 6.964 / 8.705 | 56 / 70 | 2 | 90 / 126 |
+| Devoradora | 8.538 / 10.673 | 65 / 81 | 1,75 | 111 / 155 |
 
-**Matriarca das Teias** · 96.744 PV · 1.046 de ouro · 3.480 XP
+**Matriarca das Teias** · 65.273 PV · 1.109 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -743,16 +726,16 @@ Areias Antigas → Ruínas de Cobre → Guarda Real
 
 Arenito, cobre, obsidiana e jade distinguem a profundidade. Ferrões e veneno pressionam a movimentação. A arena alterna risco a distância com momentos em que ficar perto do rei oferece saída. A forma humana preserva sinais da carapaça.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Escorpião das Areias | 11.634 / 14.543 | 54 / 68 | 1,28 | 51 / 71 | 115 / 161 |
-| Pinças de Cobre | 15.125 / 18.906 | 75 / 94 | 1,64 | 63 / 88 | 178 / 249 |
-| Ferrão de Jade | 19.480 / 24.350 | 70 / 88 | 1,85 | 79 / 110 | 250 / 349 |
-| Couraça de Osso | 24.876 / 31.095 | 80 / 100 | 2,1 | 97 / 136 | 336 / 470 |
-| Escorpião de Obsidiana | 31.530 / 39.413 | 91 / 114 | 1,46 | 118 / 166 | 446 / 625 |
-| Guarda Real | 39.702 / 49.628 | 99 / 124 | 1,7 | 146 / 205 | 576 / 806 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Escorpião das Areias | 7.381 / 9.226 | 49 / 61 | 1,28 | 55 / 78 |
+| Pinças de Cobre | 8.890 / 11.113 | 68 / 85 | 1,64 | 68 / 95 |
+| Ferrão de Jade | 10.587 / 13.234 | 64 / 80 | 1,85 | 86 / 120 |
+| Couraça de Osso | 12.483 / 15.604 | 71 / 89 | 2,1 | 106 / 148 |
+| Escorpião de Obsidiana | 14.589 / 18.236 | 78 / 98 | 1,46 | 129 / 180 |
+| Guarda Real | 16.914 / 21.143 | 89 / 111 | 1,7 | 159 / 222 |
 
-**Rei Escorpião** · 290.088 PV · 1.462 de ouro · 5.760 XP
+**Rei Escorpião** · 120.831 PV · 1.588 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -779,16 +762,16 @@ Claustro das Plumas → Galerias dos Lamentos → Santuário dos Céus Mortos
 
 Penas e corredores de vento conduzem à Catedral do Último Suspiro. O pólen alonga o intervalo do corte. Atravesse a abertura da procissão antes de buscar outro ataque. As asas identificam a Imperatriz durante a transformação.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Mariposa I | 36.344 / 45.430 | 72 / 90 | 1,65 | 66 / 92 | 161 / 225 |
-| Mariposa II | 46.648 / 58.310 | 82 / 103 | 1,3 | 80 / 113 | 248 / 347 |
-| Mariposa III | 59.437 / 74.296 | 93 / 116 | 1,55 | 101 / 142 | 348 / 488 |
-| Mariposa IV | 75.236 / 94.045 | 103 / 129 | 1,1 | 125 / 175 | 469 / 657 |
-| Mariposa V | 94.683 / 118.354 | 152 / 190 | 1,85 | 152 / 213 | 623 / 872 |
-| Mariposa VI | 118.530 / 148.163 | 128 / 160 | 1,45 | 188 / 263 | 804 / 1.126 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Mariposa I | 13.878 / 17.348 | 65 / 81 | 1,65 | 72 / 101 |
+| Mariposa II | 16.234 / 20.293 | 73 / 91 | 1,3 | 89 / 124 |
+| Mariposa III | 18.840 / 23.550 | 83 / 104 | 1,55 | 112 / 156 |
+| Mariposa IV | 21.708 / 27.135 | 91 / 114 | 1,1 | 138 / 193 |
+| Mariposa V | 24.847 / 31.059 | 132 / 165 | 1,85 | 167 / 234 |
+| Mariposa VI | 28.275 / 35.344 | 112 / 140 | 1,45 | 207 / 289 |
 
-**Imperatriz das Mariposas** · 774.528 PV · 1.877 de ouro · 8.040 XP
+**Imperatriz das Mariposas** · 190.244 PV · 2.066 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -815,16 +798,16 @@ Galerias de Cinza → Fundição das Correntes → Veias do Coração
 
 A escória é perigo quando cai e cobertura depois que endurece. Na Grande Bigorna, use-a para quebrar a linha do sopro. O martelo muda as coberturas disponíveis. O magma do Soberano se solidifica e a crosta se parte para revelar o Senhor das Chamas.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Braseiro | 107.965 / 134.956 | 92 / 115 | 1,4 | 80 / 112 | 206 / 289 |
-| Cauda de Fagulha | 138.216 / 172.770 | 102 / 128 | 1,08 | 98 / 138 | 318 / 445 |
-| Dorso de Ferro | 175.755 / 219.694 | 115 / 144 | 1,8 | 124 / 173 | 447 / 626 |
-| Cospe-Escória | 222.148 / 277.685 | 128 / 160 | 1,65 | 153 / 214 | 602 / 843 |
-| Guarda de Basalto | 279.257 / 349.071 | 181 / 226 | 2,05 | 186 / 260 | 800 / 1.120 |
-| Ferreiro Ígneo | 349.326 / 436.658 | 200 / 250 | 1,55 | 229 / 321 | 1.032 / 1.445 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Braseiro | 22.642 / 28.303 | 81 / 101 | 1,4 | 89 / 124 |
+| Cauda de Fagulha | 25.962 / 32.453 | 90 / 113 | 1,08 | 109 / 153 |
+| Dorso de Ferro | 29.570 / 36.963 | 100 / 125 | 1,8 | 137 / 192 |
+| Cospe-Escória | 33.479 / 41.849 | 112 / 140 | 1,65 | 170 / 238 |
+| Guarda de Basalto | 37.695 / 47.119 | 159 / 199 | 2,05 | 206 / 288 |
+| Ferreiro Ígneo | 42.240 / 52.800 | 176 / 220 | 1,55 | 255 / 356 |
 
-**Soberano da Forja** · 1.939.632 PV · 2.293 de ouro · 10.320 XP
+**Soberano da Forja** · 273.060 PV · 2.545 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -851,16 +834,16 @@ Bosque de Pinheiros → Aldeia dos Braseiros → Lago das Correntes
 
 Pegadas, gelo e braseiros orientam a travessia. A alcateia pode seguir rastros e flanquear. No Espelho da Aurora, escolha uma rota de fuga que termine perto de uma fonte de calor antes da nevasca.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Filhote da Geada | 311.830 / 389.788 | 110 / 138 | 1,7 | 95 / 132 | 252 / 353 |
-| Farejador Glacial | 387.123 / 483.904 | 124 / 155 | 1,35 | 116 / 163 | 389 / 544 |
-| Batedor das Neves | 477.933 / 597.416 | 136 / 170 | 1,55 | 146 / 205 | 546 / 764 |
-| Uivador Invernal | 587.150 / 733.938 | 149 / 186 | 2 | 181 / 253 | 735 / 1.029 |
-| Presa de Vidro | 718.154 / 897.693 | 159 / 199 | 1,8 | 219 / 307 | 977 / 1.367 |
-| Sentinela da Aurora | 874.902 / 1.093.628 | 170 / 213 | 1,6 | 271 / 379 | 1.260 / 1.764 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Filhote da Geada | 33.224 / 41.530 | 95 / 119 | 1,7 | 106 / 148 |
+| Farejador Glacial | 37.588 / 46.985 | 106 / 133 | 1,35 | 130 / 181 |
+| Batedor das Neves | 42.268 / 52.835 | 117 / 146 | 1,55 | 163 / 228 |
+| Uivador Invernal | 47.278 / 59.098 | 128 / 160 | 2 | 202 / 282 |
+| Presa de Vidro | 52.631 / 65.789 | 140 / 175 | 1,8 | 245 / 343 |
+| Sentinela da Aurora | 58.329 / 72.911 | 149 / 186 | 1,6 | 302 / 423 |
 
-**Loba do Inverno** · 4.663.932 PV · 2.709 de ouro · 12.600 XP
+**Loba do Inverno** · 369.030 PV · 3.024 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -887,16 +870,16 @@ Pegadas, gelo e braseiros orientam a travessia. A alcateia pode seguir rastros e
 
 Mercúrio e superfícies espelhadas tornam as cópias convincentes. A ondulação na água identifica o Basilisco verdadeiro. Evite gastar a janela entre golpes perseguindo uma imagem falsa.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Lasca Viva | 765.072 / 956.340 | 117 / 146 | 1,7 | 109 / 153 | 298 / 417 |
-| Víbora de Prata | 943.150 / 1.178.938 | 128 / 160 | 1,42 | 134 / 187 | 459 / 642 |
-| Serpente Especular | 1.156.579 / 1.445.724 | 138 / 173 | 1,6 | 169 / 236 | 645 / 903 |
-| Naja de Cristal | 1.411.703 / 1.764.629 | 149 / 186 | 1,65 | 208 / 292 | 868 / 1.215 |
-| Cascavel Prismática | 1.715.942 / 2.144.928 | 159 / 199 | 1,95 | 253 / 354 | 1.153 / 1.614 |
-| Guarda das Mil Faces | 2.077.947 / 2.597.434 | 170 / 213 | 1,45 | 312 / 437 | 1.488 / 2.083 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Lasca Viva | 45.287 / 56.609 | 106 / 133 | 1,7 | 122 / 171 |
+| Víbora de Prata | 50.733 / 63.416 | 116 / 145 | 1,42 | 150 / 210 |
+| Serpente Especular | 56.514 / 70.643 | 127 / 159 | 1,6 | 189 / 265 |
+| Naja de Cristal | 62.642 / 78.303 | 139 / 174 | 1,65 | 234 / 327 |
+| Cascavel Prismática | 69.126 / 86.408 | 152 / 190 | 1,95 | 284 / 397 |
+| Guarda das Mil Faces | 75.972 / 94.965 | 164 / 205 | 1,45 | 350 / 490 |
 
-**Basilisco das Mil Faces** · 10.903.800 PV · 3.125 de ouro · 14.880 XP
+**Basilisco das Mil Faces** · 478.035 PV · 3.503 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -923,16 +906,16 @@ Pontes de Calcário → Grutas Ressonantes → Garganta do Coro
 
 O percurso prepara o jogador para ataques que voltam pela rota anterior. No Anfiteatro, o espaço que acabou de ficar livre pode ser atingido de novo. Mude a posição lateral e guarde espaço para o retorno da onda.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Filhote do Eco | 1.804.040 / 2.255.050 | 117 / 146 | 1,7 | 124 / 173 | 343 / 480 |
-| Asa de Cobre | 2.211.648 / 2.764.560 | 128 / 160 | 1,35 | 152 / 212 | 529 / 741 |
-| Orelha de Cristal | 2.697.579 / 3.371.974 | 138 / 173 | 1,8 | 191 / 268 | 744 / 1.041 |
-| Ladrão de Vozes | 3.275.488 / 4.094.360 | 149 / 186 | 1,6 | 236 / 330 | 1.001 / 1.401 |
-| Caçador de Pulsos | 3.961.263 / 4.951.579 | 159 / 199 | 1,43 | 287 / 401 | 1.330 / 1.862 |
-| Arauto da Revoada | 4.773.375 / 5.966.719 | 170 / 213 | 1,52 | 354 / 496 | 1.716 / 2.402 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Filhote do Eco | 58.474 / 73.093 | 115 / 144 | 1,7 | 139 / 195 |
+| Asa de Cobre | 65.148 / 81.435 | 128 / 160 | 1,35 | 171 / 239 |
+| Orelha de Cristal | 72.190 / 90.238 | 140 / 175 | 1,8 | 215 / 301 |
+| Ladrão de Vozes | 79.620 / 99.525 | 153 / 191 | 1,6 | 265 / 372 |
+| Caçador de Pulsos | 87.438 / 109.298 | 164 / 205 | 1,43 | 322 / 451 |
+| Arauto da Revoada | 95.655 / 119.569 | 177 / 221 | 1,52 | 398 / 557 |
 
-**Rainha dos Ecos** · 24.972.360 PV · 3.541 de ouro · 17.160 XP
+**Rainha dos Ecos** · 600.028 PV · 3.982 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -959,16 +942,16 @@ Pomares de Alabastro → Alamedas das Estátuas → Bosque das Horas Imóveis
 
 As estátuas de alabastro funcionam como obstáculos e registros da família. Conduza os cervos contra elas para abrir atalhos. Na clareira, a investida do rei também pode revelar fragmentos da última reunião.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Corça de Giz | 4.124.424 / 5.155.530 | 117 / 146 | 1,65 | 138 / 193 | 389 / 544 |
-| Cervo de Espinhos | 5.042.555 / 6.303.194 | 128 / 160 | 1,52 | 170 / 237 | 599 / 839 |
-| Galheiro de Musgo | 6.134.431 / 7.668.039 | 138 / 173 | 1,82 | 214 / 299 | 842 / 1.179 |
-| Corça das Relíquias | 7.429.965 / 9.287.456 | 149 / 186 | 1,55 | 264 / 369 | 1.134 / 1.588 |
-| Cervo de Ouro Partido | 8.963.912 / 11.204.890 | 159 / 199 | 1,71 | 320 / 448 | 1.507 / 2.109 |
-| Sentinela da Última Primavera | 10.776.615 / 13.470.769 | 170 / 213 | 1,32 | 396 / 554 | 1.944 / 2.722 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Corça de Giz | 73.223 / 91.529 | 124 / 155 | 1,65 | 156 / 218 |
+| Cervo de Espinhos | 81.234 / 101.543 | 137 / 171 | 1,52 | 191 / 268 |
+| Galheiro de Musgo | 89.657 / 112.071 | 151 / 189 | 1,82 | 241 / 337 |
+| Corça das Relíquias | 98.495 / 123.119 | 165 / 206 | 1,55 | 297 / 416 |
+| Cervo de Ouro Partido | 107.764 / 134.705 | 179 / 224 | 1,71 | 361 / 506 |
+| Sentinela da Última Primavera | 117.468 / 146.835 | 193 / 241 | 1,32 | 446 / 624 |
 
-**Rei dos Galhos Brancos** · 56.299.728 PV · 3.956 de ouro · 19.440 XP
+**Rei dos Galhos Brancos** · 735.007 PV · 4.460 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -995,16 +978,16 @@ Galerias de Pergaminho → Salões dos Copistas → Índice Proibido
 
 A tinta fresca pode ser cortada. A Câmara do Décimo Nome transforma essa ação em interrupção da Rasura Real. A frase revelada e a pena ligam o arquivo ao navio do capítulo seguinte.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Filhote de Nanquim | 9.285.692 / 11.607.115 | 117 / 146 | 1,62 | 153 / 214 | 434 / 608 |
-| Corvo de Pena Cortante | 11.328.607 / 14.160.759 | 128 / 160 | 1,28 | 187 / 262 | 670 / 938 |
-| Escriba de Bico Dourado | 13.753.346 / 17.191.683 | 138 / 173 | 1,78 | 236 / 330 | 941 / 1.318 |
-| Saqueador de Letras | 16.624.959 / 20.781.199 | 149 / 186 | 1,57 | 291 / 408 | 1.267 / 1.774 |
-| Vigia do Lacre | 20.018.936 / 25.023.670 | 159 / 199 | 1,84 | 354 / 496 | 1.683 / 2.357 |
-| Carrasco das Páginas | 24.022.800 / 30.028.500 | 170 / 213 | 1,38 | 437 / 612 | 2.172 / 3.041 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Filhote de Nanquim | 89.531 / 111.914 | 135 / 169 | 1,62 | 172 / 241 |
+| Corvo de Pena Cortante | 98.997 / 123.746 | 149 / 186 | 1,28 | 212 / 296 |
+| Escriba de Bico Dourado | 108.909 / 136.136 | 164 / 205 | 1,78 | 267 / 373 |
+| Saqueador de Letras | 119.279 / 149.099 | 176 / 220 | 1,57 | 329 / 461 |
+| Vigia do Lacre | 130.112 / 162.640 | 191 / 239 | 1,84 | 400 / 560 |
+| Carrasco das Páginas | 141.417 / 176.771 | 206 / 258 | 1,38 | 494 / 691 |
 
-**Arquivista das Asas Negras** · 125.360.292 PV · 4.372 de ouro · 21.720 XP
+**Arquivista das Asas Negras** · 883.025 PV · 4.939 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1031,16 +1014,16 @@ Cais da Maré Inversa → Cemitério de Naus → Recife das Lanternas
 
 Acender lanternas atrai águas-vivas nos corredores. No Farol Invertido a mesma ação desvia o facho e expõe o núcleo do guardião. A rota entre as lanternas precisa continuar acessível durante a maré.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Gota de Âmbar | 20.678.236 / 25.847.795 | 117 / 146 | 1,55 | 167 / 234 | 480 / 672 |
-| Sino de Sal | 25.232.929 / 31.541.161 | 128 / 160 | 1,75 | 205 / 287 | 740 / 1.036 |
-| Véu de Correnteza | 30.641.774 / 38.302.218 | 138 / 173 | 1,48 | 258 / 362 | 1.040 / 1.456 |
-| Caravela de Cobre | 37.051.161 / 46.313.951 | 149 / 186 | 1,9 | 319 / 447 | 1.400 / 1.960 |
-| Sentinela do Recife | 44.631.151 / 55.788.939 | 159 / 199 | 1,28 | 388 / 543 | 1.860 / 2.604 |
-| Medusa da Maré Alta | 53.579.148 / 66.973.935 | 170 / 213 | 1,84 | 479 / 670 | 2.400 / 3.360 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Gota de Âmbar | 107.408 / 134.260 | 144 / 180 | 1,55 | 189 / 265 |
+| Sino de Sal | 118.444 / 148.055 | 159 / 199 | 1,75 | 232 / 325 |
+| Véu de Correnteza | 129.964 / 162.455 | 174 / 218 | 1,48 | 292 / 409 |
+| Caravela de Cobre | 141.976 / 177.470 | 190 / 238 | 1,9 | 361 / 506 |
+| Sentinela do Recife | 154.490 / 193.113 | 206 / 258 | 1,28 | 439 / 614 |
+| Medusa da Maré Alta | 167.514 / 209.393 | 219 / 274 | 1,84 | 542 / 759 |
 
-**Faroleiro das Almas** · 276.343.812 PV · 4.788 de ouro · 24.000 XP
+**Faroleiro das Almas** · 1.044.163 PV · 5.418 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1067,16 +1050,16 @@ Rua das Janelas Acesas → Praça das Fontes Secas → Bairro das Torres Andante
 
 Carapaças detêm investidas. No Paço das Cem Portas o bloqueio expõe a Rainha e a queda de torres cria novas coberturas. Memorize o último abrigo disponível antes de voltar ao ataque.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Ermitão de Telha | 46.090.053 / 57.612.566 | 117 / 146 | 1,55 | 182 / 254 | 526 / 736 |
-| Porteiro de Cobre | 56.161.796 / 70.202.245 | 128 / 160 | 1,78 | 223 / 312 | 810 / 1.134 |
-| Carregador de Varandas | 68.105.895 / 85.132.369 | 138 / 173 | 1,3 | 281 / 393 | 1.139 / 1.594 |
-| Demolidor de Arcos | 82.240.801 / 102.801.001 | 149 / 186 | 1,82 | 347 / 486 | 1.533 / 2.146 |
-| Vigia da Torre | 98.936.103 / 123.670.129 | 159 / 199 | 1,52 | 421 / 590 | 2.037 / 2.851 |
-| Bastião Errante | 118.620.408 / 148.275.510 | 170 / 213 | 1,95 | 520 / 729 | 2.628 / 3.679 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Ermitão de Telha | 126.861 / 158.576 | 153 / 191 | 1,55 | 206 / 288 |
+| Porteiro de Cobre | 139.585 / 174.481 | 169 / 211 | 1,78 | 253 / 354 |
+| Carregador de Varandas | 152.830 / 191.038 | 185 / 231 | 1,3 | 318 / 446 |
+| Demolidor de Arcos | 166.602 / 208.253 | 201 / 251 | 1,82 | 393 / 550 |
+| Vigia da Torre | 180.917 / 226.146 | 218 / 273 | 1,52 | 477 / 668 |
+| Bastião Errante | 195.777 / 244.721 | 235 / 294 | 1,95 | 590 / 826 |
 
-**Rainha das Casas Errantes** · 604.137.432 PV · 5.204 de ouro · 26.280 XP
+**Rainha das Casas Errantes** · 1.218.483 PV · 5.897 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1103,16 +1086,16 @@ Dunas de Açafrão → Aquedutos Soterrados → Necrópole das Mandíbulas
 
 Mosaicos abafam passos e tambores desviam os vermes. No Poço do Primeiro Passo, o toque do tambor atrai a Procissão para longe de Lyra e expõe o Leviatã. A porcelana se fragmenta durante a purificação.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Larva de Louça | 101.882.744 / 127.353.430 | 117 / 146 | 1,52 | 196 / 275 | 571 / 800 |
-| Escavador Cego | 123.997.928 / 154.997.410 | 128 / 160 | 1,76 | 241 / 337 | 881 / 1.233 |
-| Serrador de Azulejos | 150.193.779 / 187.742.224 | 138 / 173 | 1,32 | 303 / 425 | 1.238 / 1.733 |
-| Tambor das Dunas | 181.159.692 / 226.449.615 | 149 / 186 | 1,86 | 375 / 524 | 1.666 / 2.332 |
-| Devorador de Colunas | 217.695.136 / 272.118.920 | 159 / 199 | 1,63 | 455 / 637 | 2.213 / 3.099 |
-| Verme Real | 260.726.535 / 325.908.169 | 170 / 213 | 1,41 | 562 / 787 | 2.856 / 3.998 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Larva de Louça | 147.908 / 184.885 | 164 / 205 | 1,52 | 223 / 312 |
+| Escavador Cego | 162.434 / 203.043 | 179 / 224 | 1,76 | 273 / 383 |
+| Serrador de Azulejos | 177.521 / 221.901 | 195 / 244 | 1,32 | 344 / 482 |
+| Tambor das Dunas | 193.177 / 241.471 | 213 / 266 | 1,86 | 425 / 595 |
+| Devorador de Colunas | 209.407 / 261.759 | 230 / 288 | 1,63 | 516 / 723 |
+| Verme Real | 226.224 / 282.780 | 248 / 310 | 1,41 | 638 / 893 |
 
-**Leviatã de Porcelana** · 1.311.582.060 PV · 5.620 de ouro · 28.560 XP
+**Leviatã de Porcelana** · 1.406.130 PV · 6.376 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1139,16 +1122,16 @@ Terraços de Orvalho → Canais de Bambu → Escadaria das Lanternas
 
 Observe a água antes que as foices se movam. No Santuário da Lua Partida, desviar do corte final abre a guarda por 1,34 s. A guardiã entrega sementes que reaparecem na história da Estepe.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Ninfa de Arroz | 223.644.263 / 279.555.329 | 117 / 146 | 1,4 | 211 / 295 | 617 / 864 |
-| Espreita-Folha | 271.912.542 / 339.890.678 | 128 / 160 | 1,7 | 259 / 362 | 951 / 1.331 |
-| Ceifador de Jade | 329.029.782 / 411.287.228 | 138 / 173 | 1,65 | 326 / 456 | 1.336 / 1.871 |
-| Dançarina das Espigas | 396.482.172 / 495.602.715 | 149 / 186 | 1,32 | 402 / 563 | 1.799 / 2.519 |
-| Monge das Foices | 475.991.986 / 594.989.983 | 159 / 199 | 1,96 | 489 / 684 | 2.390 / 3.346 |
-| Sentinela Lunar | 569.553.618 / 711.942.023 | 170 / 213 | 1,6 | 604 / 845 | 3.084 / 4.318 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Ninfa de Arroz | 170.557 / 213.196 | 173 / 216 | 1,4 | 239 / 335 |
+| Espreita-Folha | 187.009 / 233.761 | 190 / 238 | 1,7 | 294 / 411 |
+| Ceifador de Jade | 204.057 / 255.071 | 208 / 260 | 1,65 | 370 / 518 |
+| Dançarina das Espigas | 221.711 / 277.139 | 224 / 280 | 1,32 | 457 / 640 |
+| Monge das Foices | 239.983 / 299.979 | 242 / 303 | 1,96 | 555 / 777 |
+| Sentinela Lunar | 258.876 / 323.595 | 261 / 326 | 1,6 | 685 / 960 |
 
-**Imperatriz das Foices de Jade** · 2.830.595.652 PV · 6.035 de ouro · 30.840 XP
+**Imperatriz das Foices de Jade** · 1.607.199 PV · 6.854 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1175,16 +1158,16 @@ Campos de Capim Dourado → Desfiladeiro dos Para-Raios → Planalto das Corrent
 
 No Altar da Primeira Chuva, coloque Lyra entre o Patriarca e o para-raios azul. Saia de lado quando ele baixar os chifres. Uma colisão correta dobra o dano recebido pelo chefe durante 3 s.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Bezerro de Faísca | 487.998.260 / 609.997.825 | 117 / 146 | 1,48 | 225 / 315 | 662 / 927 |
-| Bisão de Sílex | 592.800.683 / 741.000.854 | 128 / 160 | 1,81 | 276 / 387 | 1.021 / 1.430 |
-| Quebra-Rochas | 716.707.908 / 895.884.885 | 138 / 173 | 1,97 | 348 / 487 | 1.435 / 2.009 |
-| Portador de Cobre | 862.911.958 / 1.078.639.948 | 149 / 186 | 1,74 | 430 / 602 | 1.932 / 2.705 |
-| Arauto do Trovão | 1.035.109.557 / 1.293.886.946 | 159 / 199 | 1,56 | 522 / 731 | 2.567 / 3.594 |
-| Colosso da Manada | 1.237.578.909 / 1.546.973.636 | 170 / 213 | 2,04 | 645 / 903 | 3.312 / 4.637 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Bezerro de Faísca | 194.828 / 243.535 | 182 / 228 | 1,48 | 256 / 359 |
+| Bisão de Sílex | 213.323 / 266.654 | 200 / 250 | 1,81 | 314 / 440 |
+| Quebra-Rochas | 232.457 / 290.571 | 219 / 274 | 1,97 | 396 / 554 |
+| Portador de Cobre | 252.234 / 315.293 | 238 / 298 | 1,74 | 489 / 684 |
+| Arauto do Trovão | 272.663 / 340.829 | 255 / 319 | 1,56 | 594 / 831 |
+| Colosso da Manada | 293.754 / 367.193 | 274 / 343 | 2,04 | 733 / 1.027 |
 
-**Patriarca dos Chifres de Cobre** · 6.077.693.280 PV · 6.451 de ouro · 33.120 XP
+**Patriarca dos Chifres de Cobre** · 1.821.839 PV · 7.333 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1211,16 +1194,16 @@ Berçário das Lanternas → Passarelas Afogadas → Campanário Inundado
 
 As raízes ajudam a resistir à atração do canto. Na Praça do Sino Mudo, acerte o sino em até 4,2 s durante o coro. A descarga é interrompida e a vulnerabilidade dura 3,2 s.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Girino de Âmbar | 1.059.330.760 / 1.324.163.450 | 117 / 146 | 1,52 | 240 / 336 | 708 / 991 |
-| Rã-Lanterna | 1.285.849.509 / 1.607.311.886 | 128 / 160 | 1,72 | 294 / 412 | 1.092 / 1.528 |
-| Saltadora de Lodo | 1.553.455.247 / 1.941.819.059 | 138 / 173 | 1,48 | 371 / 519 | 1.534 / 2.148 |
-| Cantora das Raízes | 1.868.980.986 / 2.336.226.233 | 149 / 186 | 1,95 | 458 / 641 | 2.065 / 2.891 |
-| Guarda do Brejo | 2.240.335.650 / 2.800.419.563 | 159 / 199 | 1,85 | 556 / 778 | 2.744 / 3.841 |
-| Colosso do Coro | 2.676.667.191 / 3.345.833.989 | 170 / 213 | 2,1 | 687 / 961 | 3.540 / 4.956 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Girino de Âmbar | 220.735 / 275.919 | 191 / 239 | 1,52 | 273 / 382 |
+| Rã-Lanterna | 241.397 / 301.746 | 210 / 263 | 1,72 | 335 / 469 |
+| Saltadora de Lodo | 262.735 / 328.419 | 229 / 286 | 1,48 | 422 / 590 |
+| Cantora das Raízes | 284.758 / 355.948 | 249 / 311 | 1,95 | 521 / 729 |
+| Guarda do Brejo | 307.473 / 384.341 | 269 / 336 | 1,85 | 632 / 885 |
+| Colosso do Coro | 330.888 / 413.610 | 287 / 359 | 2,1 | 781 / 1.094 |
 
-**Rainha da Garganta de Âmbar** · 12.991.677.720 PV · 6.867 de ouro · 35.400 XP
+**Rainha da Garganta de Âmbar** · 2.050.180 PV · 7.812 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1247,16 +1230,16 @@ Galerias da Ferrugem → Poços de Pedra-Ímã → Fundição Invertida
 
 As investidas dos tatus abrem barricadas e deixam atalhos durante a tentativa. Na Câmara do Norte Perdido, alinhe a avalanche com o pilar de sinal contrário. A couraça rompida cria uma janela de 3,4 s.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Filhote de Ferro | 2.289.180.538 / 2.861.475.673 | 117 / 146 | 1,45 | 254 / 356 | 754 / 1.055 |
-| Escavador de Trilhos | 2.776.814.378 / 3.471.017.973 | 128 / 160 | 1,55 | 312 / 437 | 1.162 / 1.627 |
-| Rola-Rocha | 3.352.504.897 / 4.190.631.121 | 138 / 173 | 1,75 | 393 / 550 | 1.633 / 2.286 |
-| Tatu de Polaridade | 4.030.835.537 / 5.038.544.421 | 149 / 186 | 1,62 | 486 / 680 | 2.198 / 3.077 |
-| Guardião de Aço | 4.828.677.479 / 6.035.846.849 | 159 / 199 | 1,95 | 590 / 825 | 2.920 / 4.088 |
-| Colosso de Magnetita | 5.765.535.225 / 7.206.919.031 | 170 / 213 | 2,1 | 728 / 1.020 | 3.768 / 5.275 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Filhote de Ferro | 248.296 / 310.370 | 200 / 250 | 1,45 | 290 / 405 |
+| Escavador de Trilhos | 271.249 / 339.061 | 220 / 275 | 1,55 | 355 / 497 |
+| Rola-Rocha | 294.918 / 368.648 | 240 / 300 | 1,75 | 447 / 626 |
+| Tatu de Polaridade | 319.309 / 399.136 | 261 / 326 | 1,62 | 553 / 774 |
+| Guardião de Aço | 344.430 / 430.538 | 282 / 353 | 1,95 | 671 / 940 |
+| Colosso de Magnetita | 370.296 / 462.870 | 300 / 375 | 2,1 | 829 / 1.161 |
 
-**Rei da Couraça Magnética** · 27.662.531.460 PV · 7.283 de ouro · 37.680 XP
+**Rei da Couraça Magnética** · 2.292.383 PV · 8.291 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1283,16 +1266,16 @@ Terraços do Crepúsculo → Galerias dos Astrolábios → Cúpula das Estrelas 
 
 Use os telescópios como cobertura. Na Câmara do Firmamento, a bússola e o reflexo diferenciam a Rainha das cópias. A explosão das ilusões abre 2,4 s de vulnerabilidade. As penas viram estrelas na purificação.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Filhote de Prata | 4.927.142.356 / 6.158.927.945 | 117 / 146 | 1,43 | 269 / 376 | 799 / 1.119 |
-| Sentinela do Ocaso | 5.973.148.209 / 7.466.435.261 | 128 / 160 | 1,55 | 330 / 462 | 1.232 / 1.725 |
-| Caçadora de Cometas | 7.207.290.065 / 9.009.112.581 | 138 / 173 | 1,29 | 415 / 582 | 1.732 / 2.424 |
-| Vigia de Bronze | 8.660.608.911 / 10.825.761.139 | 149 / 186 | 1,78 | 513 / 719 | 2.331 / 3.263 |
-| Oráculo de Plumas | 10.368.998.614 / 12.961.248.268 | 159 / 199 | 1,87 | 623 / 873 | 3.097 / 4.336 |
-| Guardiã do Zênite | 12.373.936.824 / 15.467.421.030 | 170 / 213 | 1,98 | 770 / 1.078 | 3.996 / 5.594 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Filhote de Prata | 277.530 / 346.913 | 211 / 264 | 1,43 | 306 / 429 |
+| Sentinela do Ocaso | 302.901 / 378.626 | 230 / 288 | 1,55 | 376 / 526 |
+| Caçadora de Cometas | 329.024 / 411.280 | 251 / 314 | 1,29 | 473 / 663 |
+| Vigia de Bronze | 355.909 / 444.886 | 272 / 340 | 1,78 | 585 / 818 |
+| Oráculo de Plumas | 383.565 / 479.456 | 294 / 368 | 1,87 | 710 / 994 |
+| Guardiã do Zênite | 412.005 / 515.006 | 316 / 395 | 1,98 | 877 / 1.228 |
 
-**Rainha dos Mil Olhos** · 58.696.641.348 PV · 7.699 de ouro · 39.960 XP
+**Rainha dos Mil Olhos** · 2.548.589 PV · 8.770 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1319,16 +1302,16 @@ Praça da Chuva Imóvel → Oficinas dos Ponteiros → Aquedutos da Ampulheta
 
 As esferas percorrem o próprio rastro de volta. Atraia os escaravelhos para ele. Na Torre da Hora Morta, faça a trajetória de retorno atingir o pêndulo para expor o Rei por 3,2 s. A primeira gota de chuva marca a retomada do tempo.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Larva de Latão | 10.567.418.517 / 13.209.273.146 | 117 / 146 | 1,32 | 283 / 397 | 845 / 1.183 |
-| Rolador de Segundos | 12.804.014.444 / 16.005.018.055 | 128 / 160 | 1,64 | 348 / 487 | 1.302 / 1.823 |
-| Escaravelho de Corda | 15.441.444.971 / 19.301.806.214 | 138 / 173 | 1,23 | 438 / 613 | 1.830 / 2.563 |
-| Sentinela do Pêndulo | 18.545.619.157 / 23.182.023.946 | 149 / 186 | 1,8 | 541 / 757 | 2.464 / 3.450 |
-| Devorador de Minutos | 22.192.718.088 / 27.740.897.610 | 159 / 199 | 1,67 | 657 / 920 | 3.274 / 4.583 |
-| Guardião da Última Hora | 26.470.737.669 / 33.088.422.086 | 170 / 213 | 1,94 | 811 / 1.136 | 4.224 / 5.914 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Larva de Latão | 308.460 / 385.575 | 220 / 275 | 1,32 | 323 / 452 |
+| Rolador de Segundos | 336.371 / 420.464 | 239 / 299 | 1,64 | 396 / 555 |
+| Escaravelho de Corda | 365.075 / 456.344 | 261 / 326 | 1,23 | 499 / 699 |
+| Sentinela do Pêndulo | 394.584 / 493.230 | 283 / 354 | 1,8 | 617 / 863 |
+| Devorador de Minutos | 424.904 / 531.130 | 306 / 383 | 1,67 | 749 / 1.048 |
+| Guardião da Última Hora | 456.045 / 570.056 | 329 / 411 | 1,94 | 925 / 1.295 |
 
-**Rei dos Instantes Perdidos** · 124.162.970.940 PV · 8.114 de ouro · 42.240 XP
+**Rei dos Instantes Perdidos** · 2.818.958 PV · 9.248 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1355,16 +1338,16 @@ Cais das Velas à Deriva → Mercado das Máscaras Vazias → Escadaria da Proci
 
 Cada raposa derrotada fornece uma chama, com limite de três. Gastá-las nas passarelas facilita o caminho. Guardá-las para os altares da câmara permite libertar três caudas por altar. Cada altar corta 15% do dano dos golpes especiais e aumenta o multiplicador ofensivo contra a Imperatriz de 0,69 em passos de 0,24. A máscara se parte e nove luzes sobem.
 
-| Evolução | PV | Contato | Intervalo (s) | Ouro | XP |
-| --- | --- | --- | --- | --- | --- |
-| Filhote de Brasa | 22.592.417.333 / 28.240.521.666 | 117 / 146 | 1,28 | 298 / 417 | 890 / 1.247 |
-| Raposa dos Pavios | 27.361.027.303 / 34.201.284.129 | 128 / 160 | 1,53 | 366 / 512 | 1.373 / 1.922 |
-| Ladra de Chamas | 32.981.471.929 / 41.226.839.911 | 138 / 173 | 1,21 | 460 / 645 | 1.929 / 2.701 |
-| Dançarina de Três Caudas | 39.593.382.099 / 49.491.727.624 | 149 / 186 | 1,68 | 569 / 796 | 2.597 / 3.636 |
-| Caçadora de Seis Caudas | 47.358.088.311 / 59.197.610.389 | 159 / 199 | 1,44 | 691 / 967 | 3.450 / 4.830 |
-| Guardiã das Máscaras | 56.461.871.346 / 70.577.339.183 | 170 / 213 | 1,8 | 853 / 1.194 | 4.452 / 6.233 |
+| Evolução | PV | Contato | Intervalo (s) | Ouro |
+| --- | --- | --- | --- | --- |
+| Filhote de Brasa | 341.099 / 426.374 | 229 / 286 | 1,28 | 340 / 476 |
+| Raposa dos Pavios | 371.681 / 464.601 | 251 / 314 | 1,53 | 417 / 584 |
+| Ladra de Chamas | 403.097 / 503.871 | 272 / 340 | 1,21 | 525 / 735 |
+| Dançarina de Três Caudas | 435.355 / 544.194 | 295 / 369 | 1,68 | 648 / 908 |
+| Caçadora de Seis Caudas | 468.469 / 585.586 | 318 / 398 | 1,44 | 787 / 1.102 |
+| Guardiã das Máscaras | 502.443 / 628.054 | 342 / 428 | 1,8 | 973 / 1.362 |
 
-**Imperatriz das Nove Caudas** · 261.918.539.040 PV · 8.530 de ouro · 44.520 XP
+**Imperatriz das Nove Caudas** · 3.103.661 PV · 9.727 de ouro
 
 | Ataque | Resposta |
 | --- | --- |
@@ -1391,10 +1374,10 @@ As fichas restantes são **Monstro 01 a 26**, **Monstro especial 27 a 35** e **I
 
 | Superfície | Informação e comportamento |
 | --- | --- |
-| Faixa superior | Situação da área, Missões, Dungeons e Menu. A segunda linha exibe PV e nível ou estado temporário. |
+| Faixa superior | Área, botão Baú no acampamento e Menu. Segunda linha com PV e estados temporários. |
 | Cenário | Área de exploração, minimapa e avisos breves. O nome da região e o perigo aparecem na entrada ou mudança de zona e somem gradualmente em 4,5 s. |
 | Controles | Invisíveis em repouso. Cada dedo tem captura independente. Aro de recuperação junto à espada. |
-| Barra inferior | Inventário, Habilidades, Bestiário e Labirinto. Reforçar e Treinar ficam em Habilidades. |
+| Barra inferior | Inventário, Bestiário e Labirinto. |
 | Câmara | Vida do chefe, indicação do ataque, transformação e retrato de diálogo. A última ação passa a ser Abrir portal. |
 | Derrota | Contagem de retorno e aviso de novo labirinto com espada inicial. |
 
@@ -1410,7 +1393,7 @@ Os corredores combinam arte em pixels, pedra ou matéria local, fontes de luz e 
 | Lyra em combate | [Combo](../assets/lyra-combo.webp), [esquiva](../assets/lyra-esquiva.webp), [guarda e contra-ataque](../assets/lyra-defesa.webp), [carga](../assets/lyra-carga.webp), [especial](../assets/lyra-especial.webp), [dano e queda](../assets/lyra-dano-morte.webp) e [queda diagonal](../assets/lyra-queda-diagonal.webp). |
 | Slimes | Seis folhas de 15 colunas e 8 linhas com células de 128 px. São 720 quadros de marcha, combate, reação, atordoamento e dissolução. |
 | [Dama](../assets/dama) | Sete folhas de 4 colunas e 8 linhas com células de 256 px. São 224 quadros incluindo garras, magias, fúria, queda e purificação. As folhas de queda e retorno são solicitadas quando restam até 30% dos PV. |
-| [Retrato](../assets/lyra-retrato.webp) | Ilustração com transparência, ajustada entre nome e nível. Não muda com a combinação de itens. |
+| [Retrato](../assets/lyra-retrato.webp) | Ilustração com transparência, ajustada entre nome e marco. Não muda com a combinação de itens. |
 | [Conjuntos](../assets/equipamentos) | Folhas WebP com quatro colunas e duas linhas. Os itens usam recortes da mesma folha. |
 | [Criaturas e ambientes](../assets/campanha) | Nos demais territórios, três poses de movimento por forma comum. O ritmo acompanha a distância percorrida. Cada chefe tem efeitos, derrota e retorno próprios. |
 
@@ -1428,7 +1411,7 @@ O jogo usa HTML, CSS, JavaScript e Canvas 2D. O [arquivo central](../index.html)
 
 | Alteração | Identificadores para localizar no código | Verificação principal |
 | --- | --- | --- |
-| Geração e entrada | `expedition`, `flood`, `exploreDepth`, `enterSanctum` | Câmara acessível, seis faixas, névoa e chaves |
+| Geração e entrada | `expedition`, `flood`, `exploreDepth`, `enterSanctum` | Câmara acessível, seis faixas, névoa e arco de retorno |
 | Controle e golpe | `startControl`, `attackNow`, `stepSword`, `swordConnects` | Dois dedos, direção fixa, combo e impactos do especial |
 | Movimento | `floorFits`, `clearPassage`, `chasePoint`, `walk`, `separateBodies` | Quinas, pouso e alcance de contato |
 | Vida | `hurtHero`, `loseGear`, `stepLife`, `restartTerritory` | Lanterna, descarte, recarga e nova semente |
@@ -1436,10 +1419,11 @@ O jogo usa HTML, CSS, JavaScript e Canvas 2D. O [arquivo central](../index.html)
 | Itens | `lootRules`, `lootSets`, `findLoot`, `pieceValues`, `effectText` | Chances, extras distintos e graus |
 | Chefes | `stepQueen`, `guideMoves`, `audienceStep`, `advanceAudience` | Preparação, impacto, retorno, autorização |
 | Persistência | `saveGame`, `restoreGame`, `readScene` | Compatibilidade, duas abas e mapas de origem |
+| Baú e saída | `atGate`, `useGate`, `openChest`, `transferStock`, `validVault` | Proximidade, transferência, recarga e falha de gravação |
 
 ### Dados e desempenho
 
-A campanha usa `laminas.save` no armazenamento local do navegador. O formato 18 mantém `wardrobe` para a mochila, `equipment` para itens legados, `orbitRanks` para a força das técnicas e `setRun` para as recargas e a lanterna. A migração preserva dados compatíveis, devolve pontos do sistema removido de barras e descarta saldos de sistemas descontinuados. A versão de teste usa `teste-territorios.save`.
+A campanha usa `laminas.save` no armazenamento local. O formato 22 grava `vault.gold`, `vault.items` e `vault.legacy` junto com a carteira, a mochila, as posições equipadas e a cena. Os IDs continuam na sequência da mochila de origem. O carregamento valida os dois lados em conjunto. Cada transferência grava os dois saldos e listas na mesma operação. Se a gravação falhar, o jogo restaura itens, bônus e PV. Um formato anterior recebe um baú vazio. A migração de uma dungeon antiga recupera a cena de origem. As antigas graduações deixam de afetar Lyra.
 
 A gravação verifica se outra aba alterou a partida. Em conflito, a aba desatualizada deixa de escrever. Uma troca de equipamento que falha ao gravar é desfeita. Uma origem diferente ou outro caminho de arquivo local pode apresentar uma partida vazia. Antes de trocar de distribuição, confirme a origem e mantenha o arquivo anterior até verificar o progresso.
 
@@ -1452,7 +1436,7 @@ Na raiz do repositório, com Node.js 24 e npm disponíveis
 ```sh
 npm install
 npm test
-npm run portatil -- laminas-dama-abissal.html
+npm run portatil -- laminas-bau.html
 python -m http.server 8000
 ```
 
@@ -1465,7 +1449,8 @@ Abra [a campanha](http://localhost:8000/) para testar derrota e acampamento ou [
 | colisao, quinas, curvas | Contato em 16 ângulos, 192 situações de esquina e 1.728 verificações em filas e curvas |
 | diagonais, dano-morte | Oito direções de Lyra, técnicas, reação ao dano e queda |
 | salto, mordida, investida, garras, ruptura, lingua, dama | Ataques por direção, defesa, esquiva, efeitos, invocação, fúria, purificação e passagem à floresta |
-| lyra-derrota, novo-labirinto | Derrota e recarga, espada inicial, novo mapa, mesmo território e chaves |
+| lyra-derrota, novo-labirinto | Derrota e recarga, espada inicial, novo mapa, mesmo território e recorde |
+| portal-retorno, bau | Retorno vivo, depósito, retirada, morte, preservação de ouro, peças antigas, recarga e falha de gravação |
 | bestiario, elites, saque, inventario, conjuntos | 180 registros, sorteio, integração de equipamento, bônus e persistência |
 | Testes de territórios, passos e retratos | Ataques, poses, efeitos, transformações, diálogos e portais |
 | desempenho | Carga e descarte de recursos nos 20 territórios |
@@ -1491,6 +1476,8 @@ A sequência abaixo registra as mudanças de design. Os termos antigos ainda apa
 | Risco de derrota | Primeiro saíram as peças, depois a planta passou a ser renovada | O progresso pessoal continua e a próxima tentativa começa sem o equipamento anterior. |
 | Colisões | Ajuste dos pés, aproximação da parede superior, separação de corpos e navegação por largura | As filas não devem se empilhar e o perseguidor deve completar curvas sem atravessar blocos. |
 | Combate em oito direções · GDD 1.1 | Técnicas de Lyra, seis evoluções e Dama dos Slimes Abissais | Os sinais de preparação permitem escolher entre reposicionamento, esquiva, defesa e interrupção. |
+| Simplificação · GDD 1.2 | Retirados nível, XP, treinamento, reforço, distribuição de pontos, habilidades passivas, missões, dungeons e chaves | O protótipo intermediário de pontos por marco também foi retirado. Atributos vêm da campanha, crônica e equipamentos. |
+| Retorno e baú · GDD 1.2 | Arco no início do primeiro território e cofre permanente na barraca | Equipamento guardado sobrevive. O ouro permanece protegido dentro e fora do baú. |
 
 Os registros de vitórias do modo Auto em [Territórios](TERRITORIOS.md) são históricos. Para avaliar o equilíbrio da campanha atual, use uma partida manual, sem o equipamento de demonstração.
 
@@ -1503,9 +1490,10 @@ Os registros de vitórias do modo Auto em [Territórios](TERRITORIOS.md) são hi
 | Entregue | Campanha até o Festival, exploração, combate manual, inventário, saque e bestiário | O gerador geral assume depois do marco 1000. Não há território temático 21 definido nesta edição. |
 | Entregue | Combate em oito direções da Lyra e ataques próprios no Labirinto dos Slimes | A adaptação das criaturas dos demais territórios permanece em avaliação. |
 | Pendente | Medir campanha manual completa, usabilidade em tela pequena e desempenho em celular de entrada | A cobertura automatizada não substitui essa sessão. |
+| Pendente | Reavaliar dificuldade após retirar reforços e habilidades | Medir dano efetivo, tempo por combate e capacidade de avançar com equipamento de saque. A curva atual é provisória. |
 | Pendente | Áudio próprio do Abismo das Vozes Roubadas | Sem data de entrega. |
 | Reservado | Eclipse e Loja | O Eclipse foi adiado para uma etapa mais avançada. Não há economia de loja aprovada. |
-| Em avaliação | Melhorias automáticas de habilidades, consumíveis, bônus temporários, rankings, configurações, códigos e transferência de progresso | Ideias sem cronograma, custos ou escopo fechados. |
+| Em avaliação | Consumíveis, bônus temporários, rankings, configurações, códigos e transferência de progresso | Ideias sem cronograma, custos ou escopo fechados. |
 | Antes de distribuição comercial | Revisar procedência e direitos dos recursos herdados | A distribuição atual é para navegador. Não há lançamento de loja confirmado. |
 
 ### Validação recomendada para a próxima revisão
@@ -1513,10 +1501,10 @@ Os registros de vitórias do modo Auto em [Territórios](TERRITORIOS.md) são hi
 Esta ordem é uma proposta de trabalho. Não representa compromisso de lançamento.
 
 1. **Primeira sessão em celular.** Partir do acampamento, atravessar o portão, andar e atacar com dois dedos. Alternar de aplicativo durante o toque e voltar. O resultado esperado é ter os controles livres, sem golpe fantasma ou movimento preso. Testar os dois gestos a partir da guarda e verificar se um deslize rápido produz esquiva. Na câmara, conferir os avisos de ataque e a estabilidade durante as invocações.
-2. **Risco e recuperação.** Equipar itens de duas famílias, abrir o mapa e voltar pelo menu. Depois provocar derrota com e sem lanterna e recarregar durante a contagem. Conferir PV, arma inicial, peças, fragmentos, grau, névoa, mapa e chaves.
+2. **Risco e recuperação.** Voltar pelo arco com peças equipadas e soltas. Guardar a mochila, parte do ouro e uma peça em uso. Morrer, recarregar e conferir os dois saldos, a nova planta e os atributos das peças retiradas.
 3. **Navegação.** Conduzir três inimigos por duas curvas em direções opostas. Testar Lyra rente às duas paredes, comum e elite em fila, salto das rãs e investidas contra para-raios e polos. Verificar se o primeiro atacante alcança Lyra e o seguinte avança quando a passagem se abre.
 4. **Campanha longa.** Visitar as 20 câmaras. Concluir cada uma com o chefe derrotado antes e depois dos guardas. Reabrir a gravação no meio da purificação, no diálogo e após a autorização. Verificar todas as transições de 50 em 50 até 1000 → 1001.
-5. **Equilíbrio e desempenho.** Em cada território registrar tempo até o arco, derrotas por faixa, nível, dano, PV, peças e causa da derrota. Separar tentativas que buscam o chefe das que priorizam saque. Medir abertura, uso de memória e duração dos quadros em corredor, grupos, chefe e inventário. Registrar aparelho e navegador.
+5. **Equilíbrio e desempenho.** Em cada território registrar tempo até o arco, derrotas por faixa, conjunto equipado, dano, PV, peças e causa da derrota. Separar tentativas que buscam o chefe das que priorizam saque. Medir abertura, uso de memória e duração dos quadros em corredor, grupos, chefe e inventário. Registrar aparelho e navegador.
 6. **Decisão posterior.** Usar as medições para decidir se o próximo ciclo precisa ajustar a dificuldade, reduzir a carga gráfica ou ampliar o conteúdo. Registrar separadamente qualquer aprovação de sistema novo.
 
 ### Manutenção do GDD

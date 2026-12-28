@@ -8,8 +8,8 @@ A campanha temática chega ao marco 1000 no [Festival das Lanternas Afogadas](FE
 
 | Entrega | Resultado |
 | --- | --- |
-| Base do RPG | [Lyra e acampamento](LYRA.md), joystick dinâmico, espada direcional manual, técnicas e habilidades. |
-| Progressão | Nível, ouro, XP, gemas, missões, títulos, marcos e bestiário. Equipamentos e fragmentos duram até a derrota. |
+| Base do RPG | [Lyra e acampamento](LYRA.md), joystick dinâmico, espada direcional manual, arco de retorno e baú. |
+| Progressão | Ouro, gemas, títulos, marcos, equipamentos e bestiário. Na morte, ficam o ouro e as peças depositadas. |
 | Exploração | Vinte territórios, seis faixas de perigo, câmera 2×, minimapa com névoa e novo labirinto após a derrota. |
 | Combate | PV, colisão entre corpos, perseguição pelas quinas, ataques individuais, fúria e efeitos dos conjuntos. |
 | Capítulos | Seis formas comuns e um soberano por família. Vinte câmaras com quatro golpes por chefe e desfechos com purificação, diálogo e autorização do portal. |
@@ -42,11 +42,12 @@ Lyra, as seis formas do primeiro labirinto e a Dama receberam animações em oit
 
 ## Pendências sem data definida
 
-O áudio próprio do Abismo segue pendente. A Loja continua reservada. Melhorias automáticas de habilidades, consumíveis, bônus temporários, rankings, configurações, códigos e transferência de progresso permanecem em avaliação. Antes de distribuir comercialmente, conferir os direitos dos recursos herdados dos pacotes de referência. A entrega atual roda em navegador.
+O áudio próprio do Abismo segue pendente. A Loja continua reservada. Consumíveis, bônus temporários, rankings, configurações, códigos e transferência de progresso permanecem em avaliação. Antes de distribuir comercialmente, conferir os direitos dos recursos herdados dos pacotes de referência. A entrega atual roda em navegador.
 
 ## Validação manual antes de uma distribuição
 - [ ] Testar dois dedos, rotação da tela, entrada pelo portão, retorno voluntário e recarga durante a derrota em celular.
-- [ ] Abrir uma partida antiga e conferir herói, inventário, saldo e Vida máxima. Entrar e sair de uma dungeon a partir de um mapa ampliado.
+- [ ] Em celular, guardar uma peça equipada, outra da mochila e parte do ouro. Morrer, fechar durante a contagem e testar a retirada.
+- [ ] Medir o tempo de combate e a dificuldade por região sem XP, treino ou reforço. Ver [GDD 1.2](GDD.md#16--planejamento-e-pendências).
 - [ ] Usar o mapa por toque, pinça e mouse. Confirmar que a névoa não revela inimigos distantes e que a câmera volta ao herói ao fechar.
 - [ ] Passar atrás dos chefes e depois à frente. Conferir as patas, sombras e o ponto de apoio das formas purificadas.
 - [ ] Vencer com e sem guardas vivos, aguardar o diálogo e concluir a última fala. Reabrir a partida durante a animação, durante a conversa e após abrir o portal.

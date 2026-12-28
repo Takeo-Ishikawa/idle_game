@@ -22,8 +22,7 @@ for(let i=0;i<3;i++){
   player=old;
   assert.equal(cameraView().zoom,2);
 }
-raidBook.keys[0]=1;enterRaid(0);assert.equal(cameraView().zoom,1);render();
-finishRaid(false);assert.equal(cameraView().zoom,2);
+assert.equal(cameraView().zoom,2);
 console.log('OK camera');
 `,openGame())
 
@@ -67,9 +66,8 @@ vm.runInContext(`
   for(let i=0;i<36;i++)update(.02);
   assert.equal(walkTime,0);
   start(42);const initial={x:player.x,y:player.y};for(let i=0;i<180;i++)update(1/60);assert.equal(initial.x,player.x);assert.equal(initial.y,player.y);
-  raidBook.keys[0]=1;enterRaid(0);update(.03);render();finishRaid(false);
   assert.equal(walkTime,0);
-  console.log('OK Lyra, acampamento, quatro direções, keys, walls, touch, manual, dungeon');
+  console.log('OK Lyra, acampamento, quatro direções, keys, walls, touch, manual');
 `,context)
 }).catch(err=>{console.error(err);process.exitCode=1})
 

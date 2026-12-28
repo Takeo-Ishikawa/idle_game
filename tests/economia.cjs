@@ -2,27 +2,27 @@ const vm=require('node:vm'),open=require('./game.cjs');
 const store=new Map(),session=()=>open(store,undefined,'?teste=1',class{naturalWidth=0});
 vm.runInContext(`
 for(let c=0;c<20;c++){
- let hp=0,price=0,experience=0;
+ let hp=0,price=0;
  for(let i=1;i<=49;i++){
    const d=c*50+i,next=corridorHP(d,false,0);
    assert(next>hp);assert(corridorHP(d,true,0)>next);hp=next;
  }
  for(let z=0;z<6;z++){
    const a=territoryPrize(c,z),b=territoryPrize(c,z,true);
-   assert(a.value>price&&a.xpBase>experience);
-   assert(b.value>a.value&&b.xpBase>a.xpBase);
-   price=a.value;experience=a.xpBase;
+   assert(a.value>price);
+   assert(b.value>a.value);
+   price=a.value;
  }
  const room=expedition(7,c*50+1).room;
  for(const m of room.enemies){
    const expected=m.king?territoryPrize(c,5,false,'boss'):territoryPrize(c,m[species[c]]);
-   assert.equal(m.value,expected.value);assert.equal(m.xpBase,expected.xpBase);
+   assert.equal(m.value,expected.value);assert(!("xpBase" in m));
  }
 }
 start(8);
 const victim=world.enemies.find(e=>e.zone===0&&!e.brute&&!e.lucky);
 const prior=gold;victim.hp=0;rewardKill(victim);
-assert.equal(gold-prior,22);assert.equal(heroLevel,2);assert.equal(points,2);
+assert.equal(gold-prior,22);assert.equal(typeof points,"undefined");
 saveGame()
 `,session());
 const key='teste-territorios.save',data=JSON.parse(store.get(key));
@@ -36,12 +36,12 @@ vm.runInContext(`
 const first=world.enemies[0];
 assert.equal(first.hp,Math.round(first.max/2));assert.equal(world.enemies[1].hp,0);
 assert.equal(first.max,formStats(0,first.zone,first.brute).max);
-assert.equal(world.room.enemies.find(e=>e.king).xpBase,1200);
-assert(world.enemies.every(e=>e.value>=22&&e.xpBase>=24));
+assert(world.room.enemies.find(e=>e.king).value>0);
+assert(world.enemies.every(e=>e.value>=22));
 saveGame()
 `,session());
 assertVersion();
-function assertVersion(){require('node:assert').equal(JSON.parse(store.get(key)).version,18)}
+function assertVersion(){require('node:assert').equal(JSON.parse(store.get(key)).version,22)}
 console.log('OK economia dos vinte territórios, primeiro abate e migração de vida e prêmios.');
 // Um salvamento v15 já traz xpBase. Fortalecer uma única vez, inclusive na câmara.
 const prior=JSON.parse(store.get(key));

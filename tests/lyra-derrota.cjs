@@ -29,7 +29,5 @@ openWard();assert($('leftGear').children[0].className.includes('starter'));
 `);
 run(`
 assert(visit);assert.equal(gold,783);assert(!hasSets);assert.equal(wardrobe.items.length,0);
-raidBook.keys[0]=1;enterRaid(0);assert(raid);grantGear(1,5,2);player.grace=0;
-hurtHero(99999,'Dungeon',true);stepLife(3.2);assert(!raid);assert.equal(wardrobe.items.length,0);
 `);
-console.log('OK paredes, deslizamento, recarga durante derrota, espada inicial e dungeon');
+console.log('OK paredes, deslizamento, recarga durante derrota, espada inicial');

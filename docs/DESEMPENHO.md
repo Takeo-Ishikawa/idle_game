@@ -1,6 +1,6 @@
 # Lâminas do Labirinto — edição leve
 
-A campanha usa o salvamento v18. A versão portátil gerada com `npm run portatil` inclui as imagens e usa a chave da campanha. As demonstrações de inventário e conjuntos são separadas. Arquivos locais podem ter armazenamentos diferentes conforme o caminho.
+A campanha usa o salvamento v22. A versão portátil gerada com `npm run portatil` inclui as imagens e usa a chave da campanha. As demonstrações de inventário e conjuntos são separadas. Arquivos locais podem ter armazenamentos diferentes conforme o caminho.
 
 O retrato do inventário é carregado sob demanda. A colisão entre corpos considera os monstros próximos e reutiliza o campo de distâncias da perseguição. Veja [os testes de movimento](LYRA.md).
 

@@ -71,7 +71,7 @@ async function check(){
       castTiming[kind].forEach((time,frame)=>assert.equal(windPose({kind,duration,left:duration-time-.001}),4*row+frame));
     }
     assert.equal(earthCycle.naturalWidth,1152);assert.equal(earthCycle.naturalHeight,864);
-    assert.equal(maxLife(),100);assert.equal(maxLife(2),120);
+    assert.equal(maxLife(),100);assert.equal(reach(),32);
     player.grace=0;
     for(const m of world.enemies.slice(0,2))Object.assign(m,{x:player.x,y:player.y,strikeIn:.01,depth:1,zone:0,slime:0,brute:false,contact:formStats(0,0).contact});
     stepContact(.02);assert.equal(player.hp,100);for(let t=0;t<35;t++)stepContact(.02);assert.equal(player.hp,90);
@@ -208,7 +208,7 @@ async function check(){
   class UnloadedImage { naturalWidth=0; naturalHeight=0; complete=false }
   const openLogicGame=(saved,clock,search)=>openGame(saved,clock,search,UnloadedImage);
   run(`
-    if(visit)leaveVisit();start(41);heroLevel=100;level=500;enterFloor();Object.assign(player,center(world.enemies.find(m=>m.king).id));
+    if(visit)leaveVisit();start(41);level=500;enterFloor();Object.assign(player,center(world.enemies.find(m=>m.king).id));
     player.grace=0;
     for(const count of [1,8]){
       player.swing=null;world.enemies=[];
@@ -300,12 +300,12 @@ async function check(){
     assert.equal(wordFrame(king.deathTime),11);assert(!portalOpen());
     king.deathTime=4.8;assert(!audienceStep(.01));assert(!portalOpen());
   `,openLogicGame(inkSave,undefined,'?teste=1'));
-  const old=JSON.parse(run("start(13);world=generate(13,1);useGrid(world);placeParty(START);heroLevel=12;gold=789;saveGame();localStorage.getItem(saveKey)",legacy));
-  old.version=11;old.ranks.pop();old.remainder.pop();delete old.scene.player.hp;
+  const old=JSON.parse(run("start(13);world=generate(13,1);useGrid(world);placeParty(START);gold=789;saveGame();localStorage.getItem(saveKey)",legacy));
+  old.version=11;old.ranks=Array(8).fill(0);old.remainder=Array(8).fill(0);delete old.scene.player.hp;
   delete old.scene.world.rows;delete old.scene.world.cols;
   for(const key of ['lineage','abyssal','slimeDen'])delete old.scene.world[key];
   store.set('laminas.save',JSON.stringify(old));
-  run("assert.equal(level,1);assert.equal(ranks[8],0);assert.equal(player.hp,maxLife());assert.equal(heroLevel,12);assert.equal(gold,789);assert(world.abyssal)",openLogicGame(store));
+  run("assert.equal(level,1);assert.equal(player.hp,maxLife());assert.equal(gold,789);assert(world.abyssal)",openLogicGame(store));
   run(`
     level=250;enterFloor();
     const smith=world.enemies.find(m=>m.king);

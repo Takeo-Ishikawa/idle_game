@@ -19,11 +19,11 @@ A busca em largura mede a distância pelos corredores até a entrada da câmara 
 | 33–40 | 5 | Avançado |
 | 41–49 | 6 | Avançado |
 
-O perigo varia com a posição. Ao morrer na campanha, Lyra recomeça o território em outra planta. O maior marco continua registrado e os marcos repetidos não dão novas chaves. O retorno por marco existe apenas no seletor de testes.
+O perigo varia com a posição. Ao morrer na campanha, Lyra recomeça o território em outra planta. O maior marco continua registrado. O retorno por marco existe apenas no seletor de testes.
 
 ## Dificuldade e recompensas
 
-Cada evolução tem valores fixos de vida, dano e cadência. A proximidade da câmara aumenta a presença de formas avançadas e elites. Uma elite ganha 25% de vida e dano de contato. Ouro e XP usam fator 1,4 antes dos arredondamentos e bônus. Consulte o [Bestiário](BESTIARIO.md) para as regras de saque e o [guia da campanha](CAMPANHA.md) para os ataques dos guardiões.
+Cada evolução tem valores fixos de vida, dano e cadência. A proximidade da câmara aumenta a presença de formas avançadas e elites. Uma elite ganha 25% de vida e dano de contato. O ouro usa fator 1,4 antes dos arredondamentos e bônus. Consulte o [Bestiário](BESTIARIO.md) para as regras de saque e o [guia da campanha](CAMPANHA.md) para os ataques dos guardiões.
 
 ## Histórico das simulações antigas
 
